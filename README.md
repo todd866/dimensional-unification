@@ -2,7 +2,7 @@
 
 **What a physics unification must look like — and why rival architectures are thermodynamically incompatible with observed reality.**
 
-A minimal, **2,500-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **47 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
+A minimal, **2,748-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **51 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
 
 > **Start here:**
 > **[Read the 8-Page Plain-English Field Guide (PDF)](docs/Dimensional_Unification_Field_Guide.pdf)** — illustrated 10-minute guide with engineering & biology analogies, zero jargon wall, and an honest proved-vs-open summary.
@@ -35,7 +35,7 @@ Only **Regime 6** — an entangled `3+1` hysteretic anchor coupled to a variable
 
 ---
 
-## Architecture of the 2,500-Line Spine
+## Architecture of the 2,748-Line Spine
 
 ![Dimensional Unification 8-chapter Lean 4 proof chain](docs/figures/proof_chain.png)
 
@@ -56,15 +56,17 @@ S4_ReversiblePrograms         600 lines  Myhill–Nerode 2^n state bound, fixed-
                                          tick-triggered tape dilation → InjectiveWhole + arrow
 S5_CrossDomainCascade         296 lines  WavepulseStage controlled-U gates, 4-domain cascade,
                                          incompatible low-D records need high-D translator,
-                                         finite higher-D SA-bubble bridge on the 3+1 crust,
+                                         finite higher-D local-bubble bridge on the 3+1 crust,
                                          dependent LocalAnchorNetwork → differential proper time
 S6_EmergentSpacetime          505 lines  Route A (Ehrenfest d < 4 + escape d ≥ 3 ⇒ d = 3),
                                          Route B (9/4 efficiency + cubic record ⇒ d = 3, 3/4),
                                          Jacobson (1995) Clausius ⇔ Einstein (G = 1/(4ħη))
 S7_DimensionalClassification  127 lines  6-regime classification & compactification dilemma
-Capstone.lean + root           88 lines  Single bundled theorem + 47 #print axioms checks
+S8_EnsemblePredictions        188 lines  Ensemble bridge heat scaling, tick-fraction heat
+                                         density & EoS proxy, explicit 2-bit projection witness
+Capstone.lean + root          148 lines  Capstone + master bundle + 51 #print axioms checks
 ─────────────────────────────────────────────────────────────────────────────────────────────
-Total                       2,500 lines  Mathlib v4.36.0 only (~2.6s incremental build)
+Total                       2,748 lines  Mathlib v4.36.0 only (~2.7s incremental build)
 ```
 
 ---
@@ -87,6 +89,13 @@ lake build DimensionalUnification
 ```
 
 Zero `sorry`, zero `admit`, zero custom axioms, zero `native_decide`. Every headline theorem in [`DimensionalUnification/Capstone.lean`](DimensionalUnification/Capstone.lean) is checked with `#print axioms` and depends solely on `[propext, Classical.choice, Quot.sound]`.
+
+## Publication Tracks & Testable Anomalies
+
+- **[Anomalies, Testable Predictions & Warrant Audit (`docs/ANOMALIES_AND_PREDICTIONS.md`)](docs/ANOMALIES_AND_PREDICTIONS.md)** — Honest separation of lab-testable predictions (Goldilocks V-curve, silent holds vs. spontaneous collapse heating), ensemble cosmology (`w₀–wₐ` hints vs. `ΛCDM`), and speculative structural lenses (neutrinos, dark matter).
+- **[Foundations of Physics Track (`papers/foundations-of-physics/`)](papers/foundations-of-physics/manuscript.md)** — Double-anonymous conceptual/foundational manuscript + [cover letter](papers/foundations-of-physics/cover_letter.md).
+- **[CPP / JAR Formal Verification Track (`papers/cpp-jar-formal/`)](papers/cpp-jar-formal/manuscript.md)** — Lean 4 extraction, proof-engineering patterns, and [artifact evaluation guide](papers/cpp-jar-formal/artifact_guide.md).
+- **[Entropy / NJP / PRR Info-Thermo Track (`papers/entropy-info-thermo/`)](papers/entropy-info-thermo/manuscript.md)** — Focused Landauer–hysteresis paper with a mesoscopic experimental protocol (no cosmology bloat).
 
 ## Documents
 
