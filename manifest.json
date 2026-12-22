@@ -2,7 +2,7 @@
   "schema_version": 1,
   "spine": {
     "files": 29,
-    "lines": 7693,
+    "lines": 7701,
     "axiom_checks": 123,
     "chapters": [
       {
@@ -47,7 +47,7 @@
       },
       {
         "file": "DimensionalUnification/Hangs/Expanding.lean",
-        "lines": 525
+        "lines": 517
       },
       {
         "file": "DimensionalUnification/Hangs/FirstLaw.lean",
@@ -107,7 +107,7 @@
       },
       {
         "file": "DimensionalUnification/Hangs/Together.lean",
-        "lines": 369
+        "lines": 385
       },
       {
         "file": "DimensionalUnification/Hangs/Unruh.lean",
@@ -204,7 +204,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 11488,
+    "lean_lines": 11496,
     "axiom_checks": 232
   }
 }

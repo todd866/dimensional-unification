@@ -278,7 +278,8 @@ exactly wastes `T_U η c (8πG_N T − R)(k, k)` (`waste_is_the_defect`).
 
 The premises hold together. The record of a registration between the prime modes 2 and 3 reads a curved,
 expanding universe with matter everywhere. Einstein's equation holds in it, and heat crosses every
-horizon (`Expanding.primes_hold`).
+horizon (`Expanding.primes_hold`). Any record with two or more directions reads such a universe,
+synchronised or not (`Expanding.gravity_holds`).
 
 Two physical identifications are left, and both are about the record that stands at the horizon. The
 energy that crosses goes into it (`δQ`), and its entropy rises by what is registered on the area gained

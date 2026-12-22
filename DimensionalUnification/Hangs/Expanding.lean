@@ -14,8 +14,8 @@ matter is a scalar field `φ = a x⁰` with the potential `½(d-2) a² e^{-2φ/a
 * `einstein`: Einstein's equation holds, with `Λ = 0`.
 * `every_crossing_reversible`: so every null crossing at every point is a limit of finite reversible exchanges.
 * `heat_pos`: and the heat that crosses is positive every time, so none of this is `0 = 0`.
-* `premises`: every synchronised record with two directions or more reads it, and then every premise of
-  `Together.Premises.einstein` holds at once.
+* `gravity_holds`: every record with two directions or more reads it, synchronised or not. All that `Together.Gravity.einstein`
+  starts from holds at once, and so do both of its sides.
 * `primes_hold`: one such record is that of a registration between the prime modes `2` and `3`, so the premises of
   `Together.Premises.einstein_of_primes` hold at once too.
 
@@ -386,23 +386,13 @@ theorem heat_pos (hd : 3 ≤ d) (p k : Vec d) (hk : IsNull k) :
 
 section Record
 
-variable {m : ℕ} {T : ℝ} {L : Fin m → ℝ}
+variable {m : ℕ} {T : ℝ} {L : Fin m → ℝ} (pos : 0 < T ∧ ∀ X, 0 < L X)
 
-/-- Every synchronised record reads this universe, along the coordinate axes shrunk by `e^{-x⁰}`. -/
-def readBy (sync : ∀ X, T = L X) : Together.ReadBy T L fun p => Real.exp (2 * p 0) • minkowskiMatrix (m + 1) where
-  smooth a b := ((metric (m + 1)).g a b).property
-  E p := Real.exp (-p 0) • 1
-  interval p := by
-    obtain rfl : L = fun _ => T := funext fun X => (sync X).symm
-    have h := RecordCone.RecordInterval.minkowski (m := m) T
-    rw [← (frame p).orthonormal] at h
-    exact h
-  tick p := by
-    have h : (minkowskiMatrix (m + 1)) 0 0 = -1 := by simp [minkowskiMatrix]
-    rw [← (frame p).orthonormal] at h
-    exact h
+/-- Every record reads this universe, synchronised or not. Its axes are the frame above. -/
+def readBy : Together.ReadBy T L fun p => Real.exp (2 * p 0) • minkowskiMatrix (m + 1) :=
+  .ofFrame pos (fun a b => ((metric (m + 1)).g a b).property) (fun p => (frame p).E) fun p => (frame p).orthonormal
 
-theorem readBy_metric (sync : ∀ X, T = L X) (pos : 0 < T ∧ ∀ X, 0 < L X) : (readBy sync).metric pos = metric (m + 1) :=
+theorem readBy_metric : (readBy pos).metric pos = metric (m + 1) :=
   Metric.ext_g (Matrix.ext fun _ _ => Subtype.ext (funext fun _ => rfl))
 
 end Record
@@ -418,20 +408,19 @@ def registered {η : ℝ} (hη : 0 < η) (n : ℕ) : Registrations n where
     simp only [smul_apply, smul_eq_mul, FunLike.coe_zero, Pi.zero_apply, mul_eq_zero] at h1
     exact h1.elim (fun h2 => (ENNReal.ofReal_pos.mpr hη).ne' h2) (Metric.measure_ball_pos volume 0 one_pos).ne'
 
-variable {m : ℕ} (R : Together.SyncRecord m) (hm : 2 ≤ m) (K : Scales (m + 1))
+variable {m : ℕ} {T : ℝ} {L : Fin m → ℝ} (pos : 0 < T ∧ ∀ X, 0 < L X) (hm : 2 ≤ m) (K : Scales (m + 1))
 
-/-- **The premises of `Together.Premises.einstein` hold together**, for every synchronised record. It reads this universe. The
-scalar field obeys its wave equation, the correlations are `1/σ`, each bath has its horizon's temperature, and what is registered
-is `η` times area. -/
-def premises : Together.Premises m where
-  toSyncRecord := R
+/-- **What `Together.Gravity.einstein` starts from holds together**, for every record, synchronised or not. It reads this universe.
+The scalar field obeys its wave equation, the correlations are `1/σ`, each bath has its horizon's temperature, and what is
+registered is `η` times area. -/
+def gravity : Together.Gravity T L pos where
   g p := Real.exp (2 * p 0) • minkowskiMatrix (m + 1)
-  reads := readBy R.synchronised
+  reads := readBy pos
   φ := field (strength K)
   U := potential (m + 1) (strength K)
   smooth := smooth_potential (m + 1) (strength K)
   obeys := by
-    rw [readBy_metric R.synchronised R.positive]
+    rw [readBy_metric pos]
     exact wave_field (strength_pos K (by omega)).ne'
   ħ := K.ħ
   ħ_pos := K.ħ_pos
@@ -444,44 +433,43 @@ def premises : Together.Premises m where
   registered := registered K.η_pos (m - 1)
 
 /-- The metric that the record reads is the one above. -/
-theorem premises_metric : (premises R hm K).spacetime.metric = metric (m + 1) :=
+theorem gravity_metric : (gravity pos hm K).spacetime.metric = metric (m + 1) :=
   Metric.ext_g (Matrix.ext fun _ _ => Subtype.ext (funext fun _ => rfl))
 
-/-- Einstein's equation holds for it, with `Λ = 0`: one side of `Together.Premises.einstein`. -/
-theorem premises_einstein (a b : Fin (m + 1)) :
-    einsteinTensor (premises R hm K).spacetime.metric a b + C 0 * (premises R hm K).spacetime.metric.g a b =
-      C (8 * Real.pi * newtonG (premises R hm K).ħ K.η) * (premises R hm K).spacetime.T a b := by
-  have hT : (premises R hm K).spacetime.T = scalarStress (premises R hm K).spacetime.metric (field (strength K))
+/-- Einstein's equation holds for it, with `Λ = 0`: one side of `Together.Gravity.einstein`. -/
+theorem gravity_einstein (a b : Fin (m + 1)) :
+    einsteinTensor (gravity pos hm K).spacetime.metric a b + C 0 * (gravity pos hm K).spacetime.metric.g a b =
+      C (8 * Real.pi * newtonG (gravity pos hm K).ħ K.η) * (gravity pos hm K).spacetime.T a b := by
+  have hT : (gravity pos hm K).spacetime.T = scalarStress (gravity pos hm K).spacetime.metric (field (strength K))
     (after (potential (m + 1) (strength K)) (smooth_potential (m + 1) (strength K)) (field (strength K))) := rfl
-  rw [hT, premises_metric R hm K]
+  rw [hT, gravity_metric pos hm K]
   exact einstein (strength_pos K (by omega)).ne' (strength_sq K (by omega)) a b
 
 /-- So the other side holds too, and heat crosses every horizon. A thermal record absorbs it, so finite exchanges approach it with
 as little waste as we like (`Together.Gravity.reversible`). -/
-theorem premises_hold (p k : Vec (m + 1)) (hk : IsNull k) :
-    FirstLaw.Absorbed ((premises R hm K).bath p) ((premises R hm K).heat p k) (K.η * (premises R hm K).area p k) ∧
-      0 < (premises R hm K).heat p k := by
+theorem gravity_holds (p k : Vec (m + 1)) (hk : IsNull k) :
+    FirstLaw.Absorbed ((gravity pos hm K).bath p) ((gravity pos hm K).heat p k) (K.η * (gravity pos hm K).area p k) ∧
+      0 < (gravity pos hm K).heat p k := by
   have hd : 3 ≤ m + 1 := by omega
   constructor
-  · obtain ⟨-, η, -, hcount, hiff⟩ := (premises R hm K).einstein hm
+  · obtain ⟨η, -, hcount, hiff⟩ := (gravity pos hm K).einstein hm
     obtain rfl : η = K.η := by
       have hb := hcount (Metric.ball 0 1)
       have hpos : 0 < (MeasureTheory.volume (Metric.ball (0 : EuclideanSpace ℝ (Fin (m - 1))) 1)).toReal :=
         ENNReal.toReal_pos (Metric.measure_ball_pos _ 0 one_pos).ne' MeasureTheory.measure_ball_lt_top.ne
-      have hl : ((premises R hm K).registered.count (Metric.ball 0 1)).toReal =
+      have hl : ((gravity pos hm K).registered.count (Metric.ball 0 1)).toReal =
           K.η * (MeasureTheory.volume (Metric.ball (0 : EuclideanSpace ℝ (Fin (m - 1))) 1)).toReal := by
         change ((ENNReal.ofReal K.η • MeasureTheory.volume) (Metric.ball (0 : EuclideanSpace ℝ (Fin (m - 1))) 1)).toReal = _
         simp [ENNReal.toReal_mul, ENNReal.toReal_ofReal K.η_pos.le]
       exact mul_right_cancel₀ hpos.ne' (hb.symm.trans hl)
-    exact hiff.mpr ⟨0, premises_einstein R hm K⟩ p k hk
+    exact hiff.mpr ⟨0, gravity_einstein pos hm K⟩ p k hk
   · have h := heat_pos K hd p k hk
     have e1 := (expanding (m + 1) (strength_pos K hd).ne').energy_eq p hk
-    have e2 := (premises R hm K).matter.energy_eq p hk
-    change 0 < K.κ p * (k ⬝ᵥ ((premises R hm K).spacetime.That p *ᵥ k))
+    have e2 := (gravity pos hm K).matter.energy_eq p hk
+    change 0 < K.κ p * (k ⬝ᵥ ((gravity pos hm K).spacetime.That p *ᵥ k))
     change 0 < K.κ p * K.c * (k ⬝ᵥ ((expanding (m + 1) (strength_pos K hd).ne').spacetime.That p *ᵥ k)) at h
-    -- the record is synchronised, so its directions are the frame as they stand
-    have hE : ((premises R hm K).matter.frame p).E = ((expanding (m + 1) (strength_pos K hd).ne').frame p).E :=
-      (premises R hm K).reads.axes_of_sync R.positive.1.ne' R.synchronised p
+    have hE : ((gravity pos hm K).matter.frame p).E = ((expanding (m + 1) (strength_pos K hd).ne').frame p).E :=
+      Together.ReadBy.axes_ofFrame pos _ _ (fun q => (frame q).orthonormal) p
     rw [e1] at h
     rw [e2, hE]
     exact mul_pos (K.κ_pos p) (pos_of_mul_pos_right h (mul_pos (K.κ_pos p) K.c_pos).le)
@@ -512,7 +500,11 @@ theorem primes_hold {s : ℕ} [NeZero s] (hs : 2 ≤ s) (K : Scales 4) :
       r := r
       written := written
       shared := shared }, J, modes, same⟩
-  exact ⟨premises R hm K, J, modes, same, premises_metric R hm K, premises_einstein R hm K, premises_hold R hm K⟩
+  obtain ⟨S, rfl, e⟩ : ∃ S : Together.Premises 3, S.toSyncRecord = R ∧ S.toGravity = gravity S.positive hm K :=
+    ⟨⟨R, gravity R.positive hm K⟩, rfl, rfl⟩
+  refine ⟨S, J, modes, same, ?_⟩
+  rw [e]
+  exact ⟨gravity_metric S.positive hm K, gravity_einstein S.positive hm K, gravity_holds S.positive hm K⟩
 
 end
 
@@ -521,5 +513,5 @@ end DimensionalUnification.Geometry.Expanding
 #print axioms DimensionalUnification.Geometry.Expanding.einstein
 #print axioms DimensionalUnification.Geometry.Expanding.every_crossing_reversible
 #print axioms DimensionalUnification.Geometry.Expanding.heat_pos
-#print axioms DimensionalUnification.Geometry.Expanding.premises_hold
+#print axioms DimensionalUnification.Geometry.Expanding.gravity_holds
 #print axioms DimensionalUnification.Geometry.Expanding.primes_hold

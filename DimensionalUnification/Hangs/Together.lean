@@ -19,7 +19,7 @@ earlier.
 * `Premises.einstein`: the same for a synchronised record, with the number of its registrations.
 * `Premises.einstein_of_primes`: from a registration between prime modes. Then `m = 3`. No premise names three, four or `9/4`.
 
-`Expanding.premises_hold` and `Expanding.primes_hold` show that the premises hold together.
+`Expanding.gravity_holds` and `Expanding.primes_hold` show that the premises hold together.
 
 **What it starts from.**
 1. A registration whose holders are each one prime mode, and share one exact phase (`PrimePairs.PrimeRegistration`). It is there
@@ -123,14 +123,6 @@ variable {m : ℕ} {T : ℝ} {L : Fin m → ℝ} {g : Vec (m + 1) → Matrix (Fi
 /-- The record's count and directions at `p`, with each phase in units of `T / L X`: a full turn is then `T` long in each. -/
 def axes (p : Vec (m + 1)) : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ := R.E p * diagonal (Fin.cons 1 fun X => L X / T)
 
-/-- In a synchronised record they are the directions as they stand, in ticks. -/
-theorem axes_of_sync (hT : T ≠ 0) (sync : ∀ X, T = L X) (p : Vec (m + 1)) : R.axes p = R.E p := by
-  have h : (Fin.cons 1 fun X => L X / T : Fin (m + 1) → ℝ) = 1 := by
-    funext i
-    refine Fin.cases rfl (fun X => ?_) i
-    rw [Fin.cons_succ, ← sync X, div_self hT, Pi.one_apply]
-  rw [axes, h, diagonal_one', Matrix.mul_one]
-
 include R pos
 
 /-- Along them the field is Minkowski's matrix. -/
@@ -180,6 +172,47 @@ def frame (p : Vec (m + 1)) : PointFrame (R.metric pos) p where
 
 end ReadBy
 
+section
+
+variable {m : ℕ} {T : ℝ} {L : Fin m → ℝ} (pos : 0 < T ∧ ∀ X, 0 < L X)
+  {g : Vec (m + 1) → Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ} (smooth : ∀ a b, ContDiff ℝ ∞ fun p => g p a b)
+  (E : Vec (m + 1) → Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ) (hE : ∀ p, (E p)ᵀ * g p * E p = minkowskiMatrix (m + 1))
+
+/-- **Any record reads any smooth metric of that shape.** Given a frame at each point, lay a full turn of each direction out as long
+as the count. -/
+def ReadBy.ofFrame : ReadBy T L g :=
+  have key : ∀ p, (E p * diagonal (Fin.cons 1 fun X => T / L X))ᵀ * g p * (E p * diagonal (Fin.cons 1 fun X => T / L X)) =
+      diagonal (Fin.cons (-1) fun X => (T / L X) ^ 2) := fun p => by
+    have e : ∀ D : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ, (E p * D)ᵀ * g p * (E p * D) = Dᵀ * ((E p)ᵀ * g p * E p) * D :=
+      fun D => by simp only [transpose_mul, Matrix.mul_assoc]
+    rw [e, hE, RecordCone.minkowskiMatrix_eq, diagonal_transpose, diagonal_mul_diagonal, diagonal_mul_diagonal]
+    congr 1
+    funext i
+    refine Fin.cases (by simp) (fun X => ?_) i
+    simp only [Fin.cons_succ]
+    ring
+  { smooth := smooth
+    E := fun p => E p * diagonal (Fin.cons 1 fun X => T / L X)
+    interval := fun p => by
+      rw [key]
+      exact .of_diagonal fun X => by rw [div_pow, div_mul_cancel₀ _ (pow_ne_zero 2 (pos.2 X).ne')]
+    tick := fun p => by rw [key, diagonal_apply_eq, Fin.cons_zero] }
+
+/-- Its axes are that frame. -/
+theorem ReadBy.axes_ofFrame (p : Vec (m + 1)) : (ReadBy.ofFrame pos smooth E hE).axes p = E p := by
+  have h : (fun i => (Fin.cons 1 fun X => T / L X : Fin (m + 1) → ℝ) i *
+      (Fin.cons 1 fun X => L X / T : Fin (m + 1) → ℝ) i) = 1 := by
+    funext i
+    refine Fin.cases (by simp) (fun X => ?_) i
+    have h1 := (pos.2 X).ne'
+    have h2 := pos.1.ne'
+    simp only [Fin.cons_succ, Pi.one_apply]
+    field_simp
+  change E p * diagonal (Fin.cons 1 fun X => T / L X) * diagonal (Fin.cons 1 fun X => L X / T) = E p
+  rw [Matrix.mul_assoc, diagonal_mul_diagonal, h, diagonal_one', Matrix.mul_one]
+
+end
+
 /-- **What `ReadBy` asks.** A record reads a field exactly when the field is a smooth metric with one direction of time and as many
 of space as the record has directions. So that there is a metric is assumed. What the record gives is the number of its
 directions, and which they are. -/
@@ -192,19 +225,7 @@ theorem readBy_iff {m : ℕ} {T : ℝ} {L : Fin m → ℝ} (pos : 0 < T ∧ ∀ 
     exact ⟨R.smooth, fun p => ⟨R.axes p, R.orthonormal pos p⟩⟩
   · rintro ⟨smooth, h⟩
     choose E hE using h
-    set D : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ := diagonal (Fin.cons 1 fun X => T / L X)
-    have key : ∀ p, (E p * D)ᵀ * g p * (E p * D) = diagonal (Fin.cons (-1) fun X => (T / L X) ^ 2) := fun p => by
-      have e : (E p * D)ᵀ * g p * (E p * D) = Dᵀ * ((E p)ᵀ * g p * E p) * D := by simp only [transpose_mul, Matrix.mul_assoc]
-      rw [e, hE, RecordCone.minkowskiMatrix_eq, diagonal_transpose, diagonal_mul_diagonal, diagonal_mul_diagonal]
-      congr 1
-      funext i
-      refine Fin.cases (by simp) (fun X => ?_) i
-      simp only [Fin.cons_succ]
-      ring
-    refine ⟨⟨smooth, fun p => E p * D, fun p => ?_, fun p => ?_⟩⟩
-    · rw [key]
-      exact .of_diagonal fun X => by rw [div_pow, div_mul_cancel₀ _ (pow_ne_zero 2 (pos.2 X).ne')]
-    · rw [key, diagonal_apply_eq, Fin.cons_zero]
+    exact ⟨.ofFrame pos smooth E hE⟩
 
 /-! ## Gravity, for any record -/
 
@@ -316,11 +337,6 @@ def SyncRecord.count (R : SyncRecord m) : ℝ := (univ.filter (R.record · = R.r
 theorem SyncRecord.positive (R : SyncRecord m) : 0 < R.count ∧ ∀ X, 0 < (R.L X : ℝ) := by
   obtain ⟨x, -, hx⟩ := Finset.mem_image.1 R.written
   exact ⟨Nat.cast_pos.mpr (Finset.card_pos.2 ⟨x, by simp [hx]⟩), fun X => Nat.cast_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne _))⟩
-
-/-- In a synchronised record the count is the extent of every direction. -/
-theorem SyncRecord.synchronised (R : SyncRecord m) (X : Fin m) : R.count = R.L X :=
-  congrArg (Nat.cast : ℕ → ℝ) ((count_eq_extent (R.root X) (Nat.pos_of_ne_zero (NeZero.ne _)) (Nat.cast_pos.mp R.positive.1)).1
-    (R.sync R.r R.written X))
 
 /-- **Everything that the chain from a record to Einstein's equation starts from.** A synchronised record with `m` directions, and what
 it reads. The two halves share the record: its count, its directions and their extents. -/
