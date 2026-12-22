@@ -180,13 +180,24 @@ equation:
 ## 7. Emergent `3+1` Spacetime and Thermodynamic Gravity (`S6`)
 
 Two independent routes select spatial dimension `d = 3`:
-- **Route A (Escape + Ehrenfest stability):** for `V_eff(d, L, GM, r) = L²/(2r²) − GM/r^(d−2)`
+- **Route A (Escape + Ehrenfest stability; a comparison within assumed space, not an emergent
+  derivation, since the programme's spacetime is emergent):** for `V_eff(d, L, GM, r) = L²/(2r²) − GM/r^(d−2)`
   (`d ≥ 3`), circular-orbit stability `V_eff''(r₀) > 0` holds iff `d < 4`
   (`ehrenfest_stability_iff_lt_four`); with `3 ≤ d`, `dim_three_of_escape_and_stability` yields
   `d = 3`.
 - **Route B (`9/4` reversible efficiency + cubic record packing):** for `w = 9/4` and `m = 3`,
   `d = w / (m − w)` holds iff `d = 3`, with record time exponent `3/(d+1) = 3/4`
-  (`nine_fourths_matching_dim_eq_three`).
+  (`nine_fourths_matching_dim_eq_three`). **`w` is now derived from synchronisation given
+  `SeparationsShared`** (`S6b_IsotropyFromSync`): along each direction a registration is told
+  apart only by phase, and its own count `T` separates the other phases iff `L ∣ T` and passes
+  through distinct phases iff `T ≤ L`, so `T = L` (`count_eq_extent`): one shared step with no
+  clock. With the named hypothesis `SeparationsShared` (what a registration separates by its own
+  count it registers and is registered by), every phase combination is written (`all_written`),
+  so `V = T^d` and `W = T^(d+1)` (`isotropy_cover`) and `w = md/(d+1)` (`exponent`). One
+  direction per index slot of the job's `n^m` histories makes Route B's `w/(m − w)` the number
+  of directions (`routeB_of_sync`); at `m = 3`, `w = 9/4` and Route B returns `d = 3`
+  (`nine_fourths_of_sync`). The hypotheses hold together at every `n = s⁴` (`witness`). No
+  light cone, metric or position is used.
 
 For macroscopic gravity, `symm_eq_smul_minkowski_of_null_vanish` proves the null-cone
 characterization in `D ≥ 3`, and `clausius_iff_einstein_standard` proves Jacobson's (1995)
@@ -226,9 +237,11 @@ Honest separation between what is proved here and what remains open:
    threshold `∑ n^{-β} < ∞ ↔ 1 < β` and global uniqueness of the `primeFlow` alignment. Analytic
    continuation, zeros on `Re(s) = 1/2`, and the full type-III von Neumann algebra are outside
    this minimal spine.
-4. **External `9/4` lower bound:** `S6` takes `w = 9/4` as an input parameter in the arithmetic
-   matching theorem `d = w/(m−w) ↔ d = 3`. The 309-file `OmegaNetworks` matrix-multiplication
-   machinery lives in `todd866/nine-fourths`.
+4. **`w = 9/4` (`S6b`):** derived from synchronisation, not input. What remains a hypothesis:
+   `SeparationsShared`; synchronisation (`Separates ∧ NoWinding` for every written
+   registration); one direction per index slot (`d = m`), with `m = 3` from the job's three
+   indices. Independence of the directions from distinct primes (`MutualTicks.not_locked`) and
+   the matrix-multiplication `ω` machinery (`OmegaNetworks`) stay in `todd866/nine-fourths`.
 
 ---
 

@@ -11,10 +11,16 @@ gravity equation:
    a circular orbit (`V_eff'(r₀) = 0`) is radially stable (`V_eff''(r₀) > 0`) **if and only if
    `d < 4`** (`ehrenfest_stability_iff_lt_four`). Combined with escape/transience (`3 ≤ d`), this
    uniquely selects **`d = 3`** (`dim_three_of_escape_and_stability`).
+   COMPARISON, not an emergent derivation: Route A places orbits in a Newtonian potential in an
+   assumed `d`-dimensional space. In the programme spacetime is emergent (nine-fourths
+   `docs/ONTOLOGY.md`, premises 1, 3, 25), so Route A only checks that the emergent `d = 3` is
+   the one in which assumed-space orbits are stable.
 2. **Route B to `d = 3` (`9/4` reversible efficiency + record packing):**
    For whole exponent `w = 9/4` and cubic non-cancelling record work `m = 3`, a spatial dimension
    `d` satisfies `d = w / (m - w)` **if and only if `d = 3`**, yielding record time exponent
-   `3 / (d + 1) = 3 / 4` (`nine_fourths_matching_dim_eq_three`).
+   `3 / (d + 1) = 3 / 4` (`nine_fourths_matching_dim_eq_three`). The input `w = 9/4` is derived
+   in `S6b_IsotropyFromSync` (`nine_fourths_of_sync`) from synchronisation of the record's own
+   counts, given the named hypothesis `SeparationsShared`; no space, metric or clock enters.
 3. **Thermodynamic gravity (Jacobson 1995, null-cone characterization):**
    Over a connected spacetime region of dimension `D ≥ 3` (specifically `D = 4 = 3 + 1`) equipped
    with `SpacetimeHorizonField`, the Clausius equilibrium law `δQ = T_U η δA` across all null
@@ -147,7 +153,8 @@ theorem ehrenfest_stability_iff_lt_four {d : ℕ} (hd : 3 ≤ d)
       linarith
     exact mul_pos (mul_pos hd2_pos h4) hscale_pos
 
-/-- **Route A uniquely selects `d = 3`:** combining escape/transience (`3 ≤ d`) and radial
+/-- **Route A uniquely selects `d = 3`** (a comparison within assumed `d`-dimensional space, not
+an emergent derivation): combining escape/transience (`3 ≤ d`) and radial
 stability of a circular orbit yields `d = 3`. -/
 theorem dim_three_of_escape_and_stability {d : ℕ} (hd : 3 ≤ d)
     {L GM r₀ : ℝ} (hGM : 0 < GM) (hr₀ : 0 < r₀)
