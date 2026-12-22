@@ -393,6 +393,7 @@ cargo run --quiet --manifest-path domains/rust/Cargo.toml
 lake build DimensionalUnification   # the spine
 lake build Chapters Domains         # everything else
 python3 scripts/audit.py            # counts, forbidden tokens, broken references
+python3 scripts/mutate.py --jobs 8  # change the core's statements one place at a time; report what still builds
 ```
 
 `#print axioms` is run on every headline theorem and shows only `[propext, Classical.choice, Quot.sound]`. Current counts are in
