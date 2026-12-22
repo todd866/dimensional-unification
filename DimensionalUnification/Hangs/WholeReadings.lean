@@ -95,7 +95,7 @@ structure OneWhole (F : SpacetimeHorizonField M d) where
   E : W →+ ℝ
   E_nonneg : ∀ w, 0 ≤ E w
   /-- What the whole does at a crossing. -/
-  does : ∀ x k, IsNull k → W
+  does : ∀ _x k, IsNull k → W
   area : W →+ ℝ
   area_mono : ∀ v w, E v ≤ E w → area v ≤ area w
   area_eq : ∀ x k hk, area (does x k hk) = (F.horizon x).deltaA k

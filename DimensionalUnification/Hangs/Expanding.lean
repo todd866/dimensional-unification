@@ -398,9 +398,9 @@ theorem readBy_metric : (readBy pos).metric pos = metric (m + 1) :=
 end Record
 
 open MeasureTheory in
-/-- `η` times area is registered on each patch. -/
-def registered {η : ℝ} (hη : 0 < η) (n : ℕ) : Registrations n where
-  count := ENNReal.ofReal η • volume
+/-- The limit `η` times area on each patch. -/
+def limit {η : ℝ} (hη : 0 < η) (n : ℕ) : Capacity n where
+  most := ENNReal.ofReal η • volume
   finite := IsFiniteMeasureOnCompacts.smul _ ENNReal.ofReal_ne_top
   even := inferInstance
   something h := by
@@ -411,8 +411,8 @@ def registered {η : ℝ} (hη : 0 < η) (n : ℕ) : Registrations n where
 variable {m : ℕ} {T : ℝ} {L : Fin m → ℝ} (pos : 0 < T ∧ ∀ X, 0 < L X) (hm : 2 ≤ m) (K : Scales (m + 1))
 
 /-- **What `Together.Gravity.einstein` starts from holds together**, for every record, synchronised or not. It reads this universe.
-The scalar field obeys its wave equation, the correlations are `1/σ`, each bath has its horizon's temperature, and what is
-registered is `η` times area. -/
+The scalar field obeys its wave equation, the correlations are `1/σ`, each bath has its horizon's temperature, and the limit
+on a view is `η` times area. -/
 def gravity : Together.Gravity T L pos where
   g p := Real.exp (2 * p 0) • minkowskiMatrix (m + 1)
   reads := readBy pos
@@ -430,7 +430,7 @@ def gravity : Together.Gravity T L pos where
   vacuum := Unruh.isVacuum_inv
   bath := (expanding (m + 1) (strength_pos K (by omega)).ne').spacetime.bath K
   thermal p := (Unruh.bath_unique _ K p one_pos Unruh.isVacuum_inv _).mpr rfl
-  registered := registered K.η_pos (m - 1)
+  limit := limit K.η_pos (m - 1)
 
 /-- The metric that the record reads is the one above. -/
 theorem gravity_metric : (gravity pos hm K).spacetime.metric = metric (m + 1) :=
@@ -445,10 +445,10 @@ theorem gravity_einstein (a b : Fin (m + 1)) :
   rw [hT, gravity_metric pos hm K]
   exact einstein (strength_pos K (by omega)).ne' (strength_sq K (by omega)) a b
 
-/-- So the other side holds too, and heat crosses every horizon. A thermal record absorbs it, so finite exchanges approach it with
-as little waste as we like (`Together.Gravity.reversible`). -/
+/-- So the other side holds too, and heat crosses every horizon. The vacuum leaves the least room under
+the limit there. -/
 theorem gravity_holds (p k : Vec (m + 1)) (hk : IsNull k) :
-    FirstLaw.Absorbed ((gravity pos hm K).bath p) ((gravity pos hm K).heat p k) (K.η * (gravity pos hm K).area p k) ∧
+    Cut.Holds ((gravity pos hm K).bath p) ((gravity pos hm K).heat p k) (K.η * (gravity pos hm K).area p k) ∧
       0 < (gravity pos hm K).heat p k := by
   have hd : 3 ≤ m + 1 := by omega
   constructor
@@ -457,7 +457,7 @@ theorem gravity_holds (p k : Vec (m + 1)) (hk : IsNull k) :
       have hb := hcount (Metric.ball 0 1)
       have hpos : 0 < (MeasureTheory.volume (Metric.ball (0 : EuclideanSpace ℝ (Fin (m - 1))) 1)).toReal :=
         ENNReal.toReal_pos (Metric.measure_ball_pos _ 0 one_pos).ne' MeasureTheory.measure_ball_lt_top.ne
-      have hl : ((gravity pos hm K).registered.count (Metric.ball 0 1)).toReal =
+      have hl : ((gravity pos hm K).limit.most (Metric.ball 0 1)).toReal =
           K.η * (MeasureTheory.volume (Metric.ball (0 : EuclideanSpace ℝ (Fin (m - 1))) 1)).toReal := by
         change ((ENNReal.ofReal K.η • MeasureTheory.volume) (Metric.ball (0 : EuclideanSpace ℝ (Fin (m - 1))) 1)).toReal = _
         simp [ENNReal.toReal_mul, ENNReal.toReal_ofReal K.η_pos.le]
@@ -483,7 +483,7 @@ theorem primes_hold {s : ℕ} [NeZero s] (hs : 2 ≤ s) (K : Scales 4) :
       S.spacetime.metric = metric 4 ∧
       (∀ a b, einsteinTensor S.spacetime.metric a b + C 0 * S.spacetime.metric.g a b =
         C (8 * Real.pi * newtonG S.ħ K.η) * S.spacetime.T a b) ∧
-      ∀ p k, IsNull k → FirstLaw.Absorbed (S.bath p) (S.heat p k) (K.η * S.area p k) ∧ 0 < S.heat p k := by
+      ∀ p k, IsNull k → Cut.Holds (S.bath p) (S.heat p k) (K.η * S.area p k) ∧ 0 < S.heat p k := by
   have hm : 2 ≤ 3 := by norm_num
   obtain ⟨R, J, modes, same⟩ : ∃ (R : Together.SyncRecord 3) (J : PrimePairs.PrimeRegistration Bool (Fin 3) R.n),
       Finset.univ.image J.mode = {2, 3} ∧
