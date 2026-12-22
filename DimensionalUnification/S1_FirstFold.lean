@@ -52,15 +52,15 @@ noncomputable def partition (E : ι → ℝ) (β : ℝ) : ℝ :=
   ∑ i, Real.exp (-β * E i)
 
 theorem partition_pos (E : ι → ℝ) (β : ℝ) : 0 < partition E β :=
-  Finset.sum_pos (fun i _ => Real.exp_pos _) Finset.univ_nonempty
+  Finset.sum_pos (fun _ _ => Real.exp_pos _) Finset.univ_nonempty
 
 /-- Gibbs state produced by a fold at inverse temperature `β`. -/
 noncomputable def gibbsDist (E : ι → ℝ) (β : ℝ) : ProbDist ι where
   prob i := Real.exp (-β * E i) / partition E β
   nonneg i := div_nonneg (Real.exp_pos _).le (partition_pos E β).le
   sum_eq_one := by
-    unfold partition
-    rw [← Finset.sum_div, div_self (partition_pos E β).ne']
+    rw [← Finset.sum_div]
+    exact div_self (partition_pos E β).ne'
 
 theorem gibbsDist_pos (E : ι → ℝ) (β : ℝ) (i : ι) : 0 < (gibbsDist E β).prob i :=
   div_pos (Real.exp_pos _) (partition_pos E β)
@@ -115,6 +115,7 @@ theorem fold_info_eq_locked_sub_relEnt (E : ι → ℝ) (β : ℝ) :
       ring
     simp_rw [hrew, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.sum_mul,
       (ProbDist.uniform (Ω := ι)).sum_eq_one, one_mul]
+    ring
   unfold foldInfo infoDeficit lockedEnergy
   rw [shannonEntropy_gibbsDist, hrel]
   ring

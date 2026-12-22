@@ -72,12 +72,9 @@ theorem hasDerivAt_effectivePotential {d : ℕ} (hd : 3 ≤ d) {L GM r : ℝ} (h
     rw [hsub1, hpow_eq, hpow_eq2]
     field_simp [hr]
     ring
-  have hsub := h1.sub h2
-  have heq : (fun x : ℝ => L ^ 2 / (2 * x ^ 2) - GM / x ^ (d - 2)) = effectivePotential d L GM := rfl
-  rw [heq] at hsub
-  convert hsub using 1
-  unfold effPotDeriv
-  ring
+  convert h1.sub h2 using 1
+  · funext x; rfl
+  · unfold effPotDeriv; ring
 
 theorem hasDerivAt_effPotDeriv {d : ℕ} (hd : 3 ≤ d) {L GM r : ℝ} (hr : r ≠ 0) :
     HasDerivAt (effPotDeriv d L GM) (effPotSecondDeriv d L GM r) r := by
@@ -102,13 +99,9 @@ theorem hasDerivAt_effPotDeriv {d : ℕ} (hd : 3 ≤ d) {L GM r : ℝ} (hr : r �
     rw [hsub, hpow_eq, hpow_eq2]
     field_simp [hr]
     ring
-  have hadd := h1.add h2
-  have heq : (fun x : ℝ => -L ^ 2 / x ^ 3 + ((d - 2 : ℕ) : ℝ) * GM / x ^ (d - 1)) =
-      effPotDeriv d L GM := rfl
-  rw [heq] at hadd
-  convert hadd using 1
-  unfold effPotSecondDeriv
-  ring
+  convert h1.add h2 using 1
+  · funext x; rfl
+  · unfold effPotSecondDeriv; ring
 
 /-- **Ehrenfest stability criterion:** at a circular orbit (`effPotDeriv d L GM r₀ = 0`) with
 `d ≥ 3`, `GM > 0`, and `r₀ > 0`, radial stability (`0 < effPotSecondDeriv d L GM r₀`) holds iff
