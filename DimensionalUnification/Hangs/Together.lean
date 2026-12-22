@@ -1,4 +1,5 @@
 import DimensionalUnification.Hangs.AreaCount
+import DimensionalUnification.Hangs.FirstLaw
 import DimensionalUnification.Hangs.Matter
 import DimensionalUnification.Hangs.RecordCone
 import DimensionalUnification.Hangs.Unruh
@@ -7,33 +8,41 @@ import DimensionalUnification.Hangs.Unruh
 # The chain with its inputs derived
 
 The core is one theorem with a list of inputs. Here is the same chain for a real metric, with the second law, the perfect reset,
-the curvature identities, the focusing of light, the conservation of energy, the horizon's temperature and the area law all taken
-off that list. Each is a theorem in another file of this folder. `einstein_iff` says it in any dimension from three up.
-`Premises.einstein` starts one step earlier, from a synchronised record. That takes the metric's inverse, its frame, its
-signature and the number of its dimensions off the list as well. `Expanding.premises` shows that its premises hold together.
+the curvature identities, the focusing of light, the horizon's temperature and the area law all taken off that list, and with
+nothing asked about waste. Each is a theorem in another file of this folder. `einstein_iff` says it in any dimension from three
+up, for any conserved energy. `Premises.einstein` starts one step earlier, from a synchronised record. That takes the metric's
+inverse, its frame and its signature off the list as well, and the energy is conserved because its field obeys a wave equation.
+`Expanding.premises` shows that its premises hold together.
 
 **What it starts from** (`Premises`).
 1. A synchronised record with three directions and shared separations (`S6b`).
 2. A smooth field of matrices that the record reads: at each point, along the record's count and its three directions, it is an
    interval that sees no more than the record does (`ReadBy`).
 3. A scalar field that obeys its wave equation in the metric this gives (`ReadBy.metric`).
-4. At each point, a bath at a temperature at which correlations `1/σ` are thermal along the horizon's boost (`IsThermal`). In
-   four dimensions these are the vacuum correlations of a massless field.
-5. A count of what is registered on a patch of horizon. It adds over parts and has no special place (`Registrations`).
+4. At each point, a temperature at which correlations `1/σ` are thermal along the horizon's boost (`IsThermal`). In four
+   dimensions these are the vacuum correlations of a massless field.
+5. A count of what is registered on a patch of horizon, the same for every horizon. It adds over parts and has no special place
+   (`Registrations`).
 
 **What it says.** The record holds `n^(9/4)` registrations. There is one `η > 0` such that the count on a horizon is `η` times
-area. And every null crossing is approached by finite reversible exchanges, in which a quantum record of entropy `η δA` is cleared
-with the heat `δQ` and no waste, **exactly when** the metric's own curvature obeys Einstein's equation with one `Λ` and
-`G = 1/(4ħη)`.
+area. And at every null crossing a record in its thermal state absorbs the energy `δQ` that crosses, with the entropy `η δA`
+(`FirstLaw.Absorbed`), **exactly when** the metric's own curvature obeys Einstein's equation with one `Λ` and `G = 1/(4ħη)`. Here
+`δQ` is what flows through a small patch of horizon and `δA` is what the patch gains, to leading order in its size
+(`energy_through`, `area_gained`).
 
-**What is still a physical identification** and not a theorem: that the record a crossing leaves is what the horizon registers
-(`η δA`), and that the heat of clearing it is the energy that crosses (`δQ`). These are the core's `area_counts` and `heat_eq`.
+That nothing is wasted is not asked. It follows, to first order, from the thermal state (`FirstLaw.SmallChange.waste_rate`), and
+`Premises.reversible` says the same of finite exchanges.
+
+**What is still a physical identification** and not a theorem: that a record in its thermal state stands at each horizon, that what
+crosses goes into it (`δQ`), and that its entropy rises by what is registered on the area gained (`η δA`). The last two are the
+core's `heat_eq` and `area_counts`.
 -/
 
 namespace DimensionalUnification.Together
 
-open MeasureTheory Matrix
+open MeasureTheory Matrix Filter Topology
 open DimensionalUnification.S3 DimensionalUnification.S6 DimensionalUnification.Geometry DimensionalUnification.Unruh
+open DimensionalUnification.FirstLaw
 open DimensionalUnification.Geometry.Spacetime (Approached)
 open scoped ContDiff
 
@@ -41,30 +50,43 @@ noncomputable section
 
 variable {d : ℕ}
 
-/-- **Einstein's equation, with the core's inputs derived.** -/
-theorem einstein_iff (hd : 3 ≤ d) (F : ScalarField d) {ħ c : ℝ} (hħ : 0 < ħ) (hc : 0 < c) {κ : Vec d → ℝ} (hκ : ∀ p, 0 < κ p)
+/-! ## What crosses, and the area gained -/
+
+/-- **What crosses.** The boost energy that flows through the piece of horizon within `ℓ` before `p` is `κ T_ab k^a k^b` for each
+unit of `ℓ²/2`, as `ℓ → 0`. -/
+theorem energy_through (S : Spacetime d) (κ : ℝ) {p k : Vec d} (hk : IsNull k) {γ : ℝ → Vec d}
+    (hγ : Reaches γ p ((S.frame p).E *ᵥ k)) :
+    Tendsto (fun ℓ => (∫ s in (-ℓ)..0, κ * -s * ev (γ s) (flux S.T (S.rays p k hk).k)) / (ℓ ^ 2 / 2)) (𝓝[>] 0)
+      (𝓝 (κ * (k ⬝ᵥ (S.That p *ᵥ k)))) := by
+  have h := heat_of_patch S.T (S.rays p k hk).k (S.rays p k hk).tangent κ hγ
+  rwa [quad_frame] at h
+
+/-- **The area gained.** The area of the same piece of horizon grows by `R_ab k^a k^b` for each unit of `ℓ²/2`, as `ℓ → 0`. -/
+theorem area_gained (S : Spacetime d) {p k : Vec d} (hk : IsNull k) {γ : ℝ → Vec d}
+    (hγ : Reaches γ p ((S.frame p).E *ᵥ k)) :
+    Tendsto (fun ℓ => (∫ s in (-ℓ)..0, ev (γ s) (expansion S.metric (S.rays p k hk).k)) / (ℓ ^ 2 / 2)) (𝓝[>] 0)
+      (𝓝 (S.deltaA 1 p k)) := by
+  have h := area_of_patch (S.rays p k hk) hγ
+  rw [quad_frame] at h
+  rwa [S.deltaA_eq 1 p k hk, one_mul]
+
+/-- **Einstein's equation, with the core's inputs derived.** The stress tensor is any conserved one. Energy and area are for each
+unit of the patch (`energy_through`, `area_gained`). -/
+theorem einstein_iff (hd : 3 ≤ d) (S : Spacetime d) {ħ : ℝ} (hħ : 0 < ħ) {κ : Vec d → ℝ} (hκ : ∀ p, 0 < κ p)
     (bath : Vec d → ThermalBath) (thermal : ∀ p, IsThermal (fun z => (sep 1 (κ p) z)⁻¹) (ħ / (bath p).kT))
     (N : Registrations (d - 2)) :
     ∃ η : ℝ, 0 < η ∧ (∀ P, (N.count P).toReal = η * (volume P).toReal) ∧
-      ((∀ p k, IsNull k → Approached (bath p) (κ p * c * (k ⬝ᵥ (F.spacetime.That p *ᵥ k))) (η * F.spacetime.deltaA c p k)) ↔
-        ∃ Λ : ℝ, ∀ a b, einsteinTensor F.metric a b + C Λ * F.metric.g a b =
-          C (8 * Real.pi * newtonG ħ η) * F.spacetime.T a b) := by
+      ((∀ p k, IsNull k → Absorbed (bath p) (κ p * (k ⬝ᵥ (S.That p *ᵥ k))) (η * S.deltaA 1 p k)) ↔
+        ∃ Λ : ℝ, ∀ a b, einsteinTensor S.metric a b + C Λ * S.metric.g a b =
+          C (8 * Real.pi * newtonG ħ η) * S.T a b) := by
   obtain ⟨η, hη, harea⟩ := N.count_eq_area
-  let K : Scales d := ⟨ħ, hħ, η, hη, c, hc, κ, hκ⟩
-  have hbath : ∀ p, bath p = F.spacetime.bath K p := fun p => by
-    have h := (bath_unique F.spacetime K p one_pos (bath p)).mp (thermal p)
-    revert h
-    generalize F.spacetime.bath K p = b'
-    generalize bath p = b
-    intro h
-    cases b; cases b'
-    simp only at h
-    subst h
-    rfl
+  let K : Scales d := ⟨ħ, hħ, η, hη, 1, one_pos, κ, hκ⟩
   refine ⟨η, hη, harea, ?_⟩
-  rw [← F.einstein_iff_reversible K hd]
+  rw [← S.einstein_iff_absorbed K hd]
   refine forall_congr' fun p => forall_congr' fun k => imp_congr_right fun _ => ?_
-  rw [hbath p]
+  rw [absorbed_iff, absorbed_iff, (bath_unique S K p one_pos (bath p)).mp (thermal p)]
+  change _ ↔ κ p * 1 * (k ⬝ᵥ (S.That p *ᵥ k)) = _
+  rw [mul_one]
   exact Iff.rfl
 
 /-! ## Starting from the record -/
@@ -165,16 +187,13 @@ structure Premises where
   obeys : wave (reads.metric (synchronised root sync written)) φ = after (deriv U) (smooth_deriv smooth) φ
   ħ : ℝ
   ħ_pos : 0 < ħ
-  /-- The weight of the small patch of horizon at each crossing (`AreaCount`). -/
-  c : ℝ
-  c_pos : 0 < c
   /-- The strength of the boost at each point. -/
   κ : Vec 4 → ℝ
   κ_pos : ∀ p, 0 < κ p
   /-- The bath at each point is one at whose temperature the massless vacuum is thermal along the boost. -/
   bath : Vec 4 → ThermalBath
   thermal : ∀ p, IsThermal (fun z => (sep 1 (κ p) z)⁻¹) (ħ / (bath p).kT)
-  /-- What is registered on a patch of horizon adds over its parts and has no special place. -/
+  /-- What is registered on a patch of horizon adds over its parts and has no special place. It is one count for all horizons. -/
   registered : Registrations 2
 
 namespace Premises
@@ -192,24 +211,40 @@ def matter : ScalarField 4 where
   smooth := S.smooth
   obeys := S.obeys
 
-/-- The energy that crosses the horizon at `p` along `k`. -/
-def heat (p k : Vec 4) : ℝ := S.κ p * S.c * (k ⬝ᵥ (S.matter.spacetime.That p *ᵥ k))
+/-- The spacetime that this is: the metric that the record gives, with the stress tensor of the matter. -/
+abbrev spacetime : Spacetime 4 := S.matter.spacetime
 
-/-- The change of the horizon's area at `p` along `k`, from the focusing of light by the metric's own curvature. -/
-def area (p k : Vec 4) : ℝ := S.matter.spacetime.deltaA S.c p k
+/-- The energy that crosses the horizon at `p` along `k`, for each unit of the patch (`energy_through`). -/
+def heat (p k : Vec 4) : ℝ := S.κ p * (k ⬝ᵥ (S.spacetime.That p *ᵥ k))
+
+theorem heat_nonneg (p : Vec 4) {k : Vec 4} (hk : IsNull k) : 0 ≤ S.heat p k := by
+  rw [heat, S.matter.energy_eq p hk]
+  exact mul_nonneg (S.κ_pos p).le (sq_nonneg _)
+
+/-- The area gained there for each unit of the patch (`area_gained`), from the focusing of light by the metric's own curvature. -/
+def area (p k : Vec 4) : ℝ := S.spacetime.deltaA 1 p k
 
 /-- **From a record to Einstein's equation.** Synchronisation does two jobs. It makes the number of registrations `n^(9/4)`. And
 it makes the field that the record reads a metric with one direction of time and three of space. What is registered on a horizon is
-then `η` times its area, and every null crossing is a limit of finite reversible exchanges, each clearing a quantum record of
-entropy `η δA` with the heat that crosses and no waste, **exactly when** the metric obeys Einstein's equation. -/
+then `η` times its area. And at every null crossing a record in its thermal state absorbs the energy that crosses, with the entropy
+`η δA`, **exactly when** the metric obeys Einstein's equation. -/
 theorem einstein :
     Real.logb S.n (univ.image S.record).card = 9 / 4 ∧
       ∃ η : ℝ, 0 < η ∧ (∀ P, (S.registered.count P).toReal = η * (volume P).toReal) ∧
-        ((∀ p k, IsNull k → Approached (S.bath p) (S.heat p k) (η * S.area p k)) ↔
-          ∃ Λ : ℝ, ∀ a b, einsteinTensor S.matter.metric a b + C Λ * S.matter.metric.g a b =
-            C (8 * Real.pi * newtonG S.ħ η) * S.matter.spacetime.T a b) :=
+        ((∀ p k, IsNull k → Absorbed (S.bath p) (S.heat p k) (η * S.area p k)) ↔
+          ∃ Λ : ℝ, ∀ a b, einsteinTensor S.spacetime.metric a b + C Λ * S.spacetime.metric.g a b =
+            C (8 * Real.pi * newtonG S.ħ η) * S.spacetime.T a b) :=
   ⟨(nine_fourths_of_sync S.many S.record S.root S.sync S.written S.shared).1,
-    einstein_iff (by norm_num) S.matter S.ħ_pos S.c_pos S.κ_pos S.bath S.thermal S.registered⟩
+    einstein_iff (by norm_num) S.spacetime S.ħ_pos S.κ_pos S.bath S.thermal S.registered⟩
+
+/-- **The same crossings, as exchanges.** A thermal record absorbs what crosses, with the entropy `A`, exactly when finite reversible
+exchanges that waste nothing approach it for a patch of every size `c`: each clears a quantum record of entropy `c A`. -/
+theorem reversible (p : Vec 4) {k : Vec 4} (hk : IsNull k) (A : ℝ) :
+    Absorbed (S.bath p) (S.heat p k) A ↔ ∀ c > 0, Approached (S.bath p) (c * S.heat p k) (c * A) := by
+  have hc : ∀ c > 0, (Absorbed (S.bath p) (S.heat p k) A ↔ Approached (S.bath p) (c * S.heat p k) (c * A)) := fun c hc => by
+    rw [← absorbed_iff_approached (mul_nonneg hc.le (S.heat_nonneg p hk)), absorbed_iff, absorbed_iff, mul_left_comm,
+      mul_right_inj' hc.ne']
+  exact ⟨fun h c h0 => (hc c h0).mp h, fun h => (hc 1 one_pos).mpr (h 1 one_pos)⟩
 
 end Premises
 
@@ -217,5 +252,8 @@ end
 
 end DimensionalUnification.Together
 
+#print axioms DimensionalUnification.Together.energy_through
+#print axioms DimensionalUnification.Together.area_gained
 #print axioms DimensionalUnification.Together.einstein_iff
 #print axioms DimensionalUnification.Together.Premises.einstein
+#print axioms DimensionalUnification.Together.Premises.reversible

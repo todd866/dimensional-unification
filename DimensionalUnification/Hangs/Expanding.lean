@@ -4,7 +4,7 @@ import DimensionalUnification.Hangs.Together
 # An expanding universe whose horizons are all crossed reversibly
 
 The theorems of `Hangs/Einstein.lean` and `Hangs/Matter.lean` are about any smooth metric. This file gives one, in every
-dimension `d ≥ 3`, that is curved, expands, and has matter everywhere, and in which nothing is left to assume.
+dimension `d ≥ 3`, that is curved, expands, has matter everywhere and obeys Einstein's equation.
 
 The metric is `e^{2x⁰} η` on all of `ℝᵈ`. A clock at rest in it reads `t = e^{x⁰}`, and distances grow in proportion to `t`. The
 matter is a scalar field `φ = a x⁰` with the potential `½(d-2) a² e^{-2φ/a}`, where `8πG a² = d - 2`.
@@ -449,21 +449,22 @@ def premises {s : ℕ} [NeZero s] (hs : 2 ≤ s) (K : Scales 4) : Together.Premi
       exact wave_field (strength_pos K (by norm_num)).ne'
     ħ := K.ħ
     ħ_pos := K.ħ_pos
-    c := K.c
-    c_pos := K.c_pos
     κ := K.κ
     κ_pos := K.κ_pos
     bath := (expanding 4 (strength_pos K (by norm_num)).ne').spacetime.bath K
     thermal := fun p => (Unruh.bath_unique _ K p one_pos _).mpr rfl
     registered := registered K.η_pos 2 }
 
-/-- With these premises both sides of `Together.Premises.einstein` are true, and heat crosses every horizon. -/
+/-- With these premises both sides of `Together.Premises.einstein` are true, and heat crosses every horizon. A thermal record absorbs
+it, and for a patch of every size finite exchanges that waste nothing approach it. -/
 theorem premises_hold {s : ℕ} [NeZero s] (hs : 2 ≤ s) (K : Scales 4) (p k : Vec 4) (hk : IsNull k) :
-    Spacetime.Approached ((premises hs K).bath p) ((premises hs K).heat p k) (K.η * (premises hs K).area p k) ∧
+    FirstLaw.Absorbed ((premises hs K).bath p) ((premises hs K).heat p k) (K.η * (premises hs K).area p k) ∧
+      (∀ c > 0, Spacetime.Approached ((premises hs K).bath p) (c * (premises hs K).heat p k) (c * (K.η * (premises hs K).area p k))) ∧
       0 < (premises hs K).heat p k := by
   have hd : 3 ≤ 4 := by norm_num
-  have hm : (premises hs K).matter.metric = metric 4 :=
+  have hm : (premises hs K).spacetime.metric = metric 4 :=
     Metric.ext_g (Matrix.ext fun _ _ => Subtype.ext (funext fun _ => rfl))
+  rw [← (premises hs K).reversible p hk, ← and_assoc, and_self]
   constructor
   · obtain ⟨-, η, -, hcount, hiff⟩ := (premises hs K).einstein
     obtain rfl : η = K.η := by
@@ -476,18 +477,18 @@ theorem premises_hold {s : ℕ} [NeZero s] (hs : 2 ≤ s) (K : Scales 4) (p k : 
         simp [ENNReal.toReal_mul, ENNReal.toReal_ofReal K.η_pos.le]
       exact mul_right_cancel₀ hpos.ne' (hb.symm.trans hl)
     refine hiff.mpr ⟨0, fun a b => ?_⟩ p k hk
-    have hT : (premises hs K).matter.spacetime.T = scalarStress (premises hs K).matter.metric (field (strength K))
+    have hT : (premises hs K).spacetime.T = scalarStress (premises hs K).spacetime.metric (field (strength K))
       (after (potential 4 (strength K)) (smooth_potential 4 (strength K)) (field (strength K))) := rfl
     rw [hT, hm]
     exact einstein (strength_pos K hd).ne' (strength_sq K hd) a b
   · have h := heat_pos K hd p k hk
     have e1 := (expanding 4 (strength_pos K hd).ne').energy_eq p hk
     have e2 := (premises hs K).matter.energy_eq p hk
-    change 0 < K.κ p * K.c * (k ⬝ᵥ ((premises hs K).matter.spacetime.That p *ᵥ k))
+    change 0 < K.κ p * (k ⬝ᵥ ((premises hs K).spacetime.That p *ᵥ k))
     change 0 < K.κ p * K.c * (k ⬝ᵥ ((expanding 4 (strength_pos K hd).ne').spacetime.That p *ᵥ k)) at h
     rw [e1] at h
     rw [e2]
-    exact h
+    exact mul_pos (K.κ_pos p) (pos_of_mul_pos_right h (mul_pos (K.κ_pos p) K.c_pos).le)
 
 end
 

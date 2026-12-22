@@ -113,64 +113,68 @@ theorem waste_is_the_defect {p k : Vec d} (hk : IsNull k) (X : FiniteCrossing (S
   rw [mul_sub, ← mul_assoc, hcoef, ← hQ]
   linarith
 
-/-- Reversible in the limit means that heat balances area, and that area does not shrink. -/
-theorem reversible_iff (p k : Vec d) :
-    S.Reversible K p k ↔
-      S.heatAcross K p k = (S.bath K p).kT * S.areaEntropy K p k ∧ 0 ≤ S.areaEntropy K p k := by
-  have hT := (S.bath K p).hkT
+/-- To be approached means that the heat is `k_B T` times the entropy, and that the entropy is not negative. -/
+theorem approached_iff {b : ThermalBath} {Q A : ℝ} : Approached b Q A ↔ Q = b.kT * A ∧ 0 ≤ A := by
+  have hT := b.hkT
   constructor
   · intro h
     constructor
     · by_contra hne
-      have hgap : 0 < |S.heatAcross K p k - (S.bath K p).kT * S.areaEntropy K p k| := abs_pos.mpr (sub_ne_zero.mpr hne)
-      set g := |S.heatAcross K p k - (S.bath K p).kT * S.areaEntropy K p k| with hg
-      obtain ⟨X, h1, h2, h3, h4⟩ := h (g / (2 + 2 * (S.bath K p).kT)) (by positivity)
-      set ε := g / (2 + 2 * (S.bath K p).kT) with hε
-      have hεg : ε * (2 + 2 * (S.bath K p).kT) = g := by rw [hε]; field_simp
+      have hgap : 0 < |Q - b.kT * A| := abs_pos.mpr (sub_ne_zero.mpr hne)
+      set g := |Q - b.kT * A| with hg
+      obtain ⟨X, h1, h2, h3, h4⟩ := h (g / (2 + 2 * b.kT)) (by positivity)
+      set ε := g / (2 + 2 * b.kT) with hε
+      have hεg : ε * (2 + 2 * b.kT) = g := by rw [hε]; field_simp
       have hl : 0 ≤ X.left := shannonEntropy_nonneg _
       have hw := X.waste_nonneg
       have hb := X.heat_eq
-      have key : S.heatAcross K p k - (S.bath K p).kT * S.areaEntropy K p k =
-          -(X.heat - S.heatAcross K p k) + (S.bath K p).kT * (X.recorded - S.areaEntropy K p k) -
-            (S.bath K p).kT * X.left + X.waste := by rw [hb]; ring
+      have key : Q - b.kT * A =
+          -(X.heat - Q) + b.kT * (X.recorded - A) -
+            b.kT * X.left + X.waste := by rw [hb]; ring
       obtain ⟨a1, a2⟩ := abs_lt.mp h1
       obtain ⟨b1, b2⟩ := abs_lt.mp h2
       have c1 := mul_lt_mul_of_pos_left a1 hT
       have c2 := mul_lt_mul_of_pos_left a2 hT
       have c3 := mul_lt_mul_of_pos_left h3 hT
       have c4 := mul_nonneg hT.le hl
-      have : g < ε * (2 + 2 * (S.bath K p).kT) := by
+      have : g < ε * (2 + 2 * b.kT) := by
         rw [hg, key, abs_lt]
         constructor <;> nlinarith
       linarith
     · by_contra hneg
       push Not at hneg
-      obtain ⟨X, h1, -, -, -⟩ := h (-S.areaEntropy K p k) (by linarith)
+      obtain ⟨X, h1, -, -, -⟩ := h (-A) (by linarith)
       have h0 : 0 ≤ X.recorded := shannonEntropy_nonneg _
       have := (abs_lt.mp h1).2
       linarith
   · rintro ⟨hbal, hpos⟩ ε hε
     obtain ⟨n, ψ, hψ, hn, hH⟩ := exists_registered hpos
     have : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
-    set δ := ε / (1 + (S.bath K p).kT) with hδdef
+    set δ := ε / (1 + b.kT) with hδdef
     have hδ : 0 < δ := by positivity
-    have hδε : δ * (1 + (S.bath K p).kT) = ε := by rw [hδdef]; field_simp
+    have hδε : δ * (1 + b.kT) = ε := by rw [hδdef]; field_simp
     obtain ⟨B, iB, nB, X, hi, -, hfin, hheat⟩ :=
-      floor_is_the_limit (S.bath K p) (bornDist ψ hψ) (⟨0, hn⟩ : Fin n) hδ
-    let Y : FiniteCrossing (S.bath K p) :=
+      floor_is_the_limit b (bornDist ψ hψ) (⟨0, hn⟩ : Fin n) hδ
+    let Y : FiniteCrossing b :=
       { n := n, ψ := ψ, unit := hψ, B := B, fin := iB, non := nB, exchange := X, starts := hi }
-    have hrec : Y.recorded = S.areaEntropy K p k := hH
+    have hrec : Y.recorded = A := hH
     have hb := Y.heat_eq
     have hw := Y.waste_nonneg
     have hl : 0 ≤ Y.left := shannonEntropy_nonneg _
     have hl' : Y.left < δ := hfin
-    have hh : Y.heat < (S.bath K p).kT * Y.recorded + δ := hheat
+    have hh : Y.heat < b.kT * Y.recorded + δ := hheat
     have hkl := mul_lt_mul_of_pos_left hl' hT
     have hkl0 := mul_nonneg hT.le hl
     rw [hrec] at hb hh
     refine ⟨Y, by rw [hrec, sub_self, abs_zero]; exact hε, ?_, by nlinarith, by nlinarith⟩
     rw [hbal, abs_lt]
     constructor <;> nlinarith
+
+/-- Reversible in the limit means that heat balances area, and that area does not shrink. -/
+theorem reversible_iff (p k : Vec d) :
+    S.Reversible K p k ↔
+      S.heatAcross K p k = (S.bath K p).kT * S.areaEntropy K p k ∧ 0 ≤ S.areaEntropy K p k :=
+  approached_iff
 
 /-- **Einstein's equation says that horizons are crossed reversibly.** Every null crossing at every point is a limit of finite
 reversible exchanges exactly when the metric's own curvature obeys Einstein's equation, with one `Λ` and `G = 1/(4ħη)`, and
