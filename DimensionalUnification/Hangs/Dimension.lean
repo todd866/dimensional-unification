@@ -7,7 +7,9 @@ A number of states is not a dimension. One line has room for any number of point
 what is said here is about dimension itself (Hausdorff's), and nothing is counted.
 
 **What makes a dimension.** `M` is whatever carries the phases of some modes. It is compact, and each phase can be **read** from it: a
-small change of `M` changes the phase by a small amount at most (`LipschitzWith`). Without this one line would do for everything.
+small change of `M` changes the phase by a small amount at most (`LipschitzWith`). Both are needed. If phases need not be read in this way,
+one line has room for everything. If `M` need not be compact, the bare line of time carries the whole (`line_carries`): the history
+comes back as near as we like to where it was, and the line does not.
 
 * `dimH_torus`: the phases of `m` modes make a space of dimension `m`.
 * `history_is_a_line`: the history of the modes is a line. It has dimension one at most.
@@ -23,7 +25,7 @@ small change of `M` changes the phase by a small amount at most (`LipschitzWith`
 * `prime_records_need_six`: two records that read three primes each, all different, are joined by nothing with fewer than six.
 * `exists_carrier`: something does carry the whole, so the first of these is not empty.
 
-**Assumed**: that the phases can be read in this sense. The dimension is that of the states of the whole. It is not a number of
+**Assumed**: that the carrier is compact and the phases can be read from it in this sense. The dimension is that of the states of the whole. It is not a number of
 directions in space, which belongs to a record.
 -/
 
@@ -170,7 +172,7 @@ theorem Carries.dense {κ ν : Type*} {p : κ → Nat.Primes} (C : Carries M p) 
   rintro _ ⟨t, rfl⟩
   exact ⟨C.path t, funext fun i => C.runs t (e i)⟩
 
-/-- **Nothing with finitely many dimensions carries the whole.** -/
+/-- **Nothing compact with finitely many dimensions carries the whole.** -/
 theorem whole_has_no_finite_dimension (C : Carries M (id : Nat.Primes → Nat.Primes)) : dimH (univ : Set M) = ⊤ :=
   no_finite_dimension C.lipschitz fun _ => C.dense Function.injective_id Subtype.val_injective
 
@@ -185,6 +187,14 @@ theorem prime_records_need_six {p q : Fin 3 → Nat.Primes} (h : Function.Inject
   have := modes_le_dimH hr (C.dense h Function.injective_id)
   norm_num at this
   exact this
+
+/-- **The bare line of time carries the whole**, and has one dimension. It is not compact. -/
+def line_carries : Carries ℝ (id : Nat.Primes → Nat.Primes) where
+  read := Whole.flow
+  lipschitz p := ⟨‖Real.log (p.val : ℝ)‖₊, LipschitzWith.of_dist_le_mul fun s t => (dist_coe_le _ _).trans_eq (by
+    rw [Real.dist_eq, ← sub_mul, abs_mul, mul_comm, ← Real.dist_eq, coe_nnNorm, Real.norm_eq_abs])⟩
+  path := id
+  runs _ _ := rfl
 
 /-- **Such a thing exists for the whole**: the torus of all the prime modes, with a metric in which later modes weigh less. -/
 theorem exists_carrier : ∃ (M : Type) (_ : MetricSpace M) (_ : CompactSpace M),
