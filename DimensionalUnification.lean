@@ -28,6 +28,7 @@ import DimensionalUnification.Hangs.WholeCut
 import DimensionalUnification.Hangs.Making
 import DimensionalUnification.Hangs.WholeMaking
 import DimensionalUnification.Hangs.Mutual
+import DimensionalUnification.Hangs.Pinned
 import DimensionalUnification.Hangs.When
 import DimensionalUnification.Hangs.FixedBackground
 import DimensionalUnification.Hangs.MostHeld
@@ -38,6 +39,7 @@ import DimensionalUnification.Hangs.MakingARecord
 import DimensionalUnification.Hangs.WhatWrites
 import DimensionalUnification.Hangs.RecordIsAlignment
 import DimensionalUnification.Hangs.ForwardOnly
+import DimensionalUnification.Hangs.ApproxRecord
 import DimensionalUnification.Hangs.RecordLasts
 import DimensionalUnification.Hangs.HorizonReach
 import DimensionalUnification.Hangs.OneRule
