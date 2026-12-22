@@ -66,7 +66,8 @@ theorem log_three_div_log_two_irrational : Irrational (Real.log 3 / Real.log 2) 
   have hq_real : (q : ℝ) = (q.num.natAbs : ℝ) / (q.den : ℝ) := by
     have hnn : 0 ≤ q.num := (Rat.num_pos.mpr hq_pos).le
     have hi : q.num = (q.num.natAbs : ℤ) := by omega
-    have hnum : (q.num : ℝ) = (q.num.natAbs : ℝ) := by exact_mod_cast hi
+    have hnum : (q.num : ℝ) = (q.num.natAbs : ℝ) := by
+      simpa only [Int.cast_natCast] using congrArg (Int.cast (R := ℝ)) hi
     rw [Rat.cast_def, hnum]
   have hmul : (q.den : ℝ) * Real.log 3 = (q.num.natAbs : ℝ) * Real.log 2 := by
     rw [hq_real] at hq
