@@ -1,4 +1,4 @@
-import DimensionalUnification.Chain
+import DimensionalUnification.Core.Chain
 
 /-!
 # The chain is not empty

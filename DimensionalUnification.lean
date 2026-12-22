@@ -1,4 +1,4 @@
 import DimensionalUnification.Capstone
-import DimensionalUnification.Chain
+import DimensionalUnification.Core.Chain
 import DimensionalUnification.Hangs.NullEnergy
 import DimensionalUnification.Hangs.ChainWitness

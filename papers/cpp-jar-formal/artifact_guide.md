@@ -30,7 +30,7 @@ lake build DimensionalUnification
 - `DimensionalUnification/S3_DimensionalThermo.lean` — Landauer floor, compression floor, Goldilocks `k = m` optimum.
 - `DimensionalUnification/S4_ReversiblePrograms.lean` — Myhill–Nerode `2^n` bound, entangled anchor, tick dilation.
 - `DimensionalUnification/S5_CrossDomainCascade.lean` — 4-domain cascade, incompatible low-D records, local bubble bridge, local clocks.
-- `DimensionalUnification/S6_EmergentSpacetime.lean` — Ehrenfest + `9/4` dimension lock, Jacobson `Clausius ⇔ Einstein`.
+- `DimensionalUnification/S6_EmergentSpacetime.lean`, `Core/Horizon.lean` — Ehrenfest + `9/4` dimension lock, Jacobson `Clausius ⇔ Einstein`.
 - `DimensionalUnification/S7_DimensionalClassification.lean` — Six-regime classification theorem.
 - `DimensionalUnification/S8_EnsemblePredictions.lean` — Ensemble heat scaling, tick-fraction heat density, 2-bit witness.
 - `DimensionalUnification/Capstone.lean` — `dimensional_unification_capstone`, `dimensional_unification_master`, and 51 `#print axioms` checks.

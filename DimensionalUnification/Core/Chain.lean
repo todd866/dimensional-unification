@@ -1,8 +1,8 @@
-import DimensionalUnification.S3_DimensionalThermo
-import DimensionalUnification.S6_EmergentSpacetime
+import DimensionalUnification.Core.Heat
+import DimensionalUnification.Core.Horizon
 
 /-!
-# The chain: a quantum record, its heat, and Einstein's equation
+# Core 3 of 3, the chain: a quantum record, its heat, and Einstein's equation
 
 One theorem in which each step uses the step before it.
 
