@@ -7,7 +7,7 @@
 > Ian Todd, 22 December 2026
 
 The core is **556 lines** of **Lean 4** that use nothing but Mathlib, with no `sorry` and no custom axioms. It is **one theorem with
-named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **10,425 lines**. It is distilled
+named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **10,439 lines**. It is distilled
 from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths). It is not a finished unification: the assumptions that are
 left are listed below, and some of them carry a lot.
 
@@ -19,7 +19,7 @@ left are listed below, and some of them carry a lot.
 | [`Whole`](DimensionalUnification/Whole.lean) | 607 | The high-dimensional whole: one reversible history of all the prime modes |
 | [`Thesis`](DimensionalUnification/Thesis.lean) | 81 | One record translates into another exactly when their join is no bigger |
 | [`Core/`](DimensionalUnification/Core) | 556 | Record, heat, Einstein's equation, in one theorem |
-| [`Hangs/`](DimensionalUnification/Hangs) | 9,181 | What derives an assumption of the core, or follows from it |
+| [`Hangs/`](DimensionalUnification/Hangs) | 9,195 | What derives an assumption of the core, or follows from it |
 | [`Chapters/`](Chapters) | 2,953 | Earlier results that the core does not use. Not part of the spine |
 | [`domains/`](domains/README.md) | 842 | Science modules, built on the chapters |
 
@@ -94,7 +94,7 @@ Synchronisation is used for that number only. The part about gravity holds for a
 ([`Cut`](DimensionalUnification/Hangs/Cut.lean)). The whole wave has no heat and no clock. Those belong to a view of one side of it, whose
 entropy changes by energy over temperature, to first order (`Change.first_law`). The limit need not be reached. If a small change of
 the wave, in either direction, never leaves less room under it than the vacuum does, then the balance is exact, because a least value
-has no slope (`balance_of_least_room`). A limit on changes in one direction gives only one side of the equation.
+has no slope (`balance_of_least_room`). There can be room to spare throughout (`exists_unreached`). A limit on changes in one direction gives only one side of the equation.
 
 The core tells the same step for a measurer who does keep a record. There each crossing is a limit of finite exchanges whose waste
 goes to zero ([`FirstLaw`](DimensionalUnification/Hangs/FirstLaw.lean), `Gravity.reversible`).
@@ -159,7 +159,7 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   one condition. That a crossing adds area for what it registers is still assumed.
 - `Dimension`: how many dimensions the whole has, with nothing counted. See the thesis above.
 - `Cut`: a horizon as a cut of a wave, with nothing registered. The unseen side has infinitely many dimensions, and only the view
-  is finite. It replaces "area counts what is registered" by a limit that need not
+  is finite. The proofs do not use how many. This wave is not yet the whole of the prime modes, and joining the two is open. It replaces "area counts what is registered" by a limit that need not
   be reached. As an input this is weaker in form and as strong in effect (`holds_iff`). It is Jacobson's maximal vacuum entanglement
   (2015), put for a limit. `AreaFromSync` above, and `OneRule` and `WholeCells` below, are about the core's version, with a record.
 - `OneRule`: why area, and not something else. Suppose that what a crossing registers is read from the curvature by one linear rule, the

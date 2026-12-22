@@ -20,7 +20,7 @@ less the entropy. It need not be zero.
 * `balance_of_least_room`: suppose that a small change of the wave, in either direction, never leaves less room than the vacuum does.
   Then the energy is **exactly** the temperature times the change of the cap, to first order. A least value has no slope.
 * `le_of_least_room_ahead`: suppose it for changes in one direction only. Then the energy is at most that, and no more follows.
-* `holds_iff`: so a cap that is never pressed says as much as an equation.
+* `exists_unreached`, `holds_iff`: the cap is never reached, and says as much as an equation.
 
 `Spacetime.einstein_iff_cut`: at every horizon let the vacuum leave the least room under the cap `η × area`, against the wave that
 brings the energy that crosses. That is possible at all of them **exactly when** Einstein's equation holds.
@@ -28,7 +28,8 @@ brings the energy that crosses. That is possible at all of them **exactly when**
 **What this does and does not remove.** The equality between entropy and area is no longer assumed, and nothing is registered. What
 stands in its place is that the vacuum leaves the least room. This is Jacobson's maximal vacuum entanglement (2015), put for a
 cap, and here it is an assumption. So the input is weaker in form and as strong in effect (`holds_iff`). The view here has finitely
-many levels, which a field's does not, though the whole has infinitely many dimensions. The change of the wave is one that brings the given energy, and it is not computed from the field.
+many levels, which a field's does not, though the whole has infinitely many dimensions. The
+proofs do not use how many there are. This wave is not yet the whole of the prime modes (`Whole`). The change of the wave is one that brings the given energy, and it is not computed from the field.
 -/
 
 namespace DimensionalUnification.Cut
@@ -455,23 +456,36 @@ theorem energy_ofSmall (Y : FirstLaw.SmallChange b) : (ofSmall Y).energy = Y.ene
 end Change
 
 /-- **The vacuum leaves the least room.** Some change of the wave brings the view the energy `Q` while the cap on its entropy changes by
-`A`, to first order. In both directions it leaves at least as much room under the cap as the vacuum does. -/
+`A`, to first order. The entropy stays under the cap. In both directions the change leaves at least as much room as the vacuum does. -/
 def Holds (b : ThermalBath) (Q A : ℝ) : Prop :=
-  ∃ (X : Change b) (cap : ℝ → ℝ), HasDerivAt X.energy Q 0 ∧ HasDerivAt cap A 0 ∧ ∀ᶠ x in 𝓝 0, X.room cap 0 ≤ X.room cap x
+  ∃ (X : Change b) (cap : ℝ → ℝ), HasDerivAt X.energy Q 0 ∧ HasDerivAt cap A 0 ∧ (∀ᶠ x in 𝓝 0, X.entropy x ≤ cap x) ∧
+    ∀ᶠ x in 𝓝 0, X.room cap 0 ≤ X.room cap x
 
-/-- **A cap that is never pressed says as much as an equation.** -/
-theorem holds_iff {b : ThermalBath} {Q A : ℝ} : Holds b Q A ↔ Q = b.kT * A := by
-  refine ⟨fun ⟨X, cap, hQ, hA, least⟩ => X.balance_of_least_room hQ hA least, fun h => ?_⟩
+/-- **The cap need not be reached.** When the balance is exact there is a change of the wave that always leaves room to spare. -/
+theorem exists_unreached {b : ThermalBath} {Q A : ℝ} (h : Q = b.kT * A) :
+    ∃ (X : Change b) (cap : ℝ → ℝ), HasDerivAt X.energy Q 0 ∧ HasDerivAt cap A 0 ∧ (∀ x, X.entropy x < cap x) ∧
+      ∀ x, X.room cap 0 ≤ X.room cap x := by
   obtain ⟨Y, hY⟩ := FirstLaw.exists_change b Q
-  have hE : HasDerivAt (Change.ofSmall Y).energy Q 0 := by rwa [Change.energy_ofSmall]
-  refine ⟨.ofSmall Y, fun x => (Change.ofSmall Y).energy x / b.kT, hE, ?_, Eventually.of_forall fun x => ?_⟩
-  · have := hE.div_const b.kT
+  set X := Change.ofSmall Y
+  have hE : HasDerivAt X.energy Q 0 := by rwa [Change.energy_ofSmall]
+  have room : ∀ x, X.room (fun x => X.energy x / b.kT + (Real.log (partition X.level (1 / b.kT)) + 1)) x = 1 + X.short x := fun x => by
+    rw [Change.room, X.entropy_eq]
+    ring
+  refine ⟨X, fun x => X.energy x / b.kT + (Real.log (partition X.level (1 / b.kT)) + 1), hE, ?_, fun x => ?_, fun x => ?_⟩
+  · have := (hE.div_const b.kT).add_const (Real.log (partition X.level (1 / b.kT)) + 1)
     rwa [h, mul_div_cancel_left₀ _ b.hkT.ne'] at this
-  · have hx := (Change.ofSmall Y).short_nonneg x
-    have h0 := (Change.ofSmall Y).short_zero
-    simp only [Change.room]
-    rw [Change.entropy_eq, Change.entropy_eq, h0]
+  · have h1 := room x
+    have h2 := X.short_nonneg x
+    rw [Change.room] at h1
     linarith
+  · rw [room, room, X.short_zero]
+    linarith [X.short_nonneg x]
+
+/-- **A cap that is never reached says as much as an equation.** -/
+theorem holds_iff {b : ThermalBath} {Q A : ℝ} : Holds b Q A ↔ Q = b.kT * A :=
+  ⟨fun ⟨X, _, hQ, hA, _, least⟩ => X.balance_of_least_room hQ hA least, fun h =>
+    let ⟨X, cap, hQ, hA, under, least⟩ := exists_unreached h
+    ⟨X, cap, hQ, hA, .of_forall fun x => (under x).le, .of_forall least⟩⟩
 
 end
 

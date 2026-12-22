@@ -2,7 +2,7 @@
   "schema_version": 1,
   "spine": {
     "files": 37,
-    "lines": 10425,
+    "lines": 10439,
     "axiom_checks": 181,
     "chapters": [
       {
@@ -43,7 +43,7 @@
       },
       {
         "file": "DimensionalUnification/Hangs/Cut.lean",
-        "lines": 504
+        "lines": 518
       },
       {
         "file": "DimensionalUnification/Hangs/Dimension.lean",
@@ -236,7 +236,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 14220,
+    "lean_lines": 14234,
     "axiom_checks": 290
   }
 }
