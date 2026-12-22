@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "spine": {
-    "files": 43,
-    "lines": 11463,
-    "axiom_checks": 209,
+    "files": 44,
+    "lines": 11629,
+    "axiom_checks": 213,
     "chapters": [
       {
         "file": "DimensionalUnification/Core/Chain.lean",
@@ -84,6 +84,10 @@
       {
         "file": "DimensionalUnification/Hangs/IsotropyFromSync.lean",
         "lines": 283
+      },
+      {
+        "file": "DimensionalUnification/Hangs/Levels.lean",
+        "lines": 166
       },
       {
         "file": "DimensionalUnification/Hangs/Matter.lean",
@@ -260,7 +264,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 15258,
-    "axiom_checks": 318
+    "lean_lines": 15424,
+    "axiom_checks": 322
   }
 }
