@@ -34,6 +34,8 @@ whole visits, not about what a record writes. What turns a visit into a registra
 with enough energy (premise 20: waves "have to line up at some point if they are to create any
 kind of structure"). That step is **open**, named `VisitRegisters`; with it, the written set shares
 its separations (`shared_of_visitRegisters`). Nothing here says how much energy, or which visits.
+`Alignment.visitRegisters` reduces it to one named threshold: for any `N` modes of the whole outside
+the record, `VisitRegisters` holds once `E < N`, `E` the energy that registers.
 
 **REMARK (superseded).** `own_labels_reach_all` and `own_labels_shared` are kept at the end as a
 remark only. They read each slot at its own label (`ownRecord`), which gives every combination
@@ -192,8 +194,8 @@ theorem whole_supplies {d T : ℕ} [NeZero T] {p : Fin d → Nat.Primes} (hp : F
   rw [add_assoc, ← add_smul, Nat.add_sub_cancel' hmT.le, hT, add_zero]
 
 /-- **NAMED OPEN STEP** (premise 20: alignment with enough energy turns a visit into a
-registration). Every combination the whole visits after label `a` is written in `S`. Not derived:
-which visits carry the energy to register is open. -/
+registration). Every combination the whole visits after label `a` is written in `S`. Not derived
+here; reduced to a named threshold `E < N` in `Alignment.visitRegisters`. -/
 def VisitRegisters {d : ℕ} (p : Fin d → Nat.Primes) {L : Fin d → ℕ} (S : Set (Phase L))
     (a : ℝ) : Prop :=
   visited p L a ⊆ S
