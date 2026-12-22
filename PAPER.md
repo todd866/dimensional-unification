@@ -41,7 +41,7 @@ computer-science-like dynamics. Coupling a localized `3+1` anchor to an infinite
 reversible substrate breaks global clock lockstep, yields differential proper time and spatially
 varying heat floors, checks `d = 3` against the record count and orbital stability, and recovers
 Jacobson's `Clausius ⇔ Einstein` equivalence (`G_N = 1/(4ħη)`). The strongest form of that
-equivalence starts from a synchronised quantum record and ends at Einstein's equation for the metric
+equivalence starts from a synchronised record and ends at Einstein's equation for the metric
 that the record reads (§7.1). A last theorem says what six kinds of architecture can and cannot do (§8).
 
 ---
@@ -229,32 +229,42 @@ light, the Bianchi identity, the conservation of energy and the Unruh temperatur
   its correlation with the record (`heat_balance`). Both are nonnegative. No finite bath clears a
   record for the first term alone (`second_law_strict`), and finite baths come as close to it as we
   like (`floor_is_the_limit`).
+- **Waste (`FirstLaw`).** Let a record in its thermal state change a little. The energy it takes in
+  is `k_B T` times the entropy it gains, plus `k_B T` times its relative entropy to the thermal state
+  (`balance`). That last term is the waste. It is never negative and starts from zero, so it has no
+  part of first order (`waste_rate`), and to first order `δQ = k_B T δS` (`clausius`). This is the
+  first law that Jacobson (2015) uses in his second derivation.
 - **Curvature (`Focusing`, `Curvature`).** Any smooth metric obeys the contracted Bianchi identity,
   and its Ricci tensor focuses light.
 - **Matter (`Matter`).** A scalar field that obeys its wave equation has a conserved stress tensor,
   and the energy it sends across a horizon is never negative.
 - **Temperature (`Unruh`).** Correlations that depend only on the interval are thermal along a boost
-  of strength `κ`, at `ħκ/2π`. Those of a massless field are thermal at no other temperature.
+  of strength `κ`, at `ħκ/2π`. The correlations `1/σ`, with `σ` the interval, are those of a massless
+  field in four dimensions, and they are thermal at no other temperature.
 - **Area (`AreaCount`).** A count of what is registered that adds over parts and has no special place
-  is `η` times area.
+  is `η` times area. As a patch of horizon shrinks, the energy through it and the area it gains fall
+  in the same proportion.
 - **The metric (`RecordCone`, `Together`).** A field that a synchronised record reads as its interval
   is a metric: symmetric, invertible, with one direction of time and one of space for each direction
   of the record.
 
 `Together.Premises` lists what is left to assume, and `Together.Premises.einstein` is the result. A
 synchronised record with three directions holds `n^(9/4)` registrations, and the field it reads is a
-metric with signature `− + + +`. Then every horizon is crossed reversibly, each crossing a limit of
-finite exchanges that clear a record of entropy `η δA` with the heat `δQ` and no waste, **exactly
-when** that metric obeys Einstein's equation, with one `Λ` and `G_N = 1/(4ħη)`.
+metric with signature `− + + +`. Then, at every null crossing, a record in its thermal state takes in
+the energy `δQ` that crosses while its entropy rises by `η δA`, to leading order in the size of the
+patch, **exactly when** that metric obeys Einstein's equation, with one `Λ` and `G_N = 1/(4ħη)`.
 
-Waste measures the failure of the equation. A finite exchange that matches heat and area exactly
-wastes `T_U η c (8πG_N T − R)(k, k)` (`waste_is_the_defect`).
+Nothing is asked about waste. The same crossings are limits of finite exchanges, each clearing a record
+of entropy `η δA` with the heat `δQ`, that waste nothing (`Premises.reversible`). Where the equation
+fails, waste measures by how much: on a patch of size `c`, a finite exchange that matches heat and area
+exactly wastes `T_U η c (8πG_N T − R)(k, k)` (`waste_is_the_defect`).
 
 The premises hold together. `Expanding.premises` is a record that reads a curved, expanding universe
 with matter everywhere, and heat crosses every horizon in it (`premises_hold`).
 
-Two of the premises identify one physical quantity with another. What a crossing records is what the
-horizon registers (`η δA`), and the energy that crosses is the heat of clearing that record (`δQ`).
+Two physical identifications are left, and both are about the record that stands at the horizon. The
+energy that crosses goes into it (`δQ`), and its entropy rises by what is registered on the area gained
+(`η δA`).
 
 ---
 
@@ -265,7 +275,7 @@ horizon registers (`η δA`), and the energy that crosses is the heat of clearin
 | Regime | Example | Verdict | What is proved |
 |---|---|---|---|
 | **1. A memoryless equation, or boundedly many states** | One equation with no history | **Fails** | It cannot reproduce one latch (`latchProg_not_memoryless`). At most `C` states cannot reproduce every bank of latches (`fixed_dim_capacity_fails`) |
-| **2. Compact extra dimensions** | Kaluza–Klein (`4+1`), strings (`4+6`) | **Do not help** | Read at any finite resolution they fail some bank of latches, as plain `3+1` does (`finite_resolution_fails`). Below `1/R_c` they add no mode (`compact_adds_no_mode`). In four or more directions, orbits are unstable (`compactified_dim_dilemma`) |
+| **2. Compact extra dimensions** | Kaluza–Klein (`4+1`), strings (`4+6`) | **Do not help** | Read at any finite resolution they fail some bank of latches, as plain `3+1` does (`finite_resolution_fails`). Below `1/R_c` they add no mode (`compact_adds_no_mode`). With four or more directions to orbit in, no circular orbit is stable (`compactified_dim_dilemma`) |
 | **3. A finite lossless whole** | Finite reversible automaton | **Fails** | It returns, so it has no arrow (`finite_injective_whole_no_arrow`, `finite_bijection_periodic`) |
 | **4. A reversible whole** | Unitary whole with no anchor | **No arrow of its own** | `bijective_no_intrinsic_arrow`. It is not ruled out: every lossless whole with an arrow is a part of a reversible one (`arrow_of_a_part`) |
 | **5. Direct `m`-bit collapse** | Fully dissipative interface | **Costs more** | Its floor is higher by `(m − b) k_B T ln 2` than that of a `b`-bit anchor and reversible expansion |
@@ -281,8 +291,8 @@ read exactly holds every finite bank (`one_exact_direction_suffices`). That the 
 
 Honest separation between what is proved here and what remains open:
 1. **Gravity inputs:** what is still assumed on the way to Einstein's equation is listed in the
-   README. Two of the inputs are physical identifications (§7.1), and they are the ones to remove
-   next.
+   README. Two of the inputs are physical identifications about the record at a horizon (§7.1), and
+   they are the ones to remove next.
    The link-metric formulation in `todd866/nine-fourths` (`WholeField.lean`, PR `#448`) reduces
    metric and stress to a `LinkField`, with three named open inputs of its own: `Whole.Links` (sphere
    deficit matches lost links), `Whole.Balanced` (link/matter heat balance in the limit), and

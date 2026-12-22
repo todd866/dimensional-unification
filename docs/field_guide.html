@@ -693,12 +693,12 @@
     <li><strong>Its size.</strong> With three directions it holds <code>n^(9/4)</code> registrations, out of <code>n³</code> histories. Read backwards: a record that keeps the pace <code>9/4</code> with one count of time can only have <strong>three directions</strong>.</li>
     <li><strong>Its shape.</strong> A distance that sees no more than the record does has one direction of time, which is the count, and one of space for each direction of the record: <strong><code>3+1</code></strong>.</li>
   </ul>
-  <p>Then comes gravity. In 1995 Ted Jacobson showed that Einstein’s equation is a heat law, <strong><code>δQ = T_U · η · δA</code></strong>. We prove it starting from the record. The second law, the bending of light, the conservation of energy and the temperature of a horizon are each proved on the way (<code>Hangs/</code>). The result: <strong>every horizon is crossed without waste if and only if</strong> <strong><code>G + Λ g = 8π G_N T</code></strong>, with <code>G_N = 1/(4ħη)</code>. Heat wasted at a horizon measures how far Einstein’s equation fails there.</p>
+  <p>Then comes gravity. In 1995 Ted Jacobson showed that Einstein’s equation is a heat law, <strong><code>δQ = T_U · η · δA</code></strong>. We prove it starting from the record. The second law, the bending of light, the conservation of energy and the temperature of a horizon are each proved on the way (<code>Hangs/</code>). Picture a horizon as a record at rest in its own warmth. Something crosses: its energy goes into the record, and the record’s entropy rises with the area gained. A small change like that wastes nothing, because waste is never negative and starts at zero. The result: <strong>every horizon can do this if and only if</strong> <strong><code>G + Λ g = 8π G_N T</code></strong>, with <code>G_N = 1/(4ħη)</code>.</p>
   <div class="analogy-box" style="margin-top:4pt;">
     <div class="mini">Physical Sanity Check</div>
     Do orbits agree? We prove that a circular orbit is stable <strong>if and only if <code>d &lt; 4</code></strong>. In 4+ space dimensions, planets can’t hold stable circular orbits (they spiral straight in or escape) and hydrogen atoms collapse. In 3D, orbits are valleys — like a marble resting at the bottom of a bowl, or a homeostatic feedback loop that returns to setpoint instead of running away.
   </div>
-  <div class="lean-line"><strong>Proved in Lean:</strong> <code>nine_fourths_of_sync</code> · <code>EfficientRecord.shape</code> · <code>minkowski_iff</code> · <code>ehrenfest_stability_iff_lt_four</code> · <code>clausius_iff_einstein_standard</code> · <code>second_law</code> · <code>waste_is_the_defect</code> · <code>Together.Premises.einstein</code></div>
+  <div class="lean-line"><strong>Proved in Lean:</strong> <code>nine_fourths_of_sync</code> · <code>EfficientRecord.shape</code> · <code>minkowski_iff</code> · <code>ehrenfest_stability_iff_lt_four</code> · <code>clausius_iff_einstein_standard</code> · <code>second_law</code> · <code>waste_rate</code> · <code>Together.Premises.einstein</code></div>
 </div>
 
 <!-- THE CHAIN: A RECORD TO EINSTEIN -->
@@ -730,9 +730,9 @@
     <text x="599.5" y="87" fill="#e3eaf1" font-size="7.8">nothing is wasted</text>
     <text x="14" y="12" fill="#8f2828" font-size="7.6" font-weight="bold" text-anchor="start">STILL ASSUMED</text>
     <rect x="100" y="3" width="262" height="17" rx="3" fill="#fbf4f3" stroke="#b83b3b" stroke-dasharray="4 3"/>
-    <text x="231.0" y="14.5" fill="#8f2828" font-size="7.8">The energy that crosses is the heat of clearing the record</text>
+    <text x="231.0" y="14.5" fill="#8f2828" font-size="7.8">The energy that crosses goes into the horizon’s record</text>
     <rect x="370" y="3" width="296" height="17" rx="3" fill="#fbf4f3" stroke="#b83b3b" stroke-dasharray="4 3"/>
-    <text x="518.0" y="14.5" fill="#8f2828" font-size="7.8">What a crossing records is what the horizon registers</text>
+    <text x="518.0" y="14.5" fill="#8f2828" font-size="7.8">Its entropy rises by what is registered on the area gained</text>
     <path d="M 253.5 20 L 253.5 42" fill="none" stroke="#b83b3b" stroke-width="1.4" stroke-dasharray="4 3"/>
     <path d="M 426.5 20 L 426.5 42" fill="none" stroke="#b83b3b" stroke-width="1.4" stroke-dasharray="4 3"/>
     <text x="14" y="117" fill="#1f5c43" font-size="7.6" font-weight="bold" text-anchor="start">PROVED, AND HUNG OFF THE CHAIN</text>
@@ -749,8 +749,8 @@
     <text x="253.5" y="135" fill="#172330" font-size="8" font-weight="bold">SecondLaw</text>
     <text x="253.5" y="145" fill="#374151" font-size="7.8">a theorem about baths</text>
     <rect x="187" y="154" width="133" height="26" rx="3" fill="#eff6f2" stroke="#2e6b54" stroke-width="0.8"/>
-    <text x="253.5" y="165" fill="#172330" font-size="8" font-weight="bold">QuasiStatic</text>
-    <text x="253.5" y="175" fill="#374151" font-size="7.8">no waste, in the limit</text>
+    <text x="253.5" y="165" fill="#172330" font-size="8" font-weight="bold">FirstLaw</text>
+    <text x="253.5" y="175" fill="#374151" font-size="7.8">a small change wastes nothing</text>
     <rect x="187" y="184" width="133" height="26" rx="3" fill="#eff6f2" stroke="#2e6b54" stroke-width="0.8"/>
     <text x="253.5" y="195" fill="#172330" font-size="8" font-weight="bold">Unruh</text>
     <text x="253.5" y="205" fill="#374151" font-size="7.8">the temperature is ħκ/2π</text>
@@ -1009,7 +1009,7 @@
   <div class="callout red">
     <div class="callout-title">Still Open (Explicit Next Engineering)</div>
     <ul style="margin-bottom:0;font-size:7.9pt;line-height:1.3;">
-      <li><strong>Two identifications on the way to gravity:</strong> that what a crossing records is what the horizon registers, and that the heat through the horizon is the heat of clearing that record. (<code>nine-fourths</code> works on the same gap from the links: <code>Whole.Links</code>, <code>Whole.Balanced</code>.)</li>
+      <li><strong>Two identifications on the way to gravity:</strong> that a record in its thermal state stands at each horizon and takes in the energy that crosses, and that its entropy rises by what is registered on the area gained. (<code>nine-fourths</code> works on the same gap from the links: <code>Whole.Links</code>, <code>Whole.Balanced</code>.)</li>
       <li><strong>Wiring local clocks into gravity:</strong> our <code>LocalAnchorNetwork</code> proves differential ticks across sites, while PR <code>#456</code> in <code>nine-fourths</code> still uses a uniform global 1-bit tick between QM and GR. Connecting the two is the #1 seam left.</li>
       <li><strong>Full analytic ζ(s) / Type-III algebra:</strong> <code>S2</code> proves the real-axis transition at <code>β = 1</code>; the complex zeros on <code>Re(s) = 1/2</code> and infinite von Neumann algebras are outside this lean repo.</li>
       <li><strong>Why records synchronise:</strong> <code>9/4</code> follows from a synchronised record in which every phase that a count passes through is written. Why records are like that is open.</li>

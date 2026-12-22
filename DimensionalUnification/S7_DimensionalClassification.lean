@@ -11,8 +11,8 @@ through the resolution at which each direction is read.
    bank of latches.
 2. **Fixed compact extra dimensions (`M₄ × K_c`, Kaluza–Klein / strings)** — below the energy `1 / R_c` they add no mode at all.
    Read at `s` values a direction, `D` directions hold `s ^ D` states, so every finite `D` meets regime 1, plain `3+1` included
-   (`finite_resolution_fails`). And a fourth direction large enough to orbit in makes orbits unstable. The resolution matters: one
-   direction read exactly holds every finite bank (`one_exact_direction_suffices`).
+   (`finite_resolution_fails`). And with a fourth direction large enough to orbit in, no circular orbit is stable. The resolution
+   matters: one direction read exactly holds every finite bank (`one_exact_direction_suffices`).
 3. **A finite lossless whole** — every injective map is surjective and periodic, so it has no arrow.
 4. **A reversible whole** — has no arrow of its own, and its entropy does not change. This does not rule it out: every lossless
    whole with an arrow is a part of a reversible one (`arrow_of_a_part`). The arrow belongs to the part.
@@ -100,7 +100,7 @@ theorem one_exact_direction_suffices (θ_lo θ_hi : ℝ) (n : ℕ) (b₀ : Fin n
 /-- **Compactification dilemma:** for any fixed-dimension `CompactifiedModel C`, read at any finite resolution `s`:
 1. some finite bank of latches is beyond its `s ^ totalDim` states;
 2. below `1 / C.radius` its compact directions add no mode;
-3. any active orbital dimension `d ≥ 4` (e.g. `4 + c` for `c ≥ 1`) is radially unstable. -/
+3. with `d ≥ 4` directions to orbit in, no circular orbit is a stable one. -/
 theorem compactified_dim_dilemma (C : CompactifiedModel) (s : ℕ) {θ_lo θ_hi : ℝ} (hlt : θ_lo < θ_hi)
     {d : ℕ} (hd4 : 4 ≤ d) {L GM r₀ : ℝ} (hGM : 0 < GM) (hr₀ : 0 < r₀)
     (hcirc : effPotDeriv d L GM r₀ = 0) :
