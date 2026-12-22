@@ -1,11 +1,11 @@
 import DimensionalUnification.Hangs.SharedEvent
 
 /-!
-# Ticks as beats: a prime registration does not share its separations (premises 0, 5, 6, 25)
+# Ticks as beats: where a prime registration shares its separations (premises 0, 5, 6, 25)
 
 `t` labels the whole's reversible history, not a clock. Test: can `S6b.SeparationsShared` come from
 the prime events? Two distinct primes align exactly at every `kτ`, `τ = 2π/(log q − log p)`
-(`signal_eq_iff`). Two ways to read a direction's tick from them; both fail.
+(`signal_eq_iff`). Three ways to read a direction's tick from them; the first two fail.
 
 * **The tick is the phase the holders share** at successive beats, `w = signal p τ`, the `k`-th
   being `w^k` (`beat_phase`). Then `w^T ≠ 1` for every `T > 0` (`beat_phase_never_closes`: at `Tτ`
@@ -14,24 +14,29 @@ the prime events? Two distinct primes align exactly at every `kτ`, `τ = 2π/(l
   primitive `L`-th root only for `L = 1`. No count closes at `T = L ≥ 2`.
 * **The tick is one event, counted** (`count`, from the fold `t = 0`, premise 5), read modulo a
   resolution `T` (`beatRecord`). Closing at `T` is then put in by hand: it is the missing input of
-  the first reading. Even so, a direction per slot fails. Slots are pairs of legs (`ThreeSlots`),
-  each at its own label (`SharedEvent`'s READING), and their beats are differences of logs, so a
+  the first reading. **Read at one label for the whole record**, the slots are locked. Slots are
+  pairs of legs (`ThreeSlots`) and their beats are differences of logs, so a
   triangle of legs `1, p, q` has `f Z = f X + f Y` (`log q = log p + (log q − log p)`). Then
   `count Z − count X − count Y ∈ {0, 1}` at every label (`locked`), and `triangle_not_shared`:
   no nonempty set of combinations the counts reach shares its separations once `T ≥ 4`.
   `r + 2 • axis Z` is never reached. Two holders and the record have three beats, the triangle's,
-  so three directions on distinct beats of one registration are locked (directions repeating a
-  beat have equal or opposite counts; not proved here).
+  so three directions on distinct beats of one registration, read at one label, are locked
+  (directions repeating a beat have equal or opposite counts; not proved here).
+* **Each slot at its own label** (`SharedEvent`'s READING, `ownRecord`). Every nonzero beat reaches
+  every count at an exact alignment (`count_at`), whatever relation the beats satisfy, so the
+  record reaches every combination (`own_labels_reach_all`). If every reached combination is
+  written, the separations are shared (`own_labels_shared`).
 
 `SeparationsShared` moves one slot at a time, so it already needs `SharedEvent`'s READING: one label
-moves every count together. "An exact alignment is written" is not used: the failure holds for
-every subset of what the counts reach, so it is not assumed and does not help.
+moves every count together. At one label, "an exact alignment is written" does not help: the
+failure holds for every subset of what the counts reach. At own labels it is what is needed.
 
-**NAMED IDENTIFICATION** (`beatRecord`): direction `X`'s phase is its events since the fold, modulo
-`T`. **What is missing** for `SeparationsShared`: directions whose beat frequencies satisfy no
-integer relation (as many independent logs as directions, so more prime modes than one
-registration's holders), the density of the joint counts (Kronecker; nine-fourths
-`MutualTicks.dense_reading`, not ported), and a resolution `T` closing each count.
+**NAMED IDENTIFICATIONS**: `beatRecord` (one label: direction `X`'s phase is its events since the
+fold, modulo `T`) and `ownRecord` (the same, each slot at its own label). **What `SeparationsShared`
+rests on** (`own_labels_shared`): `SharedEvent`'s READING, "reached, therefore written", and one
+resolution `T` for every slot. The second is close to `all_written`'s conclusion, so the assumption
+is moved, not removed; the gain is that `SharedEvent`'s READING carries it, as it carries the three
+slots. No independence of frequencies and no density is needed.
 Trivial: `beat_phase` (`exp` of a multiple), `step_is_event` (`signal_eq_iff`), `locked` (floors).
 Numerals in hypotheses: `2 ≤ L`, `4 ≤ T`, `2π` (one turn).
 -/
@@ -124,6 +129,40 @@ theorem triangle_not_shared {d T : ℕ} [NeZero T] (hT : 4 ≤ T) {f : Fin d →
   have := Int.le_of_dvd (by omega) hd
   omega
 
+/-- **NAMED IDENTIFICATION** (`SharedEvent`'s READING): each slot read at its own label. -/
+noncomputable def ownRecord {d : ℕ} (T : ℕ) [NeZero T] (f : Fin d → ℝ) (t : Fin d → ℝ) :
+    Phase (fun _ : Fin d => T) := fun X => (count (f X) (t X) : ZMod T)
+
+/-- A nonzero beat reaches every count, at the exact alignment `2πk/f`. -/
+theorem count_at {f : ℝ} (hf : f ≠ 0) (k : ℤ) : count f (2 * Real.pi * k / f) = k := by
+  unfold count
+  rw [show 2 * Real.pi * k / f * f / (2 * Real.pi) = k by field_simp]
+  exact Int.floor_intCast k
+
+/-- **THEOREM** (own labels: every combination reached). With each slot at its own label and every
+beat nonzero, the record reaches every combination, whatever relation the beats satisfy. -/
+theorem own_labels_reach_all {d T : ℕ} [NeZero T] {f : Fin d → ℝ} (hf : ∀ X, f X ≠ 0) :
+    Set.range (ownRecord T f) = Set.univ := by
+  refine Set.eq_univ_of_forall fun c => ⟨fun X => 2 * Real.pi * ((c X).val : ℤ) / f X, ?_⟩
+  funext X
+  simp only [ownRecord, count_at (hf X)]
+  push_cast
+  exact ZMod.natCast_zmod_val (c X)
+
+/-- **THEOREM** (own labels: separations shared). If every reached combination is written, the
+record's separations are shared. Inputs: `SharedEvent`'s READING (`ownRecord`), "reached, therefore
+written" (`S` is the reached set), and one resolution `T` for every slot. -/
+theorem own_labels_shared {d T : ℕ} [NeZero T] {f : Fin d → ℝ} (hf : ∀ X, f X ≠ 0) :
+    SeparationsShared (Set.range (ownRecord T f)) T := by
+  rw [own_labels_reach_all hf]
+  intro r _ X m hm hmT
+  refine ⟨⟨trivial, X, m, hmT, rfl⟩, ⟨trivial, X, T - m, by omega, ?_⟩⟩
+  have hT : (T : ℕ) • axis (fun _ : Fin d => T) X = 0 := by
+    funext Y; by_cases hY : Y = X
+    · subst hY; simp [axis]
+    · simp [axis, hY]
+  rw [add_assoc, ← add_smul, Nat.add_sub_cancel' hmT.le, hT, add_zero]
+
 /-- **THEOREM** (witness). Holders `2`, `3` and the record (mode `1`): directions the returns of
 `2`, `3` and their beat, each step an exact alignment; at `T = 8` the separations are not shared. -/
 theorem witness :
@@ -152,3 +191,5 @@ end DimensionalUnification.BeatTicks
 #print axioms DimensionalUnification.BeatTicks.locked
 #print axioms DimensionalUnification.BeatTicks.triangle_not_shared
 #print axioms DimensionalUnification.BeatTicks.witness
+#print axioms DimensionalUnification.BeatTicks.own_labels_reach_all
+#print axioms DimensionalUnification.BeatTicks.own_labels_shared
