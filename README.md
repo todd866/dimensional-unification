@@ -9,7 +9,7 @@
 A machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, zero `sorry`, zero custom axioms), distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths). A small core carries the argument, and everything else hangs off it.
 
 <!-- counts: written by scripts/audit.py --write-manifest -->
-The core is **556 lines**. With everything that hangs off it, the library is **10,172 lines** with 186 `#print axioms` checks. The optional [`domains/`](domains/README.md) add 842 lines and 32 checks.
+The core is **556 lines**. With everything that hangs off it, the library is **10,202 lines** with 189 `#print axioms` checks. The optional [`domains/`](domains/README.md) add 842 lines and 32 checks.
 <!-- /counts -->
 
 > **Start here:**
@@ -57,16 +57,20 @@ The core is one theorem, in which each step uses the step before it. It is three
 3. **Heat → geometry.** If horizon area counts what crossings register, and the heat through a horizon is the heat of clearing it,
    then **no crossing wastes heat exactly when Einstein's equation holds** (`einstein_iff_nothing_wasted`).
 
-### From a record to Einstein's equation
+### From prime modes to Einstein's equation
 
-The core takes much of its physics as given. The strongest form so far derives most of that, and starts from a synchronised record.
-It is one theorem, [`Together.Premises.einstein`](DimensionalUnification/Hangs/Together.lean), and `Premises` lists all that it
-assumes:
+The core takes much of its physics as given. The strongest form so far derives most of that, and starts from prime modes. It is one
+theorem, [`Together.Premises.einstein_of_primes`](DimensionalUnification/Hangs/Together.lean), and all that it assumes is in the
+second table below:
 
-> A synchronised record with three directions holds `n^(9/4)` registrations. A field that it reads is a metric, with one direction
-> of time and three of space. What is registered on a horizon is `η` times its area. And at every horizon a record in its thermal
-> state takes in the energy that crosses, while its entropy rises by `η` times the area gained, **exactly when** the metric's own
-> curvature obeys Einstein's equation, with one `Λ` and `G = 1/(4ħη)`.
+> Take a registration whose holders are prime modes in one exact phase. It has two holders and three indices. Let its record have
+> one direction for each index, and be synchronised. Then the record holds `n^(9/4)` registrations, and a field that it reads is a
+> metric, with one direction of time and three of space. What is registered on a horizon is `η` times its area. And at every horizon
+> a record in its thermal state takes in the energy that crosses, while its entropy rises by `η` times the area gained, **exactly
+> when** the metric's own curvature obeys Einstein's equation, with one `Λ` and `G = 1/(4ħη)`.
+
+No premise names three, four or `9/4`. The number put in is two: each index passes between two parties. Without the prime modes, the
+theorem holds for a record with any number `m ≥ 2` of directions, which then holds `n^(m²/(m+1))` registrations (`Premises.einstein`).
 
 Nothing is asked about waste. A crossing is a small change of a record in its thermal state. What such a change wastes is never
 negative, and it is zero when nothing has changed, so to first order it is zero ([`FirstLaw`](DimensionalUnification/Hangs/FirstLaw.lean)).
@@ -74,8 +78,8 @@ In the core's language, each crossing is a limit of finite exchanges that waste 
 
 ![The chain from a quantum record to Einstein's equation, with what is proved below it and what is still assumed above it](docs/figures/record_to_einstein.png)
 
-The premises hold together. In [`Expanding`](DimensionalUnification/Hangs/Expanding.lean), a record reads a curved, expanding
-universe with matter everywhere, and heat crosses every horizon in it (`premises_hold`).
+The premises hold together. In [`Expanding`](DimensionalUnification/Hangs/Expanding.lean), the record of a registration between the
+prime modes 2 and 3 reads a curved, expanding universe with matter everywhere, and heat crosses every horizon in it (`primes_hold`).
 
 | The core assumes | Now derived in | From |
 |---|---|---|
@@ -83,9 +87,9 @@ universe with matter everywhere, and heat crosses every horizon in it (`premises
 | That a crossing wastes nothing, which is the core's condition for Einstein's equation | `FirstLaw` | a horizon in its thermal state, of which the crossing is a small change |
 | Light is focused by curvature; the Bianchi identity | `Focusing`, `Curvature` | any smooth metric |
 | Energy is conserved | `Matter` | the wave equation of the matter |
-| The temperature of a horizon | `Unruh` | correlations that depend on the interval alone |
+| The temperature of a horizon | `Unruh` | correlations that depend on the interval alone and have no bound towards the light cone |
 | Heat and area carry the same small factor | `AreaCount`, `Together` | the boost and the expansion both vanish at the crossing |
-| At least three dimensions, one of them time | `RecordCone`, `Together` | a synchronised record with three directions |
+| Three dimensions of space and one of time | `PrimePairs`, `RecordCone`, `Together` | a registration between prime modes in one exact phase, and a synchronised record with one direction for each of its indices |
 
 **These inputs are still assumed, and removing one is the most valuable thing that can be added:**
 
@@ -95,13 +99,13 @@ universe with matter everywhere, and heat crosses every horizon in it (`premises
 | The entropy of that record rises by what is registered on the area gained | `FirstLaw.Absorbed`; in the core, `Registers.area_counts` | assumed |
 | What a horizon registers adds over its parts, no place on it is special, and every horizon registers alike | `Registrations` in `AreaCount` | assumed; then it is `η` × area, with one `η` |
 | Matter is a scalar field that obeys a wave equation | `ScalarField` in `Matter` | assumed; any conserved energy will do (`Together.einstein_iff`) |
-| Correlations near a horizon are `1/σ`, with `σ` the interval, as in the vacuum of a massless field in four dimensions; "thermal" is the KMS condition | `IsThermal` in `Unruh` | assumed |
-| The record reads one smooth field, over one chart | `ReadBy` in `Together` | assumed; then the field is a metric, and the record's directions are its frame |
+| A vacuum's correlations near a horizon depend on the interval alone, and grow without bound towards the light cone; "thermal" is the KMS condition | `IsVacuum`, `IsThermal` in `Unruh` | assumed; nothing is asked about the field, its mass or the dimension |
+| The record reads one smooth field, over one chart, in units where a tick of its count has interval `−1` | `ReadBy` in `Together` | assumed; then the field is a metric, and the record's directions are its frame |
 | Every phase that a registration's own count passes through is written | `S6b.SeparationsShared` | assumed |
 | Registrations synchronise: a registration's own count separates each direction, without winding | hypothesis `hsync` (`S6b.Separates`, `S6b.NoWinding`) | assumed |
-| A registration writes one record; each index of the job is passed between two of the parties; the record reads each holder, and merges | `PrimePairs.PrimeRegistration` | assumed |
-| Each holder is one prime mode, and the holders share one exact phase at some `t ≠ 0` | `PrimeRegistration.mode`, `.aligned` | assumed; no three primes ever can (`no_triple_aligns`), so with the row above there are **two** holders and **three** indices. The single `t` matters: if each pair of holders may meet at its own `t`, three holders fit (`own_labels_three`) |
-| `S6b`'s readout and that record are two readings of the same job: they merge the same histories | hypothesis `hφ` of `nine_fourths_of_registration` | assumed; then there are as many directions as indices, the count is `n^(9/4)`, and the record reads two indices in full and the third at `n^(1/4)` |
+| A registration writes one record; each index of the job is passed between two of the parties, and no two indices between the same two; the record reads in full exactly the indices passed to it, reads each holder, and merges | `PrimePairs.PrimeRegistration` | assumed |
+| Each holder is one prime mode, a different one for each, and the holders share one exact phase at some `t ≠ 0` | `PrimeRegistration.mode`, `.aligned` | assumed; no three primes ever can (`no_triple_aligns`), so with the row above there are **two** holders and **three** indices. The single `t` matters: if each pair of holders may meet at its own `t`, three holders fit (`own_labels_three`) |
+| `S6b`'s readout and that record are two readings of the same job: they merge the same histories, and the readout has one direction for each index | hypothesis `same` of `einstein_of_primes` (`hφ` of `nine_fourths_of_registration`) | assumed; then the count is `n^(9/4)`, and the record reads two indices in full and the third at `n^(1/4)` |
 | *Instead of the prime modes:* the count of registrations is `n^(9/4)`, and the record has one time count | hypotheses of `EfficientRecord.shape` | assumed; then two holders, three indices and three directions follow |
 | Displacements of the record have an interval, and it is quadratic | `RecordCone.RecordInterval` | assumed (a smooth limit of the record) |
 | A full turn of the record is light-like | `RecordInterval.light` | assumed |
@@ -149,7 +153,8 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
 - `Einstein`: the core's theorem for real curvature and finite exchanges. What a crossing wastes is the amount by which Einstein's
   equation fails there (`waste_is_the_defect`).
 - `Matter`, `Unruh`, `AreaCount`: conserved energy, the temperature of a horizon, and why the count is area.
-- `Together`, `Expanding`: all of it in one theorem, and a universe in which every premise holds.
+- `Together`, `Expanding`: all of it in one theorem, for any number of directions and then from the primes, and a universe in which
+  every premise holds.
 
 ---
 

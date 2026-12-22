@@ -5,7 +5,8 @@ import DimensionalUnification.Hangs.Einstein
 
 The core takes `T_U = ħκ/2π` as given. Here it follows from two statements about the vacuum near the horizon:
 
-* its correlations depend on two events only through the interval between them, and
+* its correlations depend on two events only through the interval between them, and grow without bound as the two come close to
+  being light-like apart (`IsVacuum`), and
 * "thermal along a flow" means the KMS condition (`IsThermal`): the correlations continue to imaginary times, and moving one
   event by the imaginary time `ħ/kT` exchanges the two.
 
@@ -14,8 +15,8 @@ The core takes `T_U = ħκ/2π` as given. Here it follows from two statements ab
 * `interval_orbit`: the interval between two of its points is `2ρ²(1 - cosh κ(s - t))`, which has the imaginary period `2π/κ`.
 * `thermal_of_interval`: so **any** correlations that are a function of the interval are thermal along the boost at `ħκ/2π`,
   whatever the function and whatever the distance.
-* `temperature_unique`: correlations that are singular on the light cone, as those of a massless field are, are thermal along
-  the boost at `ħκ/2π` and at no other temperature.
+* `temperature_unique`: the correlations of a vacuum are thermal along the boost at `ħκ/2π` and at no other temperature. Nothing
+  is asked about the field, its mass or the dimension.
 * `bath_unique`: the bath used in `Hangs/Einstein.lean` is the only one at which the vacuum is thermal.
 -/
 
@@ -130,95 +131,83 @@ theorem thermal_of_interval (hρ : 0 < ρ) (hκ : 0 < κ) {W : ℂ → ℂ} (hW 
   continues z h1 h2 := (hW _ (sep_mem_slitPlane hρ hκ h1 h2)).comp (analytic_sep ρ κ z)
   exchange z _ _ := congrArg W (sep_period hκ.ne' z)
 
-/-- The interval vanishes at the end of the strip `2π/κ`. -/
-theorem sep_end (hκ : κ ≠ 0) : sep ρ κ (-(((2 * Real.pi / κ : ℝ) : ℂ) * I)) = 0 := by
-  have h := sep_period (ρ := ρ) hκ 0
-  rw [sub_zero] at h
-  rw [h, sep]
+/-- **The correlations of a vacuum**, as a function `W` of the interval alone. They are analytic away from time-like separations, and
+they grow without bound as two events come close to being light-like apart, from the space-like side. -/
+structure IsVacuum (W : ℂ → ℂ) : Prop where
+  analytic : ∀ w ∈ slitPlane, AnalyticAt ℂ W w
+  singular : Tendsto (fun x : ℝ => ‖W x‖) (𝓝[>] 0) atTop
+
+/-- For example `1/σ`, with `σ` the interval: a massless field in four dimensions. -/
+theorem isVacuum_inv : IsVacuum fun w => w⁻¹ where
+  analytic _ hw := analyticAt_inv (slitPlane_ne_zero hw)
+  singular := tendsto_inv_nhdsGT_zero.congr' <| by
+    filter_upwards [self_mem_nhdsWithin] with x hx
+    rw [norm_inv, norm_real, Real.norm_of_nonneg (le_of_lt hx)]
+
+/-- Two events of the path whose parameters differ by an imaginary time are space-like apart. -/
+theorem sep_imaginary (ρ κ y : ℝ) : sep ρ κ (-((y : ℂ) * I)) = ((2 * ρ ^ 2 * (1 - Real.cos (κ * y)) : ℝ) : ℂ) := by
+  rw [sep_eq]
   simp
 
-/-- **There is one temperature.** Correlations `1/σ`, with `σ` the interval, are singular on the light cone. They are thermal
-along the boost with strip `2π/κ` and no other. -/
-theorem temperature_unique (hρ : 0 < ρ) (hκ : 0 < κ) (b : ℝ) :
-    IsThermal (fun z => (sep ρ κ z)⁻¹) b ↔ b = 2 * Real.pi / κ := by
-  have hπ := Real.pi_pos
-  have hρ' : (ρ : ℂ) ≠ 0 := ofReal_ne_zero.mpr hρ.ne'
-  constructor
-  · intro h
-    have hb := h.pos
-    -- the shift is a multiple of the period
-    have hsin : Real.sin (κ * (b / 2)) = 0 := by
-      have he := h.exchange (1 - (b / 2 : ℝ) * I) (by simp; linarith) (by simp; linarith)
-      have hi := congrArg Complex.im (inv_injective he)
-      rw [sep_im, sep_im] at hi
-      have e1 : (-((b : ℂ) * I) - (1 - ((b / 2 : ℝ) : ℂ) * I)).re = -1 := by simp
-      have e2 : (-((b : ℂ) * I) - (1 - ((b / 2 : ℝ) : ℂ) * I)).im = -(b / 2) := by simp; ring
-      have e3 : ((1 : ℂ) - ((b / 2 : ℝ) : ℂ) * I).re = 1 := by simp
-      have e4 : ((1 : ℂ) - ((b / 2 : ℝ) : ℂ) * I).im = -(b / 2) := by simp
-      rw [e1, e2, e3, e4, mul_neg, mul_neg, mul_one, Real.sinh_neg, Real.sin_neg] at hi
-      have hs : 0 < Real.sinh κ := Real.sinh_pos_iff.mpr hκ
-      have hρ2 : 0 < ρ ^ 2 := by positivity
-      have h0 : (4 * ρ ^ 2 * Real.sinh κ) * Real.sin (κ * (b / 2)) = 0 := by linarith
-      exact (mul_eq_zero.mp h0).resolve_left (by positivity)
-    obtain ⟨n, hn⟩ := Real.sin_eq_zero_iff.mp hsin
-    have hbn : b = n * (2 * Real.pi / κ) := by
-      field_simp
-      linarith
-    have hn0 : 0 < n := by
-      have : (0 : ℝ) < n := by
-        by_contra hle
-        push Not at hle
-        have : (n : ℝ) * Real.pi ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hle hπ.le
-        nlinarith [mul_pos hκ hb]
-      exact_mod_cast this
-    -- a wider strip would contain a light-like pair
-    rcases (show n = 1 ∨ 2 ≤ n by omega) with rfl | hn2
-    · rw [hbn]; norm_num
+/-- **There is one temperature.** The correlations of a vacuum are thermal along the boost with strip `2π/κ` and no other. A
+narrower strip would make them finite where they are not, and a wider one would contain two events that are light-like apart. -/
+theorem temperature_unique (hρ : 0 < ρ) (hκ : 0 < κ) {W : ℂ → ℂ} (hW : IsVacuum W) (b : ℝ) :
+    IsThermal (fun z => W (sep ρ κ z)) b ↔ b = 2 * Real.pi / κ := by
+  set P : ℝ := 2 * Real.pi / κ with hP
+  have hP0 : 0 < P := div_pos (mul_pos two_pos Real.pi_pos) hκ
+  refine ⟨fun h => ?_, fun h => h ▸ thermal_of_interval hρ hκ hW.analytic⟩
+  -- the interval across an imaginary time shorter than `P` is positive
+  have hpos : ∀ y : ℝ, 0 < y → y < P → 0 < 2 * ρ ^ 2 * (1 - Real.cos (κ * y)) := fun y h0 h1 => by
+    have h2 : κ * y < 2 * Real.pi := by rwa [hP, lt_div_iff₀' hκ] at h1
+    have h3 := mul_pos hκ h0
+    have h4 : Real.cos (κ * y) ≠ 1 := fun hc =>
+      h3.ne' ((Real.cos_eq_one_iff_of_lt_of_lt (by linarith [Real.pi_pos]) h2).mp hc)
+    exact mul_pos (by positivity) (sub_pos.mpr (lt_of_le_of_ne (Real.cos_le_one _) h4))
+  -- so the correlations grow without bound as it goes to zero
+  have hblow : Tendsto (fun y : ℝ => ‖W (sep ρ κ (-((y : ℂ) * I)))‖) (𝓝[>] 0) atTop := by
+    have hu : Tendsto (fun y : ℝ => 2 * ρ ^ 2 * (1 - Real.cos (κ * y))) (𝓝[>] 0) (𝓝[>] 0) := by
+      refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
+      · have : Continuous fun y : ℝ => 2 * ρ ^ 2 * (1 - Real.cos (κ * y)) := by fun_prop
+        simpa using (this.tendsto 0).mono_left nhdsWithin_le_nhds
+      · filter_upwards [Ioo_mem_nhdsGT hP0] with y hy using hpos y hy.1 hy.2
+    exact (hW.singular.comp hu).congr fun y => by rw [sep_imaginary]; rfl
+  have hb := h.pos
+  rcases lt_trichotomy b P with hlt | heq | hgt
+  · -- the exchange would carry the singularity to a pair that is space-like apart
     exfalso
-    have hP : 0 < 2 * Real.pi / κ := by positivity
-    have hlt : 2 * Real.pi / κ < b := by
-      have : (2 : ℝ) ≤ n := by exact_mod_cast hn2
-      rw [hbn]
-      nlinarith
-    set z₀ : ℂ := -(((2 * Real.pi / κ : ℝ) : ℂ) * I) with hz₀
-    have him : z₀.im = -(2 * Real.pi / κ) := by simp [hz₀]
-    have hcont : ContinuousAt (fun z => (sep ρ κ z)⁻¹) z₀ :=
-      (h.continues z₀ (by rw [him]; linarith) (by rw [him]; linarith)).continuousAt
-    have hval : sep ρ κ z₀ = 0 := sep_end hκ.ne'
-    have hpath : Tendsto (fun x : ℝ => z₀ + x) (𝓝[≠] 0) (𝓝 z₀) := by
-      have : Continuous fun x : ℝ => z₀ + (x : ℂ) := by fun_prop
-      have h0 := this.tendsto 0
-      rw [ofReal_zero, add_zero] at h0
-      exact h0.mono_left nhdsWithin_le_nhds
-    have hprod : Tendsto (fun x : ℝ => (sep ρ κ (z₀ + x))⁻¹ * sep ρ κ (z₀ + x)) (𝓝[≠] 0) (𝓝 0) := by
-      have h1 := hcont.tendsto.comp hpath
-      have h2 := (analytic_sep ρ κ z₀).continuousAt.tendsto.comp hpath
-      have h3 := h1.mul h2
-      simp only [hval, mul_zero] at h3
-      exact h3
-    have hone : ∀ᶠ x : ℝ in 𝓝[≠] 0, (sep ρ κ (z₀ + x))⁻¹ * sep ρ κ (z₀ + x) = 1 := by
-      filter_upwards [self_mem_nhdsWithin] with x hx
-      have hx : x ≠ 0 := hx
-      refine inv_mul_cancel₀ fun h0 => ?_
-      have hr := congrArg Complex.re h0
-      rw [sep_re] at hr
-      have e1 : (z₀ + (x : ℂ)).re = x := by simp [hz₀]
-      have e2 : (z₀ + (x : ℂ)).im = -(2 * Real.pi / κ) := by simp [hz₀]
-      rw [e1, e2, mul_neg, mul_div_cancel₀ _ hκ.ne', Real.cos_neg, Real.cos_two_pi, mul_one, zero_re] at hr
-      have hc : 1 < Real.cosh (κ * x) := Real.one_lt_cosh.mpr (mul_ne_zero hκ.ne' hx)
-      have hρ2 : 0 < 2 * ρ ^ 2 := by positivity
-      nlinarith [mul_pos hρ2 (sub_pos.mpr hc)]
-    have := tendsto_nhds_unique (hprod.congr' hone) tendsto_const_nhds
-    exact zero_ne_one this
-  · rintro rfl
-    exact thermal_of_interval hρ hκ (W := fun w => w⁻¹) fun w hw => analyticAt_inv (slitPlane_ne_zero hw)
+    have hcont : ContinuousAt (fun y : ℝ => ‖W (sep ρ κ (-(((b - y : ℝ) : ℂ) * I)))‖) 0 := by
+      have h1 : ContinuousAt W (sep ρ κ (-(((b - 0 : ℝ) : ℂ) * I))) := by
+        rw [sub_zero, sep_imaginary]
+        exact (hW.analytic _ (ofReal_mem_slitPlane.mpr (hpos b hb hlt))).continuousAt
+      have h2 : Continuous fun y : ℝ => sep ρ κ (-(((b - y : ℝ) : ℂ) * I)) := by
+        unfold sep
+        fun_prop
+      exact (ContinuousAt.comp (f := fun y : ℝ => sep ρ κ (-(((b - y : ℝ) : ℂ) * I))) h1 h2.continuousAt).norm
+    refine not_tendsto_nhds_of_tendsto_atTop hblow _ ((hcont.tendsto.mono_left nhdsWithin_le_nhds).congr' ?_)
+    filter_upwards [Ioo_mem_nhdsGT hb] with y hy
+    have he := h.exchange (-((y : ℂ) * I)) (by simp [hy.2]) (by simp [hy.1])
+    have e : -((b : ℂ) * I) - -((y : ℂ) * I) = -(((b - y : ℝ) : ℂ) * I) := by push_cast; ring
+    rw [e] at he
+    exact congrArg norm he
+  · exact heq
+  · -- the end of the strip `P` would lie inside, and there the two events are light-like apart
+    exfalso
+    have hcont : ContinuousAt (fun y : ℝ => ‖W (sep ρ κ (-((P : ℂ) * I) - (y : ℂ) * I))‖) 0 := by
+      have h1 : ContinuousAt (fun z => W (sep ρ κ z)) (-((P : ℂ) * I) - ((0 : ℝ) : ℂ) * I) :=
+        (h.continues _ (by simp [hgt]) (by simp [hP0])).continuousAt
+      have h2 : Continuous fun y : ℝ => -((P : ℂ) * I) - (y : ℂ) * I := by fun_prop
+      exact (ContinuousAt.comp (f := fun y : ℝ => -((P : ℂ) * I) - (y : ℂ) * I) h1 h2.continuousAt).norm
+    refine not_tendsto_nhds_of_tendsto_atTop hblow _ ((hcont.tendsto.mono_left nhdsWithin_le_nhds).congr fun y => ?_)
+    have h1 := sep_period (ρ := ρ) hκ.ne' ((y : ℂ) * I)
+    have h2 : sep ρ κ (-((y : ℂ) * I)) = sep ρ κ ((y : ℂ) * I) := by rw [sep, sep, mul_neg, cosh_neg]
+    rw [h1, h2]
 
 open DimensionalUnification.Geometry DimensionalUnification.S3 in
 /-- **The horizon's bath is the only one at which the vacuum is thermal.** `b` is any bath. The vacuum's correlations along the
 boost at `p` are thermal at the temperature of `b` exactly when it is that of the bath in `Spacetime.einstein_iff_reversible`. -/
-theorem bath_unique {d : ℕ} (S : Spacetime d) (K : Scales d) (p : Vec d) (hρ : 0 < ρ) (b : ThermalBath) :
-    IsThermal (fun z => (sep ρ (K.κ p) z)⁻¹) (K.ħ / b.kT) ↔ b.kT = (S.bath K p).kT := by
-  rw [temperature_unique hρ (K.κ_pos p)]
+theorem bath_unique {d : ℕ} (S : Spacetime d) (K : Scales d) (p : Vec d) (hρ : 0 < ρ) {W : ℂ → ℂ} (hW : IsVacuum W)
+    (b : ThermalBath) : IsThermal (fun z => W (sep ρ (K.κ p) z)) (K.ħ / b.kT) ↔ b.kT = (S.bath K p).kT := by
+  rw [temperature_unique hρ (K.κ_pos p) hW]
   change K.ħ / b.kT = 2 * Real.pi / K.κ p ↔ b.kT = K.ħ * K.κ p / (2 * Real.pi)
   have h1 := b.hkT.ne'
   have h2 := (K.κ_pos p).ne'
@@ -231,5 +220,6 @@ end
 end DimensionalUnification.Unruh
 
 #print axioms DimensionalUnification.Unruh.thermal_of_interval
+#print axioms DimensionalUnification.Unruh.isVacuum_inv
 #print axioms DimensionalUnification.Unruh.temperature_unique
 #print axioms DimensionalUnification.Unruh.bath_unique

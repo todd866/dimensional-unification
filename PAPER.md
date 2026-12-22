@@ -41,8 +41,8 @@ computer-science-like dynamics. Coupling a localized `3+1` anchor to an infinite
 reversible substrate breaks global clock lockstep, yields differential proper time and spatially
 varying heat floors, checks `d = 3` against the record count and orbital stability, and recovers
 Jacobson's `Clausius ⇔ Einstein` equivalence (`G_N = 1/(4ħη)`). The strongest form of that
-equivalence starts from a synchronised record and ends at Einstein's equation for the metric
-that the record reads (§7.1). A last theorem says what six kinds of architecture can and cannot do (§8).
+equivalence starts from prime modes in exact phase and ends at Einstein's equation for the metric
+that their record reads (§7.1). A last theorem says what six kinds of architecture can and cannot do (§8).
 
 ---
 
@@ -192,7 +192,7 @@ equation:
 ## 7. Emergent `3+1` Spacetime and Thermodynamic Gravity (`S6`)
 
 Two checks agree on spatial dimension `d = 3`. Neither derives it from nothing: Route A assumes a space with orbits in it, and
-Route B assumes one direction for each of the job's three indices.
+Route B assumes one direction for each of the job's three indices. (§7.1 derives the three indices.)
 - **Route A (Escape + Ehrenfest stability; a comparison within assumed space, not an emergent
   derivation, since the programme's spacetime is emergent):** for `V_eff(d, L, GM, r) = L²/(2r²) − GM/r^(d−2)`
   (`d ≥ 3`), circular-orbit stability `V_eff''(r₀) > 0` holds iff `d < 4`
@@ -217,7 +217,7 @@ characterization in `D ≥ 3`, and `clausius_iff_einstein_standard` proves Jacob
 equivalence: local Rindler Clausius balance `δQ = T_U η δA` holds for all null generators iff
 Einstein's field equation `R − ½(tr_G R) G + Λ G = 8π G_N T` holds with `G_N = 1/(4ħη)`.
 
-### 7.1. From a record to Einstein's equation (`Hangs/Together`)
+### 7.1. From prime modes to Einstein's equation (`Hangs/Together`)
 
 That theorem is about a symmetric matrix at each point. It takes the second law, the focusing of
 light, the Bianchi identity, the conservation of energy and the Unruh temperature as given. In
@@ -238,29 +238,39 @@ light, the Bianchi identity, the conservation of energy and the Unruh temperatur
   and its Ricci tensor focuses light.
 - **Matter (`Matter`).** A scalar field that obeys its wave equation has a conserved stress tensor,
   and the energy it sends across a horizon is never negative.
-- **Temperature (`Unruh`).** Correlations that depend only on the interval are thermal along a boost
-  of strength `κ`, at `ħκ/2π`. The correlations `1/σ`, with `σ` the interval, are those of a massless
-  field in four dimensions, and they are thermal at no other temperature.
+- **Temperature (`Unruh`).** A vacuum's correlations depend on the interval alone, and grow without
+  bound towards the light cone. They are thermal along a boost of strength `κ` at `ħκ/2π` and at no
+  other temperature, whatever the field, its mass or the dimension (`temperature_unique`).
 - **Area (`AreaCount`).** A count of what is registered that adds over parts and has no special place
   is `η` times area. As a patch of horizon shrinks, the energy through it and the area it gains fall
   in the same proportion.
 - **The metric (`RecordCone`, `Together`).** A field that a synchronised record reads as its interval
   is a metric: symmetric, invertible, with one direction of time and one of space for each direction
   of the record.
+- **Three directions (`PrimePairs`, `ThreeSlots`).** Two prime modes come back into exact phase, and
+  three never do, because factorisation into primes is unique (`no_triple_aligns`). So a registration
+  whose holders are prime modes in one exact phase has two holders. The record is the third party,
+  each index of the job passes between two of the three, and there are three indices
+  (`nine_fourths_of_primes`). The record is given one direction for each index.
 
-`Together.Premises` lists what is left to assume, and `Together.Premises.einstein` is the result. A
-synchronised record with three directions holds `n^(9/4)` registrations, and the field it reads is a
-metric with signature `− + + +`. Then, at every null crossing, a record in its thermal state takes in
-the energy `δQ` that crosses while its entropy rises by `η δA`, to leading order in the size of the
-patch, **exactly when** that metric obeys Einstein's equation, with one `Λ` and `G_N = 1/(4ħη)`.
+`Together.Premises.einstein_of_primes` is the result. A registration between prime modes in one exact
+phase has two holders and three indices. Its record, synchronised, holds `n^(9/4)` registrations, and
+the field it reads is a metric with signature `− + + +`. Then, at every null crossing, a record in its
+thermal state takes in the energy `δQ` that crosses while its entropy rises by `η δA`, to leading order
+in the size of the patch, **exactly when** that metric obeys Einstein's equation, with one `Λ` and
+`G_N = 1/(4ħη)`. No premise names three, four or `9/4`. The number put in is two: an index passes
+between two parties. Without the prime modes the equivalence holds for a record with any number
+`m ≥ 2` of directions, in `m + 1` dimensions, and the record holds `n^(m²/(m+1))` registrations
+(`Premises.einstein`).
 
 Nothing is asked about waste. The same crossings are limits of finite exchanges, each clearing a record
 of entropy `η δA` with the heat `δQ`, that waste nothing (`Premises.reversible`). Where the equation
 fails, waste measures by how much: on a patch of size `c`, a finite exchange that matches heat and area
 exactly wastes `T_U η c (8πG_N T − R)(k, k)` (`waste_is_the_defect`).
 
-The premises hold together. `Expanding.premises` is a record that reads a curved, expanding universe
-with matter everywhere, and heat crosses every horizon in it (`premises_hold`).
+The premises hold together. The record of a registration between the prime modes 2 and 3 reads a curved,
+expanding universe with matter everywhere, and heat crosses every horizon in it
+(`Expanding.primes_hold`).
 
 Two physical identifications are left, and both are about the record that stands at the horizon. The
 energy that crosses goes into it (`δQ`), and its entropy rises by what is registered on the area gained

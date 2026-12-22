@@ -1,6 +1,7 @@
 import DimensionalUnification.Hangs.AreaCount
 import DimensionalUnification.Hangs.FirstLaw
 import DimensionalUnification.Hangs.Matter
+import DimensionalUnification.Hangs.PrimePairs
 import DimensionalUnification.Hangs.RecordCone
 import DimensionalUnification.Hangs.Unruh
 
@@ -9,26 +10,34 @@ import DimensionalUnification.Hangs.Unruh
 
 The core is one theorem with a list of inputs. Here is the same chain for a real metric, with the second law, the perfect reset,
 the curvature identities, the focusing of light, the horizon's temperature and the area law all taken off that list, and with
-nothing asked about waste. Each is a theorem in another file of this folder. `einstein_iff` says it in any dimension from three
-up, for any conserved energy. `Premises.einstein` starts one step earlier, from a synchronised record. That takes the metric's
-inverse, its frame and its signature off the list as well, and the energy is conserved because its field obeys a wave equation.
-`Expanding.premises` shows that its premises hold together.
+nothing asked about waste. Each is a theorem in another file of this folder. It is said three times, each time from one step
+earlier.
 
-**What it starts from** (`Premises`).
-1. A synchronised record with three directions and shared separations (`S6b`).
-2. A smooth field of matrices that the record reads: at each point, along the record's count and its three directions, it is an
+* `einstein_iff`: in any dimension from three up, for any conserved energy.
+* `Premises.einstein`: from a synchronised record with any number `m ≥ 2` of directions. That takes the metric's inverse, its
+  frame and its signature off the list as well, and the energy is conserved because its field obeys a wave equation.
+* `Premises.einstein_of_primes`: from a registration between prime modes. Then `m = 3`. No premise names three, four or `9/4`.
+
+`Expanding.premises_hold` and `Expanding.primes_hold` show that the premises hold together.
+
+**What it starts from.**
+1. A registration whose holders are each one prime mode, and share one exact phase (`PrimePairs.PrimeRegistration`). It is there
+   to say how many directions there are, and nothing else uses it.
+2. A synchronised record with shared separations, and one direction for each of the registration's `m` indices (`SyncRecord`). It
+   is the record of that registration: the two merge the same histories.
+3. A smooth field of matrices that the record reads: at each point, along the record's count and its directions, it is an
    interval that sees no more than the record does (`ReadBy`).
-3. A scalar field that obeys its wave equation in the metric this gives (`ReadBy.metric`).
-4. At each point, a temperature at which correlations `1/σ` are thermal along the horizon's boost (`IsThermal`). In four
-   dimensions these are the vacuum correlations of a massless field.
-5. A count of what is registered on a patch of horizon, the same for every horizon. It adds over parts and has no special place
+4. A scalar field that obeys its wave equation in the metric this gives (`ReadBy.metric`).
+5. The correlations of a vacuum near a horizon: they depend on the interval alone, and grow without bound towards the light cone
+   (`IsVacuum`). At each point, a temperature at which they are thermal along the horizon's boost (`IsThermal`).
+6. A count of what is registered on a patch of horizon, the same for every horizon. It adds over parts and has no special place
    (`Registrations`).
 
-**What it says.** The record holds `n^(9/4)` registrations. There is one `η > 0` such that the count on a horizon is `η` times
-area. And at every null crossing a record in its thermal state absorbs the energy `δQ` that crosses, with the entropy `η δA`
-(`FirstLaw.Absorbed`), **exactly when** the metric's own curvature obeys Einstein's equation with one `Λ` and `G = 1/(4ħη)`. Here
-`δQ` is what flows through a small patch of horizon and `δA` is what the patch gains, to leading order in its size
-(`energy_through`, `area_gained`).
+**What it says.** There are two holders and three directions, and the record holds `n^(9/4)` registrations. There is one `η > 0`
+such that the count on a horizon is `η` times area. And at every null crossing a record in its thermal state absorbs the energy
+`δQ` that crosses, with the entropy `η δA` (`FirstLaw.Absorbed`), **exactly when** the metric's own curvature obeys Einstein's
+equation with one `Λ` and `G = 1/(4ħη)`. Here `δQ` is what flows through a small patch of horizon and `δA` is what the patch
+gains, to leading order in its size (`energy_through`, `area_gained`).
 
 That nothing is wasted is not asked. It follows, to first order, from the thermal state (`FirstLaw.SmallChange.waste_rate`), and
 `Premises.reversible` says the same of finite exchanges.
@@ -42,7 +51,7 @@ namespace DimensionalUnification.Together
 
 open MeasureTheory Matrix Filter Topology
 open DimensionalUnification.S3 DimensionalUnification.S6 DimensionalUnification.Geometry DimensionalUnification.Unruh
-open DimensionalUnification.FirstLaw
+open DimensionalUnification.FirstLaw DimensionalUnification.PrimePairs
 open DimensionalUnification.Geometry.Spacetime (Approached)
 open scoped ContDiff
 
@@ -73,8 +82,8 @@ theorem area_gained (S : Spacetime d) {p k : Vec d} (hk : IsNull k) {γ : ℝ �
 /-- **Einstein's equation, with the core's inputs derived.** The stress tensor is any conserved one. Energy and area are for each
 unit of the patch (`energy_through`, `area_gained`). -/
 theorem einstein_iff (hd : 3 ≤ d) (S : Spacetime d) {ħ : ℝ} (hħ : 0 < ħ) {κ : Vec d → ℝ} (hκ : ∀ p, 0 < κ p)
-    (bath : Vec d → ThermalBath) (thermal : ∀ p, IsThermal (fun z => (sep 1 (κ p) z)⁻¹) (ħ / (bath p).kT))
-    (N : Registrations (d - 2)) :
+    {W : ℂ → ℂ} (vacuum : IsVacuum W) (bath : Vec d → ThermalBath)
+    (thermal : ∀ p, IsThermal (fun z => W (sep 1 (κ p) z)) (ħ / (bath p).kT)) (N : Registrations (d - 2)) :
     ∃ η : ℝ, 0 < η ∧ (∀ P, (N.count P).toReal = η * (volume P).toReal) ∧
       ((∀ p k, IsNull k → Absorbed (bath p) (κ p * (k ⬝ᵥ (S.That p *ᵥ k))) (η * S.deltaA 1 p k)) ↔
         ∃ Λ : ℝ, ∀ a b, einsteinTensor S.metric a b + C Λ * S.metric.g a b =
@@ -84,7 +93,7 @@ theorem einstein_iff (hd : 3 ≤ d) (S : Spacetime d) {ħ : ℝ} (hħ : 0 < ħ) 
   refine ⟨η, hη, harea, ?_⟩
   rw [← S.einstein_iff_absorbed K hd]
   refine forall_congr' fun p => forall_congr' fun k => imp_congr_right fun _ => ?_
-  rw [absorbed_iff, absorbed_iff, (bath_unique S K p one_pos (bath p)).mp (thermal p)]
+  rw [absorbed_iff, absorbed_iff, (bath_unique S K p one_pos vacuum (bath p)).mp (thermal p)]
   change _ ↔ κ p * 1 * (k ⬝ᵥ (S.That p *ᵥ k)) = _
   rw [mul_one]
   exact Iff.rfl
@@ -144,102 +153,120 @@ end ReadBy
 
 open DimensionalUnification.S6b Finset
 
-variable {n : ℕ} [NeZero n] {L : Fin 3 → ℕ} [∀ X, NeZero (L X)] {record : (Fin 3 → ZMod n) → Phase L} {ζ : Fin 3 → ℂ}
+variable {m : ℕ}
 
-/-- In a synchronised record the count of every registration is the extent of every direction. -/
-theorem synchronised (hζ : ∀ X, IsPrimitiveRoot (ζ X) (L X))
-    (hsync : ∀ a ∈ univ.image record, ∀ X,
-      Separates (ζ X) (L X) (univ.filter (record · = a)).card ∧ NoWinding (ζ X) (univ.filter (record · = a)).card)
-    {r : Phase L} (hr : r ∈ univ.image record) :
-    0 < ((univ.filter (record · = r)).card : ℝ) ∧ ∀ X, ((univ.filter (record · = r)).card : ℝ) = (L X : ℝ) := by
-  have hT : 0 < (univ.filter (record · = r)).card := by
-    obtain ⟨x, -, hx⟩ := Finset.mem_image.1 hr
-    exact Finset.card_pos.2 ⟨x, by simp [hx]⟩
-  exact ⟨by exact_mod_cast hT, fun X => by
-    exact_mod_cast (count_eq_extent (hζ X) (Nat.pos_of_ne_zero (NeZero.ne _)) hT).1 (hsync r hr X)⟩
-
-/-- **Everything that the chain from a record to Einstein's equation starts from.** -/
-structure Premises where
-  /-- A record of `n³` histories. -/
+/-- **A synchronised record** of a job with `m` indices, so of `n^m` histories. It has one direction for each index. -/
+structure SyncRecord (m : ℕ) where
   n : ℕ
   [n_ne : NeZero n]
   many : 1 < n
-  /-- It has three directions, with these extents. -/
-  L : Fin 3 → ℕ
+  /-- The extent of each direction. -/
+  L : Fin m → ℕ
   [L_ne : ∀ X, NeZero (L X)]
-  record : (Fin 3 → ZMod n) → Phase L
-  ζ : Fin 3 → ℂ
+  record : (Fin m → ZMod n) → Phase L
+  ζ : Fin m → ℂ
   root : ∀ X, IsPrimitiveRoot (ζ X) (L X)
-  /-- It is synchronised: along each direction, a registration's own count separates the phases and does not wind. -/
+  /-- Along each direction, a registration's own count separates the phases and does not wind. -/
   sync : ∀ a ∈ univ.image record, ∀ X,
     Separates (ζ X) (L X) (univ.filter (record · = a)).card ∧ NoWinding (ζ X) (univ.filter (record · = a)).card
   r : Phase L
   written : r ∈ univ.image record
   /-- Every phase that a registration's own count passes through is written. -/
   shared : SeparationsShared (univ.image record : Set (Phase L)) (univ.filter (record · = r)).card
+
+attribute [instance] SyncRecord.n_ne SyncRecord.L_ne
+
+/-- The count of a registration: how many histories leave it. -/
+def SyncRecord.count (R : SyncRecord m) : ℝ := (univ.filter (R.record · = R.r)).card
+
+/-- In a synchronised record the count is the extent of every direction. -/
+theorem SyncRecord.synchronised (R : SyncRecord m) : 0 < R.count ∧ ∀ X, R.count = R.L X := by
+  have hT : 0 < (univ.filter (R.record · = R.r)).card := by
+    obtain ⟨x, -, hx⟩ := Finset.mem_image.1 R.written
+    exact Finset.card_pos.2 ⟨x, by simp [hx]⟩
+  exact ⟨Nat.cast_pos.mpr hT, fun X => congrArg (Nat.cast : ℕ → ℝ)
+    ((count_eq_extent (R.root X) (Nat.pos_of_ne_zero (NeZero.ne _)) hT).1 (R.sync R.r R.written X))⟩
+
+/-- **Everything that the chain from a record to Einstein's equation starts from.** The record has `m` directions. -/
+structure Premises (m : ℕ) extends SyncRecord m where
   /-- A smooth field that the record reads as an interval, at each point. -/
-  g : Vec 4 → Matrix (Fin 4) (Fin 4) ℝ
-  reads : ReadBy (m := 3) ((univ.filter (record · = r)).card : ℝ) (fun X => (L X : ℝ)) g
+  g : Vec (m + 1) → Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ
+  reads : ReadBy toSyncRecord.count (fun X => (L X : ℝ)) g
   /-- Matter: a scalar field that obeys its wave equation. -/
-  φ : Scalar 4
+  φ : Scalar (m + 1)
   U : ℝ → ℝ
   smooth : ContDiff ℝ ∞ U
-  obeys : wave (reads.metric (synchronised root sync written)) φ = after (deriv U) (smooth_deriv smooth) φ
+  obeys : wave (reads.metric toSyncRecord.synchronised) φ = after (deriv U) (smooth_deriv smooth) φ
   ħ : ℝ
   ħ_pos : 0 < ħ
   /-- The strength of the boost at each point. -/
-  κ : Vec 4 → ℝ
+  κ : Vec (m + 1) → ℝ
   κ_pos : ∀ p, 0 < κ p
-  /-- The bath at each point is one at whose temperature the massless vacuum is thermal along the boost. -/
-  bath : Vec 4 → ThermalBath
-  thermal : ∀ p, IsThermal (fun z => (sep 1 (κ p) z)⁻¹) (ħ / (bath p).kT)
-  /-- What is registered on a patch of horizon adds over its parts and has no special place. It is one count for all horizons. -/
-  registered : Registrations 2
+  /-- The correlations of a vacuum near a horizon, as a function of the interval. -/
+  W : ℂ → ℂ
+  vacuum : IsVacuum W
+  /-- The bath at each point is one at whose temperature that vacuum is thermal along the boost. -/
+  bath : Vec (m + 1) → ThermalBath
+  thermal : ∀ p, IsThermal (fun z => W (sep 1 (κ p) z)) (ħ / (bath p).kT)
+  /-- What is registered on a patch of horizon, which has `m - 1` directions, adds over its parts and has no special place. It is
+  one count for all horizons. -/
+  registered : Registrations (m - 1)
 
 namespace Premises
 
-attribute [instance] n_ne L_ne
-
-variable (S : Premises)
+variable (S : Premises m)
 
 /-- The matter, with the metric and the frame that the record gives. -/
-def matter : ScalarField 4 where
-  metric := S.reads.metric (synchronised S.root S.sync S.written)
-  frame := S.reads.frame (synchronised S.root S.sync S.written)
+def matter : ScalarField (m + 1) where
+  metric := S.reads.metric S.synchronised
+  frame := S.reads.frame S.synchronised
   φ := S.φ
   U := S.U
   smooth := S.smooth
   obeys := S.obeys
 
 /-- The spacetime that this is: the metric that the record gives, with the stress tensor of the matter. -/
-abbrev spacetime : Spacetime 4 := S.matter.spacetime
+abbrev spacetime : Spacetime (m + 1) := S.matter.spacetime
 
 /-- The energy that crosses the horizon at `p` along `k`, for each unit of the patch (`energy_through`). -/
-def heat (p k : Vec 4) : ℝ := S.κ p * (k ⬝ᵥ (S.spacetime.That p *ᵥ k))
+def heat (p k : Vec (m + 1)) : ℝ := S.κ p * (k ⬝ᵥ (S.spacetime.That p *ᵥ k))
 
-theorem heat_nonneg (p : Vec 4) {k : Vec 4} (hk : IsNull k) : 0 ≤ S.heat p k := by
+theorem heat_nonneg (p : Vec (m + 1)) {k : Vec (m + 1)} (hk : IsNull k) : 0 ≤ S.heat p k := by
   rw [heat, S.matter.energy_eq p hk]
   exact mul_nonneg (S.κ_pos p).le (sq_nonneg _)
 
 /-- The area gained there for each unit of the patch (`area_gained`), from the focusing of light by the metric's own curvature. -/
-def area (p k : Vec 4) : ℝ := S.spacetime.deltaA 1 p k
+def area (p k : Vec (m + 1)) : ℝ := S.spacetime.deltaA 1 p k
 
-/-- **From a record to Einstein's equation.** Synchronisation does two jobs. It makes the number of registrations `n^(9/4)`. And
-it makes the field that the record reads a metric with one direction of time and three of space. What is registered on a horizon is
-then `η` times its area. And at every null crossing a record in its thermal state absorbs the energy that crosses, with the entropy
-`η δA`, **exactly when** the metric obeys Einstein's equation. -/
-theorem einstein :
-    Real.logb S.n (univ.image S.record).card = 9 / 4 ∧
+/-- **From a record to Einstein's equation.** Synchronisation does two jobs. It sets the number of registrations, `n^(m²/(m+1))`.
+And it makes the field that the record reads a metric with one direction of time and `m` of space. What is registered on a horizon
+is then `η` times its area. And at every null crossing a record in its thermal state absorbs the energy that crosses, with the
+entropy `η δA`, **exactly when** the metric obeys Einstein's equation. -/
+theorem einstein (hm : 2 ≤ m) :
+    Real.logb S.n (univ.image S.record).card = m * m / (m + 1) ∧
       ∃ η : ℝ, 0 < η ∧ (∀ P, (S.registered.count P).toReal = η * (volume P).toReal) ∧
         ((∀ p k, IsNull k → Absorbed (S.bath p) (S.heat p k) (η * S.area p k)) ↔
           ∃ Λ : ℝ, ∀ a b, einsteinTensor S.spacetime.metric a b + C Λ * S.spacetime.metric.g a b =
             C (8 * Real.pi * newtonG S.ħ η) * S.spacetime.T a b) :=
-  ⟨(nine_fourths_of_sync S.many S.record S.root S.sync S.written S.shared).1,
-    einstein_iff (by norm_num) S.spacetime S.ħ_pos S.κ_pos S.bath S.thermal S.registered⟩
+  ⟨(routeB_of_sync (by omega) S.many S.record S.root S.sync S.written S.shared).1,
+    einstein_iff (by omega) S.spacetime S.ħ_pos S.κ_pos S.vacuum S.bath S.thermal S.registered⟩
+
+/-- **From prime modes to Einstein's equation.** The record is that of a registration `J` whose holders are prime modes in one exact
+phase: the two merge the same histories. Then there are two holders and three directions, and the record holds `n^(9/4)`
+registrations. So the metric has one direction of time and three of space, and `einstein` says the rest. -/
+theorem einstein_of_primes {H : Type*} [Fintype H] [DecidableEq H] (J : PrimeRegistration H (Fin m) S.n)
+    (same : ∀ x y, S.record x = S.record y ↔ J.toRegistration.record x = J.toRegistration.record y) :
+    Fintype.card H = 2 ∧ m = 3 ∧ Real.logb S.n (univ.image S.record).card = 9 / 4 ∧
+      ∃ η : ℝ, 0 < η ∧ (∀ P, (S.registered.count P).toReal = η * (volume P).toReal) ∧
+        ((∀ p k, IsNull k → Absorbed (S.bath p) (S.heat p k) (η * S.area p k)) ↔
+          ∃ Λ : ℝ, ∀ a b, einsteinTensor S.spacetime.metric a b + C Λ * S.spacetime.metric.g a b =
+            C (8 * Real.pi * newtonG S.ħ η) * S.spacetime.T a b) := by
+  obtain ⟨two, three, hw⟩ := nine_fourths_of_primes J S.many S.record same S.root S.sync S.written S.shared
+  exact ⟨two, three, hw, (S.einstein (by omega)).2⟩
 
 /-- **The same crossings, as exchanges.** A thermal record absorbs what crosses, with the entropy `A`, exactly when finite reversible
 exchanges that waste nothing approach it for a patch of every size `c`: each clears a quantum record of entropy `c A`. -/
-theorem reversible (p : Vec 4) {k : Vec 4} (hk : IsNull k) (A : ℝ) :
+theorem reversible (p : Vec (m + 1)) {k : Vec (m + 1)} (hk : IsNull k) (A : ℝ) :
     Absorbed (S.bath p) (S.heat p k) A ↔ ∀ c > 0, Approached (S.bath p) (c * S.heat p k) (c * A) := by
   have hc : ∀ c > 0, (Absorbed (S.bath p) (S.heat p k) A ↔ Approached (S.bath p) (c * S.heat p k) (c * A)) := fun c hc => by
     rw [← absorbed_iff_approached (mul_nonneg hc.le (S.heat_nonneg p hk)), absorbed_iff, absorbed_iff, mul_left_comm,
@@ -256,4 +283,5 @@ end DimensionalUnification.Together
 #print axioms DimensionalUnification.Together.area_gained
 #print axioms DimensionalUnification.Together.einstein_iff
 #print axioms DimensionalUnification.Together.Premises.einstein
+#print axioms DimensionalUnification.Together.Premises.einstein_of_primes
 #print axioms DimensionalUnification.Together.Premises.reversible

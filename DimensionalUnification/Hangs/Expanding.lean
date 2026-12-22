@@ -14,7 +14,10 @@ matter is a scalar field `φ = a x⁰` with the potential `½(d-2) a² e^{-2φ/a
 * `einstein`: Einstein's equation holds, with `Λ = 0`.
 * `every_crossing_reversible`: so every null crossing at every point is a limit of finite reversible exchanges.
 * `heat_pos`: and the heat that crosses is positive every time, so none of this is `0 = 0`.
-* `premises`: in four dimensions a synchronised record reads it, and every premise of `Together.Premises.einstein` holds at once.
+* `premises`: every synchronised record with two directions or more reads it, and then every premise of
+  `Together.Premises.einstein` holds at once.
+* `primes_hold`: one such record is that of a registration between the prime modes `2` and `3`, so the premises of
+  `Together.Premises.einstein_of_primes` hold at once too.
 
 The metric and its curvature are taken from `todd866/nine-fourths` (`Unification/Geometry/ConformalFRW.lean`). The scalar field
 is new.
@@ -415,80 +418,88 @@ def registered {η : ℝ} (hη : 0 < η) (n : ℕ) : Registrations n where
     simp only [smul_apply, smul_eq_mul, FunLike.coe_zero, Pi.zero_apply, mul_eq_zero] at h1
     exact h1.elim (fun h2 => (ENNReal.ofReal_pos.mpr hη).ne' h2) (Metric.measure_ball_pos volume 0 one_pos).ne'
 
-/-- **The premises of `Together.Premises.einstein` hold together.** The record is that of `S6b.witness`: `(s⁴)³` histories, each
-index read modulo `s³`. It reads this universe. The scalar field obeys its wave equation, each bath has its horizon's temperature,
-and what is registered is `η` times area. -/
-def premises {s : ℕ} [NeZero s] (hs : 2 ≤ s) (K : Scales 4) : Together.Premises :=
-  have h := S6b.witness hs
-  let record : (Fin 3 → ZMod (s ^ 4)) → S6b.Phase (fun _ : Fin 3 => s ^ 3) :=
-    fun x (X : Fin 3) => ZMod.castHom (pow_dvd_pow s (by norm_num : 3 ≤ 4)) _ (x X)
-  have root : ∀ _ : Fin 3, IsPrimitiveRoot (Complex.exp (2 * Real.pi * Complex.I / (s ^ 3 : ℕ))) (s ^ 3) :=
-    fun _ => Complex.isPrimitiveRoot_exp _ (NeZero.ne _)
-  have written : record 0 ∈ Finset.univ.image record := Finset.mem_image_of_mem _ (Finset.mem_univ _)
-  have count := Together.synchronised (L := fun _ : Fin 3 => s ^ 3) root (fun a ha _ => h.1 a ha) written
-  { n := s ^ 4
-    many := Nat.one_lt_pow (by norm_num) (by omega)
-    L := fun _ => s ^ 3
-    record := record
-    ζ := fun _ => Complex.exp (2 * Real.pi * Complex.I / (s ^ 3 : ℕ))
-    root := root
-    sync := fun a ha _ => h.1 a ha
-    r := record 0
-    written := written
-    shared := by
-      have hc : (Finset.univ.filter (record · = record 0)).card = s ^ 3 := by exact_mod_cast count.2 0
-      rw [hc]
-      exact h.2.1
-    g := fun p => Real.exp (2 * p 0) • minkowskiMatrix 4
-    reads := readBy (m := 3) count.2
-    φ := field (strength K)
-    U := potential 4 (strength K)
-    smooth := smooth_potential 4 (strength K)
-    obeys := by
-      rw [readBy_metric (m := 3) count]
-      exact wave_field (strength_pos K (by norm_num)).ne'
-    ħ := K.ħ
-    ħ_pos := K.ħ_pos
-    κ := K.κ
-    κ_pos := K.κ_pos
-    bath := (expanding 4 (strength_pos K (by norm_num)).ne').spacetime.bath K
-    thermal := fun p => (Unruh.bath_unique _ K p one_pos _).mpr rfl
-    registered := registered K.η_pos 2 }
+variable {m : ℕ} (R : Together.SyncRecord m) (hm : 2 ≤ m) (K : Scales (m + 1))
 
-/-- With these premises both sides of `Together.Premises.einstein` are true, and heat crosses every horizon. A thermal record absorbs
-it, and for a patch of every size finite exchanges that waste nothing approach it. -/
-theorem premises_hold {s : ℕ} [NeZero s] (hs : 2 ≤ s) (K : Scales 4) (p k : Vec 4) (hk : IsNull k) :
-    FirstLaw.Absorbed ((premises hs K).bath p) ((premises hs K).heat p k) (K.η * (premises hs K).area p k) ∧
-      (∀ c > 0, Spacetime.Approached ((premises hs K).bath p) (c * (premises hs K).heat p k) (c * (K.η * (premises hs K).area p k))) ∧
-      0 < (premises hs K).heat p k := by
-  have hd : 3 ≤ 4 := by norm_num
-  have hm : (premises hs K).spacetime.metric = metric 4 :=
+/-- **The premises of `Together.Premises.einstein` hold together**, for every synchronised record. It reads this universe. The
+scalar field obeys its wave equation, the correlations are `1/σ`, each bath has its horizon's temperature, and what is registered
+is `η` times area. -/
+def premises : Together.Premises m where
+  toSyncRecord := R
+  g p := Real.exp (2 * p 0) • minkowskiMatrix (m + 1)
+  reads := readBy R.synchronised.2
+  φ := field (strength K)
+  U := potential (m + 1) (strength K)
+  smooth := smooth_potential (m + 1) (strength K)
+  obeys := by
+    rw [readBy_metric R.synchronised]
+    exact wave_field (strength_pos K (by omega)).ne'
+  ħ := K.ħ
+  ħ_pos := K.ħ_pos
+  κ := K.κ
+  κ_pos := K.κ_pos
+  W w := w⁻¹
+  vacuum := Unruh.isVacuum_inv
+  bath := (expanding (m + 1) (strength_pos K (by omega)).ne').spacetime.bath K
+  thermal p := (Unruh.bath_unique _ K p one_pos Unruh.isVacuum_inv _).mpr rfl
+  registered := registered K.η_pos (m - 1)
+
+/-- With these premises both sides of `Together.Premises.einstein` are true, and heat crosses every horizon. A thermal record
+absorbs it, so finite exchanges that waste nothing approach it (`Together.Premises.reversible`). -/
+theorem premises_hold (p k : Vec (m + 1)) (hk : IsNull k) :
+    FirstLaw.Absorbed ((premises R hm K).bath p) ((premises R hm K).heat p k) (K.η * (premises R hm K).area p k) ∧
+      0 < (premises R hm K).heat p k := by
+  have hd : 3 ≤ m + 1 := by omega
+  have he : (premises R hm K).spacetime.metric = metric (m + 1) :=
     Metric.ext_g (Matrix.ext fun _ _ => Subtype.ext (funext fun _ => rfl))
-  rw [← (premises hs K).reversible p hk, ← and_assoc, and_self]
   constructor
-  · obtain ⟨-, η, -, hcount, hiff⟩ := (premises hs K).einstein
+  · obtain ⟨-, η, -, hcount, hiff⟩ := (premises R hm K).einstein hm
     obtain rfl : η = K.η := by
       have hb := hcount (Metric.ball 0 1)
-      have hpos : 0 < (MeasureTheory.volume (Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1)).toReal :=
+      have hpos : 0 < (MeasureTheory.volume (Metric.ball (0 : EuclideanSpace ℝ (Fin (m - 1))) 1)).toReal :=
         ENNReal.toReal_pos (Metric.measure_ball_pos _ 0 one_pos).ne' MeasureTheory.measure_ball_lt_top.ne
-      have hl : ((premises hs K).registered.count (Metric.ball 0 1)).toReal =
-          K.η * (MeasureTheory.volume (Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1)).toReal := by
-        change ((ENNReal.ofReal K.η • MeasureTheory.volume) (Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1)).toReal = _
+      have hl : ((premises R hm K).registered.count (Metric.ball 0 1)).toReal =
+          K.η * (MeasureTheory.volume (Metric.ball (0 : EuclideanSpace ℝ (Fin (m - 1))) 1)).toReal := by
+        change ((ENNReal.ofReal K.η • MeasureTheory.volume) (Metric.ball (0 : EuclideanSpace ℝ (Fin (m - 1))) 1)).toReal = _
         simp [ENNReal.toReal_mul, ENNReal.toReal_ofReal K.η_pos.le]
       exact mul_right_cancel₀ hpos.ne' (hb.symm.trans hl)
     refine hiff.mpr ⟨0, fun a b => ?_⟩ p k hk
-    have hT : (premises hs K).spacetime.T = scalarStress (premises hs K).spacetime.metric (field (strength K))
-      (after (potential 4 (strength K)) (smooth_potential 4 (strength K)) (field (strength K))) := rfl
-    rw [hT, hm]
+    have hT : (premises R hm K).spacetime.T = scalarStress (premises R hm K).spacetime.metric (field (strength K))
+      (after (potential (m + 1) (strength K)) (smooth_potential (m + 1) (strength K)) (field (strength K))) := rfl
+    rw [hT, he]
     exact einstein (strength_pos K hd).ne' (strength_sq K hd) a b
   · have h := heat_pos K hd p k hk
-    have e1 := (expanding 4 (strength_pos K hd).ne').energy_eq p hk
-    have e2 := (premises hs K).matter.energy_eq p hk
-    change 0 < K.κ p * (k ⬝ᵥ ((premises hs K).spacetime.That p *ᵥ k))
-    change 0 < K.κ p * K.c * (k ⬝ᵥ ((expanding 4 (strength_pos K hd).ne').spacetime.That p *ᵥ k)) at h
+    have e1 := (expanding (m + 1) (strength_pos K hd).ne').energy_eq p hk
+    have e2 := (premises R hm K).matter.energy_eq p hk
+    change 0 < K.κ p * (k ⬝ᵥ ((premises R hm K).spacetime.That p *ᵥ k))
+    change 0 < K.κ p * K.c * (k ⬝ᵥ ((expanding (m + 1) (strength_pos K hd).ne').spacetime.That p *ᵥ k)) at h
     rw [e1] at h
     rw [e2]
     exact mul_pos (K.κ_pos p) (pos_of_mul_pos_right h (mul_pos (K.κ_pos p) K.c_pos).le)
+
+/-- **Two prime modes, and the universe that their record reads.** The holders are the modes `2` and `3`, and the record is that of
+their registration, as `PrimePairs.witness` gives it. Every premise of `Together.Premises.einstein_of_primes` holds at once, both
+sides of its equivalence are true, and heat crosses every horizon. -/
+theorem primes_hold {s : ℕ} [NeZero s] (hs : 2 ≤ s) (K : Scales 4) :
+    ∃ (S : Together.Premises 3) (J : PrimePairs.PrimeRegistration Bool (Fin 3) S.n), Finset.univ.image J.mode = {2, 3} ∧
+      (∀ x y, S.record x = S.record y ↔ J.toRegistration.record x = J.toRegistration.record y) ∧
+      ∀ p k, IsNull k → FirstLaw.Absorbed (S.bath p) (S.heat p k) (K.η * S.area p k) ∧ 0 < S.heat p k := by
+  have hm : 2 ≤ 3 := by norm_num
+  obtain ⟨R, J, modes, same⟩ : ∃ (R : Together.SyncRecord 3) (J : PrimePairs.PrimeRegistration Bool (Fin 3) R.n),
+      Finset.univ.image J.mode = {2, 3} ∧
+        ∀ x y, R.record x = R.record y ↔ J.toRegistration.record x = J.toRegistration.record y := by
+    obtain ⟨J, φ, modes, same, sync, r, written, shared⟩ := PrimePairs.witness hs
+    exact ⟨{
+      n := s ^ 4
+      many := Nat.one_lt_pow (by norm_num) (by omega)
+      L := fun _ => s ^ 3
+      record := φ
+      ζ := fun _ => Complex.exp (2 * Real.pi * Complex.I / (s ^ 3 : ℕ))
+      root := fun _ => Complex.isPrimitiveRoot_exp _ (NeZero.ne _)
+      sync := sync
+      r := r
+      written := written
+      shared := shared }, J, modes, same⟩
+  exact ⟨premises R hm K, J, modes, same, premises_hold R hm K⟩
 
 end
 
@@ -498,3 +509,4 @@ end DimensionalUnification.Geometry.Expanding
 #print axioms DimensionalUnification.Geometry.Expanding.every_crossing_reversible
 #print axioms DimensionalUnification.Geometry.Expanding.heat_pos
 #print axioms DimensionalUnification.Geometry.Expanding.premises_hold
+#print axioms DimensionalUnification.Geometry.Expanding.primes_hold

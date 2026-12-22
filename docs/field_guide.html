@@ -688,9 +688,10 @@
     <span class="title">Chapter 6 — Why 3+1 Dimensions &amp; Gravity From Heat</span>
     <span class="pill">S6 · S6b · Hangs/</span>
   </div>
-  <p>Where do <strong>three directions of space</strong> and one of time come from? From the record. Give each thing that is registered its own count. If that count tells its phases apart and never goes round twice, the record is <strong>synchronised</strong>, and two things follow:</p>
+  <p>Where do <strong>three directions of space</strong> and one of time come from? Start with prime rhythms. Two of them can fall into exact step, but a third never joins them, because a number splits into primes in only one way. So a registration between prime rhythms in step has <strong>two holders</strong>, and it leaves one record. Three parties make three pairs, and a record with one direction for each pair has <strong>three directions</strong>.</p>
+  <p>Now give each thing that is registered its own count. If that count tells its phases apart and never goes round twice, the record is <strong>synchronised</strong>, and two things follow:</p>
   <ul>
-    <li><strong>Its size.</strong> With three directions it holds <code>n^(9/4)</code> registrations, out of <code>n³</code> histories. Read backwards: a record that keeps the pace <code>9/4</code> with one count of time can only have <strong>three directions</strong>.</li>
+    <li><strong>Its size.</strong> It holds <code>n^(9/4)</code> registrations, out of <code>n³</code> histories. Read backwards: a record that keeps the pace <code>9/4</code> with one count of time can only have three directions.</li>
     <li><strong>Its shape.</strong> A distance that sees no more than the record does has one direction of time, which is the count, and one of space for each direction of the record: <strong><code>3+1</code></strong>.</li>
   </ul>
   <p>Then comes gravity. In 1995 Ted Jacobson showed that Einstein’s equation is a heat law, <strong><code>δQ = T_U · η · δA</code></strong>. We prove it starting from the record. The second law, the bending of light, the conservation of energy and the temperature of a horizon are each proved on the way (<code>Hangs/</code>). Picture a horizon as a record at rest in its own warmth. Something crosses: its energy goes into the record, and the record’s entropy rises with the area gained. A small change like that wastes nothing, because waste is never negative and starts at zero. The result: <strong>every horizon can do this if and only if</strong> <strong><code>G + Λ g = 8π G_N T</code></strong>, with <code>G_N = 1/(4ħη)</code>.</p>
@@ -698,7 +699,7 @@
     <div class="mini">Physical Sanity Check</div>
     Do orbits agree? We prove that a circular orbit is stable <strong>if and only if <code>d &lt; 4</code></strong>. In 4+ space dimensions, planets can’t hold stable circular orbits (they spiral straight in or escape) and hydrogen atoms collapse. In 3D, orbits are valleys — like a marble resting at the bottom of a bowl, or a homeostatic feedback loop that returns to setpoint instead of running away.
   </div>
-  <div class="lean-line"><strong>Proved in Lean:</strong> <code>nine_fourths_of_sync</code> · <code>EfficientRecord.shape</code> · <code>minkowski_iff</code> · <code>ehrenfest_stability_iff_lt_four</code> · <code>clausius_iff_einstein_standard</code> · <code>second_law</code> · <code>waste_rate</code> · <code>Together.Premises.einstein</code></div>
+  <div class="lean-line"><strong>Proved in Lean:</strong> <code>no_triple_aligns</code> · <code>nine_fourths_of_primes</code> · <code>EfficientRecord.shape</code> · <code>minkowski_iff</code> · <code>ehrenfest_stability_iff_lt_four</code> · <code>clausius_iff_einstein_standard</code> · <code>second_law</code> · <code>waste_rate</code> · <code>Together.Premises.einstein_of_primes</code></div>
 </div>
 
 <!-- THE CHAIN: A RECORD TO EINSTEIN -->
@@ -737,14 +738,14 @@
     <path d="M 426.5 20 L 426.5 42" fill="none" stroke="#b83b3b" stroke-width="1.4" stroke-dasharray="4 3"/>
     <text x="14" y="117" fill="#1f5c43" font-size="7.6" font-weight="bold" text-anchor="start">PROVED, AND HUNG OFF THE CHAIN</text>
     <rect x="14" y="124" width="133" height="26" rx="3" fill="#eff6f2" stroke="#2e6b54" stroke-width="0.8"/>
-    <text x="80.5" y="135" fill="#172330" font-size="8" font-weight="bold">S6b</text>
-    <text x="80.5" y="145" fill="#374151" font-size="7.8">n^(9/4) registrations</text>
+    <text x="80.5" y="135" fill="#172330" font-size="8" font-weight="bold">PrimePairs</text>
+    <text x="80.5" y="145" fill="#374151" font-size="7.8">two holders, three indices</text>
     <rect x="14" y="154" width="133" height="26" rx="3" fill="#eff6f2" stroke="#2e6b54" stroke-width="0.8"/>
-    <text x="80.5" y="165" fill="#172330" font-size="8" font-weight="bold">RecordCone</text>
-    <text x="80.5" y="175" fill="#374151" font-size="7.8">one time, three space</text>
+    <text x="80.5" y="165" fill="#172330" font-size="8" font-weight="bold">S6b</text>
+    <text x="80.5" y="175" fill="#374151" font-size="7.8">n^(9/4) registrations</text>
     <rect x="14" y="184" width="133" height="26" rx="3" fill="#eff6f2" stroke="#2e6b54" stroke-width="0.8"/>
-    <text x="80.5" y="195" fill="#172330" font-size="8" font-weight="bold">Together</text>
-    <text x="80.5" y="205" fill="#374151" font-size="7.8">what it reads is a metric</text>
+    <text x="80.5" y="195" fill="#172330" font-size="8" font-weight="bold">RecordCone</text>
+    <text x="80.5" y="205" fill="#374151" font-size="7.8">one time, three space</text>
     <rect x="187" y="124" width="133" height="26" rx="3" fill="#eff6f2" stroke="#2e6b54" stroke-width="0.8"/>
     <text x="253.5" y="135" fill="#172330" font-size="8" font-weight="bold">SecondLaw</text>
     <text x="253.5" y="145" fill="#374151" font-size="7.8">a theorem about baths</text>
@@ -770,8 +771,8 @@
     <text x="599.5" y="165" fill="#172330" font-size="8" font-weight="bold">Einstein</text>
     <text x="599.5" y="175" fill="#374151" font-size="7.8">waste measures its failure</text>
     <rect x="533" y="184" width="133" height="26" rx="3" fill="#eff6f2" stroke="#2e6b54" stroke-width="0.8"/>
-    <text x="599.5" y="195" fill="#172330" font-size="8" font-weight="bold">Expanding</text>
-    <text x="599.5" y="205" fill="#374151" font-size="7.8">every premise at once</text>
+    <text x="599.5" y="195" fill="#172330" font-size="8" font-weight="bold">Together, Expanding</text>
+    <text x="599.5" y="205" fill="#374151" font-size="7.8">one theorem, one universe</text>
   </svg>
   <div class="fig-cap"><strong>Figure 3.</strong> From a quantum record to Einstein’s equation. Each green box is a file that removes an assumption or follows from the chain. The dashed boxes are the two physical identifications that are left. The <code>README</code> lists every premise.</div>
 </div>
@@ -1002,7 +1003,7 @@
       <li><code>n</code>-latch hysteresis forces <code>≥ 2^n</code> states (no fixed number of states suffices).</li>
       <li>Two-way anchor⇄substrate entanglement, silent subroutines, tick-only history tape, and 4-domain reversible translation.</li>
       <li>Two independent sites tick differently at the same metatime step (local proper time &amp; heat).</li>
-      <li>A synchronised record with three directions has <code>n^(9/4)</code> registrations and one direction of time. Every horizon is crossed without waste exactly when Einstein’s equation holds for the metric that it reads.</li>
+      <li>A registration between prime modes in exact phase has two holders and three indices. Its synchronised record has <code>n^(9/4)</code> registrations, and the metric that it reads has one direction of time and three of space. Einstein’s equation is the heat law of that metric’s horizons.</li>
       <li>The premises of that chain hold together, in an expanding universe full of matter.</li>
     </ul>
   </div>
@@ -1012,7 +1013,7 @@
       <li><strong>Two identifications on the way to gravity:</strong> that a record in its thermal state stands at each horizon and takes in the energy that crosses, and that its entropy rises by what is registered on the area gained. (<code>nine-fourths</code> works on the same gap from the links: <code>Whole.Links</code>, <code>Whole.Balanced</code>.)</li>
       <li><strong>Wiring local clocks into gravity:</strong> our <code>LocalAnchorNetwork</code> proves differential ticks across sites, while PR <code>#456</code> in <code>nine-fourths</code> still uses a uniform global 1-bit tick between QM and GR. Connecting the two is the #1 seam left.</li>
       <li><strong>Full analytic ζ(s) / Type-III algebra:</strong> <code>S2</code> proves the real-axis transition at <code>β = 1</code>; the complex zeros on <code>Re(s) = 1/2</code> and infinite von Neumann algebras are outside this lean repo.</li>
-      <li><strong>Why records synchronise:</strong> <code>9/4</code> follows from a synchronised record in which every phase that a count passes through is written. Why records are like that is open.</li>
+      <li><strong>Why records synchronise, and why a holder is one prime mode:</strong> three directions and <code>9/4</code> follow from these, and from a record with one direction for each index. Why records are like that is open.</li>
     </ul>
   </div>
 </div>
