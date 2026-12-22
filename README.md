@@ -6,7 +6,7 @@
 >
 > Ian Todd, 22 December 2026
 
-The spine is **3,683 lines** of **Lean 4** that use nothing but Mathlib, with no `sorry` and no custom axioms. It is distilled from
+The spine is **3,825 lines** of **Lean 4** that use nothing but Mathlib, with no `sorry` and no custom axioms. It is distilled from
 [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths). It is **one theorem with named assumptions**, and what hangs off
 it. It is not a finished unification: the assumptions are listed below, and some of them carry a lot.
 
@@ -17,7 +17,7 @@ it. It is not a finished unification: the assumptions are listed below, and some
 |---|---|---|
 | [`Thesis`](DimensionalUnification/Thesis.lean) | 79 | One record translates into another exactly when their join is no bigger |
 | [`Core/`](DimensionalUnification/Core) | 572 | Record, heat, Einstein's equation, in one theorem |
-| [`Hangs/`](DimensionalUnification/Hangs) | 3,018 | What derives an assumption of the core, or follows from it |
+| [`Hangs/`](DimensionalUnification/Hangs) | 3,159 | What derives an assumption of the core, or follows from it |
 | [`Chapters/`](Chapters) | 2,985 | Earlier results that the core does not use. Not part of the spine |
 | [`domains/`](domains/README.md) | 841 | Science modules, built on the chapters |
 
@@ -59,6 +59,7 @@ It is conditional. These inputs are assumed, and removing one is the most valuab
 | Registrations synchronise: a registration's own count separates each direction, without winding | hypothesis `hsync` (`S6b.Separates`, `S6b.NoWinding`) | assumed |
 | A registration writes one record; each index of the job is passed between two of the parties; the record reads each holder, and merges | `PrimePairs.PrimeRegistration` | assumed |
 | Each holder is one prime mode, and the holders share one exact phase at some `t ≠ 0` | `PrimeRegistration.mode`, `.aligned` | assumed; no three primes ever can (`no_triple_aligns`), so with the row above there are **two** holders and **three** indices. The single `t` matters: if each pair of holders may meet at its own `t`, three holders fit (`own_labels_three`) |
+| *Reading:* a registration is one event that its holders share, and the record then compares itself with each holder separately, at that holder's own moment | `SharedEvent` | assumed, a reading of two of the programme's premises. It is why the holders share a single `t` above. Three holders that meet only in pairs need three moments (`pairwise_needs_distinct_events`); that this makes three registrations is the reading, not the theorem |
 | `S6b`'s readout and that record are two readings of the same job: they merge the same histories | hypothesis `hφ` of `nine_fourths_of_registration` | assumed; then there are as many directions as indices, the count is `n^(9/4)`, and the record reads two indices in full and the third at `n^(1/4)` |
 | *Instead of the prime modes:* the count of registrations is `n^(9/4)`, and the record has one time count | hypotheses of `EfficientRecord.shape` | assumed; then two holders, three indices and three directions follow |
 | Displacements of the record have an interval, and it is quadratic | `RecordCone.RecordInterval` | assumed (a smooth limit of the record) |
@@ -101,6 +102,9 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
 - `PrimeMixtures`: what that assumption is worth. Holders may be mixtures of prime modes, and there are still two, if no mode is shared
   and all meet at one `t`. With a shared mode, separate meetings, or only summed signals in agreement, three fit. Also, if the record
   has no frequency of its own, no index passes between three parties; that it passes between at least two is assumed (`pair_of_beats`).
+- `SharedEvent`: when things meet. Three holders that meet in pairs, with no mode in common, need three different moments
+  (`pairwise_needs_distinct_events`). In one registration, the moment the holders share and the moments at which each comes back to
+  the record are all different (`registration_events`). For the primes 2 and 3 they are `2π/log(3/2)`, `2π/log 2` and `2π/log 3`.
 - `NullEnergy`: horizon area never shrinks, light is focused, and the energy that crosses is never negative, all from entropy being nonnegative.
 - `ThoughtExperiments`: the puzzles before 1950, sorted by whether a statement belongs to the system or to its record: the train, the
   twins, the hole, Loschmidt, Zermelo, Maxwell's demon, Szilard, two slits, the EPR pair and Schrödinger's cat. The core theorem
