@@ -126,7 +126,7 @@ every horizon (`primes_hold`). Any record with two or more directions reads such
 | Input | Where | Status |
 |---|---|---|
 | The energy that crosses a horizon is the energy that the view gains. That is the energy that the boost measures (`energy_through`) | `Cut.Holds`; in the core, `Registers.heat_eq` | assumed. The view has finitely many levels, and is tied to the vacuum below by its temperature only |
-| The vacuum leaves the least room under the limit on what a view can hold | `Cut.Holds`; in the core, `Registers.area_counts` | assumed, for a small change of the wave in either direction. The core has a record in its place, whose entropy area counts. In the core it can be put without mentioning area: what a crossing registers is read from the curvature by one linear rule, the same for every observer (`OneRule`). The two are equally strong. It need only hold up to a vanishing share of the area (`WholeCells`) |
+| The vacuum leaves the least room under the limit on what a view can hold | `Cut.Holds`; in the core, `Registers.area_counts` | assumed, for a small change of the wave in either direction. The core has a record in its place, whose entropy area counts. In the core it can be put without mentioning area: what a crossing registers is read from the curvature by one linear rule, the same for every observer (`OneRule`). The two are equally strong. It need only hold up to a vanishing share of the area (`WholeCells`). It does not follow from the other rows (`FixedBackground`) |
 | The limit adds over the parts of a horizon, is finite on bounded parts and is not zero. No place on a horizon is special, and the limit is one for all horizons | `Capacity` in `AreaCount` | assumed; then it is `η` × area, with one `η`. Its size, and so the strength of gravity, is left free |
 | Matter is a scalar field that obeys a wave equation, with any smooth potential | `ScalarField` in `Matter` | assumed; any conserved energy will do (`Together.einstein_iff`) |
 | A vacuum's correlations near a horizon are a function of the interval alone, analytic except at time-like separation, and grow without bound towards the light cone. The bath is at a temperature at which they are thermal along the boost, in the sense of the KMS condition | `IsVacuum`, `IsThermal` in `Unruh` | assumed; nothing is asked about the field, its mass or the dimension |
@@ -164,9 +164,14 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   one condition. That a crossing adds area for what it registers is still assumed.
 - `Dimension`: how many dimensions the whole has, with nothing counted. See the thesis above.
 - `Cut`: a horizon as a cut of a wave, with nothing registered. The unseen side has infinitely many dimensions, and only the view
-  is finite. The proofs do not use how many. This wave is not yet the whole of the prime modes, and joining the two is open. It replaces "area counts what is registered" by a limit that need not
+  is finite. The proofs do not use how many. `WholeCut` below takes the wave from the prime modes. It replaces "area counts what is registered" by a limit that need not
   be reached. As an input this is weaker in form and as strong in effect (`holds_iff`). It is Jacobson's maximal vacuum entanglement
   (2015), put for a limit. `AreaFromSync` above, and `OneRule` and `WholeCells` below, are about the core's version, with a record.
+- `FixedBackground`: why the last input cannot be proved from the rest. Take a geometry that is only a stage and put more matter on it.
+  Every view is still thermal, takes in the energy that crosses, and stays under `η × area`, but Einstein's equation fails
+  (`limit_without_gravity`). On one geometry the vacuum can leave the least room for one amount of matter only (`one_matter`). So what
+  is missing is about the geometry: it has to be read from the whole, as the matter is. That such a geometry must leave the least room
+  is not shown.
 - `OneRule`: why area, and not something else. Suppose that what a crossing registers is read from the curvature by one linear rule, the
   same for every observer and at every point. There is only one such rule, up to a factor, and it reads the change of area
   (`Rule.eq_focusing`). Then Einstein's equation holds exactly when nothing is wasted (`Reads.einstein_iff_nothing_wasted`). About area
