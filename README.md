@@ -7,7 +7,7 @@
 > Ian Todd, 22 December 2026
 
 The core is **556 lines** of **Lean 4** that use nothing but Mathlib, with no `sorry` and no custom axioms. It is **one theorem with
-named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **14,625 lines**. It is distilled
+named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **14,871 lines**. It is distilled
 from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths). It is not a finished unification: the assumptions that are
 left are listed below, and some of them carry a lot.
 
@@ -19,7 +19,7 @@ left are listed below, and some of them carry a lot.
 | [`Whole`](DimensionalUnification/Whole.lean) | 607 | The high-dimensional whole: one reversible history of all the prime modes |
 | [`Thesis`](DimensionalUnification/Thesis.lean) | 81 | One record translates into another exactly when their join is no bigger |
 | [`Core/`](DimensionalUnification/Core) | 556 | Record, heat, Einstein's equation, in one theorem |
-| [`Hangs/`](DimensionalUnification/Hangs) | 13,381 | What derives an assumption of the core, or follows from it |
+| [`Hangs/`](DimensionalUnification/Hangs) | 13,627 | What derives an assumption of the core, or follows from it |
 | [`Chapters/`](Chapters) | 2,953 | Earlier results that the core does not use. Not part of the spine |
 | [`domains/`](domains/README.md) | 842 | Science modules, built on the chapters |
 
@@ -256,6 +256,12 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   temperature is the whole's (`anySize_iff`), and Einstein's equation follows with the unit left free (`einstein_iff_most_any_size`).
   Finitely many primes have a thermal state at every temperature and so none of their own (`finite_part_any_heat`). Taken: that a
   horizon is a view of the whole in a thermal state, and takes in any amount.
+- `LeastWaste`: how little the whole can waste, and why gravity needs its own temperature. Let the whole be in a thermal state at `β₀` and
+  let any amount of heat come in. In large amounts at least the share `1 - 1/β₀` is wasted, whatever the state after (`least_waste`), and
+  that share is reached (`least_waste_reached`). It goes to nothing only as `β₀` goes to `1`, the whole's own temperature
+  (`as_little_as_we_like`). So at a horizon with any other fixed temperature Einstein's equation leaves no matter to cross
+  (`no_matter_away`). Taken: a crossing registers no more than the entropy the whole gains, and crossings come in every size. Not
+  shown: that a horizon wastes the least it can.
 - `OneRule`: why area, and not something else. Suppose that what a crossing registers is read from the curvature by one linear rule, the
   same for every observer and at every point. There is only one such rule, up to a factor, and it reads the change of area
   (`Rule.eq_focusing`). Then Einstein's equation holds exactly when nothing is wasted (`Reads.einstein_iff_nothing_wasted`). About area

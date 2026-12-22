@@ -32,6 +32,7 @@ import DimensionalUnification.Hangs.FixedBackground
 import DimensionalUnification.Hangs.MostHeld
 import DimensionalUnification.Hangs.Levels
 import DimensionalUnification.Hangs.OwnTemperature
+import DimensionalUnification.Hangs.LeastWaste
 import DimensionalUnification.Hangs.MakingARecord
 import DimensionalUnification.Hangs.WhatWrites
 import DimensionalUnification.Hangs.RecordIsAlignment

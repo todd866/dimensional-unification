@@ -25,6 +25,9 @@ partition function is `ζ(β)`.
 `β = 1` is where the whole's phases change (Bost and Connes 1995): the first fold of the programme. So a horizon sits at the first fold.
 In string theory a temperature of this kind is called Hagedorn's.
 
+`LeastWaste` reaches the same temperature from Einstein's equation and the presence of matter. It does not take
+`AnySize`, but it does take crossings of every size at one horizon, as the local field equations here do.
+
 **What is taken.** That a horizon is a view of the whole in a thermal state, and takes in any amount at one temperature. At `β = 1`
 itself there is no such state, only the approach to it. A field has the same trouble at a horizon, where its entropy is infinite.
 -/
