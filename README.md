@@ -7,7 +7,7 @@
 > Ian Todd, 22 December 2026
 
 The core is **556 lines** of **Lean 4** that use nothing but Mathlib, with no `sorry` and no custom axioms. It is **one theorem with
-named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **10,674 lines**. It is distilled
+named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **10,812 lines**. It is distilled
 from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths). It is not a finished unification: the assumptions that are
 left are listed below, and some of them carry a lot.
 
@@ -19,7 +19,7 @@ left are listed below, and some of them carry a lot.
 | [`Whole`](DimensionalUnification/Whole.lean) | 607 | The high-dimensional whole: one reversible history of all the prime modes |
 | [`Thesis`](DimensionalUnification/Thesis.lean) | 81 | One record translates into another exactly when their join is no bigger |
 | [`Core/`](DimensionalUnification/Core) | 556 | Record, heat, Einstein's equation, in one theorem |
-| [`Hangs/`](DimensionalUnification/Hangs) | 9,430 | What derives an assumption of the core, or follows from it |
+| [`Hangs/`](DimensionalUnification/Hangs) | 9,568 | What derives an assumption of the core, or follows from it |
 | [`Chapters/`](Chapters) | 2,953 | Earlier results that the core does not use. Not part of the spine |
 | [`domains/`](domains/README.md) | 842 | Science modules, built on the chapters |
 
@@ -27,7 +27,19 @@ left are listed below, and some of them carry a lot.
 
 ## The Whole, and the Thesis as a Theorem About It
 
-The whole comes first. In [`Whole.lean`](DimensionalUnification/Whole.lean) it is one reversible history of infinitely many
+A record and the whole are **one thing**, not two. No high-dimensional layer sits behind the record and drives it. The record is the
+whole itself, read at a few of its modes. [`Undivided.lean`](DimensionalUnification/Hangs/Undivided.lean) has one state and no second
+system:
+
+- **Nothing is left over.** The finite readings together are the whole, and nothing stands behind them (`undivided`).
+- **No one reading is enough.** What it leaves open is as big as the whole (`open_part`).
+- **A cut has one spectrum, seen from either side** (`both_sides_share`). So its entropy belongs to the cut, and neither side has it
+  first.
+
+That is so at any moment. How the one state changes when a record is made is open: the history below is fixed, and no record has a part
+in making it.
+
+In [`Whole.lean`](DimensionalUnification/Whole.lean) the whole is one reversible history of infinitely many
 oscillators, one for each prime. It never repeats, and it has no clock, position or metric. A record sees a few of its modes, each
 to some resolution of `N` steps to a turn. [`WholeJoin.lean`](DimensionalUnification/Hangs/WholeJoin.lean) proves the thesis for
 it:
@@ -157,6 +169,7 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   three or more directions (`area_counts_iff`). If the record also shares its separations, each combination is a registration
   (`patch_written`). So on such a record, if it is flat, "area counts registrations", "synchronised" and "Minkowski's interval" are
   one condition. That a crossing adds area for what it registers is still assumed.
+- `Undivided`: the record and the whole as one state. See the top of this page.
 - `Dimension`: how many dimensions the whole has, with nothing counted. See the thesis above.
 - `Cut`: a horizon as a cut of a wave, with nothing registered. The unseen side has infinitely many dimensions, and only the view
   is finite. The proofs do not use how many. This wave is not yet the whole of the prime modes, and joining the two is open. It replaces "area counts what is registered" by a limit that need not
