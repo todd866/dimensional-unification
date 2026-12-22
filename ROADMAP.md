@@ -6,7 +6,7 @@
 
 ## Completed Foundation
 - `Core/`: one theorem from a quantum record, through the heat of clearing it, to Einstein's equation.
-- `Hangs/`: the second law, why a small change of a thermal record wastes nothing, the focusing of light, the Bianchi identity, conserved energy, the Unruh temperature and the area law, each derived. The number of dimensions comes from the record. `Together.Premises.einstein_of_primes` joins them to the two holders and three indices of a registration between prime modes, and `Expanding.primes_hold` shows that its premises hold together.
+- `Hangs/`: the second law, why a small change of a thermal record wastes nothing to first order, the focusing of light, the Bianchi identity, conserved energy, the Unruh temperature and the area law, each derived. The number of dimensions comes from the record. `Together.Premises.einstein_of_primes` joins them to the two holders and three indices of a registration between prime modes, and `Expanding.primes_hold` shows that its premises hold together.
 - `S0`–`S2`: Homogeneous `∞`-D substrate, infinite-whole arrow theorem, first fold & locked-energy bound, prime-oscillator flow & Bost–Connes `β = 1` threshold.
 - `S3`–`S5`: Landauer compression floor, unique finite Goldilocks mediator (`k = m`), Myhill–Nerode hysteresis `2^n` bound, bidirectional anchor–substrate entanglement, tick dilation, 4-domain cascade, incompatible low-D records & local clocks.
 - `S6`–`S8`: `d = 3` from a synchronised record at `9/4` (stable orbits agree), Jacobson `Clausius ⇔ Einstein`, what six kinds of architecture can and cannot do, ensemble heat scaling, tick-fraction heat density & 2-bit incompatibility witness.

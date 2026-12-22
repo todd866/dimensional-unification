@@ -443,14 +443,25 @@ def premises : Together.Premises m where
   thermal p := (Unruh.bath_unique _ K p one_pos Unruh.isVacuum_inv _).mpr rfl
   registered := registered K.η_pos (m - 1)
 
-/-- With these premises both sides of `Together.Premises.einstein` are true, and heat crosses every horizon. A thermal record
-absorbs it, so finite exchanges approach it with as little waste as we like (`Together.Premises.reversible`). -/
+/-- The metric that the record reads is the one above. -/
+theorem premises_metric : (premises R hm K).spacetime.metric = metric (m + 1) :=
+  Metric.ext_g (Matrix.ext fun _ _ => Subtype.ext (funext fun _ => rfl))
+
+/-- Einstein's equation holds for it, with `Λ = 0`: one side of `Together.Premises.einstein`. -/
+theorem premises_einstein (a b : Fin (m + 1)) :
+    einsteinTensor (premises R hm K).spacetime.metric a b + C 0 * (premises R hm K).spacetime.metric.g a b =
+      C (8 * Real.pi * newtonG (premises R hm K).ħ K.η) * (premises R hm K).spacetime.T a b := by
+  have hT : (premises R hm K).spacetime.T = scalarStress (premises R hm K).spacetime.metric (field (strength K))
+    (after (potential (m + 1) (strength K)) (smooth_potential (m + 1) (strength K)) (field (strength K))) := rfl
+  rw [hT, premises_metric R hm K]
+  exact einstein (strength_pos K (by omega)).ne' (strength_sq K (by omega)) a b
+
+/-- So the other side holds too, and heat crosses every horizon. A thermal record absorbs it, so finite exchanges approach it with
+as little waste as we like (`Together.Gravity.reversible`). -/
 theorem premises_hold (p k : Vec (m + 1)) (hk : IsNull k) :
     FirstLaw.Absorbed ((premises R hm K).bath p) ((premises R hm K).heat p k) (K.η * (premises R hm K).area p k) ∧
       0 < (premises R hm K).heat p k := by
   have hd : 3 ≤ m + 1 := by omega
-  have he : (premises R hm K).spacetime.metric = metric (m + 1) :=
-    Metric.ext_g (Matrix.ext fun _ _ => Subtype.ext (funext fun _ => rfl))
   constructor
   · obtain ⟨-, η, -, hcount, hiff⟩ := (premises R hm K).einstein hm
     obtain rfl : η = K.η := by
@@ -462,11 +473,7 @@ theorem premises_hold (p k : Vec (m + 1)) (hk : IsNull k) :
         change ((ENNReal.ofReal K.η • MeasureTheory.volume) (Metric.ball (0 : EuclideanSpace ℝ (Fin (m - 1))) 1)).toReal = _
         simp [ENNReal.toReal_mul, ENNReal.toReal_ofReal K.η_pos.le]
       exact mul_right_cancel₀ hpos.ne' (hb.symm.trans hl)
-    refine hiff.mpr ⟨0, fun a b => ?_⟩ p k hk
-    have hT : (premises R hm K).spacetime.T = scalarStress (premises R hm K).spacetime.metric (field (strength K))
-      (after (potential (m + 1) (strength K)) (smooth_potential (m + 1) (strength K)) (field (strength K))) := rfl
-    rw [hT, he]
-    exact einstein (strength_pos K hd).ne' (strength_sq K hd) a b
+    exact hiff.mpr ⟨0, premises_einstein R hm K⟩ p k hk
   · have h := heat_pos K hd p k hk
     have e1 := (expanding (m + 1) (strength_pos K hd).ne').energy_eq p hk
     have e2 := (premises R hm K).matter.energy_eq p hk
@@ -480,11 +487,14 @@ theorem premises_hold (p k : Vec (m + 1)) (hk : IsNull k) :
     exact mul_pos (K.κ_pos p) (pos_of_mul_pos_right h (mul_pos (K.κ_pos p) K.c_pos).le)
 
 /-- **Two prime modes, and the universe that their record reads.** The holders are the modes `2` and `3`, and the record is that of
-their registration, as `PrimePairs.witness` gives it. Every premise of `Together.Premises.einstein_of_primes` holds at once, both
-sides of its equivalence are true, and heat crosses every horizon. -/
+their registration, as `PrimePairs.witness` gives it. Every premise of `Together.Premises.einstein_of_primes` holds at once. The
+metric is the expanding one, both sides of the equivalence are true, and heat crosses every horizon. -/
 theorem primes_hold {s : ℕ} [NeZero s] (hs : 2 ≤ s) (K : Scales 4) :
     ∃ (S : Together.Premises 3) (J : PrimePairs.PrimeRegistration Bool (Fin 3) S.n), Finset.univ.image J.mode = {2, 3} ∧
       (∀ x y, S.record x = S.record y ↔ J.toRegistration.record x = J.toRegistration.record y) ∧
+      S.spacetime.metric = metric 4 ∧
+      (∀ a b, einsteinTensor S.spacetime.metric a b + C 0 * S.spacetime.metric.g a b =
+        C (8 * Real.pi * newtonG S.ħ K.η) * S.spacetime.T a b) ∧
       ∀ p k, IsNull k → FirstLaw.Absorbed (S.bath p) (S.heat p k) (K.η * S.area p k) ∧ 0 < S.heat p k := by
   have hm : 2 ≤ 3 := by norm_num
   obtain ⟨R, J, modes, same⟩ : ∃ (R : Together.SyncRecord 3) (J : PrimePairs.PrimeRegistration Bool (Fin 3) R.n),
@@ -502,7 +512,7 @@ theorem primes_hold {s : ℕ} [NeZero s] (hs : 2 ≤ s) (K : Scales 4) :
       r := r
       written := written
       shared := shared }, J, modes, same⟩
-  exact ⟨premises R hm K, J, modes, same, premises_hold R hm K⟩
+  exact ⟨premises R hm K, J, modes, same, premises_metric R hm K, premises_einstein R hm K, premises_hold R hm K⟩
 
 end
 

@@ -242,8 +242,8 @@ conservation of energy and the Unruh temperature as given. In `Hangs/` each of t
   and the energy it sends across a horizon is never negative.
 - **Temperature (`Unruh`).** Let a vacuum's correlations be a function of the interval alone, analytic
   except at time-like separation, that grows without bound towards the light cone. They are thermal
-  along a boost of strength `κ` at `ħκ/2π` and at no other temperature, whatever the field, its mass
-  or the dimension (`temperature_unique`).
+  along a boost of strength `κ` at `ħκ/2π` and at no other temperature (`temperature_unique`). Nothing is
+  asked about the field, its mass or the dimension.
 - **Area (`AreaCount`).** A count of what is registered that adds over parts, is finite on bounded parts
   and not zero, and has no special place is `η` times area. On a flat synchronised record that shares its
   separations it is one registration to each unit of area (`AreaFromSync`). As a patch of horizon shrinks, the energy through it and the area it gains fall
@@ -261,23 +261,24 @@ conservation of energy and the Unruh temperature as given. In `Hangs/` each of t
 
 `Together.Premises.einstein_of_primes` is the result. A registration between prime modes in one exact
 phase has two holders and three indices. Let its record be synchronised and write every phase that its
-counts pass through. It holds `n^(9/4)` registrations, and the field it reads is a metric with
-signature `− + + +`. Then, at every null crossing, a record in its
+counts pass through. It holds `n^(9/4)` registrations, and a metric that it reads has signature
+`− + + +`. Then, at every null crossing, a record in its
 thermal state takes in the energy `δQ` that crosses while its entropy rises by `η δA`, to leading order
 in the size of the patch, **exactly when** that metric obeys Einstein's equation, with one `Λ` and
 `G_N = 1/(4ħη)`. No premise names three, four or `9/4`. The number put in is two: an index passes
 between two parties. Without the prime modes the equivalence holds for a record with any number
 `m ≥ 2` of directions, in `m + 1` dimensions, and the record holds `n^(m²/(m+1))` registrations
-(`Premises.einstein`). Synchronisation is used for that number only.
+(`Premises.einstein`). Synchronisation is used for that number only: the equivalence holds for what any
+record reads (`Gravity.einstein`).
 
 Nothing is asked about waste. The same crossings are limits of finite exchanges, each clearing a record.
-Its entropy tends to `η δA`, the heat to `δQ` and the waste to zero (`Premises.reversible`). Where the equation
+Its entropy tends to `η δA`, the heat to `δQ` and the waste to zero (`Gravity.reversible`). Where the equation
 fails, waste measures by how much: on a patch of size `c`, a finite exchange that matches heat and area
 exactly wastes `T_U η c (8πG_N T − R)(k, k)` (`waste_is_the_defect`).
 
 The premises hold together. The record of a registration between the prime modes 2 and 3 reads a curved,
-expanding universe with matter everywhere, and heat crosses every horizon in it
-(`Expanding.primes_hold`).
+expanding universe with matter everywhere. Einstein's equation holds in it, and heat crosses every
+horizon (`Expanding.primes_hold`).
 
 Two physical identifications are left, and both are about the record that stands at the horizon. The
 energy that crosses goes into it (`δQ`), and its entropy rises by what is registered on the area gained

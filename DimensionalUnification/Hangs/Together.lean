@@ -10,12 +10,13 @@ import DimensionalUnification.Hangs.Unruh
 
 The core is one theorem with a list of inputs. Here is the same chain for a real metric, with the second law, the perfect reset,
 the curvature identities, the focusing of light, the horizon's temperature and the area law all taken off that list, and with
-nothing asked about waste. Each is a theorem in another file of this folder. It is said three times, each time from one step
+nothing asked about waste. Each is a theorem in another file of this folder. It is said four times, each time from one step
 earlier.
 
 * `einstein_iff`: in any dimension from three up, for any conserved energy.
-* `Premises.einstein`: from a synchronised record with any number `m ≥ 2` of directions. The metric is a field that the record
-  reads, so it has one direction of time and `m` of space. The energy is conserved because its field obeys a wave equation.
+* `Gravity.einstein`: from a field that a record reads, for any record with `m ≥ 2` directions. That is a metric with one direction of
+  time and `m` of space. The energy is conserved because the matter obeys a wave equation.
+* `Premises.einstein`: the same for a synchronised record, with the number of its registrations.
 * `Premises.einstein_of_primes`: from a registration between prime modes. Then `m = 3`. No premise names three, four or `9/4`.
 
 `Expanding.premises_hold` and `Expanding.primes_hold` show that the premises hold together.
@@ -42,10 +43,10 @@ such that the count on a horizon is `η` times area. And at every null crossing 
 equation with one `Λ` and `G = 1/(4ħη)`. Here `δQ` is the energy of the boost that flows through a small patch of horizon and `δA`
 is what the patch gains, to leading order in its size (`energy_through`, `area_gained`).
 
-Synchronisation and shared separations are used for the number of registrations only. The part about gravity uses neither.
+Synchronisation and shared separations are used for the number of registrations only. `Gravity.einstein` asks for neither.
 
 That nothing is wasted is not asked. It follows, to first order, from the thermal state (`FirstLaw.SmallChange.waste_rate`), and
-`Premises.reversible` says the same of finite exchanges.
+`Gravity.reversible` says the same of finite exchanges.
 
 **What is still a physical identification** and not a theorem: that a record in its thermal state stands at each horizon, that what
 crosses goes into it (`δQ`), and that its entropy rises by what is registered on the area gained (`η δA`). The last two are the
@@ -205,6 +206,84 @@ theorem readBy_iff {m : ℕ} {T : ℝ} {L : Fin m → ℝ} (pos : 0 < T ∧ ∀ 
       exact .of_diagonal fun X => by rw [div_pow, div_mul_cancel₀ _ (pow_ne_zero 2 (pos.2 X).ne')]
     · rw [key, diagonal_apply_eq, Fin.cons_zero]
 
+/-! ## Gravity, for any record -/
+
+/-- **What the gravity half starts from**, for any record with the count `T` and `m` directions of extent `L`. Nothing is asked about
+synchronisation. -/
+structure Gravity {m : ℕ} (T : ℝ) (L : Fin m → ℝ) (pos : 0 < T ∧ ∀ X, 0 < L X) where
+  /-- A smooth field that the record reads as an interval, at each point. -/
+  g : Vec (m + 1) → Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ
+  reads : ReadBy T L g
+  /-- Matter: a scalar field that obeys its wave equation. -/
+  φ : Scalar (m + 1)
+  U : ℝ → ℝ
+  smooth : ContDiff ℝ ∞ U
+  obeys : wave (reads.metric pos) φ = after (deriv U) (smooth_deriv smooth) φ
+  ħ : ℝ
+  ħ_pos : 0 < ħ
+  /-- The strength of the boost at each point. -/
+  κ : Vec (m + 1) → ℝ
+  κ_pos : ∀ p, 0 < κ p
+  /-- The correlations of a vacuum near a horizon, as a function of the interval. -/
+  W : ℂ → ℂ
+  vacuum : IsVacuum W
+  /-- The bath at each point is one at whose temperature that vacuum is thermal along the boost. -/
+  bath : Vec (m + 1) → ThermalBath
+  thermal : ∀ p, IsThermal (fun z => W (sep 1 (κ p) z)) (ħ / (bath p).kT)
+  /-- What is registered on a patch of horizon, which has `m - 1` directions, adds over its parts and has no special place. It is
+  one count for all horizons. -/
+  registered : Registrations (m - 1)
+
+namespace Gravity
+
+variable {m : ℕ} {T : ℝ} {L : Fin m → ℝ} {pos : 0 < T ∧ ∀ X, 0 < L X} (S : Gravity T L pos)
+
+/-- The matter, with the metric and the frame that the record gives. -/
+def matter : ScalarField (m + 1) where
+  metric := S.reads.metric pos
+  frame := S.reads.frame pos
+  φ := S.φ
+  U := S.U
+  smooth := S.smooth
+  obeys := S.obeys
+
+/-- The spacetime that this is: the metric that the record gives, with the stress tensor of the matter. -/
+abbrev spacetime : Spacetime (m + 1) := S.matter.spacetime
+
+/-- The energy that crosses the horizon at `p` along `k`, for each unit of the patch (`energy_through`). -/
+def heat (p k : Vec (m + 1)) : ℝ := S.κ p * (k ⬝ᵥ (S.spacetime.That p *ᵥ k))
+
+theorem heat_nonneg (p : Vec (m + 1)) {k : Vec (m + 1)} (hk : IsNull k) : 0 ≤ S.heat p k := by
+  rw [heat, S.matter.energy_eq p hk]
+  exact mul_nonneg (S.κ_pos p).le (sq_nonneg _)
+
+/-- The area gained there for each unit of the patch (`area_gained`), from the focusing of light by the metric's own curvature. -/
+def area (p k : Vec (m + 1)) : ℝ := S.spacetime.deltaA 1 p k
+
+/-- **From what a record reads to Einstein's equation.** The field is a metric with one direction of time and `m` of space. What is
+registered on a horizon is `η` times its area. And at every null crossing a record in its thermal state absorbs the energy that
+crosses, with the entropy `η δA`, **exactly when** the metric obeys Einstein's equation. -/
+theorem einstein (hm : 2 ≤ m) :
+    ∃ η : ℝ, 0 < η ∧ (∀ P, (S.registered.count P).toReal = η * (volume P).toReal) ∧
+      ((∀ p k, IsNull k → Absorbed (S.bath p) (S.heat p k) (η * S.area p k)) ↔
+        ∃ Λ : ℝ, ∀ a b, einsteinTensor S.spacetime.metric a b + C Λ * S.spacetime.metric.g a b =
+          C (8 * Real.pi * newtonG S.ħ η) * S.spacetime.T a b) :=
+  einstein_iff (by omega) S.spacetime S.ħ_pos S.κ_pos S.vacuum S.bath S.thermal S.registered
+
+/-- **The same crossings, as exchanges.** A thermal record absorbs what crosses, with the entropy `A`, exactly when finite reversible
+exchanges approach it for a patch of every size `c`. Each clears a quantum record. Its entropy tends to `c A`, and the waste to
+zero. -/
+theorem reversible (p : Vec (m + 1)) {k : Vec (m + 1)} (hk : IsNull k) (A : ℝ) :
+    Absorbed (S.bath p) (S.heat p k) A ↔ ∀ c > 0, Approached (S.bath p) (c * S.heat p k) (c * A) := by
+  have hc : ∀ c > 0, (Absorbed (S.bath p) (S.heat p k) A ↔ Approached (S.bath p) (c * S.heat p k) (c * A)) := fun c hc => by
+    rw [← absorbed_iff_approached (mul_nonneg hc.le (S.heat_nonneg p hk)), absorbed_iff, absorbed_iff, mul_left_comm,
+      mul_right_inj' hc.ne']
+  exact ⟨fun h c h0 => (hc c h0).mp h, fun h => (hc 1 one_pos).mpr (h 1 one_pos)⟩
+
+end Gravity
+
+/-! ## The record -/
+
 open DimensionalUnification.S6b Finset
 
 variable {m : ℕ}
@@ -243,69 +322,23 @@ theorem SyncRecord.synchronised (R : SyncRecord m) (X : Fin m) : R.count = R.L X
   congrArg (Nat.cast : ℕ → ℝ) ((count_eq_extent (R.root X) (Nat.pos_of_ne_zero (NeZero.ne _)) (Nat.cast_pos.mp R.positive.1)).1
     (R.sync R.r R.written X))
 
-/-- **Everything that the chain from a record to Einstein's equation starts from.** The record has `m` directions. -/
-structure Premises (m : ℕ) extends SyncRecord m where
-  /-- A smooth field that the record reads as an interval, at each point. -/
-  g : Vec (m + 1) → Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ
-  reads : ReadBy toSyncRecord.count (fun X => (L X : ℝ)) g
-  /-- Matter: a scalar field that obeys its wave equation. -/
-  φ : Scalar (m + 1)
-  U : ℝ → ℝ
-  smooth : ContDiff ℝ ∞ U
-  obeys : wave (reads.metric toSyncRecord.positive) φ = after (deriv U) (smooth_deriv smooth) φ
-  ħ : ℝ
-  ħ_pos : 0 < ħ
-  /-- The strength of the boost at each point. -/
-  κ : Vec (m + 1) → ℝ
-  κ_pos : ∀ p, 0 < κ p
-  /-- The correlations of a vacuum near a horizon, as a function of the interval. -/
-  W : ℂ → ℂ
-  vacuum : IsVacuum W
-  /-- The bath at each point is one at whose temperature that vacuum is thermal along the boost. -/
-  bath : Vec (m + 1) → ThermalBath
-  thermal : ∀ p, IsThermal (fun z => W (sep 1 (κ p) z)) (ħ / (bath p).kT)
-  /-- What is registered on a patch of horizon, which has `m - 1` directions, adds over its parts and has no special place. It is
-  one count for all horizons. -/
-  registered : Registrations (m - 1)
+/-- **Everything that the chain from a record to Einstein's equation starts from.** A synchronised record with `m` directions, and what
+it reads. The two halves share the record: its count, its directions and their extents. -/
+structure Premises (m : ℕ) extends SyncRecord m, Gravity toSyncRecord.count (fun X => (L X : ℝ)) toSyncRecord.positive
 
 namespace Premises
 
 variable (S : Premises m)
 
-/-- The matter, with the metric and the frame that the record gives. -/
-def matter : ScalarField (m + 1) where
-  metric := S.reads.metric S.positive
-  frame := S.reads.frame S.positive
-  φ := S.φ
-  U := S.U
-  smooth := S.smooth
-  obeys := S.obeys
-
-/-- The spacetime that this is: the metric that the record gives, with the stress tensor of the matter. -/
-abbrev spacetime : Spacetime (m + 1) := S.matter.spacetime
-
-/-- The energy that crosses the horizon at `p` along `k`, for each unit of the patch (`energy_through`). -/
-def heat (p k : Vec (m + 1)) : ℝ := S.κ p * (k ⬝ᵥ (S.spacetime.That p *ᵥ k))
-
-theorem heat_nonneg (p : Vec (m + 1)) {k : Vec (m + 1)} (hk : IsNull k) : 0 ≤ S.heat p k := by
-  rw [heat, S.matter.energy_eq p hk]
-  exact mul_nonneg (S.κ_pos p).le (sq_nonneg _)
-
-/-- The area gained there for each unit of the patch (`area_gained`), from the focusing of light by the metric's own curvature. -/
-def area (p k : Vec (m + 1)) : ℝ := S.spacetime.deltaA 1 p k
-
 /-- **From a record to Einstein's equation.** The record is synchronised and shares its separations, so it holds `n^(m²/(m+1))`
-registrations. The field that it reads is a metric with one direction of time and `m` of space, as it would be for any record. What
-is registered on a horizon is `η` times its area. And at every null crossing a record in its thermal state absorbs the energy that
-crosses, with the entropy `η δA`, **exactly when** the metric obeys Einstein's equation. -/
+registrations. For what it reads, `Gravity.einstein` says the rest. -/
 theorem einstein (hm : 2 ≤ m) :
     Real.logb S.n (univ.image S.record).card = m * m / (m + 1) ∧
       ∃ η : ℝ, 0 < η ∧ (∀ P, (S.registered.count P).toReal = η * (volume P).toReal) ∧
         ((∀ p k, IsNull k → Absorbed (S.bath p) (S.heat p k) (η * S.area p k)) ↔
           ∃ Λ : ℝ, ∀ a b, einsteinTensor S.spacetime.metric a b + C Λ * S.spacetime.metric.g a b =
             C (8 * Real.pi * newtonG S.ħ η) * S.spacetime.T a b) :=
-  ⟨(routeB_of_sync (by omega) S.many S.record S.root S.sync S.written S.shared).1,
-    einstein_iff (by omega) S.spacetime S.ħ_pos S.κ_pos S.vacuum S.bath S.thermal S.registered⟩
+  ⟨(routeB_of_sync (by omega) S.many S.record S.root S.sync S.written S.shared).1, S.toGravity.einstein hm⟩
 
 /-- **From prime modes to Einstein's equation.** The record is that of a registration `J` whose holders are prime modes in one exact
 phase: the two merge the same histories. Then there are two holders and three directions, and the record holds `n^(9/4)`
@@ -320,16 +353,6 @@ theorem einstein_of_primes {H : Type*} [Fintype H] [DecidableEq H] (J : PrimeReg
   obtain ⟨two, three, hw⟩ := nine_fourths_of_primes J S.many S.record same S.root S.sync S.written S.shared
   exact ⟨two, three, hw, (S.einstein (by omega)).2⟩
 
-/-- **The same crossings, as exchanges.** A thermal record absorbs what crosses, with the entropy `A`, exactly when finite reversible
-exchanges approach it for a patch of every size `c`. Each clears a quantum record. Its entropy tends to `c A`, and the waste to
-zero. -/
-theorem reversible (p : Vec (m + 1)) {k : Vec (m + 1)} (hk : IsNull k) (A : ℝ) :
-    Absorbed (S.bath p) (S.heat p k) A ↔ ∀ c > 0, Approached (S.bath p) (c * S.heat p k) (c * A) := by
-  have hc : ∀ c > 0, (Absorbed (S.bath p) (S.heat p k) A ↔ Approached (S.bath p) (c * S.heat p k) (c * A)) := fun c hc => by
-    rw [← absorbed_iff_approached (mul_nonneg hc.le (S.heat_nonneg p hk)), absorbed_iff, absorbed_iff, mul_left_comm,
-      mul_right_inj' hc.ne']
-  exact ⟨fun h c h0 => (hc c h0).mp h, fun h => (hc 1 one_pos).mpr (h 1 one_pos)⟩
-
 end Premises
 
 end
@@ -340,6 +363,7 @@ end DimensionalUnification.Together
 #print axioms DimensionalUnification.Together.area_gained
 #print axioms DimensionalUnification.Together.einstein_iff
 #print axioms DimensionalUnification.Together.readBy_iff
+#print axioms DimensionalUnification.Together.Gravity.einstein
+#print axioms DimensionalUnification.Together.Gravity.reversible
 #print axioms DimensionalUnification.Together.Premises.einstein
 #print axioms DimensionalUnification.Together.Premises.einstein_of_primes
-#print axioms DimensionalUnification.Together.Premises.reversible
