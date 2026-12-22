@@ -14,7 +14,8 @@ A record is made inside the whole. Some modes `p` are read. Other modes `q` hold
   and nothing else. No collapse is added. `written_entropy`: its entropy is that of the record.
 * `holders_hold`: the holders have the same weights. So the record can be read from either side.
 * `nothing_written`: **a holder must be made ready.** If turning the holders by steps does not change `ψ`, then writing does not either.
-  An undisturbed mode is of this kind, so the undisturbed whole writes nothing on itself.
+  An undisturbed mode is of this kind, so the undisturbed whole writes nothing on itself, if a holder is read by where it stands. In
+  `Mutual` a mode is read by its beat. Then an undisturbed mode is ready as it is, and each of the two records the other.
 * `one_record`: with ready holders and the read modes undisturbed, the view's entropy goes from `0` to `d log N`.
 
 So the entropy that `WholeCut` found to belong to the writing appears here, in one reversible change of the whole. That a measurement

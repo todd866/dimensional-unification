@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "spine": {
-    "files": 53,
-    "lines": 13894,
-    "axiom_checks": 274,
+    "files": 56,
+    "lines": 14871,
+    "axiom_checks": 287,
     "chapters": [
       {
         "file": "DimensionalUnification/Core/Chain.lean",
@@ -102,8 +102,12 @@
         "lines": 166
       },
       {
+        "file": "DimensionalUnification/Hangs/Making.lean",
+        "lines": 459
+      },
+      {
         "file": "DimensionalUnification/Hangs/MakingARecord.lean",
-        "lines": 279
+        "lines": 280
       },
       {
         "file": "DimensionalUnification/Hangs/Matter.lean",
@@ -112,6 +116,10 @@
       {
         "file": "DimensionalUnification/Hangs/MostHeld.lean",
         "lines": 216
+      },
+      {
+        "file": "DimensionalUnification/Hangs/Mutual.lean",
+        "lines": 322
       },
       {
         "file": "DimensionalUnification/Hangs/NullEnergy.lean",
@@ -179,7 +187,7 @@
       },
       {
         "file": "DimensionalUnification/Hangs/Undivided.lean",
-        "lines": 138
+        "lines": 139
       },
       {
         "file": "DimensionalUnification/Hangs/Unruh.lean",
@@ -200,6 +208,10 @@
       {
         "file": "DimensionalUnification/Hangs/WholeJoin.lean",
         "lines": 106
+      },
+      {
+        "file": "DimensionalUnification/Hangs/WholeMaking.lean",
+        "lines": 194
       },
       {
         "file": "DimensionalUnification/Hangs/WholeReadings.lean",
@@ -300,7 +312,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 17689,
-    "axiom_checks": 383
+    "lean_lines": 18666,
+    "axiom_checks": 396
   }
 }

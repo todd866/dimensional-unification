@@ -7,7 +7,7 @@
 > Ian Todd, 22 December 2026
 
 The core is **556 lines** of **Lean 4** that use nothing but Mathlib, with no `sorry` and no custom axioms. It is **one theorem with
-named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **13,894 lines**. It is distilled
+named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **14,871 lines**. It is distilled
 from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths). It is not a finished unification: the assumptions that are
 left are listed below, and some of them carry a lot.
 
@@ -19,7 +19,7 @@ left are listed below, and some of them carry a lot.
 | [`Whole`](DimensionalUnification/Whole.lean) | 607 | The high-dimensional whole: one reversible history of all the prime modes |
 | [`Thesis`](DimensionalUnification/Thesis.lean) | 81 | One record translates into another exactly when their join is no bigger |
 | [`Core/`](DimensionalUnification/Core) | 556 | Record, heat, Einstein's equation, in one theorem |
-| [`Hangs/`](DimensionalUnification/Hangs) | 12,650 | What derives an assumption of the core, or follows from it |
+| [`Hangs/`](DimensionalUnification/Hangs) | 13,627 | What derives an assumption of the core, or follows from it |
 | [`Chapters/`](Chapters) | 2,953 | Earlier results that the core does not use. Not part of the spine |
 | [`domains/`](domains/README.md) | 842 | Science modules, built on the chapters |
 
@@ -36,11 +36,32 @@ system:
 - **A cut has one spectrum, seen from either side** (`both_sides_share`). So its entropy belongs to the cut, and neither side has it
   first.
 
-That is so at any moment. When a record is made, some modes of the whole take on what others stand at. That is one reversible change of the
-one state, and it is all that the view of a record needs to appear ([`MakingARecord`](DimensionalUnification/Hangs/MakingARecord.lean)).
+A record is made when two modes of the whole beat against each other, and the whole changes with it. Neither mode leads
+([`Mutual.lean`](DimensionalUnification/Hangs/Mutual.lean), [`Making.lean`](DimensionalUnification/Hangs/Making.lean)):
+
+- **Each records the other.** Exchange the two modes, and it is the same change of the same state (`both_symm`). Afterwards each
+  shows what is read at the other (`each_shows`).
+- **The view becomes the record.** Take modes that were made ready to hold a reading, and let them take on what other modes stand at.
+  The view of those other modes loses all its interference, and both sides have the weights of the record
+  ([`MakingARecord`](DimensionalUnification/Hangs/MakingARecord.lean): `written_view`, `holders_hold`). Its entropy goes from `0` to
+  `d log N` (`one_record`).
+- **No record is free.** If a record shows anything, the whole is no longer what it was (`make_ne`). Yet nothing is lost
+  (`norm_make`).
+- **A record colours what comes next.** Take a later reading that leaves alone both the record and the way it was made. It has lost
+  the interference between the record's alternatives, and nothing more (`next_reading`).
+- **The whole never comes back.** Start with it undisturbed, showing nothing at any mode, and let each mode beat with the next, for
+  ever. Every record is new (`unending`), and no state comes twice (`unending_never_returns`). That is a before and an after with no
+  clock, and only a whole with infinitely many dimensions has room for it (`History.infinite`).
+
 A record is an alignment of phases, which the history below keeps but does not make
-([`RecordIsAlignment`](DimensionalUnification/Hangs/RecordIsAlignment.lean)). If energy is never negative, the primes are the
-parts, and then no record is perfect, only as near to it as we like ([`ForwardOnly`](DimensionalUnification/Hangs/ForwardOnly.lean)).
+([`RecordIsAlignment`](DimensionalUnification/Hangs/RecordIsAlignment.lean)). If energy is never negative, the primes are the parts,
+and then no record is perfect, only as near to it as we like
+([`ForwardOnly`](DimensionalUnification/Hangs/ForwardOnly.lean)). So the statement about modes made ready is about a
+limit that such a whole comes near and does not reach.
+
+Which modes beat, and when, is put in by hand, and so is quantum mechanics itself. The change is not yet the history of the whole
+described next, which is fixed, and in which no record has a part. The state keeps every alternative, and nothing here says why we meet
+one of them.
 
 In [`Whole.lean`](DimensionalUnification/Whole.lean) the whole is one reversible history of infinitely many
 oscillators, one for each prime. It never repeats, and it has no clock, position or metric. A record sees a few of its modes, each
@@ -178,6 +199,8 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   (`patch_written`). So on such a record, if it is flat, "area counts registrations", "synchronised" and "Minkowski's interval" are
   one condition. That a crossing adds area for what it registers is still assumed.
 - `Undivided`: the record and the whole as one state. See the top of this page.
+- `Making`, `Mutual`: each of two modes records the other. See the top of this page. `WholeMaking` puts `MakingARecord` below, for one
+  mode, in the terms of `Making`.
 - `Dimension`: how many dimensions the whole has, with nothing counted. See the thesis above.
 - `Cut`: a horizon as a cut of a wave, with nothing registered. The unseen side has infinitely many dimensions, and only the view
   is finite. The proofs do not use how many. `WholeCut` below takes the wave from the prime modes. It replaces "area counts what is registered" by a limit that need not
@@ -200,7 +223,8 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
 - `MakingARecord`: how the whole changes when a record is made. Some of its modes are read, and others hold what is read. The change is
   reversible and all inside the whole (`measurePreserving_write`, `after_undone`). Afterwards the view of the modes that were read has
   no interference left, and it is the record (`written_view`). The holders have the same weights (`holders_hold`). Its entropy goes
-  from `0` to `d log N` (`one_record`). A holder must be made ready first: an undisturbed mode holds nothing (`nothing_written`). Not
+  from `0` to `d log N` (`one_record`). A holder must be made ready first: an undisturbed mode holds nothing (`nothing_written`), if
+  it is read by where it stands. Read by its beat it is ready as it is (`Mutual.undisturbed_blank`). Not
   shown: what makes the whole change in this way.
 - `WhatWrites`: what in the whole could make `MakingARecord`'s change. Not its free history: that is translation, and `write` is no
   translation (`write_not_translation`, `write_not_flow`); a fixed turn of each mode never brings a ready holder into agreement
