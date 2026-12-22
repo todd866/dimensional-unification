@@ -2,7 +2,7 @@
 
 **What a physics unification must look like — and why rival architectures are thermodynamically incompatible with observed reality.**
 
-A minimal, **4,275-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **84 core + 18 domain = 102 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
+A minimal, **4,401-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **88 core + 18 domain = 106 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
 
 > **Start here:**
 > **[Read the 8-Page Plain-English Field Guide (PDF)](docs/Dimensional_Unification_Field_Guide.pdf)** — illustrated 10-minute guide with engineering & biology analogies, zero jargon wall, and an honest proved-vs-open summary.
@@ -45,7 +45,9 @@ It is conditional. These inputs are assumed, and removing one is the most valuab
 | Spacetime dimension `≥ 3` | hypothesis `hd` | assumed in the core; follows from the record in `RecordCone` |
 | Every phase that a registration's own count passes through is written | `S6b.SeparationsShared` | assumed |
 | Registrations synchronise: a registration's own count separates each direction, without winding | hypothesis `hsync` (`S6b.Separates`, `S6b.NoWinding`) | assumed |
-| One direction per index of the job, so three | built into the types of `S6b.nine_fourths_of_sync` | assumed; the `9/4` is then derived |
+| A registration is between two holders and writes one record; each index of the job is passed between two of those three; the record reads each holder, and merges | `ThreeSlots.Registration` | assumed; gives **three** indices (`card_eq_three`) |
+| One direction per index of the job | built into the types of `S6b` | assumed; with three indices, the `9/4` is then derived |
+| The readout of `S6b` is the readout of that registration | not stated in Lean | **missing join** |
 | Displacements of the record have an interval, and it is quadratic | `RecordCone.RecordInterval` | assumed (a smooth limit of the record) |
 | A full turn of the record is light-like | `RecordInterval.light` | assumed |
 | The interval does not tell a phase from its reverse | `RecordInterval.blind` | assumed of the interval; proved of the record (`registers_reverse`) |
@@ -61,6 +63,7 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   direction and one space direction for each phase direction, and in ticks it is Minkowski's **exactly when the record is
   synchronised** (`minkowski_iff`). `einstein_of_record` then joins the two halves: a synchronised record with three directions
   has `V = n^(9/4)`, and no light-like crossing wastes heat exactly when Einstein's equation holds for the record's own interval.
+- `ThreeSlots`: why the job has three indices. Two holders and one record make three parties, and each index is shared by two of them.
 - `NullEnergy`: horizon area never shrinks, light is focused, and the energy that crosses is never negative, all from entropy being nonnegative.
 - `ChainWitness`: the inputs hold together with matter present (dust at one point), so the theorem is not empty.
 
@@ -76,14 +79,14 @@ Only **Regime 6** — an entangled `3+1` hysteretic anchor coupled to a variable
 
 ---
 
-## Architecture of the 4,275-Line Spine
+## Architecture of the 4,401-Line Spine
 
 ![Dimensional Unification 8-chapter Lean 4 proof chain](docs/figures/proof_chain.png)
 
 ```text
 Core/ (Heat, Horizon, Chain)  572 lines  Record ⇒ heat ⇒ Einstein in one theorem; Mathlib only
 ─────────────────────────────────────────────────────────────────────────────────────────────
-Hangs/                        430 lines  The record's light cone; null energy; the inputs hold together
+Hangs/                        555 lines  The record's light cone; three indices; null energy; the inputs hold together
 S0_HomogeneousSubstrate       286 lines  Homogeneous ∞-D substrate, entropy deficit = 0,
                                          necessity of Infinite Ω for any lossless arrow
 S1_FirstFold                  193 lines  1st fold: 1 DoF (2 sectors), I = β·L − D ≤ β·L,
@@ -120,7 +123,7 @@ S11_FoldRelaxationAndPreds    132 lines  Dark-bulk gravitational excess (R_GL > 
                                          relaxation arch & mid-epoch living window
 Capstone.lean + root          176 lines  Capstone + master bundle + 72 #print axioms checks
 ─────────────────────────────────────────────────────────────────────────────────────────────
-Total                       4,275 lines  Mathlib v4.36.0 only (~2.7s incremental build)
+Total                       4,401 lines  Mathlib v4.36.0 only (~2.7s incremental build)
 ```
 
 ---

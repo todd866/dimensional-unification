@@ -3,3 +3,4 @@ import DimensionalUnification.Core.Chain
 import DimensionalUnification.Hangs.NullEnergy
 import DimensionalUnification.Hangs.ChainWitness
 import DimensionalUnification.Hangs.RecordCone
+import DimensionalUnification.Hangs.ThreeSlots
