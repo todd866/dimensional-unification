@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "spine": {
-    "files": 30,
-    "lines": 8400,
-    "axiom_checks": 128,
+    "files": 32,
+    "lines": 8736,
+    "axiom_checks": 139,
     "chapters": [
       {
         "file": "DimensionalUnification/Core/Chain.lean",
@@ -24,6 +24,10 @@
       {
         "file": "DimensionalUnification/Hangs/AreaFromSync.lean",
         "lines": 146
+      },
+      {
+        "file": "DimensionalUnification/Hangs/BeatTicks.lean",
+        "lines": 195
       },
       {
         "file": "DimensionalUnification/Hangs/ChainWitness.lean",
@@ -96,6 +100,10 @@
       {
         "file": "DimensionalUnification/Hangs/SecondLaw.lean",
         "lines": 433
+      },
+      {
+        "file": "DimensionalUnification/Hangs/SharedEvent.lean",
+        "lines": 141
       },
       {
         "file": "DimensionalUnification/Hangs/ThermalState.lean",
@@ -208,7 +216,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 12195,
-    "axiom_checks": 237
+    "lean_lines": 12531,
+    "axiom_checks": 248
   }
 }
