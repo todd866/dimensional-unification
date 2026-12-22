@@ -6,7 +6,7 @@
 >
 > Ian Todd, 22 December 2026
 
-A minimal, **5,109-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **111 core + 18 domain = 129 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
+A minimal, **5,265-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **117 core + 18 domain = 135 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
 
 > **Start here:**
 > **[Read the 8-Page Plain-English Field Guide (PDF)](docs/Dimensional_Unification_Field_Guide.pdf)** — illustrated 10-minute guide with engineering & biology analogies, zero jargon wall, and an honest proved-vs-open summary.
@@ -65,6 +65,7 @@ It is conditional. These inputs are assumed, and removing one is the most valuab
 | Registrations synchronise: a registration's own count separates each direction, without winding | hypothesis `hsync` (`S6b.Separates`, `S6b.NoWinding`) | assumed |
 | A registration is between two holders and writes one record; each index of the job is passed between two of those three; the record reads each holder, and merges | `ThreeSlots.Registration` | assumed; gives **three** indices (`card_eq_three`) |
 | `S6b`'s readout and that record are two readings of the same job: they merge the same histories | hypothesis `hφ` of `nine_fourths_of_registration` | assumed; then there are as many directions as indices, the count is `n^(9/4)`, and the record reads two indices in full and the third at `n^(1/4)` |
+| *Instead of two holders:* the count of registrations is `n^(9/4)`, and the record has one time count | hypotheses of `EfficientRecord.shape` | assumed; then two holders, three indices and three directions follow |
 | Displacements of the record have an interval, and it is quadratic | `RecordCone.RecordInterval` | assumed (a smooth limit of the record) |
 | A full turn of the record is light-like | `RecordInterval.light` | assumed |
 | The interval does not tell a phase from its reverse | `RecordInterval.blind` | assumed of the interval; proved of the record (`registers_reverse`) |
@@ -83,6 +84,9 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
 - `ThreeSlots`: why the job has three indices. Two holders and one record make three parties, and each index is shared by two of
   them. At `9/4` the record reads the index it does not share at `n^(1/4)`: it keeps a quarter of that index's digits. So a
   direction of the record is not an index of the job. Their numbers agree, and nothing more is claimed.
+- `EfficientRecord`: the same shape from the other end. A record with one time count that keeps the pace `n^(9/4)` can only have three
+  indices and three directions, and two holders (`shape`). With `ThreeSlots` this means that "two holders" and "`9/4`" are one
+  assumption, not two: either gives the other. Neither is derived from anything else yet.
 - `NullEnergy`: horizon area never shrinks, light is focused, and the energy that crosses is never negative, all from entropy being nonnegative.
 - `ThoughtExperiments`: the puzzles before 1950, sorted by whether a statement belongs to the system or to its record: the train, the
   twins, the hole, Loschmidt, Zermelo, Maxwell's demon, Szilard, two slits, the EPR pair and Schrödinger's cat. The core theorem
@@ -103,7 +107,7 @@ Only **Regime 6** — an entangled `3+1` hysteretic anchor coupled to a variable
 
 ---
 
-## Architecture of the 5,109-Line Spine
+## Architecture of the 5,265-Line Spine
 
 ![Dimensional Unification 8-chapter Lean 4 proof chain](docs/figures/proof_chain.png)
 
@@ -111,7 +115,7 @@ Only **Regime 6** — an entangled `3+1` hysteretic anchor coupled to a variable
 Thesis                         79 lines  One record translates into another iff the join is no bigger
 Core/ (Heat, Horizon, Chain)  572 lines  Record ⇒ heat ⇒ Einstein in one theorem; Mathlib only
 ─────────────────────────────────────────────────────────────────────────────────────────────
-Hangs/                        1181 lines  The record's light cone; three indices; null energy; thought experiments; a witness
+Hangs/                        1336 lines  The record's light cone; three indices; null energy; thought experiments; a witness
 S0_HomogeneousSubstrate       286 lines  Homogeneous ∞-D substrate, entropy deficit = 0,
                                          necessity of Infinite Ω for any lossless arrow
 S1_FirstFold                  193 lines  1st fold: 1 DoF (2 sectors), I = β·L − D ≤ β·L,
@@ -148,7 +152,7 @@ S11_FoldRelaxationAndPreds    132 lines  Dark-bulk gravitational excess (R_GL > 
                                          relaxation arch & mid-epoch living window
 Capstone.lean + root          176 lines  Capstone + master bundle + 72 #print axioms checks
 ─────────────────────────────────────────────────────────────────────────────────────────────
-Total                       5,109 lines  Mathlib v4.36.0 only (~2.7s incremental build)
+Total                       5,265 lines  Mathlib v4.36.0 only (~2.7s incremental build)
 ```
 
 ---
