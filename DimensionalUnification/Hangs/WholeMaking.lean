@@ -107,6 +107,7 @@ omit [NeZero N] in
 theorem turned_ae (q : Nat.Primes) (c : ZMod N) (ψ : Amp) : turned q c ψ =ᵐ[haar] fun θ => ψ (-by_ q c + θ) :=
   Lp.coeFn_compMeasurePreserving ψ (measurePreserving_add_left haar _)
 
+omit [NeZero N] in
 theorem turned_part (q : Nat.Primes) (c : ZMod N) {s : Set State} (hs : MeasurableSet s) (ψ : Amp) :
     ∀ᵐ θ ∂haar, turned q c (part s hs ψ) θ = s.indicator ψ (-by_ q c + θ) := by
   filter_upwards [turned_ae q c (part s hs ψ),
