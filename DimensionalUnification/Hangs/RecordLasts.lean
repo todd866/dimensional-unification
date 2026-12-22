@@ -25,7 +25,8 @@ That copies in many places make a record firm is Zurek's account of decoherence.
 
 **What is taken.** That a mode is touched only by whoever can pay for one quantum of it. **Not shown.** That a given record does come
 to be held above `e^E`: the writing into such modes has to be paid for as well, by whatever drives it, and that is open. `HorizonReach`
-says what this means at a horizon.
+says what this means at a horizon. `lasts` and `lasts_beyond` start from holders that are exactly ready, which is a limit when energy is
+never negative (`ForwardOnly`).
 -/
 
 namespace DimensionalUnification.RecordLasts
