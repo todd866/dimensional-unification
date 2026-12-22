@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use this Lean 4 formalization, Rust evaluators, or accompanying manuscripts, please cite it as below."
-title: "Dimensional Unification: Folds, Prime Thermodynamics, and Reversible Dimensional Expansion-Collapse in Lean 4"
+message: "If you use this Lean 4 formalization, please cite it as below."
+title: "Dimensional Unification: Records, Heat and Gravity from One High-Dimensional Whole, in Lean 4"
 type: software
 authors:
   - family-names: Todd
@@ -14,13 +14,11 @@ keywords:
   - mathlib
   - landauer-principle
   - jacobson-gravity
-  - stinespring-dilation
-  - dimensional-thermodynamics
-  - biosystems
+  - quantum-measurement
   - formal-verification
 preferred-citation:
   type: software
-  title: "Dimensional Unification: Folds, Prime Thermodynamics, and Reversible Dimensional Expansion-Collapse in Lean 4"
+  title: "Dimensional Unification: Records, Heat and Gravity from One High-Dimensional Whole, in Lean 4"
   authors:
     - family-names: Todd
       given-names: Ian
