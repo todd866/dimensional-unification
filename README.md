@@ -36,8 +36,9 @@ system:
 - **A cut has one spectrum, seen from either side** (`both_sides_share`). So its entropy belongs to the cut, and neither side has it
   first.
 
-That is so at any moment. How the one state changes when a record is made is open: the history below is fixed, and no record has a part
-in making it.
+That is so at any moment. When a record is made, some modes of the whole take on what others stand at. That is one reversible change of the
+one state, and it is all that the view of a record needs to appear ([`MakingARecord`](DimensionalUnification/Hangs/MakingARecord.lean)).
+What makes the whole change in this way is open: the history below turns each mode by itself.
 
 In [`Whole.lean`](DimensionalUnification/Whole.lean) the whole is one reversible history of infinitely many
 oscillators, one for each prime. It never repeats, and it has no clock, position or metric. A record sees a few of its modes, each
