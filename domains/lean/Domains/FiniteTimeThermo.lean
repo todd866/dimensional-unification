@@ -74,12 +74,13 @@ theorem finite_time_goldilocks_preserved
     (∀ k : ℕ, k ≠ m →
       finiteTimeBridgeFloor bath m α c₀ c₁ τ m <
         finiteTimeBridgeFloor bath m α c₀ c₁ τ k) := by
-  have hu : 0 < bath.kT * Real.log 2 := mul_pos bath.hkT (Real.log_pos (by norm_num))
+  have hkT : 0 < bath.kT := bath.hkT
+  have hlog2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
   have hid : ∀ k : ℕ, finiteTimeBridgeFloor bath m α c₀ c₁ τ k =
       totalBridgeFloor bath m (effectiveAlpha bath α c₁ τ) k + c₀ / τ := by
     intro k
     unfold finiteTimeBridgeFloor totalBridgeFloor effectiveAlpha
-    field_simp [hτ.ne', hu.ne']
+    field_simp [hτ.ne', hkT.ne', hlog2.ne']
     ring
   have hgold := goldilocks_translator_dimension (bath := bath) (b := b) (m := m)
     (α := effectiveAlpha bath α c₁ τ) hbm hα0 hα1

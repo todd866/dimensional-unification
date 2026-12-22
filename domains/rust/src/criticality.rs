@@ -231,14 +231,21 @@ mod tests {
             eigs_c[0] / eigs_c[3]
         );
 
-        let (eigs_hot, _) = exact_ising_4x4_fim(0.1, 1.0, 1.0, 0.0, 0.0);
-        let (eigs_cold, _) = exact_ising_4x4_fim(1.2, 1.0, 1.0, 0.0, 0.0);
+        let (_, fim_hot) = exact_ising_4x4_fim(0.1, 1.0, 1.0, 0.0, 0.0);
+        let (_, fim_cold) = exact_ising_4x4_fim(1.2, 1.0, 1.0, 0.0, 0.0);
+        // Energy variance Var(E_h + E_v) ∝ C_V peaks sharply near Onsager β_c,
+        // while at h = 0 low-T Var(M) saturates at N^2 = 256 (bimodal ±M ground states).
+        let var_e = |f: [[f64; 4]; 4]| f[0][0] + f[1][1] + 2.0 * f[0][1];
+        let var_e_hot = var_e(fim_hot);
+        let var_e_c = var_e(fim_c);
+        let var_e_cold = var_e(fim_cold);
         assert!(
-            eigs_c[0] > eigs_hot[0] && eigs_c[0] > eigs_cold[0],
-            "expected stiffest mode peak at critical point: hot={}, tc={}, cold={}",
-            eigs_hot[0],
-            eigs_c[0],
-            eigs_cold[0]
+            var_e_c > var_e_hot && var_e_c > var_e_cold,
+            "expected energy variance peak at critical point: hot={}, tc={}, cold={}",
+            var_e_hot,
+            var_e_c,
+            var_e_cold
         );
+        assert!(fim_cold[3][3] > 250.0 && fim_cold[3][3] <= 256.0 + 1e-9);
     }
 }

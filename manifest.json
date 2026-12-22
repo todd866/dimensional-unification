@@ -62,7 +62,7 @@
   "domains_lean": {
     "bridge_count": 10,
     "files": 11,
-    "lines": 840,
+    "lines": 841,
     "axiom_checks": 32,
     "bridges": [
       {
@@ -78,7 +78,7 @@
       {
         "name": "FiniteTimeThermo",
         "file": "domains/lean/Domains/FiniteTimeThermo.lean",
-        "lines": 114
+        "lines": 115
       },
       {
         "name": "MachineLearning",
@@ -135,7 +135,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 4174,
+    "lean_lines": 4175,
     "axiom_checks": 97
   }
 }
