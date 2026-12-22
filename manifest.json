@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "spine": {
-    "files": 41,
-    "lines": 11133,
-    "axiom_checks": 200,
+    "files": 42,
+    "lines": 11247,
+    "axiom_checks": 203,
     "chapters": [
       {
         "file": "DimensionalUnification/Core/Chain.lean",
@@ -68,6 +68,10 @@
       {
         "file": "DimensionalUnification/Hangs/FirstLaw.lean",
         "lines": 203
+      },
+      {
+        "file": "DimensionalUnification/Hangs/FixedBackground.lean",
+        "lines": 114
       },
       {
         "file": "DimensionalUnification/Hangs/Focusing.lean",
@@ -252,7 +256,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 14928,
-    "axiom_checks": 309
+    "lean_lines": 15042,
+    "axiom_checks": 312
   }
 }
