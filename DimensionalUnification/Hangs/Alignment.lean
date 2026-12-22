@@ -126,7 +126,8 @@ def registered (p : Fin d → Nat.Primes) (L : Fin d → ℕ) (q : Fin N → Nat
   {c | ∃ t > a, Visits p c t ∧ Registers q E t}
 
 /-- **THEOREM** (`VisitRegisters` from the whole, under the named threshold). For every supply of
-`N` distinct modes outside the record and `E < N`, every visit is registered. -/
+`N` distinct modes outside the record and `E < N`, every visited combination is registered, at some
+label. Not at every visit: `witness`. -/
 theorem visitRegisters (hp : Injective p) {q : Fin N → Nat.Primes} (hq : Injective q)
     (hpq : ∀ X j, p X ≠ q j) {E : ℝ} (hE : E < N) (a : ℝ) :
     BeatTicks.VisitRegisters p (registered p L q E a) a := fun c _ => by
