@@ -32,7 +32,7 @@ transition at `β = 1`. Across domain boundaries, Landauer thermodynamics strict
 erasure cost while collapsing only a `b`-bit hysteretic anchor — producing reversible, stateful,
 computer-science-like dynamics. Coupling a localized `3+1` anchor to an infinite-dimensional
 reversible substrate breaks global clock lockstep, yields differential proper time and spatially
-varying heat floors, uniquely selects `d = 3` along two independent routes, recovers Jacobson's
+varying heat floors, checks `d = 3` against the record count and orbital stability, recovers Jacobson's
 `Clausius ⇔ Einstein` equivalence (`G_N = 1/(4ħη)`), and survives a six-regime classification
 theorem that rules out five rival dimensional architectures.
 
@@ -179,7 +179,8 @@ equation:
 
 ## 7. Emergent `3+1` Spacetime and Thermodynamic Gravity (`S6`)
 
-Two independent routes select spatial dimension `d = 3`:
+Two checks agree on spatial dimension `d = 3`. Neither derives it from nothing: Route A assumes a space with orbits in it, and
+Route B assumes one direction for each of the job's three indices.
 - **Route A (Escape + Ehrenfest stability; a comparison within assumed space, not an emergent
   derivation, since the programme's spacetime is emergent):** for `V_eff(d, L, GM, r) = L²/(2r²) − GM/r^(d−2)`
   (`d ≥ 3`), circular-orbit stability `V_eff''(r₀) > 0` holds iff `d < 4`
