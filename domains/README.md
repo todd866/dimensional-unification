@@ -6,7 +6,7 @@ and `#print axioms` counts.
 
 | Domain | Lean 4 Bridge (`domains/lean/Domains/`) | Pure-`std` Rust Evaluator (`domains/rust/src/`) | Key Connection to the Spine |
 |---|---|---|---|
-| **Neurophysiology** | `Neurophysiology.lean` | `neurophysiology.rs` | Voltage-gated hysteresis (`−70 mV / −55 mV`), `2^n` channel bank lower bound, resting hold (`0` ticks) vs. action-potential cycle (`2` ticks, `≥ 2 k_B T ln 2`), cortical ingress leverage |
+| **Neurophysiology** | `Neurophysiology.lean` | `neurophysiology.rs` | Voltage-gated hysteresis (`−70 mV / −55 mV`), `2^n` channel bank lower bound, resting hold (`0` ticks) vs. action-potential cycle (`2` ticks, and `≥ 2 k_B T ln 2` when neither switch can predict the bit it overwrites), cortical ingress leverage |
 | **Molecular Biology** | `MolecularBio.lean` | `molecular_bio.rs` | Geometric proofreading error decay (`q^r`), ATP budget ceiling, binary lipid-bilayer / conformational fold bound (`I ≤ β L`) |
 | **Turbulence & Fluids** | `TurbulenceFluids.lean` | `turbulence_fluids.rs` | Kolmogorov K41 `3 × 3/4 = 9/4` exponent & `d = 3` matching, `Re^{9/4}` monotonicity, subgrid projection erasure floor |
 | **Quantum Chemistry** | `QuantumChemistry.lean` | `quantum_chemistry.rs` | Unimodal Goldilocks turnover of `totalBridgeFloor` (strict decrease on `k ≤ m`, strict increase on `k ≥ m`, unique min at `k = m`), coherent transport `ΔH = 0` |

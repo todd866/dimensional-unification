@@ -13,11 +13,13 @@ Checks:
      in `README.md`, `PAPER.md`, `ROADMAP.md`, `docs/*.md`, `domains/*.md`,
      `papers/**/*.md`, and `papers/**/*.tex` actually exist in `.lean` sources.
   4. Exact counts of files, lines, and `#print axioms` checks across spine and domains.
+     README.md quotes them in one block, which `--write-manifest` writes. Quote them nowhere
+     else: a count typed by hand goes stale at the next merge.
 
 Usage:
   python3 scripts/audit.py                   # run all checks
-  python3 scripts/audit.py --write-manifest  # write manifest.json after checks
-  python3 scripts/audit.py --check-manifest  # fail if manifest.json is stale
+  python3 scripts/audit.py --write-manifest  # write manifest.json and README.md's counts after checks
+  python3 scripts/audit.py --check-manifest  # fail if either is stale
 """
 from __future__ import annotations
 
@@ -31,6 +33,8 @@ SPINE_DIR = ROOT / "DimensionalUnification"
 DOMAINS_LEAN_DIR = ROOT / "domains" / "lean"
 RUST_SRC_DIR = ROOT / "domains" / "rust" / "src"
 MANIFEST_PATH = ROOT / "manifest.json"
+README_PATH = ROOT / "README.md"
+COUNTS_RE = re.compile(r"(<!-- counts[^>]*-->\n).*?(\n<!-- /counts -->)", re.DOTALL)
 
 FORBIDDEN_LEAN = [
     ("sorry", re.compile(r"\bsorry\b")),
@@ -181,6 +185,19 @@ def build_manifest(spine_files: list[Path], domain_files: list[Path], rust_files
     }
 
 
+def readme_with_counts(manifest: dict) -> str | None:
+    """README.md with its counts block filled in from the manifest, or None if it has no such block."""
+    core = sum(c["lines"] for c in manifest["spine"]["chapters"] if "/Core/" in c["file"])
+    block = (
+        f"The core is **{core:,} lines**. With everything that hangs off it, the library is "
+        f"**{manifest['spine']['lines']:,} lines** with {manifest['spine']['axiom_checks']} `#print axioms` checks. "
+        f"The optional [`domains/`](domains/README.md) add {manifest['domains_lean']['lines']:,} lines and "
+        f"{manifest['domains_lean']['axiom_checks']} checks."
+    )
+    text, n = COUNTS_RE.subn(lambda m: m.group(1) + block + m.group(2), README_PATH.read_text(encoding="utf-8"))
+    return text if n == 1 else None
+
+
 def check_xrefs(qualified: set[str]) -> list[str]:
     doc_candidates: list[Path] = []
     for rel in ("README.md", "PAPER.md", "ROADMAP.md", "CONTRIBUTING.md", "DISCOVERIES.md"):
@@ -257,11 +274,18 @@ def main(argv: list[str]) -> int:
     # 4. Manifest generation / freshness check
     manifest = build_manifest(spine_files, domain_files, rust_files)
     rendered = json.dumps(manifest, indent=2) + "\n"
+    readme = readme_with_counts(manifest)
+    if readme is None:
+        errors.append("README.md: expected one `<!-- counts ... -->` block")
 
     if write_manifest:
         MANIFEST_PATH.write_text(rendered, encoding="utf-8")
-        print(f"wrote {MANIFEST_PATH.relative_to(ROOT).as_posix()}")
+        if readme is not None:
+            README_PATH.write_text(readme, encoding="utf-8")
+        print(f"wrote {MANIFEST_PATH.relative_to(ROOT).as_posix()} and the counts in README.md")
     elif check_manifest:
+        if readme is not None and README_PATH.read_text(encoding="utf-8") != readme:
+            errors.append("README.md counts are stale (run: python3 scripts/audit.py --write-manifest)")
         if not MANIFEST_PATH.exists():
             errors.append("manifest.json missing (run: python3 scripts/audit.py --write-manifest)")
         elif MANIFEST_PATH.read_text(encoding="utf-8") != rendered:

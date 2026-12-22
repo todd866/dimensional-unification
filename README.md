@@ -6,7 +6,11 @@
 >
 > Ian Todd, 22 December 2026
 
-A minimal, **5,661-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **133 core + 32 domain = 165 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
+A machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, zero `sorry`, zero custom axioms), distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths). A small core carries the argument, and everything else hangs off it.
+
+<!-- counts: written by scripts/audit.py --write-manifest -->
+The core is **556 lines**. With everything that hangs off it, the library is **9,926 lines** with 179 `#print axioms` checks. The optional [`domains/`](domains/README.md) add 842 lines and 32 checks.
+<!-- /counts -->
 
 > **Start here:**
 > **[Read the 8-Page Plain-English Field Guide (PDF)](docs/Dimensional_Unification_Field_Guide.pdf)** — illustrated 10-minute guide with engineering & biology analogies, zero jargon wall, and an honest proved-vs-open summary.
@@ -16,7 +20,7 @@ A minimal, **5,661-line** machine-checked **Lean 4** formalization (Mathlib `v4.
 
 ## Core Thesis
 
-This repository does **not** claim a finished equation of everything. It proves **what any viable physics unification must look like** — and why fixed-dimensional, memoryless, finite, or purely unitary attempts are thermodynamically incompatible with what we know about how the world works:
+This repository does **not** claim a finished equation of everything. It asks **what a unification has to contain**, and proves parts of the answer. No memoryless equation holds a memory, no bounded number of states holds every memory, and no finite lossless whole has an arrow of time. The argument runs:
 
 1. **Physics studies low-dimensional records** — and those records are incompatible between domains (quantum phases, thermodynamic ensembles, classical spacetime geometry).
 2. **If everything is an oscillator** (`S2`: incommensurate prime-frequency flows), low-dimensional projections lose distinctions and cannot translate directly into one another (`incompatible_low_dim_needs_higher_dim_translator`).
@@ -45,7 +49,7 @@ This is counting. That the records of physics are of this kind is the claim, and
 
 ## The Core, and What Hangs Off It
 
-The core is one theorem, in which each step uses the step before it. It is **572 lines in three files**
+The core is one theorem, in which each step uses the step before it. It is three files
 ([`Core/`](DimensionalUnification/Core): `Heat`, `Horizon`, `Chain`) and imports nothing but Mathlib:
 
 1. **Quantum → record.** A reversible copy leaves a diagonal record with the Born weights (`record_is_diagonal`).
@@ -53,14 +57,41 @@ The core is one theorem, in which each step uses the step before it. It is **572
 3. **Heat → geometry.** If horizon area counts what crossings register, then **no crossing wastes heat exactly when Einstein's
    equation holds** (`einstein_iff_nothing_wasted`).
 
-It is conditional. These inputs are assumed, and removing one is the most valuable thing that can be added:
+### From a record to Einstein's equation
+
+The core takes much of its physics as given. The strongest form so far derives most of that, and starts from a quantum record.
+It is one theorem, [`Together.Premises.einstein`](DimensionalUnification/Hangs/Together.lean), and `Premises` lists all that it
+assumes:
+
+> A synchronised record with three directions holds `n^(9/4)` registrations. A field that it reads is a metric, with one direction
+> of time and three of space. What is registered on a horizon is `η` times its area. And every horizon is crossed reversibly, with
+> each crossing a limit of finite exchanges that waste nothing, **exactly when** the metric's own curvature obeys Einstein's
+> equation, with one `Λ` and `G = 1/(4ħη)`.
+
+![The chain from a quantum record to Einstein's equation, with what is proved below it and what is still assumed above it](docs/figures/record_to_einstein.png)
+
+The premises hold together. In [`Expanding`](DimensionalUnification/Hangs/Expanding.lean), a record reads a curved, expanding
+universe with matter everywhere, and heat crosses every horizon in it (`premises_hold`).
+
+| The core assumes | Now derived in | From |
+|---|---|---|
+| The second law, and a record cleared with nothing wasted | `SecondLaw`, `QuasiStatic` | a reversible step on the record and a finite bath that starts in its thermal state |
+| Light is focused by curvature; the Bianchi identity | `Focusing`, `Curvature` | any smooth metric |
+| Energy is conserved | `Matter` | the wave equation of the matter |
+| The temperature of a horizon | `Unruh` | correlations that depend on the interval alone |
+| Heat and area carry the same small factor | `AreaCount` | the boost and the expansion both vanish at the crossing |
+| At least three dimensions, one of them time | `RecordCone`, `Together` | a synchronised record |
+
+**These inputs are still assumed, and removing one is the most valuable thing that can be added:**
 
 | Input | Where | Status |
 |---|---|---|
-| Horizon area counts what crossings register | `Registers.area_counts` | assumed |
-| The heat through a horizon is the heat of clearing the record | `Registers.heat_eq` | assumed |
-| Flux, Unruh temperature, focusing, Bianchi identity, conserved energy | `SpacetimeHorizonField` | assumed (standard geometry and field theory) |
-| Spacetime dimension `≥ 3` | hypothesis `hd` | assumed in the core; follows from the record in `RecordCone` |
+| What a crossing records is what the horizon registers | `Registers.area_counts` | assumed |
+| The heat through a horizon is the heat of clearing that record | `Registers.heat_eq` | assumed |
+| What a horizon registers adds over its parts, no place on it is special, and every horizon registers alike | `Registrations` in `AreaCount` | assumed; then it is `η` × area, with one `η` |
+| Matter is a scalar field that obeys a wave equation | `ScalarField` in `Matter` | assumed; any conserved energy will do, if it also focuses light (`Einstein`) |
+| Vacuum correlations depend on the interval alone, and "thermal" is the KMS condition | `IsThermal` in `Unruh` | assumed |
+| The record reads one smooth field, over one chart | `ReadBy` in `Together` | assumed; then the field is a metric, and the record's directions are its frame |
 | Every phase that a registration's own count passes through is written | `S6b.SeparationsShared` | assumed |
 | Registrations synchronise: a registration's own count separates each direction, without winding | hypothesis `hsync` (`S6b.Separates`, `S6b.NoWinding`) | assumed |
 | A registration writes one record; each index of the job is passed between two of the parties; the record reads each holder, and merges | `PrimePairs.PrimeRegistration` | assumed |
@@ -70,7 +101,6 @@ It is conditional. These inputs are assumed, and removing one is the most valuab
 | Displacements of the record have an interval, and it is quadratic | `RecordCone.RecordInterval` | assumed (a smooth limit of the record) |
 | A full turn of the record is light-like | `RecordInterval.light` | assumed |
 | The interval does not tell a phase from its reverse | `RecordInterval.blind` | assumed of the interval; proved of the record (`registers_reverse`) |
-| The horizon's frame at each point is the record's count and directions | the shared `Fin 4` of `einstein_of_record` | assumed |
 
 The rows named `S6b` belong to [`S6b_IsotropyFromSync`](DimensionalUnification/S6b_IsotropyFromSync.lean), which gives `9/4` from three directions without
 a clock, a metric or a position. `S6b.witness` shows that its assumptions hold together at every scale `n = s⁴`.
@@ -101,65 +131,83 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   which also lists what is not covered.
 - `ClockRates`: the elevator, the rotating disk and the photon box. Each place keeps its own count, and the whole need not have one.
 - `ChainWitness`: the inputs hold together with matter present (dust at one point), so the theorem is not empty.
+- `SecondLaw`: heat is `kT` times the entropy removed plus `kT` times what is left behind in the bath, exactly. So the second law is
+  a theorem about reversible steps. What a drive can read costs nothing to reset. What it cannot read costs `kT` times its entropy.
+- `QuasiStatic`: no finite bath clears a record perfectly or for free, and both shortfalls can be made as small as we like.
+- `Geometry`, `Focusing`, `Curvature`: the curvature of a real metric, the focusing of light, and the Clausius relation for them.
+- `Einstein`: the core's theorem for real curvature and finite exchanges. What a crossing wastes is the amount by which Einstein's
+  equation fails there (`waste_is_the_defect`).
+- `Matter`, `Unruh`, `AreaCount`: conserved energy, the temperature of a horizon, and why the count is area.
+- `Together`, `Expanding`: all of it in one theorem, and a universe in which every premise holds.
 
 ---
 
-## Why Rival Unification Pictures Fail
+## What Six Kinds of Architecture Can and Cannot Do
 
-Rather than guessing a single equation, `S7_DimensionalClassification.lean` proves a **six-regime no-go classification** showing why five simpler unification pictures hit explicit mathematical or thermodynamic walls:
+[`S7_DimensionalClassification.lean`](DimensionalUnification/S7_DimensionalClassification.lean) asks two things of each: can
+it hold every memory, and does it have a lossless arrow of time?
 
-![Six-regime dimensional classification scorecard](docs/figures/six_regime_scorecard.png)
+![Six kinds of architecture: which hold every memory, and which have a lossless arrow of time](docs/figures/six_regime_scorecard.png)
 
-Only **Regime 6** — an entangled `3+1` hysteretic anchor coupled to a variable/infinite-dimensional reversible substrate, translating across domains via finite higher-D reversible bridges — clears all four requirements: unbounded hysteresis depth, lossless arrow of time, stable `3+1` records (`d = 3` consistent with the record count and with orbital stability + Jacobson `Clausius ⇔ Einstein`), and thermodynamic thrift.
+1. **A memoryless equation** cannot reproduce one latch. A system with a bounded number of states cannot reproduce every bank of them.
+2. **Compact extra dimensions** do not help. Read at any finite resolution they hold finitely many states, below their energy gap
+   they add no mode at all, and if they were large enough to orbit in, orbits would be unstable.
+3. **A finite lossless whole** returns, so it has no arrow of time.
+4. **A reversible whole** has no arrow of its own. It is not ruled out: every lossless whole with an arrow is a part of a
+   reversible one, and the arrow belongs to the part (`arrow_of_a_part`).
+5. **Collapsing every bit** costs more heat than collapsing a small anchor.
+6. **An infinite lossless whole** can do both. One system, an endless bank of latches that writes a tape, has an arrow under every
+   drive and does what every finite bank does (`latchTape_arrow`, `latchTape_holds_every_bank`).
+
+That the anchor is `3+1`-dimensional is not part of this theorem. It comes from the record (`S6b`, `RecordCone`).
 
 ---
 
-## Architecture of the 5,661-Line Spine
+## Architecture of the Spine
 
-![Dimensional Unification 8-chapter Lean 4 proof chain](docs/figures/proof_chain.png)
+![Chapters 0 to 7 of the Lean 4 proof](docs/figures/proof_chain.png)
 
 ```text
-Thesis                         79 lines  One record translates into another iff the join is no bigger
-Core/ (Heat, Horizon, Chain)  572 lines  Record ⇒ heat ⇒ Einstein in one theorem; Mathlib only
+Thesis                        One record translates into another iff the join is no bigger
+Core/ (Heat, Horizon, Chain)  Record ⇒ heat ⇒ Einstein in one theorem; Mathlib only
 ─────────────────────────────────────────────────────────────────────────────────────────────
-Hangs/                        1730 lines  The record's light cone; three indices; null energy; thought experiments; a witness
-S0_HomogeneousSubstrate       286 lines  Homogeneous ∞-D substrate, entropy deficit = 0,
-                                         necessity of Infinite Ω for any lossless arrow
-S1_FirstFold                  193 lines  1st fold: 1 DoF (2 sectors), I = β·L − D ≤ β·L,
-                                         no fold ⇒ no info, metatime (order without a clock)
-S2_SecondFoldPrimes           166 lines  Dimensional ladder (2^k states, k ln 2 nats),
-                                         irrational log 3 / log 2, primeFlow folds once,
-                                         Bost–Connes hot (β ≤ 1) / cold (β > 1) transition
-S3_DimensionalThermo          204 lines  Landauer m k_B T ln 2 floor, reversible ΔH = 0,
-                                         compression heat floor & Goldilocks optimum k = m,
-                                         anchor-reset upkeep rate ≥ b k_B T ln 2 / tick
-S4_ReversiblePrograms         600 lines  Myhill–Nerode 2^n state bound, fixed-dim failure,
-                                         closed holds (0 ticks) vs open cycles (2 ticks + heat),
-                                         EntangledAnchorMachine, bidirectional non-autonomy,
-                                         tick-triggered tape dilation → InjectiveWhole + arrow
-S5_CrossDomainCascade         296 lines  WavepulseStage controlled-U gates, 4-domain cascade,
-                                         incompatible low-D records need high-D translator,
-                                         finite higher-D local-bubble bridge on the 3+1 crust,
-                                         dependent LocalAnchorNetwork → differential proper time
-S6_EmergentSpacetime          183 lines  Route A (Ehrenfest d < 4 + escape d ≥ 3 ⇒ d = 3;
-                                         a comparison within assumed space),
-                                         Route B (9/4 efficiency + cubic record ⇒ d = 3, 3/4)
-S6b_IsotropyFromSync          283 lines  Route B's w = 9/4 derived: own count = extent (no clock),
-                                         SeparationsShared ⇒ V = T^d, W = T^(d+1), w = md/(d+1);
-                                         m = 3 slots ⇒ w = 9/4 ⇒ d = 3; witness at every n = s⁴
-S7_DimensionalClassification  127 lines  6-regime classification & compactification dilemma
-S8_EnsemblePredictions        188 lines  Ensemble bridge heat scaling, tick-fraction heat
-                                         density & EoS proxy, explicit 2-bit projection witness
-S9_LivingIngress              158 lines  Thermodynamic ingress of living systems: equilibrium
-                                         collapse, linear effort → 2^Δk gain (leverage > 1),
-                                         metabolic budget ceiling & evolutionary ladder
-S10_QuantumHorizonBridge      281 lines  Exact quantum pinching, 4×4 Stinespring CNOT dephasing,
-                                         Bekenstein–Hawking–Jacobson area/bit (4 ln 2 ħ G_N b)
-S11_FoldRelaxationAndPreds    132 lines  Dark-bulk gravitational excess (R_GL > 1), fold–crumple–
-                                         relaxation arch & mid-epoch living window
-Capstone.lean + root          176 lines  Capstone + master bundle + 72 #print axioms checks
-─────────────────────────────────────────────────────────────────────────────────────────────
-Total                       5,661 lines  Mathlib v4.36.0 only (~2.7s incremental build)
+Hangs/                        The core's inputs derived; the record's light cone; three indices; thought experiments;
+                              an expanding universe in which every premise holds
+S0_HomogeneousSubstrate       Homogeneous ∞-D substrate, entropy deficit = 0,
+                              necessity of Infinite Ω for any lossless arrow
+S1_FirstFold                  1st fold: 1 DoF (2 sectors), I = β·L − D ≤ β·L,
+                              no fold ⇒ no info, metatime (order without a clock)
+S2_SecondFoldPrimes           Dimensional ladder (2^k states, k ln 2 nats),
+                              irrational log 3 / log 2, primeFlow folds once,
+                              Bost–Connes hot (β ≤ 1) / cold (β > 1) transition
+S3_DimensionalThermo          Landauer m k_B T ln 2 floor, reversible ΔH = 0,
+                              compression heat floor & Goldilocks optimum k = m,
+                              anchor-reset upkeep rate ≥ b k_B T ln 2 / tick
+S4_ReversiblePrograms         Myhill–Nerode 2^n state bound, fixed-dim failure,
+                              closed holds (0 ticks) vs open cycles (2 ticks + heat),
+                              EntangledAnchorMachine, bidirectional non-autonomy,
+                              tick-triggered tape dilation → InjectiveWhole + arrow
+S5_CrossDomainCascade         WavepulseStage controlled-U gates, 4-domain cascade,
+                              incompatible low-D records need high-D translator,
+                              finite higher-D local-bubble bridge on the 3+1 crust,
+                              dependent LocalAnchorNetwork → differential proper time
+S6_EmergentSpacetime          Route A (Ehrenfest d < 4 + escape d ≥ 3 ⇒ d = 3;
+                              a comparison within assumed space),
+                              Route B (9/4 efficiency + cubic record ⇒ d = 3, 3/4)
+S6b_IsotropyFromSync          Route B's w = 9/4 derived: own count = extent (no clock),
+                              SeparationsShared ⇒ V = T^d, W = T^(d+1), w = md/(d+1);
+                              m = 3 slots ⇒ w = 9/4 ⇒ d = 3; witness at every n = s⁴
+S7_DimensionalClassification  What six kinds of architecture can and cannot do
+S8_EnsemblePredictions        Ensemble bridge heat scaling, tick-fraction heat
+                              density & EoS proxy, explicit 2-bit projection witness
+S9_LivingIngress              Thermodynamic ingress of living systems: equilibrium
+                              collapse, linear effort → 2^Δk gain (leverage > 1),
+                              metabolic budget ceiling & evolutionary ladder
+S10_QuantumHorizonBridge      Exact quantum pinching, 4×4 Stinespring CNOT dephasing,
+                              Bekenstein–Hawking–Jacobson area/bit (4 ln 2 ħ G_N b)
+S11_FoldRelaxationAndPreds    Dark-bulk gravitational excess (R_GL > 1), fold–crumple–
+                              relaxation arch & mid-epoch living window
+Capstone.lean + root          Capstone, master bundle and axiom audit
 ```
 
 ---
@@ -177,18 +225,8 @@ If an oscillatory universe enforces finite higher-dimensional bridges between in
 
 ## Granular Science Modules (`domains/`: Lean 4 + Rust)
 
-Domain-specific formalizations and pure-`std` numerical evaluators live in [`domains/`](domains/README.md), cleanly separated from the `2,910`-line core spine (`defaultTargets = ["DimensionalUnification"]`):
-
-| Science | Lean 4 Bridge | Rust Evaluator | What It Checks |
-|---|---|---|---|
-| **Neurophysiology** | `Domains/Neurophysiology.lean` | `neurophysiology.rs` | Channel hysteresis (`−70 / −55 mV`), `2^n` bank floor, resting hold (`0` ticks) vs. spike cycle (`2` ticks, `≥ 2 k_B T ln 2`), cortical ingress leverage |
-| **Molecular Biology** | `Domains/MolecularBio.lean` | `molecular_bio.rs` | Proofreading error decay (`q^r`), ATP budget ceiling, binary membrane/conformational fold (`I ≤ β L`) |
-| **Turbulence & Fluids** | `Domains/TurbulenceFluids.lean` | `turbulence_fluids.rs` | K41 `3 × 3/4 = 9/4` exponent & `d = 3` matching, `Re^{9/4}` monotonicity, subgrid erasure floor |
-| **Quantum Chemistry** | `Domains/QuantumChemistry.lean` | `quantum_chemistry.rs` | Unimodal Goldilocks turnover (unique min at `k = m`), coherent transport `ΔH = 0`, room-temp `kJ/mol` scale |
-| **Machine Learning** | `Domains/MachineLearning.lean` | `machine_learning.rs` | Finite latent space bridging incompatible projections under budget `P`, exhaustive 2-bit mismatch witness |
-| **Criticality & Sloppy Layers** | `Domains/Criticality.lean` | `criticality.rs` | Sloppy FIM compression, Barato–Seifert TUR floor, 2D Ising `ν = 1` divergence ([notes](domains/CRITICALITY_STUDIES.md)) |
-| **Quantum Horizon Evaluator** | `S10_QuantumHorizonBridge.lean` | `quantum_horizon.rs` | Exact 4×4 CNOT Stinespring dephasing (`1.0 → 0.5` local purity), `4 ln 2 · ℓ_P²` area/bit |
-| **Dark Bulk & Relaxation Arch** | `S11_FoldRelaxationAndPredictions.lean` | `cosmology_dark_bulk.rs` | `R_GL = 1 + δA_dark / δA_EM > 1`, fold–crumple–relaxation arch (`0 → >0 → 0`) |
+Ten sciences, from neurophysiology and chemistry to error correction and game theory, each have a Lean bridge to the spine and a
+pure-`std` Rust evaluator. They are optional and nothing in the spine imports them. **[See the list](domains/README.md).**
 
 ```bash
 lake build Domains

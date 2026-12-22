@@ -1,19 +1,20 @@
 # Roadmap: Next High-Value Physics & Formalization Milestones
 
-*Clean public roadmap separating verified core theorems (`S0`–`S10`, `Domains`) from next proofs.*
+*What is proved, and what to prove next.*
 
 ---
 
-## Completed Foundation (`S0`–`S10` + `Domains` + Rust)
+## Completed Foundation
+- `Core/`: one theorem from a quantum record, through the heat of clearing it, to Einstein's equation.
+- `Hangs/`: the second law, the focusing of light, the Bianchi identity, conserved energy, the Unruh temperature, the area law and the metric itself, each derived. `Together.Premises.einstein` joins them, and `Expanding.premises_hold` shows that its premises hold together.
 - `S0`–`S2`: Homogeneous `∞`-D substrate, infinite-whole arrow theorem, first fold & locked-energy bound, prime-oscillator flow & Bost–Connes `β = 1` threshold.
 - `S3`–`S5`: Landauer compression floor, unique finite Goldilocks mediator (`k = m`), Myhill–Nerode hysteresis `2^n` bound, bidirectional anchor–substrate entanglement, tick dilation, 4-domain cascade, incompatible low-D records & local clocks.
-- `S6`–`S8`: Ehrenfest + `9/4` both select `d = 3`, Jacobson `Clausius ⇔ Einstein`, six-regime classification, ensemble heat scaling, tick-fraction heat density & 2-bit incompatibility witness.
+- `S6`–`S8`: `d = 3` from a synchronised record at `9/4` (stable orbits agree), Jacobson `Clausius ⇔ Einstein`, what six kinds of architecture can and cannot do, ensemble heat scaling, tick-fraction heat density & 2-bit incompatibility witness.
 - `S9`–`S10`: Living thermodynamic ingress (`zero_effort_trapped_at_crust`, linear effort → `2^Δk` gain with leverage `> 1`, metabolic budget ceiling, evolutionary ladder), exact quantum pinching, 4×4 Stinespring CNOT dephasing, and temperature-independent Bekenstein–Hawking–Jacobson area quantum per registered bit (`4 ln 2 · ħ G_N · b ≤ δA`).
-- `Domains/` + `domains/rust/`: 6 isolated Lean 4 domain bridges + zero-dependency Rust evaluators & tests (`Neurophysiology`, `MolecularBio`, `TurbulenceFluids`, `QuantumChemistry`, `MachineLearning`, `Criticality` + `quantum_horizon.rs`).
+- `Domains/` + `domains/rust/`: isolated Lean 4 bridges to ten sciences, with zero-dependency Rust evaluators and tests ([list](domains/README.md)).
 
 ## High-Value Next Physics Wins (Prioritized)
-1. **End-to-end Stinespring → Landauer → Horizon Area chain:** Connect `S10.qubit_stinespring_cnot_dephasing` directly to von Neumann entropy increase (`S(pinch(ρ)) − S(ρ) ≥ 0`) via Klein's inequality so local coherence loss feeds `S3`'s second-law inequality and `S10.bekenstein_jacobson_area_per_bit` without any classical surrogate distribution.
+1. **The two identifications that are left between a record and Einstein's equation:** derive that what a crossing records is what the horizon registers (`Registers.area_counts`), and that the heat through the horizon is the heat of clearing that record (`Registers.heat_eq`). Everything else that the core assumes about heat, light and curvature is now a theorem in `Hangs/`.
 2. **Spatial coupling of `LocalAnchorNetwork` to link-metric gravity (`WholeField`):** Dynamically bind per-site tick counts (`S5`) and horizon area shifts (`S10`) to the small-ball entanglement deficit of a metric graph, closing the main seam between `dimensional-unification` and `todd866/nine-fourths`.
-3. **Quantum CPTP & finite-time Goldilocks curves:** Generalize `CrossSpaceProcess` (`S3`) from finite classical Shannon entropy to finite-dimensional quantum CPTP channels with finite-time speed-limit dissipation terms (`∝ τ⁻¹`).
-4. **Full multi-site Ising / sloppy-FIM numerical benchmark in Rust:** Add an exact 2D finite-lattice Ising Monte Carlo / Fisher Information Matrix eigenvalue check to `domains/rust/src/criticality.rs` to test sloppy parameter compression numerically rather than assuming a geometric spectrum.
-5. **Non-simultaneous publication sequencing:** Wait for the *BioSystems* Paper 1 decision (BIOSYS-D-26-02095); submit the independent *CPP / JAR* formal-methods paper in parallel if desired, and release a Zenodo DOI tag for `v1.0.0`.
+3. **A quantum second law:** `SecondLaw` permutes the joint states of a finite record and bath. Let a unitary act on them instead, with von Neumann entropy in place of Shannon's. Then a loss of coherence is itself a gain of entropy (Klein's inequality), and `CrossSpaceProcess` (`S3`) can be stated for quantum channels, with dissipation that falls as `1/τ`.
+4. **Non-simultaneous publication sequencing:** Wait for the *BioSystems* Paper 1 decision (BIOSYS-D-26-02095); submit the independent *CPP / JAR* formal-methods paper in parallel if desired, and release a Zenodo DOI tag for `v1.0.0`.

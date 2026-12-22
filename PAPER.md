@@ -12,8 +12,9 @@
 >
 > Ian Todd, 22 December 2026
 
-This work proves **what a physically viable unification architecture must look like** — and why
-competing unification attempts are **thermodynamically incompatible** with observed reality.
+This work asks **what a unification of physics has to contain**, and proves parts of the answer. No
+memoryless equation holds a memory, no bounded number of states holds every memory, and no finite
+lossless whole has an arrow of time.
 
 Physics studies **low-dimensional records**, and those records are incompatible between domains
 (quantum amplitudes, thermodynamic ensembles, classical spacetime geometry). If the underlying
@@ -38,9 +39,10 @@ transition at `β = 1`. Across domain boundaries, Landauer thermodynamics strict
 erasure cost while collapsing only a `b`-bit hysteretic anchor — producing reversible, stateful,
 computer-science-like dynamics. Coupling a localized `3+1` anchor to an infinite-dimensional
 reversible substrate breaks global clock lockstep, yields differential proper time and spatially
-varying heat floors, checks `d = 3` against the record count and orbital stability, recovers Jacobson's
-`Clausius ⇔ Einstein` equivalence (`G_N = 1/(4ħη)`), and survives a six-regime classification
-theorem that rules out five rival dimensional architectures.
+varying heat floors, checks `d = 3` against the record count and orbital stability, and recovers
+Jacobson's `Clausius ⇔ Einstein` equivalence (`G_N = 1/(4ħη)`). The strongest form of that
+equivalence starts from a synchronised quantum record and ends at Einstein's equation for the metric
+that the record reads (§7.1). A last theorem says what six kinds of architecture can and cannot do (§8).
 
 ---
 
@@ -138,8 +140,10 @@ equation:
 - `fixed_dim_capacity_fails` & `fixed_dim_direct_map_merges`: for every fixed finite capacity
   `C`, depth `n = C` breaks every `≤ C`-state realization (`C < 2^C`).
 - `closed_hold_zero_ticks_preserves_state` vs. `open_hysteresis_cycle_ticks_and_heat`: deadband
-  holds preserve state with `0` ticks; open high/hold/low/hold cycles emit `2` ticks, visit both
-  states, and dissipate `≥ 2 k_B T ln 2`.
+  holds preserve state with `0` ticks; open high/hold/low/hold cycles emit `2` ticks and visit both
+  states. A switch pays at least `k_B T` times the entropy that the latch has for the drive before
+  it (`switch_heat_ge_overwritten`). So the cycle pays `≥ 2 k_B T ln 2` when neither switch can
+  predict the bit that it overwrites. A drive that can read the latch has no floor.
 - `EntangledAnchorMachine`: anchor state `a : A` selects/reprograms the upstream reversible
   bijection `subStep a : W ≃ W`, while `obs w'` feeds back into `anchorStep a (obs w')`.
   - `programmable_metatime_decoupling`: for every `k : ℕ`, runs `k` silent reversible steps
@@ -165,14 +169,16 @@ equation:
   (`∃ x₁ x₂, π₁ x₁ = π₁ x₂ ∧ π₂ x₁ ≠ π₂ x₂`), then no direct map `R₁ → R₂` translates `π₁` into
   `π₂` and both projections merge distinct states — whereas any higher-dimensional space `W` with
   `2^n ≤ |W|` supports a lossless embedding, exact decoding into `R₂`, and zero-erasure (`ΔH = 0`)
-  transport under every `WavepulseStage` bijection.
+  transport under every `WavepulseStage` bijection. How large the translator has to be is
+  `Thesis.translates_iff_join_card`: one record translates into another exactly when their join is
+  no bigger than the record.
 - `crust_translation_via_finite_sa_bubble`: geometrically, the ontology forms a **stratified
   dimensional sphere** — an `∞`-D reversible core, finite higher-D interior layers, a `3+1` crust
   where incompatible low-D domain records live, and a `2D/1D` outer horizon skin. This theorem
   combines `incompatible_low_dim_needs_higher_dim_translator`, `dimensional_compression_heat_floor`,
   and `goldilocks_translator_dimension`: no direct crust-to-crust map exists, every crust-width
   bridge (`k ≤ b`) merges states and burns `(m − k) k_B T ln 2 > 0`, a **finite** higher-D
-  higher-dimensional local bubble (`W := Fin m → Bool`, `b < m < ∞`) translates losslessly at `ΔH = 0` while uniquely
+  local bubble (`W := Fin m → Bool`, `b < m < ∞`) translates losslessly at `ΔH = 0` while uniquely
   minimizing `totalBridgeFloor`, and inflating an active mediator toward `∞` incurs unbounded
   upkeep.
 - `LocalAnchorNetwork` assigns a site-dependent `EntangledAnchorMachine (A p) (W p) (Drive p)` to
@@ -211,30 +217,74 @@ characterization in `D ≥ 3`, and `clausius_iff_einstein_standard` proves Jacob
 equivalence: local Rindler Clausius balance `δQ = T_U η δA` holds for all null generators iff
 Einstein's field equation `R − ½(tr_G R) G + Λ G = 8π G_N T` holds with `G_N = 1/(4ħη)`.
 
+### 7.1. From a record to Einstein's equation (`Hangs/Together`)
+
+That theorem is about a symmetric matrix at each point. It takes the second law, the focusing of
+light, the Bianchi identity, the conservation of energy and the Unruh temperature as given. In
+`Hangs/` each of these is a theorem:
+
+- **The second law (`SecondLaw`, `QuasiStatic`).** Let any bijection act on a finite record and a
+  finite bath that starts in its Gibbs state. The heat is then exactly `k_B T` times the entropy that
+  the record loses, plus `k_B T` times what is left in the bath: its distance from equilibrium and
+  its correlation with the record (`heat_balance`). Both are nonnegative. No finite bath clears a
+  record for the first term alone (`second_law_strict`), and finite baths come as close to it as we
+  like (`floor_is_the_limit`).
+- **Curvature (`Focusing`, `Curvature`).** Any smooth metric obeys the contracted Bianchi identity,
+  and its Ricci tensor focuses light.
+- **Matter (`Matter`).** A scalar field that obeys its wave equation has a conserved stress tensor,
+  and the energy it sends across a horizon is never negative.
+- **Temperature (`Unruh`).** Correlations that depend only on the interval are thermal along a boost
+  of strength `κ`, at `ħκ/2π`. Those of a massless field are thermal at no other temperature.
+- **Area (`AreaCount`).** A count of what is registered that adds over parts and has no special place
+  is `η` times area.
+- **The metric (`RecordCone`, `Together`).** A field that a synchronised record reads as its interval
+  is a metric: symmetric, invertible, with one direction of time and one of space for each direction
+  of the record.
+
+`Together.Premises` lists what is left to assume, and `Together.Premises.einstein` is the result. A
+synchronised record with three directions holds `n^(9/4)` registrations, and the field it reads is a
+metric with signature `− + + +`. Then every horizon is crossed reversibly, each crossing a limit of
+finite exchanges that clear a record of entropy `η δA` with the heat `δQ` and no waste, **exactly
+when** that metric obeys Einstein's equation, with one `Λ` and `G_N = 1/(4ħη)`.
+
+Waste measures the failure of the equation. A finite exchange that matches heat and area exactly
+wastes `T_U η c (8πG_N T − R)(k, k)` (`waste_is_the_defect`).
+
+The premises hold together. `Expanding.premises` is a record that reads a curved, expanding universe
+with matter everywhere, and heat crosses every horizon in it (`premises_hold`).
+
+Two of the premises identify one physical quantity with another. What a crossing records is what the
+horizon registers (`η δA`), and the energy that crosses is the heat of clearing that record (`δQ`).
+
 ---
 
 ## 8. The Six-Regime Dimensional Classification (`S7`)
 
-`dimensional_unification_classification` contrasts six candidate architectures:
+`dimensional_unification_classification` says what six kinds of architecture can and cannot do:
 
-| Regime | Example | Status | Proved obstruction / property |
+| Regime | Example | Verdict | What is proved |
 |---|---|---|---|
-| **1. Fixed low-D memoryless** | Classical 4D unified field equation | **Ruled out** | `latchProg_not_memoryless`, `fixed_dim_capacity_fails` |
-| **2. Fixed higher-D compactified** | Kaluza–Klein (`4+1`), Strings (`4+6`) | **Dilemma** | `compactified_dim_dilemma`: fixed `totalDim` fails depth `n`, modes decouple below `1/R_c`, active `d ≥ 4` violates Ehrenfest stability |
-| **3. Finite-state reversible** | Finite Hilbert / finite reversible CA | **Ruled out** | `finite_injective_whole_no_arrow`, `finite_bijection_periodic` |
-| **4. Pure `∞`-D bijective** | Pure unitary whole with no anchor | **Ruled out** | `bijective_no_intrinsic_arrow`, `reversible_bijection_zero_entropy_change` |
-| **5. Direct `m`-bit collapse** | Fully dissipative interface | **Dominated** | Pays `(m − b) k_B T ln 2 > 0` extra heat vs. anchor + reversible expansion |
-| **6. Entangled `3+1` ⇄ `∞`-D** | **This architecture** | **Survives** | `d = 3`, `Infinite Ω` arrow, Bost–Connes `β = 1`, `0`-erasure expansion, differential proper time, `Clausius ⇔ Einstein` |
+| **1. A memoryless equation, or boundedly many states** | One equation with no history | **Fails** | It cannot reproduce one latch (`latchProg_not_memoryless`). At most `C` states cannot reproduce every bank of latches (`fixed_dim_capacity_fails`) |
+| **2. Compact extra dimensions** | Kaluza–Klein (`4+1`), strings (`4+6`) | **Do not help** | Read at any finite resolution they fail some bank of latches, as plain `3+1` does (`finite_resolution_fails`). Below `1/R_c` they add no mode (`compact_adds_no_mode`). In four or more directions, orbits are unstable (`compactified_dim_dilemma`) |
+| **3. A finite lossless whole** | Finite reversible automaton | **Fails** | It returns, so it has no arrow (`finite_injective_whole_no_arrow`, `finite_bijection_periodic`) |
+| **4. A reversible whole** | Unitary whole with no anchor | **No arrow of its own** | `bijective_no_intrinsic_arrow`. It is not ruled out: every lossless whole with an arrow is a part of a reversible one (`arrow_of_a_part`) |
+| **5. Direct `m`-bit collapse** | Fully dissipative interface | **Costs more** | Its floor is higher by `(m − b) k_B T ln 2` than that of a `b`-bit anchor and reversible expansion |
+| **6. An infinite lossless whole with latches** | **This architecture** | **Does both** | One system has an arrow under every drive (`latchTape_arrow`) and does what every finite bank does (`latchTape_holds_every_bank`) |
+
+What limits regimes 1 and 2 is the number of states and not the number of dimensions: one direction
+read exactly holds every finite bank (`one_exact_direction_suffices`). That the anchor is
+`3+1`-dimensional is not part of this theorem. It comes from the record (§7).
 
 ---
 
 ## 9. Warrant Boundaries and Open Frontiers
 
 Honest separation between what is proved here and what remains open:
-1. **Gravity inputs (`S6`):** `SpacetimeHorizonField` takes metric compatibility, contracted
-   Bianchi, stress conservation, and the Unruh/Raychaudhuri horizon relations as structure fields.
+1. **Gravity inputs:** what is still assumed on the way to Einstein's equation is listed in the
+   README. Two of the inputs are physical identifications (§7.1), and they are the ones to remove
+   next.
    The link-metric formulation in `todd866/nine-fourths` (`WholeField.lean`, PR `#448`) reduces
-   metric and stress to a `LinkField`, leaving three named open inputs: `Whole.Links` (sphere
+   metric and stress to a `LinkField`, with three named open inputs of its own: `Whole.Links` (sphere
    deficit matches lost links), `Whole.Balanced` (link/matter heat balance in the limit), and
    uniform `Λ`.
 2. **Spatial coupling of `LocalAnchorNetwork` to `WholeField`:** `S5` proves differential local

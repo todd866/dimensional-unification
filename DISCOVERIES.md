@@ -1,7 +1,7 @@
 # Discoveries & Pruned Material Ledger
 
 This standalone repository (`todd866/dimensional-unification`) aggressively prunes everything
-outside the minimal physics-unification spine (`S0`–`S7` + `Capstone`, Mathlib `v4.36.0` only).
+outside the physics-unification spine (Mathlib `v4.36.0` only).
 
 Nothing was discarded — every discovery built along the way remains preserved in its home
 repository below.
@@ -17,5 +17,5 @@ repository below.
 | **Selective quantum-to-heat Mealy bridge (PR `#456`)** | `Unification/Program/{Program,NotEquation,QuantumToHeat,HeatToGeometry,Unified}.lean`, `docs/PROGRAM_BRIDGE.md` | Parallel branch in `nine-fourths` using `Physlib` for selective qubit projective collapse. Currently couples Stage 1 → Stage 2 via a uniform 1-bit tick; `S5`'s `LocalAnchorNetwork` resolves the uniform-tick bottleneck structurally. | [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths) (PR `#456`) |
 | **Biological coherence & vault-particle attractor proposals** | `CellBio/*`, `docs/BIOLOGY.md`, `coherence-time-biosystems` | Biological instantiation of high-dimensional attractors and registration-rate bounds. | [`todd866/coherence-time-biosystems`](https://github.com/todd866/coherence-time-biosystems) |
 | **Empirical measurements & legacy 102-field `SpinePremises`** | `Unification/Spine.lean`, `Spine/CompactPremises.lean`, `Spine/ClauseLemmas.lean`, `Spine/Legacy.lean` | `nine-fourths`'s 102-input integration bundle (40 empirical constants + 6 Malament + 4 cosmic-web + dynamical hypotheses). Compaction passes reduced it to 72 dynamical / 22 packed inputs (`spine/compact-pass`). | [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths) (`spine/compact-pass`) |
-| **Rival ontology catalogues (12 programmes)** | `Unification/Rivals/*` | Detailed editorial + Lean comparisons against Bohm, Amplituhedron, Causal Sets, Constructor Theory, Wolfram/Tegmark, Wave-Function Realism, Hilbert Fundamentalism. `S7` distills the pure dimensional obstructions. | [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths) |
+| **Rival ontology catalogues (12 programmes)** | `Unification/Rivals/*` | Detailed editorial + Lean comparisons against Bohm, Amplituhedron, Causal Sets, Constructor Theory, Wolfram/Tegmark, Wave-Function Realism, Hilbert Fundamentalism. `S7` keeps what can be proved about six kinds of architecture. | [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths) |
 | **High-dimensional topology of local laws** | Binary conventions, global obstructions | Companion topological perspective on local-to-global obstructions. | [`todd866/deep-thought`](https://github.com/todd866/deep-thought) |
