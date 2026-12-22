@@ -2,8 +2,8 @@
   "schema_version": 1,
   "spine": {
     "files": 58,
-    "lines": 15552,
-    "axiom_checks": 300,
+    "lines": 15570,
+    "axiom_checks": 301,
     "chapters": [
       {
         "file": "DimensionalUnification/Core/Chain.lean",
@@ -47,7 +47,7 @@
       },
       {
         "file": "DimensionalUnification/Hangs/CommonMode.lean",
-        "lines": 245
+        "lines": 263
       },
       {
         "file": "DimensionalUnification/Hangs/Curvature.lean",
@@ -320,7 +320,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 19347,
-    "axiom_checks": 409
+    "lean_lines": 19365,
+    "axiom_checks": 410
   }
 }

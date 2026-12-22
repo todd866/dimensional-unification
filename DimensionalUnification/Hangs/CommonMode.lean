@@ -2,33 +2,40 @@ import DimensionalUnification.Hangs.Levels
 import DimensionalUnification.Hangs.WholeMaking
 
 /-!
-# Nothing meets in the infinite whole, unless it has a mode in common
+# The infinite whole is lonely, and a mode in common is what links things
 
-An infinite whole is a lonely place. There is always room for another thing that overlaps with nothing so far. So if things do meet,
-something has to bring them together. This file says what: a mode that they have in common.
+An infinite whole is a lonely place. There is always room for another thing that overlaps with nothing so far. This file says what it takes
+for many things to meet: a mode that they have in common.
 
-A **thing** here is a state of length one, and it is one of the whole's own states. How far two things **meet** is their overlap, squared:
-the Born weight of finding one where the other is. The **share** of a thing in a mode is how far it meets that mode.
+A **thing** here is a state of length one of the whole. How far two things **meet** is their overlap, squared: the Born weight of finding
+one where the other is. A **mode** here is any one state that others can overlap with, such as a level. It is not the phase of one prime. The
+**share** of a thing in a mode is how far it meets that mode.
 
 * `lonely`: take any thing, and modes that are independent of each other, without end. It meets them less and less, and in the limit not
   at all. `whole_is_lonely`: the whole has such modes, its own levels.
 * `shares_le`: let `n` things overlap pairwise by at most `δ`. Then their shares in any one mode come to at most `1 + (n - 1) δ`.
 * `independent_meet_little`: so independent things have at most `1` to share out, however many there are.
 * `must_be_common`: turn that round. If one thing meets each of `n` things by `s` or more, then some two of them overlap by at least
-  `(n s - 1) / (n - 1)`. **What meets many things makes them meet each other.** It is a mode in common.
-* `common_is_weak`: **a mode common to endlessly many things that stay distinct is weak.** If no two of them overlap by more than `δ`,
-  they cannot all have a share in it above `δ`.
+  `(n s - 1) / (n - 1)`. **What meets many things makes some of them meet each other.** It is a mode in common.
+* `common_is_weak`: **endlessly many things that stay distinct can each have only a small share in one mode.** If no two of them overlap by
+  more than `δ`, they cannot all have a share above `δ`.
 * `meet_eq_product`: **let things have only one mode in common. Then two of them meet by the product of their shares.**
 * `any_shares`: the whole has room for endlessly many such things, with any shares. So `common_is_weak` cannot be improved
   (`weak_is_sharp`), and the shares are not settled by the whole. They are how one universe happens to be linked up.
+* `history_links_nothing`: **the whole's history never changes how far two things meet.** So it does not bring things into a common mode,
+  and it does not take them out. The same is true of any change that keeps lengths and adds up (`reversible_links_nothing`).
+
+All but the last of these hold in any space of states. What the whole brings is that it has endlessly many independent levels.
 
 **How this is meant.** The common mode stands for spacetime, and the share for mass: how far a thing's energy takes part in it. Then
-`meet_eq_product` has the form of the product of the masses in Newton's law. This is a reading, and nothing here depends on it. Electric
-charges multiply too, so the product does not tell gravity from electricity.
+`meet_eq_product` has the form of the product of the masses in Newton's law. This is a reading, and nothing here depends on it. There is no
+energy in this file. A share is at most `1`, and it is not shown that shares add, as masses do. Electric charges multiply too, so the
+product does not tell gravity from electricity.
 
-**Not shown.** Any distance: one common mode links everything alike, and near and far need more than one. Any force, or anything that moves:
-an overlap is not yet a pull. Why two things come to have a mode in common, and what holds them in it. That a wide reach alone makes a mode
-weak: it does not, and the things must also stay distinct.
+**Not shown.** That two parts of one state link in this way. A thing here is a state of the entire whole, so two of them are two ways that
+the whole could be. By `history_links_nothing` a link that forms, and holds, has to be looked for between parts of one state, as in `Mutual`.
+What would hold it there is not shown. Nor is any distance: one common mode links everything alike. Nor any force: an overlap is not yet a
+pull. Nor that such a mode is weaker than any other link: `common_is_weak` compares it only with how far the things overlap each other.
 -/
 
 namespace DimensionalUnification.CommonMode
@@ -214,6 +221,16 @@ theorem orthonormal_wave : Orthonormal ℂ wave := by
 /-- **THEOREM** (the whole is lonely). A state of the whole meets its levels less and less. -/
 theorem whole_is_lonely (ψ : Amp) : Tendsto (fun n => meet ψ (wave n)) atTop (𝓝 0) := lonely orthonormal_wave ψ
 
+/-- **THEOREM.** A change that keeps lengths and adds up leaves how far two things meet as it was. -/
+theorem reversible_links_nothing {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] (U : E →ₗᵢ[ℂ] F) (x y : E) :
+    meet (U x) (U y) = meet x y := by rw [meet, meet, U.inner_map_map]
+
+/-- The whole's history, as it moves the states of the whole. -/
+def along (t : ℝ) : Amp →ₗᵢ[ℂ] Amp := Lp.compMeasurePreservingₗᵢ ℂ (flow t + ·) (measurePreserving_add_left haar (flow t))
+
+/-- **THEOREM** (the history links nothing). Along the whole's history two things meet as far as they did. -/
+theorem history_links_nothing (t : ℝ) (ψ φ : Amp) : meet (along t ψ) (along t φ) = meet ψ φ := reversible_links_nothing _ _ _
+
 /-- **THEOREM** (any shares). For any shares at all, the whole has room for endlessly many things with those shares in one mode, any two of
 which meet by the product. -/
 theorem any_shares (m : ℕ → ℝ) (h0 : ∀ i, 0 ≤ m i) (h1 : ∀ i, m i ≤ 1) :
@@ -243,3 +260,4 @@ end DimensionalUnification.CommonMode
 #print axioms DimensionalUnification.CommonMode.common_is_weak
 #print axioms DimensionalUnification.CommonMode.any_shares
 #print axioms DimensionalUnification.CommonMode.weak_is_sharp
+#print axioms DimensionalUnification.CommonMode.history_links_nothing

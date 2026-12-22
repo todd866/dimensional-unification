@@ -7,7 +7,7 @@
 > Ian Todd, 22 December 2026
 
 The core is **556 lines** of **Lean 4** that use nothing but Mathlib, with no `sorry` and no custom axioms. It is **one theorem with
-named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **15,552 lines**. It is distilled
+named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **15,570 lines**. It is distilled
 from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths). It is not a finished unification: the assumptions that are
 left are listed below, and some of them carry a lot.
 
@@ -19,7 +19,7 @@ left are listed below, and some of them carry a lot.
 | [`Whole`](DimensionalUnification/Whole.lean) | 607 | The high-dimensional whole: one reversible history of all the prime modes |
 | [`Thesis`](DimensionalUnification/Thesis.lean) | 81 | One record translates into another exactly when their join is no bigger |
 | [`Core/`](DimensionalUnification/Core) | 556 | Record, heat, Einstein's equation, in one theorem |
-| [`Hangs/`](DimensionalUnification/Hangs) | 14,308 | What derives an assumption of the core, or follows from it |
+| [`Hangs/`](DimensionalUnification/Hangs) | 14,326 | What derives an assumption of the core, or follows from it |
 | [`Chapters/`](Chapters) | 2,953 | Earlier results that the core does not use. Not part of the spine |
 | [`domains/`](domains/README.md) | 842 | Science modules, built on the chapters |
 
@@ -199,12 +199,13 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   (`patch_written`). So on such a record, if it is flat, "area counts registrations", "synchronised" and "Minkowski's interval" are
   one condition. That a crossing adds area for what it registers is still assumed.
 - `Undivided`: the record and the whole as one state. See the top of this page.
-- `CommonMode`: **nothing meets in the infinite whole, unless it has a mode in common.** Any state of the whole meets its independent levels
-  less and less (`whole_is_lonely`). What meets many things makes them meet each other, so it is a mode in common (`must_be_common`). If
-  endlessly many things share a mode and still stay distinct, the mode is weak (`common_is_weak`). Things with only one mode in common meet
-  by the product of their shares (`meet_eq_product`), and the whole has room for any shares (`any_shares`). Read the common mode as
-  spacetime and the share as mass, and that is the form of the product of the masses in Newton's law. This is a reading. Distance, force,
-  and what holds things in a common mode are not shown.
+- `CommonMode`: **the infinite whole is lonely, and a mode in common is what links things.** A thing here is a state of the entire whole. Any
+  one meets the whole's independent levels less and less (`whole_is_lonely`). What meets many things makes some of them meet each other, so
+  it is a mode in common (`must_be_common`). Endlessly many things that stay distinct can each have only a small share in one mode
+  (`common_is_weak`). Things with only one mode in common meet by the product of their shares (`meet_eq_product`), and the whole has room for
+  any shares (`any_shares`). Read the common mode as spacetime and the share as mass, and that is the form of the product of the masses in
+  Newton's law. This is a reading, and there is no energy in it. The whole's history never changes how far two things meet
+  (`history_links_nothing`). So a link that forms and holds has to be looked for between parts of one state, and that is not shown.
 - `Making`, `Mutual`: each of two modes records the other. See the top of this page. `WholeMaking` puts `MakingARecord` below, for one
   mode, in the terms of `Making`.
 - `Dimension`: how many dimensions the whole has, with nothing counted. See the thesis above.
