@@ -2,7 +2,7 @@
 
 **What a physics unification must look like — and why rival architectures are thermodynamically incompatible with observed reality.**
 
-A minimal, **4,051-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **79 core + 18 domain = 97 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
+A minimal, **4,275-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **84 core + 18 domain = 102 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
 
 > **Start here:**
 > **[Read the 8-Page Plain-English Field Guide (PDF)](docs/Dimensional_Unification_Field_Guide.pdf)** — illustrated 10-minute guide with engineering & biology analogies, zero jargon wall, and an honest proved-vs-open summary.
@@ -42,18 +42,25 @@ It is conditional. These inputs are assumed, and removing one is the most valuab
 | Horizon area counts what crossings register | `Registers.area_counts` | assumed |
 | The heat through a horizon is the heat of clearing the record | `Registers.heat_eq` | assumed |
 | Flux, Unruh temperature, focusing, Bianchi identity, conserved energy | `SpacetimeHorizonField` | assumed (standard geometry and field theory) |
-| Spacetime dimension `≥ 3` | hypothesis `hd` | assumed in this theorem |
+| Spacetime dimension `≥ 3` | hypothesis `hd` | assumed in the core; follows from the record in `RecordCone` |
 | Every phase that a registration's own count passes through is written | `S6b.SeparationsShared` | assumed |
 | Registrations synchronise: a registration's own count separates each direction, without winding | hypothesis `hsync` (`S6b.Separates`, `S6b.NoWinding`) | assumed |
 | One direction per index of the job, so three | built into the types of `S6b.nine_fourths_of_sync` | assumed; the `9/4` is then derived |
-| The record's three directions and its count are the `3+1` of the horizon's spacetime | not stated in Lean | **missing join**: the two agree in dimension only |
+| Displacements of the record have an interval, and it is quadratic | `RecordCone.RecordInterval` | assumed (a smooth limit of the record) |
+| A full turn of the record is light-like | `RecordInterval.light` | assumed |
+| The interval does not tell a phase from its reverse | `RecordInterval.blind` | assumed of the interval; proved of the record (`registers_reverse`) |
+| The horizon's frame at each point is the record's count and directions | the shared `Fin 4` of `einstein_of_record` | assumed |
 
-The last four belong to [`S6b`](DimensionalUnification/S6b_IsotropyFromSync.lean), which gives `9/4` from three directions without
+The rows named `S6b` belong to [`S6b_IsotropyFromSync`](DimensionalUnification/S6b_IsotropyFromSync.lean), which gives `9/4` from three directions without
 a clock, a metric or a position. `S6b.witness` shows that its assumptions hold together at every scale `n = s⁴`.
 
 **Rule.** The core never imports what hangs off it. A result may hang if it derives one of the inputs above or follows from the
-theorem. First two, in [`Hangs/`](DimensionalUnification/Hangs):
+theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
 
+- `RecordCone`: the horizon's light cone comes from the record. An interval that sees no more than the record does has one time
+  direction and one space direction for each phase direction, and in ticks it is Minkowski's **exactly when the record is
+  synchronised** (`minkowski_iff`). `einstein_of_record` then joins the two halves: a synchronised record with three directions
+  has `V = n^(9/4)`, and no light-like crossing wastes heat exactly when Einstein's equation holds for the record's own interval.
 - `NullEnergy`: horizon area never shrinks, light is focused, and the energy that crosses is never negative, all from entropy being nonnegative.
 - `ChainWitness`: the inputs hold together with matter present (dust at one point), so the theorem is not empty.
 
@@ -69,14 +76,14 @@ Only **Regime 6** — an entangled `3+1` hysteretic anchor coupled to a variable
 
 ---
 
-## Architecture of the 4,051-Line Spine
+## Architecture of the 4,275-Line Spine
 
 ![Dimensional Unification 8-chapter Lean 4 proof chain](docs/figures/proof_chain.png)
 
 ```text
 Core/ (Heat, Horizon, Chain)  572 lines  Record ⇒ heat ⇒ Einstein in one theorem; Mathlib only
 ─────────────────────────────────────────────────────────────────────────────────────────────
-Hangs/                        207 lines  Null energy and focusing; the inputs hold together
+Hangs/                        430 lines  The record's light cone; null energy; the inputs hold together
 S0_HomogeneousSubstrate       286 lines  Homogeneous ∞-D substrate, entropy deficit = 0,
                                          necessity of Infinite Ω for any lossless arrow
 S1_FirstFold                  193 lines  1st fold: 1 DoF (2 sectors), I = β·L − D ≤ β·L,
@@ -111,9 +118,9 @@ S10_QuantumHorizonBridge      281 lines  Exact quantum pinching, 4×4 Stinesprin
                                          Bekenstein–Hawking–Jacobson area/bit (4 ln 2 ħ G_N b)
 S11_FoldRelaxationAndPreds    132 lines  Dark-bulk gravitational excess (R_GL > 1), fold–crumple–
                                          relaxation arch & mid-epoch living window
-Capstone.lean + root          175 lines  Capstone + master bundle + 72 #print axioms checks
+Capstone.lean + root          176 lines  Capstone + master bundle + 72 #print axioms checks
 ─────────────────────────────────────────────────────────────────────────────────────────────
-Total                       4,051 lines  Mathlib v4.36.0 only (~2.7s incremental build)
+Total                       4,275 lines  Mathlib v4.36.0 only (~2.7s incremental build)
 ```
 
 ---
