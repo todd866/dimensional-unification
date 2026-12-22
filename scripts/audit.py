@@ -11,8 +11,8 @@ Checks:
   3. The import rule: `Core/` imports only Mathlib and `Core/`, and the spine never imports a chapter.
   4. Cross-reference lint: verifies backticked/explicit Lean references of the form
      `S<N>.<name>`, `Domains.<Mod>.<name>`, or `DimensionalUnification.S<N>.<name>`
-     in `README.md`, `PAPER.md`, `ROADMAP.md`, `docs/*.md`, `domains/*.md`,
-     `papers/**/*.md`, and `papers/**/*.tex` actually exist in `.lean` sources.
+     in `README.md`, `PAPER.md`, `ROADMAP.md`, `docs/*.md` and `domains/*.md`
+     actually exist in `.lean` sources.
   5. Exact counts of files, lines, and `#print axioms` checks across spine and domains.
      README.md gives line counts in its table of parts, and `--write-manifest` fills them in.
      Quote them nowhere else: a count typed by hand goes stale at the next merge.
@@ -223,7 +223,7 @@ def check_xrefs(qualified: set[str]) -> list[str]:
         p = ROOT / rel
         if p.exists():
             doc_candidates.append(p)
-    for folder in ("docs", "domains", "papers"):
+    for folder in ("docs", "domains"):
         d = ROOT / folder
         if d.exists():
             for p in sorted(d.rglob("*")):
