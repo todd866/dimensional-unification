@@ -1,13 +1,25 @@
 {
   "schema_version": 1,
   "spine": {
-    "files": 13,
-    "lines": 3334,
-    "axiom_checks": 65,
+    "files": 17,
+    "lines": 4007,
+    "axiom_checks": 79,
     "chapters": [
       {
         "file": "DimensionalUnification/Capstone.lean",
-        "lines": 163
+        "lines": 171
+      },
+      {
+        "file": "DimensionalUnification/Chain.lean",
+        "lines": 168
+      },
+      {
+        "file": "DimensionalUnification/Hangs/ChainWitness.lean",
+        "lines": 143
+      },
+      {
+        "file": "DimensionalUnification/Hangs/NullEnergy.lean",
+        "lines": 64
       },
       {
         "file": "DimensionalUnification/S0_HomogeneousSubstrate.lean",
@@ -43,7 +55,11 @@
       },
       {
         "file": "DimensionalUnification/S6_EmergentSpacetime.lean",
-        "lines": 505
+        "lines": 512
+      },
+      {
+        "file": "DimensionalUnification/S6b_IsotropyFromSync.lean",
+        "lines": 283
       },
       {
         "file": "DimensionalUnification/S7_DimensionalClassification.lean",
@@ -135,7 +151,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 4175,
-    "axiom_checks": 97
+    "lean_lines": 4848,
+    "axiom_checks": 111
   }
 }
