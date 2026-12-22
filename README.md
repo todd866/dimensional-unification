@@ -7,7 +7,7 @@
 > Ian Todd, 22 December 2026
 
 The core is **556 lines** of **Lean 4** that use nothing but Mathlib, with no `sorry` and no custom axioms. It is **one theorem with
-named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **7,353 lines**. It is distilled
+named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **7,659 lines**. It is distilled
 from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths). It is not a finished unification: the assumptions that are
 left are listed below, and some of them carry a lot.
 
@@ -18,7 +18,7 @@ left are listed below, and some of them carry a lot.
 |---|---|---|
 | [`Thesis`](DimensionalUnification/Thesis.lean) | 79 | One record translates into another exactly when their join is no bigger |
 | [`Core/`](DimensionalUnification/Core) | 556 | Record, heat, Einstein's equation, in one theorem |
-| [`Hangs/`](DimensionalUnification/Hangs) | 6,718 | What derives an assumption of the core, or follows from it |
+| [`Hangs/`](DimensionalUnification/Hangs) | 7,024 | What derives an assumption of the core, or follows from it |
 | [`Chapters/`](Chapters) | 2,953 | Earlier results that the core does not use. Not part of the spine |
 | [`domains/`](domains/README.md) | 842 | Science modules, built on the chapters |
 
@@ -89,8 +89,8 @@ prime modes 2 and 3 reads a curved, expanding universe with matter everywhere, a
 | Input | Where | Status |
 |---|---|---|
 | A record in its thermal state stands at each horizon, and the energy that crosses goes into it. That is the energy that the boost measures (`energy_through`) | `FirstLaw.Absorbed`; in the core, `Registers.heat_eq` | assumed |
-| The entropy of that record rises by what is registered on the area gained | `FirstLaw.Absorbed`; in the core, `Registers.area_counts` | assumed |
-| What a horizon registers adds over its parts, is finite on bounded parts and is not zero. No place on a horizon is special, and every horizon registers alike | `Registrations` in `AreaCount` | assumed; then it is `η` × area, with one `η` |
+| The entropy of that record rises by what is registered on the area gained | `FirstLaw.Absorbed`; in the core, `Registers.area_counts` | assumed. In the core it need only hold up to a vanishing share of the area (`WholeCells`) |
+| What a horizon registers adds over its parts, is finite on bounded parts and is not zero. No place on a horizon is special, and every horizon registers alike | `Registrations` in `AreaCount` | assumed; then it is `η` × area, with one `η`. On a flat synchronised record that shares its separations it is derived: one registration to each unit of area (`AreaFromSync`) |
 | Matter is a scalar field that obeys a wave equation | `ScalarField` in `Matter` | assumed; any conserved energy will do (`Together.einstein_iff`) |
 | A vacuum's correlations near a horizon are a function of the interval alone, analytic except at time-like separation, and grow without bound towards the light cone. The bath is at a temperature at which they are thermal along the boost, in the sense of the KMS condition | `IsVacuum`, `IsThermal` in `Unruh` | assumed; nothing is asked about the field, its mass or the dimension |
 | The record reads one smooth field, over one chart, in units where a tick of its count has interval `−1` | `ReadBy` in `Together` | assumed. This asks exactly for a smooth metric with one direction of time and as many of space as the record has directions (`readBy_iff`). What the record gives is that number |
@@ -119,6 +119,14 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   it is Minkowski's **exactly when the record is synchronised** (`minkowski_iff`). `einstein_of_record` then joins the two halves: a
   synchronised record with three directions that shares its separations has `V = n^(9/4)`, and with the core's inputs no light-like
   crossing wastes heat exactly when Einstein's equation holds for the record's own interval.
+- `AreaFromSync`: the area of a patch of the record is its number of phase combinations **exactly when the record is synchronised**, given
+  three or more directions (`area_counts_iff`). If the record also shares its separations, each combination is a registration
+  (`patch_written`). So on such a record, if it is flat, "area counts registrations", "synchronised" and "Minkowski's interval" are
+  one condition. That a crossing adds area for what it registers is still assumed.
+- `WholeCells`: the core asks more than it needs. If registrations come in whole cells, area cannot count them exactly unless nothing
+  crosses (`exact_cells_force_vacuum`). Let area count them up to a vanishing share for large crossings, and Einstein's equation
+  still holds **exactly**, if and only if the heat wasted is a vanishing share too (`einstein_iff_waste_vanishes`). Every solution in
+  which area does not shrink has such crossings, each a whole number of bits (`exists_nearly`).
 - `ThreeSlots`: why the job has three indices. Two holders and one record make three parties, and each index is shared by two of
   them. At `9/4` the record reads the index it does not share at `n^(1/4)`: it keeps a quarter of that index's digits. So a
   direction of the record is not an index of the job. Their numbers agree, and nothing more is claimed.

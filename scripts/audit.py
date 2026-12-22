@@ -6,13 +6,14 @@ Pure Python 3 stdlib (zero external dependencies).
 Checks:
   1. Forbidden Lean tokens (`sorry`, `admit`, `native_decide`, line-leading `axiom`)
      anywhere in `DimensionalUnification/**/*.lean`, `Chapters/*.lean` or `domains/lean/**/*.lean`.
-  2. Private leak patterns (`/Users/`, `cloud-cpu`, private key headers) across
-     public source and documentation files.
-  3. Cross-reference lint: verifies backticked/explicit Lean references of the form
+  2. Private leak patterns (`/Users/`, `cloud-cpu`, private key headers) and merge
+     markers across public source and documentation files.
+  3. The import rule: `Core/` imports only Mathlib and `Core/`, and the spine never imports a chapter.
+  4. Cross-reference lint: verifies backticked/explicit Lean references of the form
      `S<N>.<name>`, `Domains.<Mod>.<name>`, or `DimensionalUnification.S<N>.<name>`
      in `README.md`, `PAPER.md`, `ROADMAP.md`, `docs/*.md`, `domains/*.md`,
      `papers/**/*.md`, and `papers/**/*.tex` actually exist in `.lean` sources.
-  4. Exact counts of files, lines, and `#print axioms` checks across spine and domains.
+  5. Exact counts of files, lines, and `#print axioms` checks across spine and domains.
      README.md gives line counts in its table of parts, and `--write-manifest` fills them in.
      Quote them nowhere else: a count typed by hand goes stale at the next merge.
 
@@ -46,6 +47,8 @@ FORBIDDEN_LEAN = [
     ("axiom-decl", re.compile(r"^\s*(?:private\s+|protected\s+)?axiom\b", re.MULTILINE)),
 ]
 
+MERGE_MARKER_RE = re.compile(r"^(?:<{7}|={7}|>{7})(?: |$)", re.MULTILINE)
+IMPORT_RE = re.compile(r"^import\s+(\S+)", re.MULTILINE)
 PRIVATE_LEAKS = [
     ("abs-macos-path", re.compile(r"/Users/")),
     ("private-host", re.compile(r"\bcloud-cpu\b")),
@@ -66,7 +69,7 @@ XREF_RE = re.compile(
     r"DimensionalUnification\.[A-Za-z_][A-Za-z0-9_']*)\b"
 )
 
-SCAN_EXTS = {".lean", ".rs", ".md", ".tex", ".yml", ".yaml", ".toml", ".py", ".bib", ".cff", ".json"}
+SCAN_EXTS = {".lean", ".rs", ".md", ".html", ".tex", ".yml", ".yaml", ".toml", ".py", ".bib", ".cff", ".json"}
 IGNORE_DIRS = {".git", ".lake", ".worktrees", "target", "__pycache__", "node_modules"}
 IGNORE_FILES = {"manifest.json"}
 # Known filename/doc tokens that look like `S<n>.<ext>`
@@ -273,7 +276,7 @@ def main(argv: list[str]) -> int:
                 rel = path.relative_to(ROOT).as_posix()
                 errors.append(f"{rel}:{line_no}: forbidden Lean token ({label}): `{m.group(0).strip()}`")
 
-    # 2. Private leak scan across public repo files
+    # 2. Private leaks and merge markers across public repo files
     for path in iter_project_files(SCAN_EXTS):
         if path.name == "audit.py":
             continue
@@ -283,12 +286,22 @@ def main(argv: list[str]) -> int:
                 line_no = text.count("\n", 0, m.start()) + 1
                 rel = path.relative_to(ROOT).as_posix()
                 errors.append(f"{rel}:{line_no}: private leak ({label})")
+        for m in MERGE_MARKER_RE.finditer(text):
+            line_no = text.count("\n", 0, m.start()) + 1
+            errors.append(f"{path.relative_to(ROOT).as_posix()}:{line_no}: merge marker")
 
-    # 3. Cross-reference lint
+    # 3. Import rule
+    for path in [ROOT / "DimensionalUnification.lean", *spine_files]:
+        allowed = "DimensionalUnification.Core." if path.parent.name == "Core" else "DimensionalUnification."
+        for name in IMPORT_RE.findall(path.read_text(encoding="utf-8")):
+            if name.split(".")[0] != "Mathlib" and not name.startswith(allowed):
+                errors.append(f"{path.relative_to(ROOT).as_posix()}: must not import {name}")
+
+    # 4. Cross-reference lint
     qualified, _ = collect_declarations(all_lean)
     errors.extend(check_xrefs(qualified))
 
-    # 4. Manifest generation / freshness check
+    # 5. Manifest generation / freshness check
     manifest = build_manifest(spine_files, chapter_files, domain_files, rust_files)
     rendered = json.dumps(manifest, indent=2) + "\n"
     readme = readme_with_counts(manifest)

@@ -245,7 +245,8 @@ conservation of energy and the Unruh temperature as given. In `Hangs/` each of t
   along a boost of strength `κ` at `ħκ/2π` and at no other temperature, whatever the field, its mass
   or the dimension (`temperature_unique`).
 - **Area (`AreaCount`).** A count of what is registered that adds over parts, is finite on bounded parts
-  and not zero, and has no special place is `η` times area. As a patch of horizon shrinks, the energy through it and the area it gains fall
+  and not zero, and has no special place is `η` times area. On a flat synchronised record that shares its
+  separations it is one registration to each unit of area (`AreaFromSync`). As a patch of horizon shrinks, the energy through it and the area it gains fall
   in the same proportion.
 - **The shape of the metric (`RecordCone`, `Together`).** A record reads a field as its interval when the
   interval is quadratic, does not tell a phase from its reverse, and makes a full turn of the record
