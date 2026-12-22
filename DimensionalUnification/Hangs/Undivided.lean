@@ -13,8 +13,8 @@ some of its modes. So this file has no type for a record. It has a state and its
 * `both_sides_share`: a cut of a wave has two sides with one spectrum, apart from zero. So the entropy belongs to the cut. Neither
   side has it first.
 
-**Not shown.** This says that they are one at any moment. How the one state changes when a record is made is open: `Whole.flow` is a
-fixed history, and no record has a part in making it. A reading here gives the exact phases of finitely many modes.
+**Not shown.** This says that they are one at any moment. `MakingARecord` has the change of the one state when a record is
+made. What drives that change is open: `Whole.flow` is a fixed history that turns each mode by itself. A reading here gives the exact phases of finitely many modes.
 -/
 
 namespace DimensionalUnification.Undivided

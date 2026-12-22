@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "spine": {
-    "files": 45,
-    "lines": 11935,
-    "axiom_checks": 226,
+    "files": 47,
+    "lines": 12468,
+    "axiom_checks": 238,
     "chapters": [
       {
         "file": "DimensionalUnification/Core/Chain.lean",
@@ -90,6 +90,10 @@
         "lines": 166
       },
       {
+        "file": "DimensionalUnification/Hangs/MakingARecord.lean",
+        "lines": 275
+      },
+      {
         "file": "DimensionalUnification/Hangs/Matter.lean",
         "lines": 225
       },
@@ -104,6 +108,10 @@
       {
         "file": "DimensionalUnification/Hangs/OneRule.lean",
         "lines": 699
+      },
+      {
+        "file": "DimensionalUnification/Hangs/OwnTemperature.lean",
+        "lines": 258
       },
       {
         "file": "DimensionalUnification/Hangs/PrimeMixtures.lean",
@@ -268,7 +276,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 15730,
-    "axiom_checks": 335
+    "lean_lines": 16263,
+    "axiom_checks": 347
   }
 }
