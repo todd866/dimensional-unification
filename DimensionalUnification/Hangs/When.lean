@@ -9,27 +9,31 @@ A record is an alignment (`RecordIsAlignment`), and the whole's history keeps al
 need not ask for an act, or for a clock. It can ask **where in the one state** there is a record. This file answers that for two modes.
 
 The energy that two modes carry together depends on one thing, how far one leads the other: it is `1 + cos (θ q - θ p)` (`pair_energy`).
-Whether each holds the record of the other depends on that too. So one relation between the two settles both.
+Whether each holds the record of the other depends on that too. So one relation between the two bears on both.
 
 * `Pays`: the phases of the whole at which the two carry enough, above the whole's own mean, for one bit. This is the threshold of
   `Threshold`, asked of the state and not of a label (`registers_iff`). It is the same for the two modes in either order (`pays_symm`).
 * `each_holds_the_other`: **where they pay, there is a record.** A state of the whole that is there only has no interference between the
-  two halves of either mode's turn. The view of each mode is a record, and the other holds it. Nothing is done to the state.
-* `pays_somewhere`: the undisturbed whole has a part where the two pay, and a part where they do not. `one_bit`: the whole of it shows
-  no entropy at `p`. The part where the two pay shows exactly one bit.
-* `comes_round`: the whole's history is there again after every label, and away again after every label.
-* `only_two`: what two modes carry above the mean is never enough for three alternatives. So the record that a pair can pay for is a bit.
+  two halves of either mode's turn. The view of each mode is a record, and the other holds it.
+* `pays_somewhere`: the undisturbed whole has a part where the two pay, and a part where they do not.
+* `record_in_part`: the undisturbed whole shows no entropy at `p`. The part of it where the two pay shows `log 2` in halves of a turn, and
+  `log 3` in thirds. The parts do interfere in the whole, and that is why it shows none.
+* `comes_round`: the point that the whole's history has come to is in `Pays` again after every label, and out of it again.
 
 To ask what the rest shows where a part of the one state stands so, with no clock outside, is what Page and Wootters did (1983). This is a
 bridge to them, with the lead of one mode over another in the place of a clock.
 
-**What the energy does here, and what it does not.** Any fixed lead gives a record, whatever energy goes with it (`any_lead`). So the
-energy does not make the record. It says which lead counts: the one where the two line up. That this is the one that matters is
-premise 20, and it is taken, as is the reading of the threshold in `Threshold`.
+**What the energy does here, and what it does not.** Lining up is enough for a record, and it is not needed: any fixed lead gives one,
+whatever energy goes with it (`any_lead`). Nor does the energy limit what the record shows. What two modes carry above the mean is always
+less than `log 3` (`less_than_three`), and yet the part where they pay shows `log 3` in thirds. What the threshold does fix is a width: how
+far one mode may lead the other. Premise 20, that alignment is when enough energy passes to erase a bit, is therefore not reached here.
+In this file no energy passes from anything to anything.
 
 **Not shown.** Why we meet the part of the state where the two line up, and not the rest. That is the question of why one alternative is
-met, in another form. Nor does any energy pass from one thing to another here. If energy is never negative, no state is exactly in such a
-part, only as near as we like (`ForwardOnly.never_aligned`, `ForwardOnly.nearly_aligned`).
+met, in another form. A state that is in `Pays` does not stay there along the history, since one mode gains on the other. Its record does
+stay (`RecordIsAlignment.history_keeps`). Here the two that line up are the two that hold each other's record, while `Threshold` keeps the
+record, the supply and the bath apart. If energy is never negative, no state is exactly in such a part, only as near as we like
+(`ForwardOnly.never_aligned`, `ForwardOnly.nearly_aligned`).
 -/
 
 namespace DimensionalUnification.When
@@ -85,8 +89,8 @@ theorem pays_symm (p q : Nat.Primes) : Pays p q = Pays q p := by
   obtain ⟨y, hy⟩ := exists_real (θ q)
   rw [pays_iff hx hy, pays_iff hy hx, ← Real.cos_neg, neg_sub]
 
-/-- **THEOREM** (only a bit). What two modes carry above the mean is never enough for three alternatives. -/
-theorem only_two (φ : Fin 2 → ModePhase) : collective φ < 1 + Real.log 3 := by
+/-- What two modes carry above the mean is always less than `log 3`. -/
+theorem less_than_three (φ : Fin 2 → ModePhase) : collective φ < 1 + Real.log 3 := by
   have h : 1 < Real.log 3 := by
     rw [Real.lt_log_iff_exp_lt (by norm_num)]
     exact Real.exp_one_lt_d9.trans (by norm_num)
@@ -124,6 +128,40 @@ theorem step_of_pays {p q : Nat.Primes} {θ : State} (h : θ ∈ Pays p q) : ste
   have hc : 0 < Real.cos (y - x) := (Real.log_pos one_lt_two).trans_le ((pays_iff hx hy).mp h)
   rw [hx, hy, quarter, ← AddCircle.coe_sub, ← AddCircle.coe_sub, sub_neg_eq_add]
   exact step_two_of_cos hc
+
+/-- Nor by a sixth of one. -/
+theorem step_three_of_pays {p q : Nat.Primes} {θ : State} (h : θ ∈ Pays p q) :
+    step 3 (θ q - θ p - ((-(Real.pi / 3) : ℝ) : ModePhase)) = 0 := by
+  have hπ := Real.pi_pos
+  obtain ⟨x, hx⟩ := exists_real (θ p)
+  obtain ⟨y, hy⟩ := exists_real (θ q)
+  have hc : 1 / 2 < Real.cos (y - x) := by
+    have := (pays_iff hx hy).mp h
+    linarith [Real.log_two_gt_d9]
+  set v := toIocMod Real.two_pi_pos (-Real.pi) (y - x) with hv
+  obtain ⟨m1, m2⟩ := toIocMod_mem_Ioc Real.two_pi_pos (-Real.pi) (y - x)
+  have hk : y - x = v + toIocDiv Real.two_pi_pos (-Real.pi) (y - x) * (2 * Real.pi) := by
+    have := toIocMod_add_toIocDiv_zsmul Real.two_pi_pos (-Real.pi) (y - x)
+    rw [zsmul_eq_mul] at this
+    exact this.symm
+  have e : ((y - x : ℝ) : ModePhase) = (v : ModePhase) := by
+    rw [← sub_eq_zero, ← AddCircle.coe_sub, AddCircle.coe_eq_zero_iff]
+    exact ⟨toIocDiv Real.two_pi_pos (-Real.pi) (y - x), by rw [zsmul_eq_mul]; linarith⟩
+  have hc' : 1 / 2 < Real.cos v := by rwa [hk, Real.cos_add_int_mul_two_pi] at hc
+  have ha : |v| < Real.pi / 3 := by
+    by_contra hge
+    have := Real.cos_le_cos_of_nonneg_of_le_pi (by positivity) (abs_le.mpr ⟨by linarith, by linarith⟩ : |v| ≤ Real.pi) (not_lt.mp hge)
+    rw [Real.cos_abs, Real.cos_pi_div_three] at this
+    linarith
+  obtain ⟨a1, a2⟩ := abs_lt.mp ha
+  rw [hx, hy, ← AddCircle.coe_sub, e, ← AddCircle.coe_sub, step_coe]
+  have fl : ⌊(v - -(Real.pi / 3)) * (3 : ℕ) / (2 * Real.pi)⌋ = 0 := by
+    rw [Int.floor_eq_zero_iff]
+    push_cast
+    refine ⟨div_nonneg (by linarith) (by linarith), ?_⟩
+    rw [div_lt_one (by linarith)]
+    linarith
+  rw [fl, Int.cast_zero]
 
 /-- One mode, as what is read. -/
 abbrev one (p : Nat.Primes) : Fin 1 → Nat.Primes := fun _ => p
@@ -194,71 +232,76 @@ theorem there_unit (hpq : p ≠ q) : ∫ θ, Complex.normSq (there p q θ) ∂ha
   simp only [normSq_there]
   rw [integral_indicator (measurableSet_pays p q), setIntegral_const, smul_eq_mul, mul_inv_cancel₀ (pays_somewhere hpq).1.ne']
 
-/-- Both modes turned half way round. -/
-def half (p q : Nat.Primes) : State := by_ p (1 : ZMod 2) + by_ q (1 : ZMod 2)
+/-- Both modes turned by the same number of steps. -/
+def together (N : ℕ) [NeZero N] (p q : Nat.Primes) (k : ZMod N) : State := by_ p k + by_ q k
 
-theorem half_pays (hpq : p ≠ q) (θ : State) : half p q + θ ∈ Pays p q ↔ θ ∈ Pays p q := by
+variable {N : ℕ} [NeZero N]
+
+theorem together_pays (hpq : p ≠ q) (k : ZMod N) (θ : State) : together N p q k + θ ∈ Pays p q ↔ θ ∈ Pays p q := by
   obtain ⟨x, hx⟩ := exists_real (θ p)
   obtain ⟨y, hy⟩ := exists_real (θ q)
-  obtain ⟨a, ha⟩ := exists_real (turn (1 : ZMod 2))
-  have e1 : (half p q + θ) p = ((a + x : ℝ) : ModePhase) := by
-    rw [half, Pi.add_apply, Pi.add_apply, by_, by_, Pi.single_eq_same, Pi.single_eq_of_ne hpq, add_zero, hx, ha, AddCircle.coe_add]
-  have e2 : (half p q + θ) q = ((a + y : ℝ) : ModePhase) := by
-    rw [half, Pi.add_apply, Pi.add_apply, by_, by_, Pi.single_eq_same, Pi.single_eq_of_ne hpq.symm, zero_add, hy, ha, AddCircle.coe_add]
+  obtain ⟨a, ha⟩ := exists_real (turn k)
+  have e1 : (together N p q k + θ) p = ((a + x : ℝ) : ModePhase) := by
+    rw [together, Pi.add_apply, Pi.add_apply, by_, by_, Pi.single_eq_same, Pi.single_eq_of_ne hpq, add_zero, hx, ha, AddCircle.coe_add]
+  have e2 : (together N p q k + θ) q = ((a + y : ℝ) : ModePhase) := by
+    rw [together, Pi.add_apply, Pi.add_apply, by_, by_, Pi.single_eq_same, Pi.single_eq_of_ne hpq.symm, zero_add, hy, ha,
+      AddCircle.coe_add]
   rw [pays_iff e1 e2, pays_iff hx hy, add_sub_add_left_eq_sub]
 
-theorem half_read (hpq : p ≠ q) (θ : State) : read 2 (one p) (half p q + θ) = 1 + read 2 (one p) θ := by
+theorem together_read (hpq : p ≠ q) (k : ZMod N) (θ : State) :
+    read N (one p) (together N p q k + θ) = (fun _ => k) + read N (one p) θ := by
   funext X
-  change step 2 ((half p q + θ) p) = 1 + step 2 (θ p)
-  rw [half, Pi.add_apply, Pi.add_apply, by_, by_, Pi.single_eq_same, Pi.single_eq_of_ne hpq, add_zero, step_turn]
+  change step N ((together N p q k + θ) p) = k + step N (θ p)
+  rw [together, Pi.add_apply, Pi.add_apply, by_, by_, Pi.single_eq_same, Pi.single_eq_of_ne hpq, add_zero, step_turn]
 
-/-- The two halves of a mode's turn have the same weight there. -/
-theorem weights_there (hpq : p ≠ q) (c : Fin 1 → ZMod 2) : (weights 2 (one p) (there p q) (there_unit hpq)).prob c = 1 / 2 := by
-  set P := weights 2 (one p) (there p q) (there_unit hpq) with hP
-  have move : ∀ c, P.prob (1 + c) = P.prob c := fun c => by
-    have m := (measurePreserving_add_left haar (half p q)).setIntegral_preimage_emb (measurableEmbedding_addLeft _)
-      (fun θ => Complex.normSq (there p q θ)) (read 2 (one p) ⁻¹' {1 + c})
-    have e : (fun θ => half p q + θ) ⁻¹' (read 2 (one p) ⁻¹' {1 + c}) = read 2 (one p) ⁻¹' {c} := by
+/-- Every step of a mode's turn has the same weight there. -/
+theorem weights_there (hpq : p ≠ q) (c : Fin 1 → ZMod N) : (weights N (one p) (there p q) (there_unit hpq)).prob c = 1 / N := by
+  set P := weights N (one p) (there p q) (there_unit hpq) with hP
+  have all : ∀ c, P.prob c = P.prob 0 := fun c => by
+    have m := (measurePreserving_add_left haar (together N p q (c 0))).setIntegral_preimage_emb (measurableEmbedding_addLeft _)
+      (fun θ => Complex.normSq (there p q θ)) (read N (one p) ⁻¹' {c})
+    have hc : (fun _ => c 0) = c := funext fun X => by rw [Subsingleton.elim X 0]
+    have e : (fun θ => together N p q (c 0) + θ) ⁻¹' (read N (one p) ⁻¹' {c}) = read N (one p) ⁻¹' {0} := by
       ext θ
-      simp only [Set.mem_preimage, Set.mem_singleton_iff, half_read hpq, add_right_inj]
-    have f : ∀ θ, Complex.normSq (there p q (half p q + θ)) = Complex.normSq (there p q θ) := fun θ => by
+      simp only [Set.mem_preimage, Set.mem_singleton_iff, together_read hpq, hc, add_eq_left]
+    have f : ∀ θ, Complex.normSq (there p q (together N p q (c 0) + θ)) = Complex.normSq (there p q θ) := fun θ => by
       rw [normSq_there, normSq_there]
       by_cases h : θ ∈ Pays p q
-      · rw [Set.indicator_of_mem h, Set.indicator_of_mem ((half_pays hpq θ).mpr h)]
-      · rw [Set.indicator_of_notMem h, Set.indicator_of_notMem (mt (half_pays hpq θ).mp h)]
+      · rw [Set.indicator_of_mem h, Set.indicator_of_mem ((together_pays hpq _ θ).mpr h)]
+      · rw [Set.indicator_of_notMem h, Set.indicator_of_notMem (mt (together_pays hpq _ θ).mp h)]
     rw [e] at m
     simp only [f] at m
     exact m.symm
-  have all : ∀ c, P.prob c = P.prob 0 := fun c => by
-    have hc : c = 0 ∨ c = 1 + 0 := by
-      revert c
-      decide
-    rcases hc with rfl | rfl
-    · rfl
-    · exact move 0
   have s := P.sum_eq_one
   rw [Finset.sum_congr rfl fun c _ => all c, Finset.sum_const, Finset.card_univ, Fintype.card_fun, ZMod.card, Fintype.card_fin,
-    nsmul_eq_mul] at s
-  rw [all]
-  push_cast at s
-  linarith
+    nsmul_eq_mul, pow_one] at s
+  rw [all, eq_div_iff (Nat.cast_ne_zero.mpr (NeZero.ne N)), mul_comm]
+  exact s
 
-/-- **THEOREM** (one bit, and nothing was done). Undisturbed, the whole shows no entropy at a mode. The part of it where that mode lines up
-with another, enough to pay for a bit, shows exactly one bit. -/
-theorem one_bit (hpq : p ≠ q) :
-    Cut.entropy (Cut.seen_posSemidef (wave 2 (one p) (memLp_const (1 : ℂ)))).isHermitian = 0 ∧
-      Cut.entropy (Cut.seen_posSemidef (wave 2 (one p) (memLp_there (p := p) (q := q)))).isHermitian = Real.log 2 := by
-  refine ⟨(view_holds_nothing (injective_of_subsingleton _)).1, ?_⟩
-  have hs : ∀ θ, there p q θ ≠ 0 → θ ∈ Pays p q := fun θ h => by_contra fun hn => h (Set.indicator_of_notMem hn _)
-  refine (entropy_diagonal _ _ (each_holds_the_other hpq memLp_there (there_unit hpq) hs).1).trans ?_
+/-- If the lead is settled to within a step, that part shows as much as the steps allow. -/
+theorem shows_all (hpq : p ≠ q) (s : ModePhase) (hs : ∀ θ ∈ Pays p q, step N (θ q - θ p - s) = 0) :
+    Cut.entropy (Cut.seen_posSemidef (wave N (one p) (memLp_there (p := p) (q := q)))).isHermitian = Real.log N := by
+  refine (entropy_diagonal _ _ (any_lead hpq s memLp_there (there_unit hpq) fun θ h =>
+    hs θ (by_contra fun hn => h (Set.indicator_of_notMem hn _)))).trans ?_
+  have hN : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
   simp only [shannonEntropy, weights_there hpq, Finset.sum_const, Finset.card_univ, Fintype.card_fun, ZMod.card, Fintype.card_fin,
-    nsmul_eq_mul, one_div, Real.log_inv]
-  push_cast
-  ring
+    nsmul_eq_mul, one_div, Real.log_inv, pow_one]
+  field_simp
+
+/-- **THEOREM** (the record is in the part). The undisturbed whole shows no entropy at a mode, however finely it is read. The part of it
+where that mode lines up with another shows `log 2` in halves of a turn and `log 3` in thirds. -/
+theorem record_in_part (hpq : p ≠ q) :
+    (∀ (N : ℕ) [NeZero N], Cut.entropy (Cut.seen_posSemidef (wave N (one p) (memLp_const (1 : ℂ)))).isHermitian = 0) ∧
+      Cut.entropy (Cut.seen_posSemidef (wave 2 (one p) (memLp_there (p := p) (q := q)))).isHermitian = Real.log 2 ∧
+        Cut.entropy (Cut.seen_posSemidef (wave 3 (one p) (memLp_there (p := p) (q := q)))).isHermitian = Real.log 3 := by
+  refine ⟨fun N _ => (view_holds_nothing (injective_of_subsingleton _)).1, ?_, ?_⟩
+  · exact_mod_cast shows_all (N := 2) hpq quarter fun θ h => step_of_pays h
+  · exact_mod_cast shows_all (N := 3) hpq _ fun θ h => step_three_of_pays h
 
 /-! ## Along the history -/
 
-/-- **THEOREM.** After every label the whole's history is where the two modes pay, and after every label it is where they do not. -/
+/-- **THEOREM.** After every label the point that the history has come to is where the two modes pay, and after every label it is where they
+do not. This is about that point. It does not say that a record comes and goes. -/
 theorem comes_round (hpq : p ≠ q) (a : ℝ) : (∃ t > a, flow t ∈ Pays p q) ∧ ∃ t > a, flow t ∉ Pays p q := by
   have hv : Injective ![p, q] := by
     intro i j
@@ -288,6 +331,6 @@ end DimensionalUnification.When
 
 #print axioms DimensionalUnification.When.each_holds_the_other
 #print axioms DimensionalUnification.When.pays_somewhere
-#print axioms DimensionalUnification.When.one_bit
+#print axioms DimensionalUnification.When.record_in_part
 #print axioms DimensionalUnification.When.comes_round
-#print axioms DimensionalUnification.When.only_two
+#print axioms DimensionalUnification.When.less_than_three
