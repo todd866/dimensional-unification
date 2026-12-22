@@ -571,7 +571,7 @@
     <span class="pill">S2_SecondFoldPrimes.lean</span>
   </div>
   <p>Every independent fold you add doubles your states (<code>k</code> folds ⇒ <code>2^k</code> states, <code>k</code> bits of storage). The second fold splits collective wobble into separate <strong>prime-frequency oscillators</strong> running at rates <code>log 2, log 3, log 5, …</code>. Because <code>log 3 / log 2</code> is irrational (proved straight from <code>3 ∤ 2</code>!), all the prime oscillators line up at <em>exactly one instant</em> (<code>t = 0</code>) and never repeat the exact same global state again.</p>
-  <p>Here’s where temperature enters via the <strong>Bost–Connes phase transition</strong> (the Riemann sum <code>∑ n^(-β)</code>):</p>
+  <p>Here’s where temperature enters, through the sum behind the <strong>Bost–Connes system</strong>, <code>∑ n^(-β)</code>. We prove where it converges, not the full phase transition:</p>
   <ul>
     <li><strong>Hot side (<code>β ≤ 1</code>):</strong> The sum blows up to infinity — unbounded thermal wiggle room, collective soup, individual primes haven’t frozen out yet.</li>
     <li><strong>Cold side (<code>β &gt; 1</code>):</strong> The sum converges cleanly — normalizable Boltzmann states where separate prime degrees of freedom crystallize out and hold durable identity.</li>
@@ -595,7 +595,7 @@
     <span class="pill">S3_DimensionalThermo.lean</span>
   </div>
   <p>Erasing information isn’t free. <strong>Landauer’s law</strong> says resetting 1 bit from “could be 0 or 1” to “definitely 0” must dump at least <code>k_B T ln 2</code> of heat into the environment. Resetting <code>m</code> bits at once costs at least <code>m · k_B T ln 2</code>.</p>
-  <p><strong>The killer twist:</strong> a <em>reversible</em> step (a 1-to-1 reshuffling) changes entropy by <strong>zero</strong> (<code>ΔH = 0</code>). So if a high-dimensional wavepulse wants to cross into another domain carrying <code>m</code> bits, collapsing all <code>m</code> bits directly is massively wasteful. Collapsing only a tiny <code>b</code>-bit anchor while letting the remaining <code>m − b</code> bits glide reversibly saves <strong><code>(m − b) · k_B T ln 2</code></strong> every single time!</p>
+  <p><strong>The killer twist:</strong> a <em>reversible</em> step (a 1-to-1 reshuffling) changes entropy by <strong>zero</strong> (<code>ΔH = 0</code>). So if a high-dimensional wavepulse wants to cross into another domain carrying <code>m</code> bits, collapsing all <code>m</code> bits directly has a high minimum cost. Collapsing only a tiny <code>b</code>-bit anchor while letting the remaining <code>m − b</code> bits glide reversibly lowers that minimum by <strong><code>(m − b) · k_B T ln 2</code></strong>. What a real device pays above the minimum is up to the device.</p>
   <div class="two-col">
     <div class="analogy-box">
       <div class="mini">Everyday Analogy</div>

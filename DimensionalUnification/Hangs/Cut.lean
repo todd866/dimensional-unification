@@ -5,6 +5,7 @@ import DimensionalUnification.Hangs.FirstLaw
 
 Spacetime is not made of registrations. Here the whole is one wave, and nothing in it is registered. A horizon is where a view of
 the wave is cut: one side is seen and the other is not. Heat and entropy belong to what is seen, and the whole has neither.
+The unseen side has infinitely many dimensions. Only the view is finite.
 
 * `cut_blind`: whatever is done reversibly to the unseen side, what is seen does not change.
 * `thermalWave_still`: the wave of a vacuum does not change under the boost, which runs one way on one side and the other way on the
@@ -26,8 +27,8 @@ brings the energy that crosses. That is possible at all of them **exactly when**
 
 **What this does and does not remove.** The equality between entropy and area is no longer assumed, and nothing is registered. What
 stands in its place is that the vacuum leaves the least room. This is Jacobson's maximal vacuum entanglement (2015), put for a
-cap, and here it is an assumption. So the input is weaker in form and as strong in effect (`holds_iff`). A view here has finitely many
-levels, which a field's does not. The change of the wave is one that brings the given energy, and it is not computed from the field.
+cap, and here it is an assumption. So the input is weaker in form and as strong in effect (`holds_iff`). The view here has finitely
+many levels, which a field's does not, though the whole has infinitely many dimensions. The change of the wave is one that brings the given energy, and it is not computed from the field.
 -/
 
 namespace DimensionalUnification.Cut
@@ -38,20 +39,25 @@ open scoped ComplexOrder
 
 noncomputable section
 
-variable {A B : Type*} [Fintype A] [Fintype B] [DecidableEq B]
+variable {H B : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Fintype B] [DecidableEq B]
 
 /-! ## The whole and the view -/
 
-/-- What is seen of a wave. `ψ i a` is the amplitude for `i` on the side that is seen and `a` on the side that is not. -/
-def seen (ψ : Matrix B A ℂ) : Matrix B B ℂ := ψ * ψᴴ
+/-- What is seen of a wave. `ψ i` is the state of the unseen side that goes with reading `i`, and it lives in a space `H` of any
+dimension. Two readings interfere as far as their unseen partners overlap. -/
+def seen (ψ : B → H) : Matrix B B ℂ := (gram ℂ ψ)ᵀ
 
 omit [Fintype B] [DecidableEq B] in
-theorem seen_posSemidef (ψ : Matrix B A ℂ) : (seen ψ).PosSemidef := posSemidef_self_mul_conjTranspose ψ
+theorem seen_apply (ψ : B → H) (i j : B) : seen ψ i j = inner ℂ (ψ j) (ψ i) := rfl
+
+omit [Fintype B] [DecidableEq B] in
+theorem seen_posSemidef (ψ : B → H) : (seen ψ).PosSemidef := (posSemidef_gram ℂ ψ).transpose
 
 omit [Fintype B] [DecidableEq B] in
 /-- **What is done to the unseen side is not seen.** -/
-theorem cut_blind [DecidableEq A] (ψ : Matrix B A ℂ) {V : Matrix A A ℂ} (hV : V * Vᴴ = 1) : seen (ψ * V) = seen ψ := by
-  rw [seen, conjTranspose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc V, hV, Matrix.one_mul, seen]
+theorem cut_blind (ψ : B → H) (V : H →ₗᵢ[ℂ] H) : seen (fun i => V (ψ i)) = seen ψ := by
+  ext i j
+  rw [seen_apply, seen_apply, V.inner_map_map]
 
 /-- The entropy of what is seen: von Neumann's, from the eigenvalues. -/
 def entropy {ρ : Matrix B B ℂ} (h : ρ.IsHermitian) : ℝ := -∑ i, h.eigenvalues i * Real.log (h.eigenvalues i)
@@ -100,25 +106,31 @@ theorem gibbs_of_thermal [Nonempty B] {E : B → ℝ} {β : ℝ} {ρ : Matrix B 
     rw [diagonal_apply_eq, diag i, gibbsDist, Complex.ofReal_div, eq_div_iff hZ0, mul_assoc, mul_comm c, hZ, mul_one]
   · rw [diagonal_apply_ne _ hij, off i j hij]
 
-/-- **The wave of a vacuum.** Each level that is seen goes with one that is not. -/
-def thermalWave [Nonempty B] (E : B → ℝ) (β : ℝ) : Matrix B B ℂ := diagonal fun i => ((√((gibbsDist E β).prob i) : ℝ) : ℂ)
+/-- A wave with the shares `p`. Each level that is seen goes with a direction of its own, `e i`, on the side that is not. -/
+def paired (e : B → H) (p : B → ℝ) (i : B) : H := ((√(p i) : ℝ) : ℂ) • e i
 
+omit [Fintype B] in
+theorem seen_paired {e : B → H} (he : Orthonormal ℂ e) {p : B → ℝ} (hp : ∀ i, 0 ≤ p i) :
+    seen (paired e p) = diagonal fun i => ((p i : ℝ) : ℂ) := by
+  ext i j
+  rw [seen_apply, paired, paired, inner_smul_left, inner_smul_right, orthonormal_iff_ite.mp he, diagonal_apply]
+  by_cases h : i = j
+  · subst h
+    simp only [ite_true, mul_one, Complex.conj_ofReal]
+    rw [← Complex.ofReal_mul, Real.mul_self_sqrt (hp i)]
+  · simp [h, Ne.symm h]
+
+/-- **The wave of a vacuum.** -/
+def thermalWave [Nonempty B] (e : B → H) (E : B → ℝ) (β : ℝ) : B → H := paired e (gibbsDist E β).prob
+
+omit [DecidableEq B] in
 /-- **The whole has no clock.** The boost turns the phase of a level one way on the side that is seen and the other way on the side
 that is not. The wave does not change. -/
-theorem thermalWave_still [Nonempty B] (E : B → ℝ) (β t : ℝ) :
-    diagonal (fun i => Complex.exp (-(E i * t * Complex.I))) * thermalWave E β *
-      diagonal (fun i => Complex.exp (E i * t * Complex.I)) = thermalWave E β := by
-  rw [thermalWave, diagonal_mul_diagonal, diagonal_mul_diagonal]
-  congr 1
-  funext i
-  rw [mul_right_comm, ← Complex.exp_add, neg_add_cancel, Complex.exp_zero, one_mul]
-
-theorem seen_diagonal {p : B → ℝ} (hp : ∀ i, 0 ≤ p i) :
-    seen (diagonal fun i => ((√(p i) : ℝ) : ℂ)) = diagonal fun i => ((p i : ℝ) : ℂ) := by
-  rw [seen, diagonal_conjTranspose, diagonal_mul_diagonal]
-  congr 1
-  funext i
-  rw [Pi.star_apply, Complex.star_def, Complex.conj_ofReal, ← Complex.ofReal_mul, Real.mul_self_sqrt (hp i)]
+theorem thermalWave_still [Nonempty B] (e : B → H) (E : B → ℝ) (β t : ℝ) (V : H →ₗᵢ[ℂ] H)
+    (hV : ∀ i, V (e i) = Complex.exp (E i * t * Complex.I) • e i) (i : B) :
+    Complex.exp (-(E i * t * Complex.I)) • V (thermalWave e E β i) = thermalWave e E β i := by
+  rw [thermalWave, paired, map_smul, hV, smul_comm, smul_smul, smul_smul, mul_assoc, ← Complex.exp_add, neg_add_cancel,
+    Complex.exp_zero, mul_one]
 
 /-- A view in its thermal state has thermal correlations. -/
 theorem thermal_of_gibbs [Nonempty B] (E : B → ℝ) (β : ℝ) :
@@ -269,20 +281,23 @@ end bounds
 correlations at the temperature of `b`. -/
 structure Change (b : ThermalBath) where
   /-- The side that is not seen. -/
-  A : Type
+  H : Type
+  [normed : NormedAddCommGroup H]
+  [inner : InnerProductSpace ℂ H]
+  /-- It has infinitely many dimensions. -/
+  infinite : ¬ FiniteDimensional ℂ H
   /-- The side that is. -/
   B : Type
-  [finA : Fintype A]
   [finB : Fintype B]
   [dec : DecidableEq B]
   [non : Nonempty B]
   level : B → ℝ
-  wave : ℝ → Matrix B A ℂ
+  wave : ℝ → B → H
   one : ∀ x, (seen (wave x)).trace = 1
   vacuum : IsThermalView level (1 / b.kT) (seen (wave 0))
-  smooth : ∀ i a, DifferentiableAt ℝ (fun x => wave x i a) 0
+  smooth : ∀ i, DifferentiableAt ℝ (fun x => wave x i) 0
 
-attribute [instance] Change.finA Change.finB Change.dec Change.non
+attribute [instance] Change.normed Change.inner Change.finB Change.dec Change.non
 
 namespace Change
 
@@ -326,11 +341,7 @@ theorem entropy_eq (x : ℝ) : X.entropy x = X.energy x / b.kT + Real.log (parti
   ring
 
 theorem view_differentiable (i j : X.B) : DifferentiableAt ℝ (fun x => X.view x i j) 0 := by
-  have : (fun x => X.view x i j) = fun x => ∑ a, X.wave x i a * star (X.wave x j a) := by
-    funext x
-    simp [view, seen, Matrix.mul_apply]
-  rw [this]
-  exact DifferentiableAt.fun_sum fun a _ => (X.smooth i a).mul (X.smooth j a).star
+  exact (X.smooth j).inner ℂ (X.smooth i)
 
 /-- A bound on the shortfall that is smooth, never negative, and zero for the vacuum. -/
 def bound (x : ℝ) : ℝ := ∑ j, ((X.view x * X.view x) j j).re / X.q j - 1
@@ -402,32 +413,43 @@ theorem le_of_least_room_ahead {cap : ℝ → ℝ} {Q A : ℝ} (hQ : HasDerivAt 
     exact div_nonneg (sub_nonneg.mpr hx) (le_of_lt hpos))
   rwa [sub_nonneg, div_le_iff₀ b.hkT, mul_comm] at h0
 
-/-- A change of a thermal record, as a change of a wave. Each level goes with one that is not seen. -/
+/-- An unseen side with infinitely many dimensions: a direction for each whole number. -/
+abbrev Unseen := lp (fun _ : ℕ => ℂ) 2
+
+def direction : HilbertBasis ℕ ℂ Unseen := .ofRepr (.refl ℂ _)
+
+theorem unseen_infinite : ¬ FiniteDimensional ℂ Unseen := fun _ =>
+  not_finite_iff_infinite.mpr inferInstance direction.orthonormal.linearIndependent.finite
+
+/-- One direction of the unseen side for each level. -/
+def partner (B : Type) [Fintype B] (i : B) : Unseen := direction (Fintype.equivFin B i)
+
+theorem partner_orthonormal (B : Type) [Fintype B] : Orthonormal ℂ (partner B) :=
+  direction.orthonormal.comp _ (Fin.val_injective.comp (Fintype.equivFin B).injective)
+
+/-- A change of a thermal record, as a change of a wave. Each level goes with a direction that is not seen. -/
 def ofSmall (Y : FirstLaw.SmallChange b) : Change b := by
   classical
   exact
-  { A := Y.B
+  { H := Unseen
+    infinite := unseen_infinite
     B := Y.B
     level := Y.level
-    wave := fun x => diagonal fun i => ((√((Y.state x).prob i) : ℝ) : ℂ)
+    wave := fun x => paired (partner Y.B) (Y.state x).prob
     one := fun x => by
-      rw [seen_diagonal (Y.state x).nonneg, trace_diagonal, ← Complex.ofReal_sum, (Y.state x).sum_eq_one, Complex.ofReal_one]
+      rw [seen_paired (partner_orthonormal _) (Y.state x).nonneg, trace_diagonal, ← Complex.ofReal_sum, (Y.state x).sum_eq_one,
+        Complex.ofReal_one]
     vacuum := by
-      rw [seen_diagonal (Y.state 0).nonneg, Y.thermal]
+      rw [seen_paired (partner_orthonormal _) (Y.state 0).nonneg, Y.thermal]
       exact thermal_of_gibbs _ _
-    smooth := fun i a => by
-      by_cases h : i = a
-      · subst h
-        simp only [diagonal_apply_eq]
-        exact Complex.ofRealCLM.differentiableAt.comp (0 : ℝ) ((Y.smooth i).sqrt (Y.prob_pos i).ne')
-      · simp only [diagonal_apply_ne _ h]
-        exact differentiableAt_const _ }
+    smooth := fun i =>
+      (Complex.ofRealCLM.differentiableAt.comp (0 : ℝ) ((Y.smooth i).sqrt (Y.prob_pos i).ne')).smul_const _ }
 
 theorem energy_ofSmall (Y : FirstLaw.SmallChange b) : (ofSmall Y).energy = Y.energy := by
   funext x
   classical
-  change Cut.energy Y.level (seen (diagonal fun i => ((√((Y.state x).prob i) : ℝ) : ℂ))) = _
-  rw [seen_diagonal (Y.state x).nonneg]
+  change Cut.energy Y.level (seen (paired (partner Y.B) (Y.state x).prob)) = _
+  rw [seen_paired (partner_orthonormal _) (Y.state x).nonneg]
   simp [Cut.energy, FirstLaw.SmallChange.energy, meanEnergy, mul_comm]
 
 end Change

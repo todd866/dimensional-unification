@@ -7,7 +7,7 @@
 > Ian Todd, 22 December 2026
 
 The core is **556 lines** of **Lean 4** that use nothing but Mathlib, with no `sorry` and no custom axioms. It is **one theorem with
-named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **9,222 lines**. It is distilled
+named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **9,397 lines**. It is distilled
 from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths). It is not a finished unification: the assumptions that are
 left are listed below, and some of them carry a lot.
 
@@ -18,7 +18,7 @@ left are listed below, and some of them carry a lot.
 |---|---|---|
 | [`Thesis`](DimensionalUnification/Thesis.lean) | 79 | One record translates into another exactly when their join is no bigger |
 | [`Core/`](DimensionalUnification/Core) | 556 | Record, heat, Einstein's equation, in one theorem |
-| [`Hangs/`](DimensionalUnification/Hangs) | 8,587 | What derives an assumption of the core, or follows from it |
+| [`Hangs/`](DimensionalUnification/Hangs) | 8,762 | What derives an assumption of the core, or follows from it |
 | [`Chapters/`](Chapters) | 2,953 | Earlier results that the core does not use. Not part of the spine |
 | [`domains/`](domains/README.md) | 842 | Science modules, built on the chapters |
 
@@ -31,10 +31,22 @@ readings that occur together, the smallest system that produces both.
 
 - **One record translates into another exactly when the join is no bigger than the record** (`translates_iff_join_card`). When it
   does not translate, what joins the two is bigger than the record, and no map between the records replaces it.
-- **Dimensions add for independent records.** Two three-dimensional records with `N³` readings each need a system with at least
-  `N⁶` states (`two_records_need_six`).
+- **States multiply for independent records.** Two records with `N³` readings each need a system with at least `N⁶` states
+  (`two_records_need_six`).
 
-This is counting. That the records of physics are of this kind is the claim, and is not proved here.
+This is counting, and a number of states is not a dimension: one line has room for any number of points, if they may lie as close
+together as we like. [`Dimension`](DimensionalUnification/Hangs/Dimension.lean) says it of dimension itself, and counts nothing. Let
+the phases of a system's modes be **read** from whatever carries them, so that a small change of the carrier is a small change of
+phase.
+
+- **Dimensions add for independent records.** What joins two records of three independent phases each has at least six dimensions
+  (`two_records_need_six_dimensions`).
+- **A line in time winds through many dimensions.** The history of `m` independent modes is a line. What it winds through has
+  dimension `m` (`history_is_a_line`, `dimH_closure_history`). With infinitely many modes, nothing with finitely many dimensions
+  carries it (`no_finite_dimension`).
+
+These are the dimensions of the system's states, not directions in space. That the records of physics are of this kind is the claim,
+and is not proved here.
 
 ---
 
@@ -132,7 +144,9 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   three or more directions (`area_counts_iff`). If the record also shares its separations, each combination is a registration
   (`patch_written`). So on such a record, if it is flat, "area counts registrations", "synchronised" and "Minkowski's interval" are
   one condition. That a crossing adds area for what it registers is still assumed.
-- `Cut`: a horizon as a cut of a wave, with nothing registered. It replaces "area counts what is registered" by a limit that need not
+- `Dimension`: how many dimensions the whole has, with nothing counted. See the thesis above.
+- `Cut`: a horizon as a cut of a wave, with nothing registered. The unseen side has infinitely many dimensions, and only the view
+  is finite. It replaces "area counts what is registered" by a limit that need not
   be reached. As an input this is weaker in form and as strong in effect (`holds_iff`). It is Jacobson's maximal vacuum entanglement
   (2015), put for a limit. `AreaFromSync` above, and `OneRule` and `WholeCells` below, are about the core's version, with a record.
 - `OneRule`: why area, and not something else. Suppose that what a crossing registers is read from the curvature by one linear rule, the
