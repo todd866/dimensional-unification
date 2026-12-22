@@ -67,7 +67,8 @@ theorem log_three_div_log_two_irrational : Irrational (Real.log 3 / Real.log 2) 
     rw [Rat.cast_def]
     congr 1
     have hnn : 0 ≤ q.num := (Rat.num_pos.mpr hq_pos).le
-    exact_mod_cast (Int.natAbs_of_nonneg hnn).symm
+    rw [show (q.num.natAbs : ℝ) = ((q.num.natAbs : ℤ) : ℝ) by norm_cast,
+      Int.natCast_natAbs, abs_of_nonneg hnn]
   have hmul : (q.den : ℝ) * Real.log 3 = (q.num.natAbs : ℝ) * Real.log 2 := by
     rw [hq_real] at hq
     have hden_ne : (q.den : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hden_pos.ne'
@@ -106,7 +107,7 @@ theorem primeFlow_zero : primeFlow 0 = 0 := by
 
 theorem primeFlow_sub (a b : ℝ) : primeFlow (a - b) = primeFlow a - primeFlow b := by
   ext p
-  simp [primeFlow, sub_mul, AddCircle.coe_sub]
+  simp [primeFlow, sub_mul]
 
 /-- **The whole folds once:** all prime oscillators align simultaneously iff `t = 0`. -/
 theorem primeFlow_folds_once_globally (t : ℝ) : primeFlow t = 0 ↔ t = 0 := by
