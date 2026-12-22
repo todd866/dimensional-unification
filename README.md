@@ -64,6 +64,7 @@ Zero `sorry`, zero `admit`, zero custom axioms, zero `native_decide`. Every head
 ## Documents
 
 - **[PAPER.md](PAPER.md)** — Full exposition, theorem-to-Lean map, and explicit warrant boundaries.
+- **[docs/field_guide.html](docs/field_guide.html)** — Printable plain-English Field Guide with diagrams and aviation/medicine analogies.
 - **[DISCOVERIES.md](DISCOVERIES.md)** — Scrap ledger of pruned discoveries and satellite results
   retained in `todd866/nine-fourths`.
 - **[LICENSE](LICENSE)** — Apache-2.0.

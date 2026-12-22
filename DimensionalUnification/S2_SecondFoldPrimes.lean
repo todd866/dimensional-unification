@@ -67,8 +67,9 @@ theorem log_three_div_log_two_irrational : Irrational (Real.log 3 / Real.log 2) 
     rw [Rat.cast_def]
     congr 1
     have hnn : 0 ≤ q.num := (Rat.num_pos.mpr hq_pos).le
-    rw [show (q.num.natAbs : ℝ) = ((q.num.natAbs : ℤ) : ℝ) by norm_cast,
-      Int.natCast_natAbs, abs_of_nonneg hnn]
+    have hnum : (q.num.natAbs : ℤ) = q.num := by omega
+    rw [← hnum]
+    norm_cast
   have hmul : (q.den : ℝ) * Real.log 3 = (q.num.natAbs : ℝ) * Real.log 2 := by
     rw [hq_real] at hq
     have hden_ne : (q.den : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hden_pos.ne'
