@@ -3,12 +3,14 @@ import Domains.MolecularBio
 import Domains.TurbulenceFluids
 import Domains.QuantumChemistry
 import Domains.MachineLearning
+import Domains.Criticality
 
 /-!
 # Granular Domain Bridges — Foundation Audit
 
-Collects all five domain bridge modules (`Neurophysiology`, `MolecularBio`, `TurbulenceFluids`,
-`QuantumChemistry`, `MachineLearning`) and audits every headline theorem with `#print axioms`.
+Collects all six domain bridge modules (`Neurophysiology`, `MolecularBio`, `TurbulenceFluids`,
+`QuantumChemistry`, `MachineLearning`, `Criticality`) and audits every headline theorem with
+`#print axioms`.
 -/
 
 #print axioms Domains.Neurophysiology.sodium_channel_not_memoryless
@@ -26,3 +28,6 @@ Collects all five domain bridge modules (`Neurophysiology`, `MolecularBio`, `Tur
 #print axioms Domains.QuantumChemistry.reversible_coherence_zero_erasure
 #print axioms Domains.MachineLearning.latent_translator_goldilocks_and_budget
 #print axioms Domains.MachineLearning.parity_modality_mismatch_witness
+#print axioms Domains.Criticality.sloppy_fim_eigenvalue_compression
+#print axioms Domains.Criticality.tur_precision_requires_dissipation
+#print axioms Domains.Criticality.critical_correlation_divergence

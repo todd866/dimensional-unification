@@ -25,7 +25,7 @@ private theorem pow_lt_pow_of_lt_pos {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1)
     | succ d ih =>
       by_cases hd0 : d = 0
       · subst hd0
-        rw [Nat.add_assoc, pow_succ]
+        rw [zero_add, pow_succ]
         exact mul_lt_of_lt_one_right (pow_pos hq0 r₁) hq1
       · have hprev := ih (Nat.pos_of_ne_zero hd0)
         rw [← Nat.add_assoc, pow_succ]

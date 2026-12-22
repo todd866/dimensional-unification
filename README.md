@@ -85,6 +85,25 @@ If an oscillatory universe enforces finite higher-dimensional bridges between in
 
 ---
 
+## Granular Science Modules (`domains/`: Lean 4 + Rust)
+
+Domain-specific formalizations and pure-`std` numerical evaluators live in [`domains/`](domains/README.md), cleanly separated from the `2,910`-line core spine (`defaultTargets = ["DimensionalUnification"]`):
+
+| Science | Lean 4 Bridge | Rust Evaluator | What It Checks |
+|---|---|---|---|
+| **Neurophysiology** | `Domains/Neurophysiology.lean` | `neurophysiology.rs` | Channel hysteresis (`−70 / −55 mV`), `2^n` bank floor, resting hold (`0` ticks) vs. spike cycle (`2` ticks, `≥ 2 k_B T ln 2`), cortical ingress leverage |
+| **Molecular Biology** | `Domains/MolecularBio.lean` | `molecular_bio.rs` | Proofreading error decay (`q^r`), ATP budget ceiling, binary membrane/conformational fold (`I ≤ β L`) |
+| **Turbulence & Fluids** | `Domains/TurbulenceFluids.lean` | `turbulence_fluids.rs` | K41 `3 × 3/4 = 9/4` exponent & `d = 3` matching, `Re^{9/4}` monotonicity, subgrid erasure floor |
+| **Quantum Chemistry** | `Domains/QuantumChemistry.lean` | `quantum_chemistry.rs` | Unimodal Goldilocks turnover (unique min at `k = m`), coherent transport `ΔH = 0`, room-temp `kJ/mol` scale |
+| **Machine Learning** | `Domains/MachineLearning.lean` | `machine_learning.rs` | Finite latent space bridging incompatible projections under budget `P`, exhaustive 2-bit mismatch witness |
+| **Criticality & Sloppy Layers** | `Domains/Criticality.lean` | `criticality.rs` | Sloppy FIM compression, Barato–Seifert TUR floor, 2D Ising `ν = 1` divergence ([notes](domains/CRITICALITY_STUDIES.md)) |
+
+```bash
+lake build Domains
+cargo test --manifest-path domains/rust/Cargo.toml
+cargo run --quiet --manifest-path domains/rust/Cargo.toml
+```
+
 ## Build & Verify
 
 ```bash

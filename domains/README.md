@@ -9,6 +9,7 @@ This subfolder keeps domain-specific formalizations and numerical evaluators **c
 | **Turbulence & Fluids** | `TurbulenceFluids.lean` | `turbulence_fluids.rs` | Kolmogorov K41 `3 × 3/4 = 9/4` exponent & `d = 3` matching, `Re^{9/4}` monotonicity, subgrid projection erasure floor |
 | **Quantum Chemistry** | `QuantumChemistry.lean` | `quantum_chemistry.rs` | Unimodal Goldilocks turnover of `totalBridgeFloor` (strict decrease on `k ≤ m`, strict increase on `k ≥ m`, unique min at `k = m`), coherent transport `ΔH = 0` |
 | **Machine Learning** | `MachineLearning.lean` | `machine_learning.rs` | Finite latent space bridging incompatible low-D modality/token projections under a compute/energy budget, exhaustive 2-bit mismatch witness |
+| **Criticality & Sloppy Layers** | `Criticality.lean` | `criticality.rs` | Machta et al. sloppy FIM compression, Barato–Seifert TUR quadratic precision–heat floor, 2D Ising `ν = 1` correlation divergence ([studies ledger](CRITICALITY_STUDIES.md)) |
 
 ## Build & Verify
 

@@ -1,5 +1,6 @@
 //! Pure-`std` numerical evaluators mirroring the Lean 4 domain bridges under `domains/lean/`.
 
+pub mod criticality;
 pub mod machine_learning;
 pub mod molecular_bio;
 pub mod neurophysiology;

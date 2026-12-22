@@ -1,6 +1,6 @@
 use dimensional_unification_domains::{
-    landauer_bit, machine_learning, molecular_bio, neurophysiology, quantum_chemistry,
-    turbulence_fluids,
+    criticality, landauer_bit, machine_learning, molecular_bio, neurophysiology, quantum_chemistry,
+    turbulence_fluids, K_B,
 };
 
 fn main() {
@@ -49,5 +49,16 @@ fn main() {
         machine_learning::direct_1bit_translator_exists(),
         machine_learning::latent_2bit_roundtrip_entropy_delta([0.1, 0.25, 0.15, 0.5]),
         machine_learning::finite_latent_is_unique_min(300.0, 2, 0.2, 8)
+    );
+
+    let stiff = criticality::count_stiff_modes(1.0, 0.5, 1e-4, 100);
+    let s10 = criticality::tur_min_entropy_production(K_B, 0.1);
+    let s100 = criticality::tur_min_entropy_production(K_B, 0.01);
+    println!(
+        "[Criticality]      FIM stiff={}/100 (hidden={})  TUR 10x-precision={:.0}x cost  2D-Ising ξ(δ=0.01)={:.0} nm",
+        stiff,
+        100 - stiff,
+        s100 / s10,
+        criticality::ising_2d_corr_length_nm(1.0, 0.01)
     );
 }
