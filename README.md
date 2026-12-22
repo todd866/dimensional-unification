@@ -7,7 +7,7 @@
 > Ian Todd, 22 December 2026
 
 The core is **556 lines** of **Lean 4** that use nothing but Mathlib, with no `sorry` and no custom axioms. It is **one theorem with
-named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **8,736 lines**. It is distilled
+named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **8,904 lines**. It is distilled
 from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths). It is not a finished unification: the assumptions that are
 left are listed below, and some of them carry a lot.
 
@@ -18,7 +18,7 @@ left are listed below, and some of them carry a lot.
 |---|---|---|
 | [`Thesis`](DimensionalUnification/Thesis.lean) | 79 | One record translates into another exactly when their join is no bigger |
 | [`Core/`](DimensionalUnification/Core) | 556 | Record, heat, Einstein's equation, in one theorem |
-| [`Hangs/`](DimensionalUnification/Hangs) | 8,101 | What derives an assumption of the core, or follows from it |
+| [`Hangs/`](DimensionalUnification/Hangs) | 8,269 | What derives an assumption of the core, or follows from it |
 | [`Chapters/`](Chapters) | 2,953 | Earlier results that the core does not use. Not part of the spine |
 | [`domains/`](domains/README.md) | 842 | Science modules, built on the chapters |
 
@@ -131,6 +131,11 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   (`Rule.eq_focusing`). Then Einstein's equation holds exactly when nothing is wasted (`Reads.einstein_iff_nothing_wasted`). About area
   it needs only one crossing that registers something and adds area, which makes gravity attract. The strength of gravity is left
   free. That a crossing registers what it reads from the curvature is still assumed.
+- `WholeReadings`: the join, put where the thesis says it is. Area and registration are not tied to each other. Each is read off one
+  whole of any size: it adds over independent doings, and never falls when the whole's energy grows. A whole has only one such
+  reading, up to a factor (`one_reading`), so area counts what is registered, with one constant at every horizon
+  (`OneWhole.area_counts`). For the infinite system of prime modes that one reading is `log n` (`prime_whole`). This is as strong as
+  `area_counts`, not weaker (`of_registers`). Why area is a reading of the whole is still assumed.
 - `WholeCells`: the core asks more than it needs. If registrations come in whole cells, area cannot count them exactly unless nothing
   crosses (`exact_cells_force_vacuum`). Let area count them up to a vanishing share for large crossings, and Einstein's equation
   still holds **exactly**, if and only if the heat wasted is a vanishing share too (`einstein_iff_waste_vanishes`). Every solution in

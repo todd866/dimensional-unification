@@ -15,4 +15,5 @@ import DimensionalUnification.Hangs.Together
 import DimensionalUnification.Hangs.Expanding
 import DimensionalUnification.Hangs.AreaFromSync
 import DimensionalUnification.Hangs.WholeCells
+import DimensionalUnification.Hangs.WholeReadings
 import DimensionalUnification.Hangs.OneRule
