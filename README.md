@@ -36,20 +36,22 @@ system:
 - **A cut has one spectrum, seen from either side** (`both_sides_share`). So its entropy belongs to the cut, and neither side has it
   first.
 
-A record is made when one mode of the whole comes into step with another. The whole changes with it
-([`Making.lean`](DimensionalUnification/Hangs/Making.lean), [`WholeMaking.lean`](DimensionalUnification/Hangs/WholeMaking.lean)):
+A record is made when two modes of the whole beat against each other, and the whole changes with it. Neither mode leads
+([`Mutual.lean`](DimensionalUnification/Hangs/Mutual.lean), [`Making.lean`](DimensionalUnification/Hangs/Making.lean)):
 
-- **Nothing outside does it.** What the one state reads at one mode decides how far its other mode turns (`align`), and nothing else
-  happens (`align_apply`).
+- **Each records the other.** Exchange the two modes, and it is the same change of the same state (`both_symm`). Afterwards each
+  shows what is read at the other (`each_shows`).
 - **No record is free.** If a record shows anything, the whole is no longer what it was (`make_ne`). Yet nothing is lost
   (`norm_make`).
-- **A record colours what comes next.** Readings that do not look at the record lose the interference between its alternatives, and
-  nothing more (`next_reading`).
-- **Records that are always new never bring the whole back** (`History.never_returns`). That gives a before and an after with no
+- **A record colours what comes next.** Take a later reading that leaves alone both the record and the way it was made. It has lost
+  the interference between the record's alternatives, and nothing more (`next_reading`).
+- **The whole never comes back.** Start with it undisturbed, showing nothing at any mode, and let each mode beat with the next, for
+  ever. Every record is new (`unending`), and no state comes twice (`unending_never_returns`). That is a before and an after with no
   clock, and only a whole with infinitely many dimensions has room for it (`History.infinite`).
 
-Which modes come into step, and when, is still put in by hand. So is quantum mechanics itself. The state keeps every alternative, and
-nothing here says why we meet one of them. The unending history is shown for a wave of its own (`forever`), not yet for the prime modes.
+Which modes beat, and when, is put in by hand, and so is quantum mechanics itself. The change is not yet the history of the whole
+described next, which is fixed, and in which no record has a part. The state keeps every alternative, and nothing here says why we meet
+one of them.
 
 In [`Whole.lean`](DimensionalUnification/Whole.lean) the whole is one reversible history of infinitely many
 oscillators, one for each prime. It never repeats, and it has no clock, position or metric. A record sees a few of its modes, each
@@ -187,7 +189,7 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   (`patch_written`). So on such a record, if it is flat, "area counts registrations", "synchronised" and "Minkowski's interval" are
   one condition. That a crossing adds area for what it registers is still assumed.
 - `Undivided`: the record and the whole as one state. See the top of this page.
-- `Making`, `WholeMaking`: how the one state changes when a record is made. See the top of this page.
+- `Making`, `WholeMaking`, `Mutual`: how the one state changes when a record is made. See the top of this page.
 - `Dimension`: how many dimensions the whole has, with nothing counted. See the thesis above.
 - `Cut`: a horizon as a cut of a wave, with nothing registered. The unseen side has infinitely many dimensions, and only the view
   is finite. The proofs do not use how many. `WholeCut` below takes the wave from the prime modes. It replaces "area counts what is registered" by a limit that need not

@@ -13,10 +13,12 @@ phases (`WholeRecord`). Both readings are of modes of that one state. Nothing el
 
 So a record is two modes of the one whole in step, and to come into step is to change the whole.
 
-**Not shown.** Why mode `q` turns with mode `p`, and when. That is given here, and it should come from `Alignment`. Also, `Making` has
-a history that goes on for ever on another wave with infinitely many dimensions, and not on this one. For that every mode still to be
-used would have to show nothing at the start. An amplitude here should not be able to do that for infinitely many modes at once, since
-each such mode leaves it at most half the room (`WholeRecord.share`). That is an argument and not a theorem here.
+Here `p` is read and `q` turns. In `Mutual` neither leads: each of the two shows the other.
+
+**Not shown.** Why mode `q` turns with mode `p`, and when. That is given here, and it should come from `Alignment`. Also, this
+kind of making should not be able to go on for ever. Every mode still to be used would have to stand on its first step at the start,
+and each such mode leaves the amplitude at most half the room (`WholeRecord.share`). That is an argument and not a theorem here.
+`Mutual.unending` does go on for ever, from the undisturbed whole.
 -/
 
 namespace DimensionalUnification.WholeMaking

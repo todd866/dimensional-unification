@@ -16,7 +16,8 @@ There is one wave, and no recorder beside it. A record is made when one reading 
 * `History.independent`: if each record is new, every state is independent of all those before it. So the whole never comes back
   (`History.never_returns`). That is an order, before and after, with no clock, though each change could be undone.
 * `History.infinite`: such a history needs a whole with infinitely many dimensions.
-* `forever`, `forever_coloured`: there is one, and its records do change what is read next.
+* `forever`, `forever_coloured`: there is one, and its records do change what is read next. It shows one mode again and again, each
+  time somewhere new. `Mutual.unending` is one for the prime modes, in which each record is of another mode.
 
 This is a bridge to von Neumann's account of measurement, with the apparatus taken inside the one state.
 
