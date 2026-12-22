@@ -15,6 +15,7 @@ import DimensionalUnification.Hangs.BeatTicks
 import DimensionalUnification.Hangs.Cut
 import DimensionalUnification.Hangs.Dimension
 import DimensionalUnification.Hangs.Alignment
+import DimensionalUnification.Hangs.Threshold
 import DimensionalUnification.Hangs.Together
 import DimensionalUnification.Hangs.Expanding
 import DimensionalUnification.Hangs.AreaFromSync
