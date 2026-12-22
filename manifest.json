@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "spine": {
-    "files": 56,
-    "lines": 14871,
-    "axiom_checks": 287,
+    "files": 57,
+    "lines": 15307,
+    "axiom_checks": 295,
     "chapters": [
       {
         "file": "DimensionalUnification/Core/Chain.lean",
@@ -20,6 +20,10 @@
       {
         "file": "DimensionalUnification/Hangs/Alignment.lean",
         "lines": 234
+      },
+      {
+        "file": "DimensionalUnification/Hangs/ApproxRecord.lean",
+        "lines": 436
       },
       {
         "file": "DimensionalUnification/Hangs/AreaCount.lean",
@@ -312,7 +316,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 18666,
-    "axiom_checks": 396
+    "lean_lines": 19102,
+    "axiom_checks": 404
   }
 }

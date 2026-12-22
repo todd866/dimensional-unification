@@ -7,7 +7,7 @@
 > Ian Todd, 22 December 2026
 
 The core is **556 lines** of **Lean 4** that use nothing but Mathlib, with no `sorry` and no custom axioms. It is **one theorem with
-named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **14,871 lines**. It is distilled
+named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **15,307 lines**. It is distilled
 from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths). It is not a finished unification: the assumptions that are
 left are listed below, and some of them carry a lot.
 
@@ -19,7 +19,7 @@ left are listed below, and some of them carry a lot.
 | [`Whole`](DimensionalUnification/Whole.lean) | 607 | The high-dimensional whole: one reversible history of all the prime modes |
 | [`Thesis`](DimensionalUnification/Thesis.lean) | 81 | One record translates into another exactly when their join is no bigger |
 | [`Core/`](DimensionalUnification/Core) | 556 | Record, heat, Einstein's equation, in one theorem |
-| [`Hangs/`](DimensionalUnification/Hangs) | 13,627 | What derives an assumption of the core, or follows from it |
+| [`Hangs/`](DimensionalUnification/Hangs) | 14,063 | What derives an assumption of the core, or follows from it |
 | [`Chapters/`](Chapters) | 2,953 | Earlier results that the core does not use. Not part of the spine |
 | [`domains/`](domains/README.md) | 842 | Science modules, built on the chapters |
 
@@ -243,6 +243,13 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   is as near as we like to one with no negative energy, once raised far enough (`forward_near`), and with the weight `ε` out of alignment
   no interference is left above `2 √ε` (`nearly_aligned`). So the exact results of `MakingARecord`, `RecordIsAlignment` and `RecordLasts`
   are about a limit. Taken: states wind forwards only. Not shown: what a given nearness costs.
+- `ApproxRecord`: records are approximate, and that is enough. With the weight `ε` out of alignment (`miss`), every entry of the view is
+  within `2 √ε` of the record (`view_near`), and with `ε = 0` the view is the record (`record_of_miss_zero`, so `aligned_view` is a special
+  case). The entropy of the view is at least `- log (∑ P² + 4 ε M²)`, with `P` the Born weights and `M = N ^ d` the number of readings, and
+  at most `d log N` (`view_entropy`); if the weights are also uniform it is within `4 ε M³` of `d log N` (`uniform_entropy`). Alignment
+  alone does not make the weights uniform. For every `δ > 0` some normalised state with no negative energy has a view within `δ` of the
+  record, entry by entry, and entropy within `δ` of `d log N` (`forward_record`). Not shown: how much energy a given `δ` costs, since
+  `forward_near` gives no rate; and the factor `M³` is not claimed sharp.
 - `RecordLasts`: why a record lasts. Undoing it takes every holder. While one is left alone, whatever reversible change is made to all the
   other modes, no view without that holder shows interference between the readings, and their weights stay those of the record
   (`lasts`). The infinite whole has holders outside any finite reach (`room_for_more`). Energy
