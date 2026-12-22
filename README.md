@@ -7,7 +7,7 @@
 > Ian Todd, 22 December 2026
 
 The core is **556 lines** of **Lean 4** that use nothing but Mathlib, with no `sorry` and no custom axioms. It is **one theorem with
-named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **10,674 lines**. It is distilled
+named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **10,859 lines**. It is distilled
 from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths). It is not a finished unification: the assumptions that are
 left are listed below, and some of them carry a lot.
 
@@ -19,7 +19,7 @@ left are listed below, and some of them carry a lot.
 | [`Whole`](DimensionalUnification/Whole.lean) | 607 | The high-dimensional whole: one reversible history of all the prime modes |
 | [`Thesis`](DimensionalUnification/Thesis.lean) | 81 | One record translates into another exactly when their join is no bigger |
 | [`Core/`](DimensionalUnification/Core) | 556 | Record, heat, Einstein's equation, in one theorem |
-| [`Hangs/`](DimensionalUnification/Hangs) | 9,430 | What derives an assumption of the core, or follows from it |
+| [`Hangs/`](DimensionalUnification/Hangs) | 9,615 | What derives an assumption of the core, or follows from it |
 | [`Chapters/`](Chapters) | 2,953 | Earlier results that the core does not use. Not part of the spine |
 | [`domains/`](domains/README.md) | 842 | Science modules, built on the chapters |
 
@@ -58,8 +58,13 @@ that states which come ever closer together close in on a state.
 
 These are dimensions of the whole's states, not directions in space.
 
-That the records of physics see different modes of such a whole is the claim, and is not proved here. The core below does not yet
-start from the whole.
+The core below can start from the whole and lose nothing. In [`WholeRecord.lean`](DimensionalUnification/Hangs/WholeRecord.lean) a
+state of the whole is an amplitude over all the modes at once, and every crossing of the core is a reading of one
+(`crossing_from_whole`). Undisturbed, the whole favours no reading, so a record of `d` modes holds `d log N`, whichever modes they
+are, and records of different modes add (`undisturbed`, `undisturbed_add`).
+
+That the records of physics see different modes of such a whole is the claim, and is not proved here. Nor is it shown which state
+the whole is in at a horizon, or which modes a horizon reads.
 
 ---
 
@@ -195,7 +200,7 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   repeating (`flow_injective`), with the `log p` independent over ℚ (`log_independent`) and every finite reading dense after every label
   (`dense_reading`, Kronecker by Weyl's proof). So any finite record, read through distinct primes at any resolution, is visited in every
   combination (`visits_after`).
-- `WholeJoin`: the thesis, proved for the whole. See the top of this page.
+- `WholeJoin`, `WholeRecord`: the thesis, proved for the whole, and the core's crossings read off it. See the top of this page.
 - `BeatTicks`: where a record's combinations come from. Not from one registration's own beats: read at one label, the three beats of two
   holders and the record are locked, so some combinations are never reached (`triangle_not_shared`). From the whole: its history visits
   every combination at one label, so the visited set shares its separations (`whole_supplies`). Open: that a visit is a registration,
