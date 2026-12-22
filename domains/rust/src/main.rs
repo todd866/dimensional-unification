@@ -1,0 +1,53 @@
+use dimensional_unification_domains::{
+    landauer_bit, machine_learning, molecular_bio, neurophysiology, quantum_chemistry,
+    turbulence_fluids,
+};
+
+fn main() {
+    println!("=== Dimensional Unification — Granular Science Evaluators (Rust std) ===");
+
+    let (_, trace, ticks) = neurophysiology::simulate_channel(false, &[-50.0, -62.0, -75.0, -62.0]);
+    let (d_eff, d_era, d_tot, mult) = neurophysiology::ingress_leverage(2, 6, 8, 0.25);
+    println!(
+        "[Neurophysiology]  T=310.15K bit={:.3e}J  ATP/bit={:.1}x  spike_ticks={} trace={:?}  2->6 bits: mult={}x leverage={:.2}x (net={:.3e}J)",
+        landauer_bit(neurophysiology::BODY_TEMP_K),
+        neurophysiology::atp_to_landauer_ratio(),
+        ticks,
+        trace,
+        mult,
+        d_era / d_eff,
+        d_tot
+    );
+
+    let (info, bl, rel) = molecular_bio::two_state_gibbs_fold(0.0, 1.2, 1.5);
+    println!(
+        "[MolecularBio]     proofread(q=0.01,r=3)={:.1e}  fold I={:.4} <= beta*L={:.4} (D={:.4})",
+        molecular_bio::proofreading_error(0.01, 3),
+        info,
+        bl,
+        rel
+    );
+
+    let re = 1e6;
+    println!(
+        "[TurbulenceFluids] Re=1e6  K41 axis={:.1e}  vol(Re^9/4)={:.2e}  bits={:.1}  subgrid_drop(half)={:.3e}J",
+        turbulence_fluids::k41_cells_per_axis(re),
+        turbulence_fluids::k41_dof_3d(re),
+        turbulence_fluids::k41_bits_needed(re),
+        turbulence_fluids::subgrid_heat_floor(300.0, 45, 22)
+    );
+
+    let (k_min, _) = quantum_chemistry::sweep_goldilocks_curve(quantum_chemistry::STD_TEMP_K, 6, 0.3, 12);
+    println!(
+        "[QuantumChemistry] T=298.15K Landauer={:.3} kJ/mol  Goldilocks unique min k={} (m=6)",
+        quantum_chemistry::landauer_kj_per_mol(quantum_chemistry::STD_TEMP_K),
+        k_min
+    );
+
+    println!(
+        "[MachineLearning]  direct 1-bit x0->(x0^x1) exists={}  2-bit latent ΔH={:.1e}  unique_min(m=2)={}",
+        machine_learning::direct_1bit_translator_exists(),
+        machine_learning::latent_2bit_roundtrip_entropy_delta([0.1, 0.25, 0.15, 0.5]),
+        machine_learning::finite_latent_is_unique_min(300.0, 2, 0.2, 8)
+    );
+}
