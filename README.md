@@ -6,7 +6,7 @@
 >
 > Ian Todd, 22 December 2026
 
-A minimal, **4,481-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **90 core + 18 domain = 108 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
+A minimal, **4,863-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **105 core + 18 domain = 123 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
 
 > **Start here:**
 > **[Read the 8-Page Plain-English Field Guide (PDF)](docs/Dimensional_Unification_Field_Guide.pdf)** — illustrated 10-minute guide with engineering & biology analogies, zero jargon wall, and an honest proved-vs-open summary.
@@ -83,6 +83,10 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   has `V = n^(9/4)`, and no light-like crossing wastes heat exactly when Einstein's equation holds for the record's own interval.
 - `ThreeSlots`: why the job has three indices. Two holders and one record make three parties, and each index is shared by two of them.
 - `NullEnergy`: horizon area never shrinks, light is focused, and the energy that crosses is never negative, all from entropy being nonnegative.
+- `ThoughtExperiments`: the puzzles before 1950, sorted by whether a statement belongs to the system or to its record: the train, the
+  twins, the hole, Loschmidt, Zermelo, Maxwell's demon, Szilard, two slits, the EPR pair and Schrödinger's cat. The core theorem
+  becomes: Einstein's equation holds exactly when a demon at every horizon breaks even. **[Read the page](docs/THOUGHT_EXPERIMENTS.md)**,
+  which also lists what is not covered.
 - `ChainWitness`: the inputs hold together with matter present (dust at one point), so the theorem is not empty.
 
 ---
@@ -97,7 +101,7 @@ Only **Regime 6** — an entangled `3+1` hysteretic anchor coupled to a variable
 
 ---
 
-## Architecture of the 4,481-Line Spine
+## Architecture of the 4,863-Line Spine
 
 ![Dimensional Unification 8-chapter Lean 4 proof chain](docs/figures/proof_chain.png)
 
@@ -105,7 +109,7 @@ Only **Regime 6** — an entangled `3+1` hysteretic anchor coupled to a variable
 Thesis                         79 lines  One record translates into another iff the join is no bigger
 Core/ (Heat, Horizon, Chain)  572 lines  Record ⇒ heat ⇒ Einstein in one theorem; Mathlib only
 ─────────────────────────────────────────────────────────────────────────────────────────────
-Hangs/                        555 lines  The record's light cone; three indices; null energy; the inputs hold together
+Hangs/                        936 lines  The record's light cone; three indices; null energy; thought experiments; a witness
 S0_HomogeneousSubstrate       286 lines  Homogeneous ∞-D substrate, entropy deficit = 0,
                                          necessity of Infinite Ω for any lossless arrow
 S1_FirstFold                  193 lines  1st fold: 1 DoF (2 sectors), I = β·L − D ≤ β·L,
@@ -142,7 +146,7 @@ S11_FoldRelaxationAndPreds    132 lines  Dark-bulk gravitational excess (R_GL > 
                                          relaxation arch & mid-epoch living window
 Capstone.lean + root          176 lines  Capstone + master bundle + 72 #print axioms checks
 ─────────────────────────────────────────────────────────────────────────────────────────────
-Total                       4,481 lines  Mathlib v4.36.0 only (~2.7s incremental build)
+Total                       4,863 lines  Mathlib v4.36.0 only (~2.7s incremental build)
 ```
 
 ---
@@ -199,6 +203,7 @@ Zero `sorry`, zero `admit`, zero custom axioms, zero `native_decide`. Every head
 
 - **[docs/Dimensional_Unification_Field_Guide.pdf](docs/Dimensional_Unification_Field_Guide.pdf)** — 8-page illustrated plain-English Field Guide (HTML source: [docs/field_guide.html](docs/field_guide.html)).
 - **[PAPER.md](PAPER.md)** — Full exposition, theorem-to-Lean map, explicit warrant boundaries, and interpretive horizon.
+- **[docs/THOUGHT_EXPERIMENTS.md](docs/THOUGHT_EXPERIMENTS.md)** — Thought experiments before 1950, sorted into system and record.
 - **[DISCOVERIES.md](DISCOVERIES.md)** — Scrap ledger of pruned discoveries and satellite results retained in `todd866/nine-fourths`.
 - **[ROADMAP.md](ROADMAP.md)** — Completed milestones (`S0`–`S10`, `Domains`, Rust) and next high-value physics proofs.
 - **[CITATION.cff](CITATION.cff)** — Citation metadata for Zenodo/GitHub.
