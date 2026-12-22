@@ -202,7 +202,9 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   shown: what makes the whole change in this way.
 - `RecordLasts`: why a record lasts. Undoing it takes every holder. While one is left alone, whatever reversible change is made to all the
   other modes, no view without that holder shows interference between the readings, and their weights stay those of the record
-  (`lasts`). The infinite whole has holders outside any finite reach (`room_for_more`). Not shown: that holders do get out of reach.
+  (`lasts`). The infinite whole has holders outside any finite reach (`room_for_more`). Energy
+  sets the reach: with energy `E` one can touch only the primes up to `e^E`, so a record held above that stands against everything done
+  with less (`lasts_beyond`). Not shown: that a given record does come to be held there, or that a horizon does this.
 - `OwnTemperature`: why those units agree. The whole can hold any amount of energy at one temperature only, its own (`own_temperature`), and
   there it holds its energy as entropy (`holds_its_energy`). A horizon takes in any amount and its temperature does not change. So its
   temperature is the whole's (`anySize_iff`), and Einstein's equation follows with the unit left free (`einstein_iff_most_any_size`).
