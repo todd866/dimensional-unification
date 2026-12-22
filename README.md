@@ -170,7 +170,13 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
 - `FixedBackground`: what the premise "spacetime is read from the whole" does. Without it the geometry is a stage. Every view can still
   be thermal, take in the energy that crosses, and stay under `η × area`, but there is no gravity (`limit_without_gravity`). On one
   geometry the vacuum can leave the least room for one amount of matter only (`one_matter`). With the premise, `WholeReadings` below
-  gets gravity. That a horizon's area is a reading in the exact sense used there is not yet derived from the prime modes.
+  gets gravity.
+- `MostHeld`: the limit on a view, worked out from the prime modes. With energy at most `E` the whole has `e^E` states, so the most
+  entropy it can hold is its energy (`most_log`). That adds, and never falls when the energy grows, which `WholeReadings` below takes as
+  given. It needs the infinite whole: the share that finitely many primes can hold goes to zero (`finite_part_holds_none`). `η × area`
+  is this limit at every horizon exactly when Einstein's equation holds, for energy that is never negative (`einstein_iff_most`). That
+  a horizon's area is this limit is the premise that spacetime is read from the whole, made exact. Why the whole's unit of energy is
+  the horizon's temperature is not shown.
 - `OneRule`: why area, and not something else. Suppose that what a crossing registers is read from the curvature by one linear rule, the
   same for every observer and at every point. There is only one such rule, up to a factor, and it reads the change of area
   (`Rule.eq_focusing`). Then Einstein's equation holds exactly when nothing is wasted (`Reads.einstein_iff_nothing_wasted`). About area
