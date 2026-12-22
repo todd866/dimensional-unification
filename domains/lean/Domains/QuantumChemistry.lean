@@ -1,4 +1,4 @@
-import DimensionalUnification.S9_LivingIngress
+import Chapters.S9_LivingIngress
 
 /-!
 # Domain Bridge: Quantum Chemistry and Unimodal Transport

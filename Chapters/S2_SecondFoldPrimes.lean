@@ -1,4 +1,4 @@
-import DimensionalUnification.S1_FirstFold
+import Chapters.S1_FirstFold
 
 /-!
 # Chapter 2: The Second Fold, Prime Oscillators, and the Hot/Cold Transition

@@ -1,5 +1,5 @@
 import DimensionalUnification.Core.Chain
-import DimensionalUnification.S6b_IsotropyFromSync
+import DimensionalUnification.Hangs.IsotropyFromSync
 
 /-!
 # The record's directions carry the horizon's light cone

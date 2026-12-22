@@ -17,20 +17,20 @@ rg -n '\b(sorry|admit|axiom|native_decide)\b' DimensionalUnification.lean Dimens
 lake exe cache get
 
 # 3. Build library and execute all 51 #print axioms checks
-lake build DimensionalUnification
+lake build DimensionalUnification Chapters
 # Expected output: Build completed successfully; every '#print axioms' line lists
 # only subsets of [propext, Classical.choice, Quot.sound].
 ```
 
 ## File-to-Claim Checklist
 
-- `DimensionalUnification/S0_HomogeneousSubstrate.lean` — Finite/infinite arrow theorems, Gibbs inequality.
-- `DimensionalUnification/S1_FirstFold.lean` — First binary fold, locked-energy bound, metatime.
-- `DimensionalUnification/S2_SecondFoldPrimes.lean` — `2^k` ladder, `log 3 / log 2` irrationality, Bost–Connes `β = 1`.
-- `DimensionalUnification/S3_DimensionalThermo.lean` — Landauer floor, compression floor, Goldilocks `k = m` optimum.
-- `DimensionalUnification/S4_ReversiblePrograms.lean` — Myhill–Nerode `2^n` bound, entangled anchor, tick dilation.
-- `DimensionalUnification/S5_CrossDomainCascade.lean` — 4-domain cascade, incompatible low-D records, local bubble bridge, local clocks.
-- `DimensionalUnification/S6_EmergentSpacetime.lean`, `Core/Horizon.lean` — Ehrenfest + `9/4` dimension lock, Jacobson `Clausius ⇔ Einstein`.
-- `DimensionalUnification/S7_DimensionalClassification.lean` — Six-regime classification theorem.
-- `DimensionalUnification/S8_EnsemblePredictions.lean` — Ensemble heat scaling, tick-fraction heat density, 2-bit witness.
-- `DimensionalUnification/Capstone.lean` — `dimensional_unification_capstone`, `dimensional_unification_master`, and 51 `#print axioms` checks.
+- `Chapters/S0_HomogeneousSubstrate.lean` — Finite/infinite arrow theorems, Gibbs inequality.
+- `Chapters/S1_FirstFold.lean` — First binary fold, locked-energy bound, metatime.
+- `Chapters/S2_SecondFoldPrimes.lean` — `2^k` ladder, `log 3 / log 2` irrationality, Bost–Connes `β = 1`.
+- `Chapters/S3_DimensionalThermo.lean` — Landauer floor, compression floor, Goldilocks `k = m` optimum.
+- `Chapters/S4_ReversiblePrograms.lean` — Myhill–Nerode `2^n` bound, entangled anchor, tick dilation.
+- `Chapters/S5_CrossDomainCascade.lean` — 4-domain cascade, incompatible low-D records, local bubble bridge, local clocks.
+- `Chapters/S6_EmergentSpacetime.lean`, `Core/Horizon.lean` — Ehrenfest + `9/4` dimension lock, Jacobson `Clausius ⇔ Einstein`.
+- `Chapters/S7_DimensionalClassification.lean` — Six-regime classification theorem.
+- `Chapters/S8_EnsemblePredictions.lean` — Ensemble heat scaling, tick-fraction heat density, 2-bit witness.
+- `Chapters/Capstone.lean` — `dimensional_unification_capstone`, `dimensional_unification_master`, and 51 `#print axioms` checks.

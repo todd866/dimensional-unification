@@ -30,7 +30,7 @@ cargo test --manifest-path domains/rust/Cargo.toml
 cargo run --quiet --manifest-path domains/rust/Cargo.toml -- --json | python3 -m json.tool > /dev/null
 
 # 3. Lean 4 spine and domain bridges (zero warnings, standard axioms only)
-lake build DimensionalUnification
+lake build DimensionalUnification Chapters
 lake build Domains
 ```
 

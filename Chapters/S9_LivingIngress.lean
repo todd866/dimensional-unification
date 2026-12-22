@@ -1,4 +1,4 @@
-import DimensionalUnification.S8_EnsemblePredictions
+import Chapters.S8_EnsemblePredictions
 
 /-!
 # Chapter 9: Thermodynamic Ingress of Living Systems
