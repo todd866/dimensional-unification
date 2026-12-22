@@ -150,8 +150,8 @@ theorem PrimeRegistration.two_holders (P : PrimeRegistration H ι n) : Fintype.c
 def PrimeRegistration.toRegistration (P : PrimeRegistration H ι n) : Registration H ι n :=
   { P with two_holders := P.two_holders }
 
-/-- **THEOREM** (two holders, three slots, `9/4`, from the primes). No hypothesis names `2`, `3`
-or `9/4`: the holders are prime modes in exact phase, the rest is `ThreeSlots`'s. -/
+/-- **THEOREM** (two holders, three slots, `9/4`, from the primes). No hypothesis names `3`,
+`9/4` or the number of holders. One `2` is left: `pair`, a slot is passed between two legs. -/
 theorem nine_fourths_of_primes {m : ℕ} [NeZero n] (P : PrimeRegistration H (Fin m) n) (hn : 1 < n)
     {L : Fin m → ℕ} [∀ X, NeZero (L X)] (φ : (Fin m → ZMod n) → Phase L)
     (hφ : ∀ x y, φ x = φ y ↔ P.toRegistration.record x = P.toRegistration.record y)
