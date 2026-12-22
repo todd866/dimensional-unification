@@ -32,7 +32,7 @@ theorem dimensional_unification_capstone :
     ((∃ M : EntangledAnchorMachine Bool Bool Bool,
         (¬ ∃ F : Bool → Bool, ∀ a w : Bool, (M.jointStep (a, w)).1 = F a) ∧
         (¬ ∃ G : Bool → Bool, ∀ a w : Bool, (M.jointStep (a, w)).2 = G w))) ∧
-    -- Ch 6: Both routes select d = 3
+    -- Ch 6: The record's count at `9/4` gives d = 3
     (∀ d : ℕ, ((d : ℝ) = ((9 : ℝ) / 4) / (3 - (9 : ℝ) / 4)) ↔ d = 3) :=
   ⟨fun _ _ W => finite_injective_whole_no_arrow W,
    first_fold_creates_metatime.2,
@@ -42,8 +42,8 @@ theorem dimensional_unification_capstone :
 
 /-- Master bundle covering Chapters 0–8: infinite whole necessity, first-fold metatime,
 prime flow and Bost–Connes transition, Goldilocks finite higher-dimensional translator,
-bidirectional anchor–substrate entanglement, differential proper time, both `d = 3` selection
-routes, and explicit incompatible-projection bridge witness. -/
+bidirectional anchor–substrate entanglement, differential proper time, `d = 3` from the record's count,
+and explicit incompatible-projection bridge witness. -/
 theorem dimensional_unification_master
     {bath : ThermalBath} {b m : ℕ} {α : ℝ}
     (hbm : b < m) (hα0 : 0 < α) (hα1 : α < 1) (hb1 : 1 ≤ b) :
@@ -79,7 +79,7 @@ theorem dimensional_unification_master
      N.localTickCount cfg true 1 = 0 ∧
      N.localHeatFloor bath b cfg true 1 < N.localHeatFloor bath b cfg false 1 ∧
      N.dilatedWhole.HasIntrinsicForwardArrow) ∧
-    -- Ch 6: Arithmetic matching locks d = 3
+    -- Ch 6: The record's count at `9/4` gives d = 3
     (∀ d : ℕ, ((d : ℝ) = ((9 : ℝ) / 4) / (3 - (9 : ℝ) / 4)) ↔ d = 3) ∧
     -- Ch 8: Explicit 2-bit incompatible-projection witness has no direct 1-bit translator
     (¬ ∃ τ : Bool → Bool, ∀ x : Fin 2 → Bool, τ (x 0) = xor (x 0) (x 1)) := by
@@ -123,6 +123,7 @@ end DimensionalUnification
 #print axioms DimensionalUnification.S4.latchProg_not_memoryless
 #print axioms DimensionalUnification.S4.bankProg_state_lower_bound
 #print axioms DimensionalUnification.S4.fixed_dim_capacity_fails
+#print axioms DimensionalUnification.S4.switch_heat_ge_overwritten
 #print axioms DimensionalUnification.S4.open_hysteresis_cycle_ticks_and_heat
 #print axioms DimensionalUnification.S4.programmable_metatime_decoupling
 #print axioms DimensionalUnification.S4.hysteresis_reprograms_upstream
@@ -148,7 +149,11 @@ end DimensionalUnification
 #print axioms DimensionalUnification.S6b.routeB_of_sync
 #print axioms DimensionalUnification.S6b.nine_fourths_of_sync
 #print axioms DimensionalUnification.S6b.witness
+#print axioms DimensionalUnification.S7.finite_resolution_fails
+#print axioms DimensionalUnification.S7.one_exact_direction_suffices
 #print axioms DimensionalUnification.S7.compactified_dim_dilemma
+#print axioms DimensionalUnification.S7.arrow_of_a_part
+#print axioms DimensionalUnification.S7.latchTape_holds_every_bank
 #print axioms DimensionalUnification.S7.dimensional_unification_classification
 #print axioms DimensionalUnification.dimensional_unification_capstone
 #print axioms DimensionalUnification.S8.ensemble_bridge_heat_scaling
