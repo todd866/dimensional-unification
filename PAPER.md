@@ -1,0 +1,208 @@
+# Dimensional Unification: Folds, Prime Thermodynamics, and Why Physics Is a Reversible Program
+
+*Ian Todd · December 2026 · Machine-checked in Lean 4 (`v4.36.0`, Mathlib only)*
+
+---
+
+## Abstract
+
+We formalize a minimal, self-contained physics unification spine in Lean 4 resting on a single
+architectural claim: **physics cannot be unified as a single fixed-dimensional, memoryless
+equation.** Instead, structure emerges from an unclocked, homogeneous, infinite-dimensional
+substrate through successive geometric folds: the first fold creates a single binary degree of
+freedom, locked-energy information, and metatime (order without a clock); repeated folds expand
+storage capacity exponentially (`2^k` states, `k ln 2` nats), while the second fold separates the
+whole into incommensurate prime-frequency oscillators governed by a Bost–Connes hot/cold phase
+transition at `β = 1`. Across domain boundaries, Landauer thermodynamics strictly incentivizes
+**dimensional expansion and minimal collapse** — carrying `(m − b)` bits reversibly at zero
+erasure cost while collapsing only a `b`-bit hysteretic anchor — producing reversible, stateful,
+computer-science-like dynamics. Coupling a localized `3+1` anchor to an infinite-dimensional
+reversible substrate breaks global clock lockstep, yields differential proper time and spatially
+varying heat floors, uniquely selects `d = 3` along two independent routes, recovers Jacobson's
+`Clausius ⇔ Einstein` equivalence (`G_N = 1/(4ħη)`), and survives a six-regime classification
+theorem that rules out five rival dimensional architectures.
+
+---
+
+## 1. The Homogeneous Substrate and Infinite-Whole Necessity (`S0`)
+
+Before any fold occurs, the substrate is homogeneous, reversible, and unclocked: it supports
+change without any background clock. Formalizing wholes as `ForwardWhole`, `InjectiveWhole`
+(lossless), and `ReversibleWhole` (bijective), we define an **intrinsic forward arrow**
+(`HasIntrinsicForwardArrow`) as non-surjectivity of the step map: states outside `Set.range T`
+have no backward preimage under any positive iterate `T^[t]`.
+
+**Key results:**
+- `bijective_no_intrinsic_arrow`: a purely reversible whole (`T : Omega ≃ Omega`) is surjective
+  and carries no intrinsic forward arrow on its own.
+- `finite_injective_whole_no_arrow`: on any finite state space, injectivity forces surjectivity
+  (`Finite.surjective_of_injective`), making a lossless forward arrow impossible.
+- `intrinsic_arrow_forces_infinite_whole`: any lossless evolution with an intrinsic forward arrow
+  **requires `Infinite Omega`**.
+- `finite_bijection_periodic`: every state of a finite reversible system recurs periodically.
+- `gibbs_ineq_nonneg`, `uniform_max_entropy`, `homogeneous_zero_info`: the unfolded uniform
+  distribution maximizes Shannon entropy and carries zero entropy deficit (`infoDeficit = 0`).
+
+---
+
+## 2. The First Fold: 1 Degree of Freedom, Locked Energy, and Metatime (`S1`)
+
+A first geometric fold (`AbstractFold W`) partitions the substrate into two opposing, nonempty
+sectors (`side : W → Bool`), creating `1` binary degree of freedom (`2` distinguishable states,
+strictly exceeding `Unit`).
+
+Thermodynamically, a fold at inverse temperature `β` induces a Gibbs state `gibbsDist E β` over
+energy levels `E`. Defining structural information as `foldInfo E β = H(uniform) − H(ρ_β)` and
+locked energy as `lockedEnergy E β = ⟨E⟩_uniform − ⟨E⟩_{ρ_β}`, we prove:
+- `fold_info_eq_locked_sub_relEnt`: `I(ρ_β) = β · L(ρ_β) − D(ρ₀ ‖ ρ_β)`.
+- `fold_info_le_beta_locked`: `I(ρ_β) ≤ β · L(ρ_β)` (by Gibbs' inequality).
+- `fold_info_eq_zero_iff`: `I(ρ_β) = 0 ↔ β = 0 ∨ ∀ i j, E i = E j` (**no fold, no information**).
+- `first_fold_creates_metatime`: `growingHistoryWhole` on `List Bool × (ℕ → Bool)` loses zero
+  distinctions yet carries `HasIntrinsicForwardArrow` (metatime: order without a clock).
+
+---
+
+## 3. The Second Fold, Prime Oscillators, and the Hot/Cold Transition (`S2`)
+
+Stacking `k` independent binary folds yields `2^k` distinguishable configurations
+(`fold_capacity_strictMono`) and exactly `k ln 2` nats of Shannon entropy (`uniformBits_entropy`):
+each added fold dimension contributes `1` bit of storage capacity.
+
+For the oscillator whole `PrimeTorus := Nat.Primes → AddCircle (2π)` evolving under
+`primeFlow t p := ↑(t · log p)`:
+- `log_three_div_log_two_irrational`: proved directly from prime divisibility (`3 ∤ 2`).
+- `primeFlow_folds_once_globally`: `primeFlow t = 0 ↔ t = 0` — total alignment of all primes
+  occurs **once** globally.
+- `primeFlow_injective`: the infinite-dimensional prime history never repeats a state.
+- `bost_connes_hot_cold_transition`: the partition series `∑ n^{-β}` converges **iff `1 < β`**.
+  On the **hot side** (`β ≤ 1`), the series diverges (collective, symmetric, unbounded thermal
+  room). On the **cold side** (`β > 1`), it converges to normalizable Boltzmann weights over
+  prime-factorized integers, where individual prime degrees of freedom separate.
+
+---
+
+## 4. Dimensionality Thermodynamics (`S3`)
+
+We prove the thermodynamic law governing cross-domain dimensional change:
+- `landauer_m_bit_erasure`: collapsing an `m`-bit uniform state to a point mass dissipates at
+  least `m k_B T ln 2`.
+- `reversible_bijection_zero_entropy_change`: pushing any distribution through a bijection
+  `U : Ω ≃ Ω` preserves Shannon entropy identically (`ΔH = 0`).
+- `thermodynamic_incentive_for_reversible_expansion`: for any `b < m` and `0 < k_B T`, full
+  `m`-bit collapse pays at least `m k_B T ln 2`, whereas collapsing only a `b`-bit anchor leaves a
+  strictly positive savings `(m − b) k_B T ln 2 > 0` for expanding reversibly.
+- `anchor_upkeep_rate_per_tick_ge`: circling on a reversible bijection loses zero distinctions,
+  while resetting a `b`-bit anchor `R > 0` times requires average intake `≥ b k_B T ln 2` per tick.
+
+---
+
+## 5. Hysteresis Programs and Entangled Anchor–Substrate Machines (`S4`)
+
+Formalizing physics unification as an unclocked computer program rather than a memoryless
+equation:
+- `HysteresisProg.card_state_ge_of_distinguishable`: Myhill–Nerode state lower bound.
+- `latchProg_not_memoryless`: a single hysteresis latch (`θ_lo < θ_hi`) equals no memoryless
+  equation `f : α → β`.
+- `bankProg_state_lower_bound`: an `n`-latch bank requires **`2^n ≤ |τ|`** in every equivalent
+  finite-state realization.
+- `fixed_dim_capacity_fails` & `fixed_dim_direct_map_merges`: for every fixed finite capacity
+  `C`, depth `n = C` breaks every `≤ C`-state realization (`C < 2^C`).
+- `closed_hold_zero_ticks_preserves_state` vs. `open_hysteresis_cycle_ticks_and_heat`: deadband
+  holds preserve state with `0` ticks; open high/hold/low/hold cycles emit `2` ticks, visit both
+  states, and dissipate `≥ 2 k_B T ln 2`.
+- `EntangledAnchorMachine`: anchor state `a : A` selects/reprograms the upstream reversible
+  bijection `subStep a : W ≃ W`, while `obs w'` feeds back into `anchorStep a (obs w')`.
+  - `programmable_metatime_decoupling`: for every `k : ℕ`, runs `k` silent reversible steps
+    (`tickCount = 0`), flips its anchor at `k + 1` (`tickCount = 1`), and reverses its upstream
+    bijection thereafter.
+  - `hysteresis_reprograms_upstream` & `bidirectional_entanglement_witness`: strict non-autonomy
+    of **both** the anchor and the substrate.
+  - `tickDilatedWhole`: appends `(silent, a)` to an unread tape only on ticks, yielding a globally
+    injective `InjectiveWhole` with `HasIntrinsicForwardArrow`, exact projection onto `jointStep`,
+    and `tape.length = tickCount`.
+
+---
+
+## 6. Expand–Collapse Cascades and Local Anchor Networks (`S5`)
+
+- `WavepulseStage W₁ A W₂` (`collapse : W₁ → A`, `expand : A → (W₂ ≃ W₂)`) induces an exact
+  reversible controlled gate `stageEquiv : (W₁ × W₂) ≃ (W₁ × W₂)`.
+- `pipeline3Equiv` chains three stages into a four-domain reversible bijection
+  `(W₁ × W₂ × W₃ × W₄) ≃ (W₁ × W₂ × W₃ × W₄)` (e.g., QM → Measurement → Thermo → Geometry), and
+  `pipeline3_translates_signal` propagates distinctions faithfully from `W₁` to `W₄`.
+- `LocalAnchorNetwork` assigns a site-dependent `EntangledAnchorMachine (A p) (W p) (Drive p)` to
+  every site `p : Site`. Its product tick dilation (`dilatedWhole`) is globally injective with
+  `HasIntrinsicForwardArrow`, and `local_network_differential_proper_time` exhibits two sites
+  registering `1` vs. `0` ticks — and strictly different local Landauer heat floors — at the exact
+  same metatime step `t = 1`.
+
+---
+
+## 7. Emergent `3+1` Spacetime and Thermodynamic Gravity (`S6`)
+
+Two independent routes select spatial dimension `d = 3`:
+- **Route A (Escape + Ehrenfest stability):** for `V_eff(d, L, GM, r) = L²/(2r²) − GM/r^(d−2)`
+  (`d ≥ 3`), circular-orbit stability `V_eff''(r₀) > 0` holds iff `d < 4`
+  (`ehrenfest_stability_iff_lt_four`); with `3 ≤ d`, `dim_three_of_escape_and_stability` yields
+  `d = 3`.
+- **Route B (`9/4` reversible efficiency + cubic record packing):** for `w = 9/4` and `m = 3`,
+  `d = w / (m − w)` holds iff `d = 3`, with record time exponent `3/(d+1) = 3/4`
+  (`nine_fourths_matching_dim_eq_three`).
+
+For macroscopic gravity, `symm_eq_smul_minkowski_of_null_vanish` proves the null-cone
+characterization in `D ≥ 3`, and `clausius_iff_einstein_standard` proves Jacobson's (1995)
+equivalence: local Rindler Clausius balance `δQ = T_U η δA` holds for all null generators iff
+Einstein's field equation `R − ½(tr_G R) G + Λ G = 8π G_N T` holds with `G_N = 1/(4ħη)`.
+
+---
+
+## 8. The Six-Regime Dimensional Classification (`S7`)
+
+`dimensional_unification_classification` contrasts six candidate architectures:
+
+| Regime | Example | Status | Proved obstruction / property |
+|---|---|---|---|
+| **1. Fixed low-D memoryless** | Classical 4D unified field equation | **Ruled out** | `latchProg_not_memoryless`, `fixed_dim_capacity_fails` |
+| **2. Fixed higher-D compactified** | Kaluza–Klein (`4+1`), Strings (`4+6`) | **Dilemma** | `compactified_dim_dilemma`: fixed `totalDim` fails depth `n`, modes decouple below `1/R_c`, active `d ≥ 4` violates Ehrenfest stability |
+| **3. Finite-state reversible** | Finite Hilbert / finite reversible CA | **Ruled out** | `finite_injective_whole_no_arrow`, `finite_bijection_periodic` |
+| **4. Pure `∞`-D bijective** | Pure unitary whole with no anchor | **Ruled out** | `bijective_no_intrinsic_arrow`, `reversible_bijection_zero_entropy_change` |
+| **5. Direct `m`-bit collapse** | Fully dissipative interface | **Dominated** | Pays `(m − b) k_B T ln 2 > 0` extra heat vs. anchor + reversible expansion |
+| **6. Entangled `3+1` ⇄ `∞`-D** | **This architecture** | **Survives** | `d = 3`, `Infinite Ω` arrow, Bost–Connes `β = 1`, `0`-erasure expansion, differential proper time, `Clausius ⇔ Einstein` |
+
+---
+
+## 9. Warrant Boundaries and Open Frontiers
+
+Honest separation between what is proved here and what remains open:
+1. **Gravity inputs (`S6`):** `SpacetimeHorizonField` takes metric compatibility, contracted
+   Bianchi, stress conservation, and the Unruh/Raychaudhuri horizon relations as structure fields.
+   The link-metric formulation in `todd866/nine-fourths` (`WholeField.lean`, PR `#448`) reduces
+   metric and stress to a `LinkField`, leaving three named open inputs: `Whole.Links` (sphere
+   deficit matches lost links), `Whole.Balanced` (link/matter heat balance in the limit), and
+   uniform `Λ`.
+2. **Spatial coupling of `LocalAnchorNetwork` to `WholeField`:** `S5` proves differential local
+   tick counts and heat floors across independent sites; coupling site-to-site link capacities
+   dynamically into `WholeField`'s small-ball family `(W p n)` is the next technical step.
+3. **Full analytic Bost–Connes / `ζ(s)` continuation:** `S2` proves the real-axis convergence
+   threshold `∑ n^{-β} < ∞ ↔ 1 < β` and global uniqueness of the `primeFlow` alignment. Analytic
+   continuation, zeros on `Re(s) = 1/2`, and the full type-III von Neumann algebra are outside
+   this minimal spine.
+4. **External `9/4` lower bound:** `S6` takes `w = 9/4` as an input parameter in the arithmetic
+   matching theorem `d = w/(m−w) ↔ d = 3`. The 309-file `OmegaNetworks` matrix-multiplication
+   machinery lives in `todd866/nine-fourths`.
+
+---
+
+## 10. Provenance
+
+Distilled cleanly from:
+- [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths) (core proofs, `Folds`,
+  `PrimeDuality`, `FoldThermo`, `Jacobson`, `WholeField`, `RecordDimension`, and compaction passes
+  `spine/compact-pass`)
+- [`todd866/coherence-time-biosystems`](https://github.com/todd866/coherence-time-biosystems)
+  (biological registration-rate bounds)
+- [`todd866/42`](https://github.com/todd866/42) (game-theoretic and social layers)
+- [`todd866/deep-thought`](https://github.com/todd866/deep-thought) (topology of local laws and
+  global obstructions)
+
+See [DISCOVERIES.md](DISCOVERIES.md) for the full ledger of pruned modules and side discoveries.

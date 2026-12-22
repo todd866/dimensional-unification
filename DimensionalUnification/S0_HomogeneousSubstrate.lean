@@ -279,8 +279,9 @@ theorem relEntropy_eq_zero_iff {Ω : Type*} [Fintype Ω] (p q : ProbDist Ω)
 theorem infoDeficit_eq_relEntropy_uniform {Ω : Type*} [Fintype Ω] [Nonempty Ω] (p : ProbDist Ω) :
     infoDeficit p = relEntropy p (ProbDist.uniform (Ω := Ω)) := by
   have hc : (Fintype.card Ω : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
-  unfold infoDeficit shannonEntropy relEntropy ProbDist.uniform
+  unfold infoDeficit
   rw [shannonEntropy_uniform (Ω := Ω)]
+  unfold shannonEntropy relEntropy ProbDist.uniform
   have hlog_unif : ∀ x : Ω,
       p.prob x * Real.log (p.prob x / (1 / (Fintype.card Ω : ℝ))) =
         p.prob x * Real.log (p.prob x) + p.prob x * Real.log (Fintype.card Ω : ℝ) := by

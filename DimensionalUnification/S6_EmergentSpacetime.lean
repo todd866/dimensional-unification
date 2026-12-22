@@ -71,7 +71,10 @@ theorem hasDerivAt_effectivePotential {d : ℕ} (hd : 3 ≤ d) {L GM r : ℝ} (h
       rw [show d - 2 = (d - 3) + 1 by omega, pow_succ]
     rw [hsub1, hpow_eq, hpow_eq2]
     field_simp [hr]
+    ring
   have hsub := h1.sub h2
+  have heq : (fun x : ℝ => L ^ 2 / (2 * x ^ 2) - GM / x ^ (d - 2)) = effectivePotential d L GM := rfl
+  rw [heq] at hsub
   convert hsub using 1
   unfold effPotDeriv
   ring
@@ -91,13 +94,18 @@ theorem hasDerivAt_effPotDeriv {d : ℕ} (hd : 3 ≤ d) {L GM r : ℝ} (hr : r �
     convert this using 1
     have hsub : d - 1 - 1 = d - 2 := by omega
     have hpow_eq : r ^ d = r ^ (d - 1) * r := by
-      rw [show d = (d - 1) + 1 by omega, pow_succ]
+      conv_lhs => rw [show d = (d - 1) + 1 by omega]
+      rw [pow_succ]
     have hpow_eq2 : r ^ (d - 1) = r ^ (d - 2) * r := by
-      rw [show d - 1 = (d - 2) + 1 by omega, pow_succ]
+      conv_lhs => rw [show d - 1 = (d - 2) + 1 by omega]
+      rw [pow_succ]
     rw [hsub, hpow_eq, hpow_eq2]
     field_simp [hr]
     ring
   have hadd := h1.add h2
+  have heq : (fun x : ℝ => -L ^ 2 / x ^ 3 + ((d - 2 : ℕ) : ℝ) * GM / x ^ (d - 1)) =
+      effPotDeriv d L GM := rfl
+  rw [heq] at hadd
   convert hadd using 1
   unfold effPotSecondDeriv
   ring
@@ -111,10 +119,12 @@ theorem ehrenfest_stability_iff_lt_four {d : ℕ} (hd : 3 ≤ d)
     0 < effPotSecondDeriv d L GM r₀ ↔ d < 4 := by
   have hLsq : L ^ 2 / r₀ ^ 4 = ((d - 2 : ℕ) : ℝ) * GM / r₀ ^ d := by
     unfold effPotDeriv at hcirc
+    rw [neg_div] at hcirc
     have hmul : L ^ 2 / r₀ ^ 3 = ((d - 2 : ℕ) : ℝ) * GM / r₀ ^ (d - 1) := by linarith
     have hpow1 : r₀ ^ 4 = r₀ ^ 3 * r₀ := by ring
     have hpow2 : r₀ ^ d = r₀ ^ (d - 1) * r₀ := by
-      rw [show d = (d - 1) + 1 by omega, pow_succ]
+      conv_lhs => rw [show d = (d - 1) + 1 by omega]
+      rw [pow_succ]
     rw [hpow1, hpow2, ← div_div, ← div_div, hmul]
   have hcurv : effPotSecondDeriv d L GM r₀ =
       ((d - 2 : ℕ) : ℝ) * (4 - (d : ℝ)) * (GM / r₀ ^ d) := by
@@ -328,7 +338,7 @@ noncomputable def newtonG (ħ η : ℝ) : ℝ := 1 / (4 * ħ * η)
 theorem couplingConstant_eq_eight_pi_newtonG (ħ η : ℝ) :
     couplingConstant ħ η = 8 * Real.pi * newtonG ħ η := by
   unfold couplingConstant newtonG
-  simp only [div_eq_mul_inv, mul_inv_rev, one_mul]
+  simp only [div_eq_mul_inv, _root_.mul_inv_rev, one_mul]
   norm_num; ring
 
 structure HorizonGeometry (d : ℕ) where
@@ -473,9 +483,10 @@ theorem clausius_of_einstein_field {M : Type*} {d : ℕ}
   have hquad : couplingConstant (F.horizon x).ħ (F.horizon x).η *
       (k ⬝ᵥ ((F.horizon x).T *ᵥ k)) = k ⬝ᵥ ((F.horizon x).R *ᵥ k) := by
     have hmul := congrArg (fun A : Matrix (Fin d) (Fin d) ℝ => k ⬝ᵥ (A *ᵥ k)) hf
+    have hnull : k ⬝ᵥ (minkowskiMatrix d *ᵥ k) = 0 := hk.1
     rw [Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul,
       Matrix.add_mulVec, Matrix.smul_mulVec, dotProduct_add, dotProduct_smul, smul_eq_mul,
-      hk.1, mul_zero, add_zero] at hmul
+      hnull, mul_zero, add_zero] at hmul
     exact hmul
   rw [← F.horizon_η x, (F.horizon x).heat_flux k hk, (F.horizon x).unruh_temp,
     (F.horizon x).raychaudhuri_area k hk, ← hquad]
