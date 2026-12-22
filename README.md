@@ -38,7 +38,8 @@ system:
 
 That is so at any moment. When a record is made, some modes of the whole take on what others stand at. That is one reversible change of the
 one state, and it is all that the view of a record needs to appear ([`MakingARecord`](DimensionalUnification/Hangs/MakingARecord.lean)).
-What makes the whole change in this way is open: the history below turns each mode by itself.
+A record is an alignment of phases, which the history below keeps but does not make
+([`RecordIsAlignment`](DimensionalUnification/Hangs/RecordIsAlignment.lean)). What picks the modes that count as separate parts is open.
 
 In [`Whole.lean`](DimensionalUnification/Whole.lean) the whole is one reversible history of infinitely many
 oscillators, one for each prime. It never repeats, and it has no clock, position or metric. A record sees a few of its modes, each
@@ -203,9 +204,14 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
 - `WhatWrites`: what in the whole could make `MakingARecord`'s change. Not its free history: that is translation, and `write` is no
   translation (`write_not_translation`, `write_not_flow`); a fixed turn of each mode never brings a ready holder into agreement
   (`translate_not_agree`). The composite modes carry every `log n` (`compositePhase_flow`), and turning a holder by the phase of the read
-  mode makes it the mode `p q` (`cwrite_holder`), reversibly and keeping the measure (`measurePreserving_cwrite`). But that is only a
-  relabelling and makes no record (`cwrite_not_agree`). Named: the snap, turning the holder by the read mode's step and not its phase,
-  which is no automorphism of the whole (`write_not_additive`). Not shown: when it acts.
+  mode makes it the mode `p q` (`cwrite_holder`), reversibly and keeping the measure (`measurePreserving_cwrite`). That is only a
+  relabelling, and the two steps need not come out equal (`cwrite_not_agree`). For that `write` has a snap, turning the holder by the
+  read mode's step and not its phase, which is no automorphism of the whole (`write_not_additive`).
+- `RecordIsAlignment`: the snap is not needed, because a record is an alignment. Let each holder's phase be within one step of the phase of
+  the mode it holds, up to a fixed turn. Then the view of those modes has no interference left and is the record, exactly
+  (`aligned_view`). The smooth turn of `WhatWrites` makes this from ready holders (`smooth_record`). The whole's own history keeps every
+  alignment (`history_keeps`). And as the smooth turn is a relabelling, one state holds no record when the holder is counted as the mode
+  `q`, and a full one when it is counted as `p q`. Not shown: what picks which modes count as separate parts.
 - `RecordLasts`: why a record lasts. Undoing it takes every holder. While one is left alone, whatever reversible change is made to all the
   other modes, no view without that holder shows interference between the readings, and their weights stay those of the record
   (`lasts`). The infinite whole has holders outside any finite reach (`room_for_more`). Energy

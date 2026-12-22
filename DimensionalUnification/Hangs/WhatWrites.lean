@@ -23,9 +23,10 @@ From ready holders `cwrite` does not bring holder and read mode into agreement (
 step carries the read mode over a step boundary. (Not proved here: that only holders standing exactly at
 zero agree, a measure-zero set.) Every continuous automorphism is additive; `write` is not (`write_not_additive`).
 
-**Named, then.** The minimal interaction that `write` needs over the whole's own composite modes is the snap: the holder is turned
-by the *step* the read mode stands at (`turn (step N ·)`), not by its phase. That term is discontinuous and non-additive, and it is
-exactly what turns a relabelling into an agreement. Nothing here says when it acts: the relabelling holds at every label alike.
+**What `write` adds** over the whole's own composite modes is the snap: the holder is turned by the *step* the read mode stands at
+(`turn (step N ·)`), not by its phase. That term is discontinuous and non-additive. It is what makes the two steps equal, and a record
+does not need it: after `cwrite` the view has lost its interference all the same (`RecordIsAlignment.smooth_record`). Nothing here says
+when either acts: the relabelling holds at every label alike.
 -/
 
 namespace DimensionalUnification.WhatWrites
@@ -69,7 +70,7 @@ theorem write_not_translation (hp : Injective p) (hq : Injective q) (hpq : ∀ X
 theorem write_not_flow (hp : Injective p) (hq : Injective q) (hpq : ∀ X Y, p X ≠ q Y) (hN : 2 ≤ N) (hd : 0 < d) (t : ℝ) :
     write N p q ≠ (flow t + ·) := fun h => write_not_translation hp hq hpq hN hd ⟨flow t, fun θ => congrFun h θ⟩
 
-/-- **THEOREM** (a fixed turn of each mode makes no record). From ready holders and undisturbed read modes (`blank`), after any
+/-- **THEOREM** (a fixed turn of each mode does not make the steps equal). From ready holders and undisturbed read modes (`blank`), after any
 translation `u` some state that is there has holder and read mode disagreeing. -/
 theorem translate_not_agree (hp : Injective p) (hpq : ∀ X Y, p X ≠ q Y) (hN : 2 ≤ N) (hd : 0 < d) (u : State) :
     ∃ θ, blank N q (-u + θ) ≠ 0 ∧ read N q θ ≠ read N p θ := by
@@ -219,7 +220,7 @@ theorem shift_zero : shift N q 0 = 0 := by
   funext r
   by_cases h : ∃ X, q X = r <;> simp [shift, turn, extend_def, h]
 
-/-- **THEOREM** (the composite relabelling makes no record). From ready holders and undisturbed read modes, after `cwrite` some state
+/-- **THEOREM** (the composite relabelling does not make the steps equal). From ready holders and undisturbed read modes, after `cwrite` some state
 that is there has holder and read mode disagreeing: a holder inside its first step carries the read mode over a step boundary. -/
 theorem cwrite_not_agree (hp : Injective p) (hq : Injective q) (hpq : ∀ X Y, p X ≠ q Y) (hN : 2 ≤ N) (hd : 0 < d) :
     ∃ θ, blank N q (cunwrite p q θ) ≠ 0 ∧ read N q θ ≠ read N p θ := by
