@@ -1,4 +1,4 @@
-import DimensionalUnification.S10_QuantumHorizonBridge
+import DimensionalUnification.S11_FoldRelaxationAndPredictions
 
 /-!
 # Dimensional Unification: Capstone and Foundation Audit
@@ -9,13 +9,13 @@ hysteresis programs & entangled anchor → expand–collapse cascade, finite loc
 differential proper time → emergent `3+1` spacetime & Jacobson gravity → six-regime dimensional
 classification → ensemble heat scaling, tick-fraction heat density & explicit projection witness →
 thermodynamic ingress of living systems → exact quantum pinching, Stinespring CNOT dephasing &
-Bekenstein–Hawking–Jacobson area quantum per registered bit, with `#print axioms` checks on every
-headline theorem.
+Bekenstein–Hawking–Jacobson area quantum per registered bit → dark-bulk gravitational excess &
+fold–crumple–relaxation window, with `#print axioms` checks on every headline theorem.
 -/
 
 namespace DimensionalUnification
 
-open S0 S1 S2 S3 S4 S5 S6 S7 S8 S9 S10
+open S0 S1 S2 S3 S4 S5 S6 S7 S8 S9 S10 S11
 
 /-- Full chain summary across Chapters 0–7. -/
 theorem dimensional_unification_capstone :
@@ -158,3 +158,6 @@ end DimensionalUnification
 #print axioms DimensionalUnification.S10.qubit_stinespring_cnot_dephasing
 #print axioms DimensionalUnification.S10.bekenstein_jacobson_area_per_bit
 #print axioms DimensionalUnification.S10.differential_local_horizon_area_shift
+#print axioms DimensionalUnification.S11.dark_bulk_gravitational_excess
+#print axioms DimensionalUnification.S11.fold_crumple_relaxation_cycle
+#print axioms DimensionalUnification.S11.living_window_requires_mid_epoch_gradient

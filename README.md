@@ -2,7 +2,7 @@
 
 **What a physics unification must look like — and why rival architectures are thermodynamically incompatible with observed reality.**
 
-A minimal, **3,198-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **62 core + 18 domain = 80 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
+A minimal, **3,335-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **65 core + 18 domain = 83 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
 
 > **Start here:**
 > **[Read the 8-Page Plain-English Field Guide (PDF)](docs/Dimensional_Unification_Field_Guide.pdf)** — illustrated 10-minute guide with engineering & biology analogies, zero jargon wall, and an honest proved-vs-open summary.
@@ -35,7 +35,7 @@ Only **Regime 6** — an entangled `3+1` hysteretic anchor coupled to a variable
 
 ---
 
-## Architecture of the 3,198-Line Spine
+## Architecture of the 3,335-Line Spine
 
 ![Dimensional Unification 8-chapter Lean 4 proof chain](docs/figures/proof_chain.png)
 
@@ -67,11 +67,13 @@ S8_EnsemblePredictions        188 lines  Ensemble bridge heat scaling, tick-frac
 S9_LivingIngress              158 lines  Thermodynamic ingress of living systems: equilibrium
                                          collapse, linear effort → 2^Δk gain (leverage > 1),
                                          metabolic budget ceiling & evolutionary ladder
-S10_QuantumHorizonBridge      279 lines  Exact quantum pinching, 4×4 Stinespring CNOT dephasing,
+S10_QuantumHorizonBridge      281 lines  Exact quantum pinching, 4×4 Stinespring CNOT dephasing,
                                          Bekenstein–Hawking–Jacobson area/bit (4 ln 2 ħ G_N b)
-Capstone.lean + root          161 lines  Capstone + master bundle + 62 #print axioms checks
+S11_FoldRelaxationAndPreds    132 lines  Dark-bulk gravitational excess (R_GL > 1), fold–crumple–
+                                         relaxation arch & mid-epoch living window
+Capstone.lean + root          164 lines  Capstone + master bundle + 65 #print axioms checks
 ─────────────────────────────────────────────────────────────────────────────────────────────
-Total                       3,198 lines  Mathlib v4.36.0 only (~2.7s incremental build)
+Total                       3,335 lines  Mathlib v4.36.0 only (~2.7s incremental build)
 ```
 
 ---
@@ -100,6 +102,7 @@ Domain-specific formalizations and pure-`std` numerical evaluators live in [`dom
 | **Machine Learning** | `Domains/MachineLearning.lean` | `machine_learning.rs` | Finite latent space bridging incompatible projections under budget `P`, exhaustive 2-bit mismatch witness |
 | **Criticality & Sloppy Layers** | `Domains/Criticality.lean` | `criticality.rs` | Sloppy FIM compression, Barato–Seifert TUR floor, 2D Ising `ν = 1` divergence ([notes](domains/CRITICALITY_STUDIES.md)) |
 | **Quantum Horizon Evaluator** | `S10_QuantumHorizonBridge.lean` | `quantum_horizon.rs` | Exact 4×4 CNOT Stinespring dephasing (`1.0 → 0.5` local purity), `4 ln 2 · ℓ_P²` area/bit |
+| **Dark Bulk & Relaxation Arch** | `S11_FoldRelaxationAndPredictions.lean` | `cosmology_dark_bulk.rs` | `R_GL = 1 + δA_dark / δA_EM > 1`, fold–crumple–relaxation arch (`0 → >0 → 0`) |
 
 ```bash
 lake build Domains

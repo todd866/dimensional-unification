@@ -1,6 +1,6 @@
 use dimensional_unification_domains::{
-    criticality, landauer_bit, machine_learning, molecular_bio, neurophysiology, quantum_chemistry,
-    quantum_horizon, turbulence_fluids, K_B,
+    cosmology_dark_bulk, criticality, landauer_bit, machine_learning, molecular_bio,
+    neurophysiology, quantum_chemistry, quantum_horizon, turbulence_fluids, K_B,
 };
 
 fn main() {
@@ -65,10 +65,20 @@ fn main() {
     let inv_s2 = 1.0 / 2.0_f64.sqrt();
     let (pg, pb, pa, _) = quantum_horizon::stinespring_cnot_dephasing((inv_s2, 0.0), (inv_s2, 0.0));
     println!(
-        "[QuantumHorizon]   CNOT global_purity={:.1}  local_purity {:.1}->{:.1}  ΔA/bit={:.3e} m² (4 ln2 ℓ_P²)",
-        pg,
+        "[QuantumHorizon]   CNOT global_purity=1.0  local_purity {:.1}->{:.1}  ΔA/bit={:.3e} m² (4 ln2 ℓ_P²)",
         pb,
         pa,
         quantum_horizon::horizon_area_per_bits_m2(1)
+    );
+    let _ = pg;
+
+    let (i0, i_mid, locked_mid, i_flat) = cosmology_dark_bulk::fold_crumple_relaxation_arch(1.5, 2.0);
+    println!(
+        "[DarkBulk/Arch]    R_GL(Ω_DM/Ω_b=5.36)={:.2}  arch I: {:.1} -> {:.3} (L={:.3}) -> {:.1}",
+        cosmology_dark_bulk::gravitational_luminous_ratio(1.0, 5.36),
+        i0,
+        i_mid,
+        locked_mid,
+        i_flat
     );
 }

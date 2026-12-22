@@ -66,10 +66,18 @@
 
 ## 5. Dark Matter & the `S₈` Clustering Tension *(Speculative Structural Lens)*
 
-- **Anchored Lean theorems:** `S4.closed_hold_zero_ticks_preserves_state`, `S5.local_network_differential_proper_time`, `S6.clausius_iff_einstein_standard`.
-- **What matches structurally:** In a coupled anchor–substrate architecture, interior reversible degrees of freedom that remain in silent holds emit zero low-dimensional electromagnetic ticks on the `3+1` crust while still participating in the global entanglement / link budget of `S6`'s horizon thermodynamics. Qualitatively, that resembles matter that gravitates without radiating.
-- **What is NOT claimed:** This is strictly a conceptual lens. It does **not** derive the cold dark matter relic abundance (`Ω_c h² ≈ 0.12`), the CMB acoustic peak ratios, galaxy rotation curves, Bullet Cluster lensing offsets, or the `S₈` weak-lensing tension.
+- **Anchored Lean theorems:** `S4.closed_hold_zero_ticks_preserves_state`, `S5.local_network_differential_proper_time`, `S6.clausius_iff_einstein_standard`, `S11.dark_bulk_gravitational_excess`.
+- **Quantitative signature & discriminator:** `S11.dark_bulk_gravitational_excess` proves that whenever silent interior bulk modes contribute positive horizon area `δA_dark > 0` with zero additional EM crust ticks, the gravitational-to-luminous area ratio satisfies `R_GL = δA_total / δA_EM = 1 + δA_dark / δA_EM > 1` and grows strictly with `δA_dark` (consistent qualitatively with an uncoupled non-radiating sector, and **predicting persistent null results in direct EM/nuclear recoil dark-matter detectors** if the dark sector truly carries zero EM crust coupling — contrasted with WIMPs/axions).
+- **What is NOT claimed:** This is strictly a conditional structural bound. It does **not** derive the cold dark matter relic abundance (`Ω_c h² ≈ 0.12`, `Ω_DM/Ω_b ≈ 5.36 ⇒ R_GL ≈ 6.36`), the CMB acoustic peak ratios, galaxy rotation curves, Bullet Cluster lensing offsets, or the `S₈` weak-lensing tension.
 - **Strongest rival:** Standard particulate cold dark matter (WIMPs, axions) in `ΛCDM`.
+
+---
+
+## 6. Fold–Crumple–Heat-Death Mid-Epoch Window *(Thermodynamic Architecture)*
+
+- **Anchored Lean theorems:** `S1.fold_info_eq_zero_iff`, `S9.zero_effort_trapped_at_crust`, `S9.living_dimensional_ingress`, `S11.fold_crumple_relaxation_cycle`, `S11.living_window_requires_mid_epoch_gradient`.
+- **What is proved:** An unfolded state (`β = 0`) and a fully relaxed flat-energy heat-death state (`∀ i j, E i = E j`) both carry **zero structural information** (`foldInfo = 0`) and trap active mediator dimensionality at `k = 0`. Structural information and locked energy are strictly positive **only** in the mid-epoch folded phase (`β > 0` with non-degenerate `E`), where sustained gradients fund living dimensional ingress (`k₁ → k₂ ≤ m`, `× 2^Δk` reversible state gain, strict net dissipation savings) while cumulative Landauer heat export grows monotonically with tick count.
+- **Falsifiable implication:** Any living or intelligent system deprived of sustained free-energy gradient (`P → 0`) must collapse its active high-dimensional mediation back toward low-dimensional equilibrium.
 
 ---
 
