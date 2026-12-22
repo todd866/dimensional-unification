@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "spine": {
-    "files": 38,
-    "lines": 10674,
-    "axiom_checks": 190,
+    "files": 39,
+    "lines": 10859,
+    "axiom_checks": 194,
     "chapters": [
       {
         "file": "DimensionalUnification/Core/Chain.lean",
@@ -19,7 +19,7 @@
       },
       {
         "file": "DimensionalUnification/Hangs/Alignment.lean",
-        "lines": 233
+        "lines": 234
       },
       {
         "file": "DimensionalUnification/Hangs/AreaCount.lean",
@@ -150,6 +150,10 @@
         "lines": 168
       },
       {
+        "file": "DimensionalUnification/Hangs/WholeRecord.lean",
+        "lines": 184
+      },
+      {
         "file": "DimensionalUnification/Thesis.lean",
         "lines": 81
       },
@@ -240,7 +244,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 14469,
-    "axiom_checks": 299
+    "lean_lines": 14654,
+    "axiom_checks": 303
   }
 }
