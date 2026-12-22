@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "spine": {
-    "files": 41,
-    "lines": 11109,
-    "axiom_checks": 200,
+    "files": 42,
+    "lines": 11325,
+    "axiom_checks": 206,
     "chapters": [
       {
         "file": "DimensionalUnification/Core/Chain.lean",
@@ -88,6 +88,10 @@
       {
         "file": "DimensionalUnification/Hangs/Matter.lean",
         "lines": 225
+      },
+      {
+        "file": "DimensionalUnification/Hangs/MostHeld.lean",
+        "lines": 216
       },
       {
         "file": "DimensionalUnification/Hangs/NullEnergy.lean",
@@ -252,7 +256,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 14904,
-    "axiom_checks": 309
+    "lean_lines": 15120,
+    "axiom_checks": 315
   }
 }
