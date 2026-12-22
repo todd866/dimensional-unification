@@ -7,7 +7,7 @@
 > Ian Todd, 22 December 2026
 
 The core is **556 lines** of **Lean 4** that use nothing but Mathlib, with no `sorry` and no custom axioms. It is **one theorem with
-named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **15,807 lines**. It is distilled
+named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **15,955 lines**. It is distilled
 from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths). It is not a finished unification: the assumptions that are
 left are listed below, and some of them carry a lot.
 
@@ -19,7 +19,7 @@ left are listed below, and some of them carry a lot.
 | [`Whole`](DimensionalUnification/Whole.lean) | 607 | The high-dimensional whole: one reversible history of all the prime modes |
 | [`Thesis`](DimensionalUnification/Thesis.lean) | 81 | One record translates into another exactly when their join is no bigger |
 | [`Core/`](DimensionalUnification/Core) | 556 | Record, heat, Einstein's equation, in one theorem |
-| [`Hangs/`](DimensionalUnification/Hangs) | 14,563 | What derives an assumption of the core, or follows from it |
+| [`Hangs/`](DimensionalUnification/Hangs) | 14,711 | What derives an assumption of the core, or follows from it |
 | [`Chapters/`](Chapters) | 2,953 | Earlier results that the core does not use. Not part of the spine |
 | [`domains/`](domains/README.md) | 842 | Science modules, built on the chapters |
 
@@ -291,6 +291,13 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   (`Rule.eq_focusing`). Then Einstein's equation holds exactly when nothing is wasted (`Reads.einstein_iff_nothing_wasted`). About area
   it needs only one crossing that registers something and adds area, which makes gravity attract. The strength of gravity is left
   free. That a crossing registers what it reads from the curvature is still assumed.
+- `PhaseCut`: the gravity step without entropy. Energy over temperature at a horizon is the phase that the crossing energy turns through
+  in one full turn of the boost (`entropy_is_phase`), and the observer's acceleration cancels from it (`phaseAcross_eq`). That much is
+  known: it is `2π` times the change of the boost's generator (Chirco, Haggard, Riello and Rovelli, 2014). Let that
+  phase be read from the curvature by one linear rule, the same for every observer and at every point. Then area reads the phase, and
+  Einstein's equation holds (`einstein_of_one_rule`). No entropy, temperature or area is put in, except one crossing that brings phase
+  and adds area. This is as strong as the premises it stands beside, not weaker (`one_rule_of_einstein`). That the curvature reads
+  the phase at all is still assumed.
 - `WholeReadings`: area and registration, joined in the whole. They are not tied to each other. Each is read off one whole of any
   size: it adds over independent doings, and never falls when the whole's energy grows. A whole has only one such reading, up to a
   factor (`one_reading`), so area counts what is registered, with one constant at every horizon (`OneWhole.area_counts`). For the
