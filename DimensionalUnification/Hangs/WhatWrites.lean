@@ -7,8 +7,8 @@ import DimensionalUnification.Hangs.MakingARecord
 
 **1. The free history never writes.** A map that commutes with every translation is a translation (`commutes_translation`). The
 whole's history is translation by `flow t`. `write` is not a translation (`write_not_translation`), so it is no `flow t`
-(`write_not_flow`). At the level of states: a fixed turn of each mode leaves the read modes and the holders independent, so from
-ready holders it never brings them into agreement (`translate_not_agree`), while `write` does (`MakingARecord.after_agree`).
+(`write_not_flow`). At the level of states: from ready holders a fixed turn of each mode never brings holder and read mode into
+agreement everywhere (`translate_not_agree`, pointwise; the Haar-level independence statement is not proved here), while `write` does (`MakingARecord.after_agree`).
 
 **2. The composite modes.** Mode `n = ∏ r ^ aᵣ` stands at `∑ aᵣ · (phase of r)` (`compositePhase`), and along the history at
 `t · log n` exactly (`compositePhase_flow`); for two primes at `θ p + θ q` (`compositePhase_mul`). The continuous write `cwrite`
@@ -20,8 +20,8 @@ turns holder `q X` by the phase of `p X`, so afterwards the holder stands where 
 
 **But it is only a relabelling.** The phase of `p q` is a function of the phases of `p` and `q`; reading it adds no degree of freedom.
 From ready holders `cwrite` does not bring holder and read mode into agreement (`cwrite_not_agree`): a holder inside its first
-step carries the read mode over a step boundary. Only a holder standing exactly at its zero agrees, and those
-states have measure zero. Every continuous automorphism is additive; `write` is not (`write_not_additive`).
+step carries the read mode over a step boundary. (Not proved here: that only holders standing exactly at
+zero agree, a measure-zero set.) Every continuous automorphism is additive; `write` is not (`write_not_additive`).
 
 **Named, then.** The minimal interaction that `write` needs over the whole's own composite modes is the snap: the holder is turned
 by the *step* the read mode stands at (`turn (step N ·)`), not by its phase. That term is discontinuous and non-additive, and it is
