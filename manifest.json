@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "spine": {
-    "files": 44,
-    "lines": 11629,
-    "axiom_checks": 213,
+    "files": 45,
+    "lines": 11935,
+    "axiom_checks": 226,
     "chapters": [
       {
         "file": "DimensionalUnification/Core/Chain.lean",
@@ -142,6 +142,10 @@
         "lines": 250
       },
       {
+        "file": "DimensionalUnification/Hangs/Threshold.lean",
+        "lines": 306
+      },
+      {
         "file": "DimensionalUnification/Hangs/Together.lean",
         "lines": 388
       },
@@ -264,7 +268,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 15424,
-    "axiom_checks": 322
+    "lean_lines": 15730,
+    "axiom_checks": 335
   }
 }
