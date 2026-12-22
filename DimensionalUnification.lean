@@ -38,6 +38,7 @@ import DimensionalUnification.Hangs.MakingARecord
 import DimensionalUnification.Hangs.WhatWrites
 import DimensionalUnification.Hangs.RecordIsAlignment
 import DimensionalUnification.Hangs.ForwardOnly
+import DimensionalUnification.Hangs.ApproxRecord
 import DimensionalUnification.Hangs.RecordLasts
 import DimensionalUnification.Hangs.HorizonReach
 import DimensionalUnification.Hangs.OneRule
