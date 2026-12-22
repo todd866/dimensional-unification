@@ -186,12 +186,14 @@ theorem goldilocks_translator_dimension
     · have hcast : ((m - k : ℕ) : ℝ) = (m : ℝ) - (k : ℝ) := Nat.cast_sub hkm.le
       have hlt : (k : ℝ) < (m : ℝ) := Nat.cast_lt.mpr hkm
       rw [hcast]
-      nlinarith
+      have hdiff : 0 < (1 - α) * ((m : ℝ) - (k : ℝ)) * (bath.kT * Real.log 2) :=
+        mul_pos (mul_pos (by linarith) (by linarith)) hu
+      linarith
     · have hzero : m - k = 0 := Nat.sub_eq_zero_of_le hmk.le
       have hlt : (m : ℝ) < (k : ℝ) := Nat.cast_lt.mpr hmk
       rw [hzero]
       simp only [Nat.cast_zero, zero_mul, zero_add]
-      nlinarith
+      exact mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_left hlt hα0) hu
   refine ⟨?_, ⟨hbm, inferInstance, by simp [bridgeErasureFloor], hmin⟩, ?_, ?_⟩
   · intro k hkb
     have hkm : k < m := lt_of_le_of_lt hkb hbm
