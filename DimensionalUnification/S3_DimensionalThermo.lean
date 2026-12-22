@@ -115,4 +115,101 @@ theorem anchor_upkeep_rate_per_tick_ge {W : Type*} (U : W ≃ W)
   have hRpos : (0 : ℝ) < (R : ℝ) := Nat.cast_pos.mpr hR
   exact (le_div_iff₀ hRpos).mpr (by simpa [mul_comm] using hsum)
 
+/-- Cross-space thermodynamic compression process from `Ω₁` to `Ω₂` obeying the second law
+`k_B T (H(initial) - H(final)) ≤ heat`. -/
+structure CrossSpaceProcess (Ω₁ Ω₂ : Type*) [Fintype Ω₁] [Fintype Ω₂] (bath : ThermalBath) where
+  initial : ProbDist Ω₁
+  final : ProbDist Ω₂
+  heat : ℝ
+  second_law : bath.kT * (shannonEntropy initial - shannonEntropy final) ≤ heat
+
+/-- **Dimensional compression heat floor:** squeezing an `m`-bit uniform state into any
+`k`-bit state space (`k ≤ m`) dissipates at least `(m - k) · k_B T ln 2` heat. -/
+theorem dimensional_compression_heat_floor {bath : ThermalBath} {k m : ℕ} (hkm : k ≤ m)
+    (proc : CrossSpaceProcess (Fin m → Bool) (Fin k → Bool) bath)
+    (hinit : proc.initial = uniformBits m) :
+    ((m - k : ℕ) : ℝ) * (bath.kT * Real.log 2) ≤ proc.heat := by
+  have hlaw := proc.second_law
+  rw [hinit, uniformBits_entropy] at hlaw
+  have hmax : shannonEntropy proc.final ≤ shannonEntropy (uniformBits k) :=
+    uniform_max_entropy proc.final
+  rw [uniformBits_entropy] at hmax
+  have hcast : ((m - k : ℕ) : ℝ) = (m : ℝ) - (k : ℝ) := Nat.cast_sub hkm
+  have hsub : (m : ℝ) * Real.log 2 - (k : ℝ) * Real.log 2 ≤
+      (m : ℝ) * Real.log 2 - shannonEntropy proc.final := by linarith
+  have hmul : bath.kT * ((m : ℝ) * Real.log 2 - (k : ℝ) * Real.log 2) ≤
+      bath.kT * ((m : ℝ) * Real.log 2 - shannonEntropy proc.final) :=
+    mul_le_mul_of_nonneg_left hsub bath.hkT.le
+  rw [hcast]
+  linarith
+
+/-- Mandatory Landauer erasure floor `(m - k)_+ · k_B T ln 2` when routing an `m`-bit
+transition through a `k`-bit bridge (`0` once `k ≥ m`). -/
+noncomputable def bridgeErasureFloor (bath : ThermalBath) (m k : ℕ) : ℝ :=
+  ((m - k : ℕ) : ℝ) * (bath.kT * Real.log 2)
+
+/-- Combined Landauer erasure plus mediator upkeep floor for a `k`-bit translator with per-bit
+upkeep fraction `α` (`0 < α < 1`). -/
+noncomputable def totalBridgeFloor (bath : ThermalBath) (m : ℕ) (α : ℝ) (k : ℕ) : ℝ :=
+  bridgeErasureFloor bath m k + α * (k : ℝ) * (bath.kT * Real.log 2)
+
+/-- **Goldilocks finite higher-dimensional translator theorem:**
+for an `m`-bit cross-domain transition above a `b`-bit low-dimensional crust (`b < m`) with
+any mediator upkeep fraction `0 < α < 1`:
+1. Any crust-level bridge (`k ≤ b`) pays strictly positive mandatory Landauer erasure heat and
+   strictly exceeds the `k = m` total heat floor;
+2. A **finite** higher-dimensional bridge (`k = m`, `b < m`, `Finite (Fin m → Bool)`) achieves
+   zero mandatory erasure (`bridgeErasureFloor = 0`) and is the **unique global minimum** of
+   `totalBridgeFloor` over all `k : ℕ`;
+3. Any excess dimension `k > m` buys zero additional erasure savings while strictly raising
+   heat cost;
+4. Active mediator cost is unbounded as `k → ∞` (no infinite-dimensional translator is needed
+   or thermodynamically optimal for a bounded transition). -/
+theorem goldilocks_translator_dimension
+    {bath : ThermalBath} {b m : ℕ} {α : ℝ}
+    (hbm : b < m) (hα0 : 0 < α) (hα1 : α < 1) :
+    (∀ k : ℕ, k ≤ b →
+      0 < bridgeErasureFloor bath m k ∧
+      totalBridgeFloor bath m α m < totalBridgeFloor bath m α k) ∧
+    (b < m ∧ Finite (Fin m → Bool) ∧ bridgeErasureFloor bath m m = 0 ∧
+      ∀ k : ℕ, k ≠ m → totalBridgeFloor bath m α m < totalBridgeFloor bath m α k) ∧
+    (∀ k : ℕ, m < k →
+      bridgeErasureFloor bath m k = 0 ∧
+      totalBridgeFloor bath m α m < totalBridgeFloor bath m α k) ∧
+    (∀ E_max : ℝ, ∃ k : ℕ, E_max < totalBridgeFloor bath m α k) := by
+  have hu : 0 < bath.kT * Real.log 2 := mul_pos bath.hkT (Real.log_pos (by norm_num))
+  have hmin : ∀ k : ℕ, k ≠ m → totalBridgeFloor bath m α m < totalBridgeFloor bath m α k := by
+    intro k hne
+    unfold totalBridgeFloor bridgeErasureFloor
+    simp only [Nat.sub_self, Nat.cast_zero, zero_mul, zero_add]
+    rcases lt_or_gt_of_ne hne with hkm | hmk
+    · have hcast : ((m - k : ℕ) : ℝ) = (m : ℝ) - (k : ℝ) := Nat.cast_sub hkm.le
+      have hlt : (k : ℝ) < (m : ℝ) := Nat.cast_lt.mpr hkm
+      rw [hcast]
+      nlinarith
+    · have hzero : m - k = 0 := Nat.sub_eq_zero_of_le hmk.le
+      have hlt : (m : ℝ) < (k : ℝ) := Nat.cast_lt.mpr hmk
+      rw [hzero]
+      simp only [Nat.cast_zero, zero_mul, zero_add]
+      nlinarith
+  refine ⟨?_, ⟨hbm, inferInstance, by simp [bridgeErasureFloor], hmin⟩, ?_, ?_⟩
+  · intro k hkb
+    have hkm : k < m := lt_of_le_of_lt hkb hbm
+    have hpos : 0 < ((m - k : ℕ) : ℝ) := Nat.cast_pos.mpr (Nat.sub_pos_of_lt hkm)
+    exact ⟨mul_pos hpos hu, hmin k (Nat.ne_of_lt hkm)⟩
+  · intro k hmk
+    have hzero : m - k = 0 := Nat.sub_eq_zero_of_le hmk.le
+    exact ⟨by simp [bridgeErasureFloor, hzero], hmin k (Nat.ne_of_gt hmk)⟩
+  · intro E_max
+    have hαu : 0 < α * (bath.kT * Real.log 2) := mul_pos hα0 hu
+    obtain ⟨k, hk⟩ := exists_nat_gt (E_max / (α * (bath.kT * Real.log 2)))
+    refine ⟨k, ?_⟩
+    have hmul : E_max < (k : ℝ) * (α * (bath.kT * Real.log 2)) :=
+      (div_lt_iff₀ hαu).mp hk
+    have hnn : 0 ≤ bridgeErasureFloor bath m k := by
+      unfold bridgeErasureFloor
+      exact mul_nonneg (Nat.cast_nonneg _) hu.le
+    unfold totalBridgeFloor
+    linarith
+
 end DimensionalUnification.S3

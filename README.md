@@ -14,10 +14,13 @@ unclocked, dimension-changing unification architecture distilled from
 > **thermodynamically incentivized dimensional expansion and minimal collapse** across
 > QM → measurement/thermo → emergent `3+1` relativity.
 >
-> Starting from an arbitrarily high-dimensional homogeneous substrate, successive geometric folds
-> create binary distinctions, exponential capacity, prime oscillators, and a Bost–Connes hot/cold
-> transition — realized as an entangled `3+1` hysteretic anchor coupled to an infinite-dimensional
-> reversible substrate.
+> **Geometric picture — the stratified dimensional sphere.** Imagine an **∞-D reversible core**
+> at the center, surrounded by finite higher-dimensional interior layers, a **3+1 crust** where
+> macroscopic records live, and a thin **2D/1D event-horizon skin** on the outside. Different
+> patches of the 3D crust obey different low-dimensional rules, so no universal low-D translation
+> layer exists. Instead, a finite higher-D **"SA bubble"** (situational-awareness bubble) lifts
+> off the 3D crust into the interior to translate losslessly — high enough to avoid Landauer
+> erasure, **finite** enough not to pay unbounded active upkeep (`b < k = m < ∞`).
 
 ---
 
@@ -36,6 +39,7 @@ S2_SecondFoldPrimes         Dimensional ladder (2^k states, k ln 2 nats),
         │
 S3_DimensionalThermo        Landauer m k_B T ln 2 floor, reversible ΔH = 0,
                             strict savings (m − b) k_B T ln 2 > 0 for expand–collapse,
+                            compression heat floor & Goldilocks finite bridge k = m,
                             anchor-reset upkeep rate ≥ b k_B T ln 2 / tick
         │
 S4_ReversiblePrograms       Myhill–Nerode 2^n state bound, fixed-dim failure,
@@ -46,6 +50,7 @@ S4_ReversiblePrograms       Myhill–Nerode 2^n state bound, fixed-dim failure,
 S5_CrossDomainCascade       WavepulseStage controlled-U gates,
                             4-domain reversible cascade (pipeline3Equiv),
                             incompatible low-D records need high-D translator,
+                            finite higher-D SA-bubble bridge on the 3D crust,
                             dependent LocalAnchorNetwork → differential proper time
         │
 S6_EmergentSpacetime        Route A (Ehrenfest d < 4 + escape d ≥ 3 ⇒ d = 3),

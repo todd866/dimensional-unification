@@ -101,6 +101,16 @@ We prove the thermodynamic law governing cross-domain dimensional change:
   strictly positive savings `(m − b) k_B T ln 2 > 0` for expanding reversibly.
 - `anchor_upkeep_rate_per_tick_ge`: circling on a reversible bijection loses zero distinctions,
   while resetting a `b`-bit anchor `R > 0` times requires average intake `≥ b k_B T ln 2` per tick.
+- `dimensional_compression_heat_floor`: squeezing an `m`-bit uniform state into any `k`-bit space
+  (`k ≤ m`) via a `CrossSpaceProcess` dissipates at least `(m − k) k_B T ln 2`.
+- `goldilocks_translator_dimension`: combining the mandatory erasure floor
+  `bridgeErasureFloor bath m k = (m − k)_+ k_B T ln 2` with any active mediator upkeep fraction
+  `0 < α < 1` (`totalBridgeFloor bath m α k`), any crust-width bridge (`k ≤ b < m`) pays strictly
+  positive erasure heat and strictly exceeds `k = m`; the **finite** higher-dimensional bridge
+  `k = m` (`b < m < ∞`) achieves zero erasure and is the **unique global minimum** over all
+  `k : ℕ`; excess dimensions `k > m` save no erasure and strictly increase heat; and active
+  mediator upkeep diverges as `k → ∞` (so no infinite-dimensional mediator is required for a
+  bounded cross-domain transition).
 
 ---
 
@@ -144,6 +154,15 @@ equation:
   `π₂` and both projections merge distinct states — whereas any higher-dimensional space `W` with
   `2^n ≤ |W|` supports a lossless embedding, exact decoding into `R₂`, and zero-erasure (`ΔH = 0`)
   transport under every `WavepulseStage` bijection.
+- `crust_translation_via_finite_sa_bubble`: geometrically, the ontology forms a **stratified
+  dimensional sphere** — an `∞`-D reversible core, finite higher-D interior layers, a `3+1` crust
+  where incompatible low-D domain records live, and a `2D/1D` outer horizon skin. This theorem
+  combines `incompatible_low_dim_needs_higher_dim_translator`, `dimensional_compression_heat_floor`,
+  and `goldilocks_translator_dimension`: no direct crust-to-crust map exists, every crust-width
+  bridge (`k ≤ b`) merges states and burns `(m − k) k_B T ln 2 > 0`, a **finite** higher-D
+  "SA bubble" (`W := Fin m → Bool`, `b < m < ∞`) translates losslessly at `ΔH = 0` while uniquely
+  minimizing `totalBridgeFloor`, and inflating an active mediator toward `∞` incurs unbounded
+  upkeep.
 - `LocalAnchorNetwork` assigns a site-dependent `EntangledAnchorMachine (A p) (W p) (Drive p)` to
   every site `p : Site`. Its product tick dilation (`dilatedWhole`) is globally injective with
   `HasIntrinsicForwardArrow`, and `local_network_differential_proper_time` exhibits two sites

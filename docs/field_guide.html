@@ -408,7 +408,7 @@
   <div class="cover-meta">
     <div><strong>Repository:</strong> github.com/todd866/dimensional-unification</div>
     <div><strong>Engine:</strong> Lean 4 v4.36.0 · Mathlib only</div>
-    <div><strong>Status:</strong> 44/44 headline proofs audited</div>
+    <div><strong>Status:</strong> 47/47 headline proofs audited</div>
   </div>
 </div>
 
@@ -431,7 +431,7 @@
     <div class="lbl">Clean chapters (<code>S0</code>–<code>S7</code>) plus <code>Capstone.lean</code> — no bloat, Mathlib only.</div>
   </div>
   <div class="stat-card">
-    <div class="num">44 / 44</div>
+    <div class="num">47 / 47</div>
     <div class="lbl">Headline theorems verified on Hetzner with <strong>zero</strong> <code>sorry</code> and zero custom axioms.</div>
   </div>
   <div class="stat-card">
@@ -606,7 +606,7 @@
       <strong>Na⁺/K⁺-ATPase!</strong> Passive ion diffusion through an open channel costs zero ATP, but <em>resetting</em> the neuron back to resting potential burns ATP every firing cycle. That’s our <em>anchor-reset upkeep rate</em> (≥ <code>b kT ln 2</code> per tick).
     </div>
   </div>
-  <div class="lean-line"><strong>Proved in Lean:</strong> <code>landauer_m_bit_erasure</code> · <code>reversible_bijection_zero_entropy_change</code> · <code>thermodynamic_incentive_for_reversible_expansion</code> · <code>anchor_upkeep_rate_per_tick_ge</code></div>
+  <div class="lean-line"><strong>Proved in Lean:</strong> <code>landauer_m_bit_erasure</code> · <code>reversible_bijection_zero_entropy_change</code> · <code>thermodynamic_incentive_for_reversible_expansion</code> · <code>anchor_upkeep_rate_per_tick_ge</code> · <code>dimensional_compression_heat_floor</code> · <code>goldilocks_translator_dimension</code></div>
 </div>
 
 <!-- SVG 2: EXPAND-COLLAPSE ENERGY BUDGET -->
@@ -680,7 +680,7 @@
       The <strong>neuromuscular junction</strong>: a huge upstream cortical plan collapses to a packet of ACh across the synaptic cleft, which then expands into a whole-muscle reversible contraction wave. Different organs run on different metabolic clocks.
     </div>
   </div>
-  <div class="lean-line"><strong>Proved in Lean:</strong> <code>WavepulseStage.stageEquiv</code> · <code>pipeline3Equiv</code> · <code>pipeline3_translates_signal</code> · <code>incompatible_low_dim_needs_higher_dim_translator</code> · <code>LocalAnchorNetwork.dilatedWhole_hasIntrinsicForwardArrow</code> · <code>local_network_differential_proper_time</code></div>
+  <div class="lean-line"><strong>Proved in Lean:</strong> <code>WavepulseStage.stageEquiv</code> · <code>pipeline3Equiv</code> · <code>pipeline3_translates_signal</code> · <code>incompatible_low_dim_needs_higher_dim_translator</code> · <code>crust_translation_via_finite_sa_bubble</code> · <code>LocalAnchorNetwork.dilatedWhole_hasIntrinsicForwardArrow</code> · <code>local_network_differential_proper_time</code></div>
 </div>
 
 <div class="chapter">
@@ -699,6 +699,105 @@
     Why isn’t the world 2D or 5D? In 4+ space dimensions, planets can’t hold stable circular orbits (they spiral straight in or escape) and hydrogen atoms collapse. In 3D, orbits are valleys — just like a stable aircraft trimmed in positive static stability, or a homeostatic feedback loop that returns to setpoint instead of blowing up.
   </div>
   <div class="lean-line"><strong>Proved in Lean:</strong> <code>ehrenfest_stability_iff_lt_four</code> · <code>dim_three_of_escape_and_stability</code> · <code>nine_fourths_matching_dim_eq_three</code> · <code>symm_eq_smul_minkowski_of_null_vanish</code> · <code>clausius_iff_einstein_standard</code></div>
+</div>
+
+<!-- SVG 3: STRATIFIED SPHERE + GOLDILOCKS V-CURVE -->
+<div class="figure" style="margin:7pt 0 6pt 0; padding:6pt 8pt 5pt 8pt;">
+  <svg viewBox="0 0 680 182" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="coreGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#0f1b28"/>
+        <stop offset="65%" stop-color="#1c3550"/>
+        <stop offset="100%" stop-color="#2c5377"/>
+      </radialGradient>
+      <marker id="gArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#b88128"/>
+      </marker>
+    </defs>
+
+    <!-- LEFT PANEL: Stratified Dimensional Sphere -->
+    <rect x="4" y="4" width="322" height="174" rx="4" fill="#f7f4ec" stroke="#e2dcd0"/>
+    <text x="165" y="18" fill="#172330" font-size="8.2" font-weight="bold" text-anchor="middle" font-family="Helvetica">A. STRATIFIED DIMENSIONAL SPHERE</text>
+
+    <!-- Outer 2D/1D horizon rim -->
+    <circle cx="165" cy="96" r="68" fill="#f5ede0" stroke="#9e6b21" stroke-width="2.2" stroke-dasharray="4 2"/>
+    <!-- 3+1 Crust shell -->
+    <circle cx="165" cy="96" r="61" fill="#dfece5" stroke="#2e6b54" stroke-width="2"/>
+    <!-- Finite higher-D interior -->
+    <circle cx="165" cy="96" r="46" fill="#dce7f2" stroke="#2c5d8f" stroke-width="1.3"/>
+    <!-- ∞-D reversible core -->
+    <circle cx="165" cy="96" r="24" fill="url(#coreGrad)"/>
+    <text x="165" y="94" fill="#fcfaf5" font-size="8.2" font-weight="bold" text-anchor="middle" font-family="Helvetica">∞-D</text>
+    <text x="165" y="104" fill="#b8cde0" font-size="6.4" text-anchor="middle" font-family="Helvetica">rev. core</text>
+
+    <!-- Interior ring label -->
+    <text x="165" y="131" fill="#234567" font-size="6.1" font-weight="bold" text-anchor="middle" font-family="Helvetica">finite interior</text>
+
+    <!-- SA Bubble arching from QM patch into finite interior to Thermo/GR patch -->
+    <path d="M 111 71 Q 165 44 219 71" fill="#f9e6be" fill-opacity="0.72" stroke="#b88128" stroke-width="2"/>
+    <path d="M 114 70 Q 165 49 216 70" fill="none" stroke="#b88128" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#gArr)"/>
+    <rect x="139" y="51" width="52" height="12" rx="3" fill="#9e6b21"/>
+    <text x="165" y="59.5" fill="#ffffff" font-size="6.3" font-weight="bold" text-anchor="middle" font-family="Helvetica">SA Bubble (k=m)</text>
+
+    <!-- Incompatible crust patches -->
+    <circle cx="110" cy="72" r="5" fill="#9c3535" stroke="#ffffff" stroke-width="1.2"/>
+    <text x="72" y="70" fill="#8f2828" font-size="6.8" font-weight="bold" text-anchor="middle" font-family="Helvetica">QM patch</text>
+    <text x="72" y="78" fill="#6b7280" font-size="6" text-anchor="middle" font-family="Helvetica">(low-D record)</text>
+
+    <circle cx="220" cy="72" r="5" fill="#1d3a57" stroke="#ffffff" stroke-width="1.2"/>
+    <text x="263" y="70" fill="#1d3a57" font-size="6.8" font-weight="bold" text-anchor="middle" font-family="Helvetica">Thermo / GR</text>
+    <text x="263" y="78" fill="#6b7280" font-size="6" text-anchor="middle" font-family="Helvetica">(low-D record)</text>
+
+    <!-- Rim labels -->
+    <text x="72" y="142" fill="#1f5c43" font-size="6.6" font-weight="bold" text-anchor="middle" font-family="Helvetica">3+1 crust shell</text>
+    <text x="256" y="148" fill="#8a5610" font-size="6.4" font-weight="bold" text-anchor="middle" font-family="Helvetica">2D / 1D horizon</text>
+    <text x="256" y="156" fill="#6b7280" font-size="5.8" text-anchor="middle" font-family="Helvetica">δQ = T_U η δA</text>
+    <text x="165" y="172" fill="#4b5563" font-size="6.1" text-anchor="middle" font-family="Helvetica">No direct crust-to-crust map — bridge dips inward without hitting ∞</text>
+
+    <!-- RIGHT PANEL: Goldilocks V-Curve -->
+    <rect x="336" y="4" width="340" height="174" rx="4" fill="#f7f4ec" stroke="#e2dcd0"/>
+    <text x="506" y="18" fill="#172330" font-size="8.2" font-weight="bold" text-anchor="middle" font-family="Helvetica">B. GOLDILOCKS TRANSLATOR COST (totalBridgeFloor)</text>
+
+    <!-- Plot area axes -->
+    <line x1="378" y1="140" x2="656" y2="140" stroke="#374151" stroke-width="1.3"/>
+    <line x1="378" y1="32" x2="378" y2="140" stroke="#374151" stroke-width="1.3"/>
+
+    <!-- Shaded zones -->
+    <rect x="379" y="34" width="54" height="105" fill="#c94b4b" fill-opacity="0.09"/>
+    <line x1="433" y1="34" x2="433" y2="140" stroke="#9c3535" stroke-width="1" stroke-dasharray="3 2"/>
+    <text x="406" y="44" fill="#8f2828" font-size="6" font-weight="bold" text-anchor="middle" font-family="Helvetica">crust</text>
+    <text x="406" y="51" fill="#8f2828" font-size="5.7" text-anchor="middle" font-family="Helvetica">k ≤ b</text>
+
+    <line x1="510" y1="34" x2="510" y2="140" stroke="#2e6b54" stroke-width="1" stroke-dasharray="3 2"/>
+
+    <!-- Steep red erasure slope (k <= m) -->
+    <line x1="384" y1="45" x2="510" y2="118" stroke="#b83b3b" stroke-width="2.4"/>
+    <!-- Rising amber upkeep slope (k >= m) -->
+    <line x1="510" y1="118" x2="646" y2="54" stroke="#b88128" stroke-width="2.4"/>
+    <!-- Dashed infinity continuation -->
+    <line x1="646" y1="54" x2="660" y2="47" stroke="#b88128" stroke-width="1.6" stroke-dasharray="3 2"/>
+
+    <!-- Unique global minimum dot at k = m -->
+    <circle cx="510" cy="118" r="5.5" fill="#2e6b54" stroke="#ffffff" stroke-width="1.6"/>
+    <rect x="476" y="94" width="68" height="15" rx="3" fill="#1f5c43"/>
+    <text x="510" y="103.5" fill="#ffffff" font-size="6.1" font-weight="bold" text-anchor="middle" font-family="Helvetica">Unique min: k = m</text>
+
+    <!-- Slope annotations -->
+    <text x="464" y="60" fill="#8f2828" font-size="6.2" font-weight="bold" text-anchor="middle" font-family="Helvetica">Erasure floor</text>
+    <text x="464" y="68" fill="#8f2828" font-size="5.7" text-anchor="middle" font-family="Helvetica">(m−k) kT ln 2</text>
+
+    <text x="572" y="54" fill="#8a5610" font-size="6.2" font-weight="bold" text-anchor="middle" font-family="Helvetica">Mediator upkeep</text>
+    <text x="572" y="62" fill="#8a5610" font-size="5.7" text-anchor="middle" font-family="Helvetica">α·k kT ln 2 → ∞</text>
+
+    <!-- Axis tick labels -->
+    <text x="433" y="150" fill="#8f2828" font-size="6.4" font-weight="bold" text-anchor="middle" font-family="Helvetica">b</text>
+    <text x="510" y="150" fill="#1f5c43" font-size="6.8" font-weight="bold" text-anchor="middle" font-family="Helvetica">m</text>
+    <text x="646" y="150" fill="#8a5610" font-size="6.4" text-anchor="middle" font-family="Helvetica">→ ∞</text>
+    <text x="517" y="162" fill="#374151" font-size="6.5" font-weight="bold" text-anchor="middle" font-family="Helvetica">Bridge dimension k (bits)</text>
+    <text x="357" y="88" fill="#374151" font-size="6.4" font-weight="bold" text-anchor="middle" font-family="Helvetica" transform="rotate(-90 357 88)">Heat floor</text>
+    <text x="506" y="172" fill="#4b5563" font-size="6.1" text-anchor="middle" font-family="Helvetica">Finite higher-D (b &lt; m &lt; ∞) beats both crust collapse and ∞-D inflation</text>
+  </svg>
+  <div class="fig-cap"><strong>Figure 3.</strong> Stratified sphere &amp; Goldilocks cost curve (<code>S3</code>, <code>S5</code>): translating between incompatible 3D crust domains lifts through a finite higher-D <strong>SA bubble</strong> (<code>k = m</code>) — avoiding both Landauer erasure on the crust and unbounded upkeep at <code>∞</code>.</div>
 </div>
 
 <!-- ==================== CHAPTER 7 RIVAL TABLE ==================== -->
@@ -818,7 +917,7 @@
       <text x="625" y="147" fill="#1f5c43" font-size="8" font-weight="bold" text-anchor="middle">ONLY FULL PASS</text>
     </g>
   </svg>
-  <div class="fig-cap"><strong>Figure 3.</strong> Scorecard of the six candidate unification regimes in <code>S7_DimensionalClassification.lean</code>.</div>
+  <div class="fig-cap"><strong>Figure 4.</strong> Scorecard of the six candidate unification regimes in <code>S7_DimensionalClassification.lean</code>.</div>
 </div>
 
 <!-- ==================== DEBRIEF & GLOSSARY ==================== -->

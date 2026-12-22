@@ -58,6 +58,8 @@ end DimensionalUnification
 #print axioms DimensionalUnification.S3.reversible_bijection_zero_entropy_change
 #print axioms DimensionalUnification.S3.thermodynamic_incentive_for_reversible_expansion
 #print axioms DimensionalUnification.S3.anchor_upkeep_rate_per_tick_ge
+#print axioms DimensionalUnification.S3.dimensional_compression_heat_floor
+#print axioms DimensionalUnification.S3.goldilocks_translator_dimension
 #print axioms DimensionalUnification.S4.HysteresisProg.card_state_ge_of_distinguishable
 #print axioms DimensionalUnification.S4.latchProg_not_memoryless
 #print axioms DimensionalUnification.S4.bankProg_state_lower_bound
@@ -71,6 +73,7 @@ end DimensionalUnification
 #print axioms DimensionalUnification.S4.tickDilated_tape_length_eq_tickCount
 #print axioms DimensionalUnification.S5.pipeline3_translates_signal
 #print axioms DimensionalUnification.S5.incompatible_low_dim_needs_higher_dim_translator
+#print axioms DimensionalUnification.S5.crust_translation_via_finite_sa_bubble
 #print axioms DimensionalUnification.S5.LocalAnchorNetwork.dilatedStep_injective
 #print axioms DimensionalUnification.S5.LocalAnchorNetwork.dilatedWhole_hasIntrinsicForwardArrow
 #print axioms DimensionalUnification.S5.local_network_differential_proper_time

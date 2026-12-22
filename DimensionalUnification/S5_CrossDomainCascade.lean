@@ -13,7 +13,7 @@ All proofs use only Lean's standard foundations (`propext`, `Classical.choice`, 
 
 namespace DimensionalUnification.S5
 
-open DimensionalUnification.S0 DimensionalUnification.S3 DimensionalUnification.S4
+open DimensionalUnification.S0 DimensionalUnification.S2 DimensionalUnification.S3 DimensionalUnification.S4
 
 noncomputable section
 
@@ -126,6 +126,53 @@ theorem incompatible_low_dim_needs_higher_dim_translator
     simp only [decode, dif_pos hx]
     have hEq : Classical.choose hx = x := embed.injective (Classical.choose_spec hx)
     rw [hEq]
+
+/-- **Finite higher-dimensional "SA bubble" bridges incompatible low-D crust domains:**
+for two incompatible low-dimensional crust record spaces `R₁, R₂` (`|R₁|, |R₂| < 2^m`,
+crust width `b < m`), any thermal bath `bath`, and any mediator upkeep fraction `0 < α < 1`:
+1. No direct crust-to-crust map `τ : R₁ → R₂` translates `π₁` into `π₂`;
+2. Every `k`-bit crust-width bridge (`k ≤ b`) merges states AND pays strictly positive
+   mandatory Landauer heat `≥ (m - k) k_B T ln 2 > 0`;
+3. A **finite** higher-dimensional mediator `W := Fin m → Bool` (`b < m`, `Finite W`)
+   embeds and decodes `R₁ → R₂` losslessly (`ΔH = 0` on every `WavepulseStage` bijection)
+   AND strictly minimizes `totalBridgeFloor bath m α k` over all `k : ℕ`;
+4. Inflating an active mediator toward `∞` incurs unbounded thermodynamic upkeep. -/
+theorem crust_translation_via_finite_sa_bubble
+    {bath : ThermalBath} {b m : ℕ} {α : ℝ}
+    {R₁ R₂ : Type*} [Fintype R₁] [Fintype R₂]
+    (π₁ : (Fin m → Bool) → R₁) (π₂ : (Fin m → Bool) → R₂)
+    (hbm : b < m) (hα0 : 0 < α) (hα1 : α < 1)
+    (hcap₁ : Fintype.card R₁ < 2 ^ m)
+    (hcap₂ : Fintype.card R₂ < 2 ^ m)
+    (hincompat : ∃ x₁ x₂ : Fin m → Bool, π₁ x₁ = π₁ x₂ ∧ π₂ x₁ ≠ π₂ x₂) :
+    (¬ ∃ τ : R₁ → R₂, ∀ x, τ (π₁ x) = π₂ x) ∧
+    (∀ k : ℕ, k ≤ b →
+      (∀ enc : (Fin m → Bool) → (Fin k → Bool), ∃ x y, x ≠ y ∧ enc x = enc y) ∧
+      (∀ proc : CrossSpaceProcess (Fin m → Bool) (Fin k → Bool) bath,
+        proc.initial = uniformBits m →
+        0 < ((m - k : ℕ) : ℝ) * (bath.kT * Real.log 2) ∧
+        ((m - k : ℕ) : ℝ) * (bath.kT * Real.log 2) ≤ proc.heat)) ∧
+    (Finite (Fin m → Bool) ∧
+      (∃ (embed : (Fin m → Bool) ↪ (Fin m → Bool)) (decode : (Fin m → Bool) → R₂),
+        ∀ x, decode (embed x) = π₂ x) ∧
+      (∀ (S : WavepulseStage (Fin m → Bool) (Fin m → Bool) (Fin m → Bool))
+         (ρ : ProbDist ((Fin m → Bool) × (Fin m → Bool))),
+         shannonEntropy (ρ.mapEquiv S.stageEquiv) = shannonEntropy ρ) ∧
+      (∀ k : ℕ, k ≠ m → totalBridgeFloor bath m α m < totalBridgeFloor bath m α k)) ∧
+    (∀ E_max : ℝ, ∃ k : ℕ, E_max < totalBridgeFloor bath m α k) := by
+  have htrans := incompatible_low_dim_needs_higher_dim_translator
+    (W := Fin m → Bool) π₁ π₂ hcap₁ hcap₂ hincompat (by simp)
+  have hgold := goldilocks_translator_dimension (bath := bath) hbm hα0 hα1
+  refine ⟨htrans.1, ?_, ⟨inferInstance, htrans.2.2.2.1, htrans.2.2.2.2, hgold.2.1.2.2.2⟩,
+    hgold.2.2.2⟩
+  intro k hkb
+  have hkm : k < m := lt_of_le_of_lt hkb hbm
+  have hcard : Fintype.card (Fin k → Bool) < 2 ^ m := by
+    simpa using Nat.pow_lt_pow_right (by decide : 1 < 2) hkm
+  refine ⟨fun enc => fixed_dim_direct_map_merges hcard enc, fun proc hinit => ?_⟩
+  have hpos : 0 < ((m - k : ℕ) : ℝ) * (bath.kT * Real.log 2) :=
+    (hgold.1 k hkb).1
+  exact ⟨hpos, dimensional_compression_heat_floor hkm.le proc hinit⟩
 
 /-! ## Section 2: Spatially Localized Entangled-Anchor Networks -/
 
