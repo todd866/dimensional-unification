@@ -28,7 +28,7 @@ All proofs use only Lean's standard foundations (`propext`, `Classical.choice`, 
 
 namespace DimensionalUnification.S10
 
-open DimensionalUnification.S0 DimensionalUnification.S3 DimensionalUnification.S5
+open DimensionalUnification.S0 DimensionalUnification.S3 DimensionalUnification.S4 DimensionalUnification.S5
 open scoped BigOperators Matrix ComplexConjugate
 
 noncomputable section
@@ -71,7 +71,7 @@ theorem pinching_coherence_loss_identity {d : ℕ} (ρ : Matrix (Fin d) (Fin d) 
 nonzero. -/
 theorem pinching_strictly_reduces_purity_iff {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) :
     hsPurity (pinch ρ) < hsPurity ρ ↔ ∃ i j : Fin d, i ≠ j ∧ ρ i j ≠ 0 := by
-  rw [pinching_coherence_loss_identity]
+  have hsplit := pinching_coherence_loss_identity ρ
   have hnonneg : ∀ i j : Fin d, 0 ≤ if i = j then (0 : ℝ) else Complex.normSq (ρ i j) := by
     intro i j
     split_ifs
@@ -80,9 +80,9 @@ theorem pinching_strictly_reduces_purity_iff {d : ℕ} (ρ : Matrix (Fin d) (Fin
   constructor
   · intro hlt
     have hsum_pos : 0 < ∑ i : Fin d, ∑ j : Fin d,
-        if i = j then (0 : ℝ) else Complex.normSq (ρ i j) := by linarith
+        if i = j then (0 : ℝ) else Complex.normSq (ρ i j) := by linarith [hsplit]
     by_contra hnone
-    push_neg at hnone
+    push Not at hnone
     have hzero : ∑ i : Fin d, ∑ j : Fin d,
         (if i = j then (0 : ℝ) else Complex.normSq (ρ i j)) = 0 := by
       refine Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j _ => ?_
@@ -102,7 +102,7 @@ theorem pinching_strictly_reduces_purity_iff {d : ℕ} (ρ : Matrix (Fin d) (Fin
         (Finset.single_le_sum
           (fun i _ => Finset.sum_nonneg fun j _ => hnonneg i j)
           (Finset.mem_univ i₀))
-    linarith
+    linarith [hsplit]
 
 /-- Hilbert–Schmidt purity equals `Re(Tr(ρᴴ * ρ))`. -/
 theorem hsPurity_eq_re_trace {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) :
@@ -114,15 +114,13 @@ theorem hsPurity_eq_re_trace {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) :
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Complex.re_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
-  have hmul : (star (ρ i j) * ρ i j).re = Complex.normSq (ρ i j) := by
-    rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_re]
-    rw [← Complex.normSq_eq_norm_sq]
-  simpa [mul_comm] using hmul.symm
+  rw [Complex.star_def, Complex.mul_re, Complex.conj_re, Complex.conj_im, Complex.normSq_apply]
+  ring
 
 /-- Any unitary matrix `U` preserves both trace and Hilbert–Schmidt purity identically. -/
 theorem unitary_preserves_trace_and_purity {d : ℕ}
     (U ρ : Matrix (Fin d) (Fin d) ℂ)
-    (h1 : U * Uᴴ = 1) (h2 : Uᴴ * U = 1) :
+    (_h1 : U * Uᴴ = 1) (h2 : Uᴴ * U = 1) :
     (U * ρ * Uᴴ).trace = ρ.trace ∧ hsPurity (U * ρ * Uᴴ) = hsPurity ρ := by
   constructor
   · rw [Matrix.trace_mul_cycle, h2, Matrix.one_mul]
