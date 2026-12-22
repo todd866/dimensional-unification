@@ -7,7 +7,7 @@
 > Ian Todd, 22 December 2026
 
 The core is **556 lines** of **Lean 4** that use nothing but Mathlib, with no `sorry` and no custom axioms. It is **one theorem with
-named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **16,070 lines**. It is distilled
+named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **15,283 lines**. It is distilled
 from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths). It is not a finished unification: the assumptions that are
 left are listed below, and some of them carry a lot.
 
@@ -19,7 +19,7 @@ left are listed below, and some of them carry a lot.
 | [`Whole`](DimensionalUnification/Whole.lean) | 607 | The high-dimensional whole: one reversible history of all the prime modes |
 | [`Thesis`](DimensionalUnification/Thesis.lean) | 81 | One record translates into another exactly when their join is no bigger |
 | [`Core/`](DimensionalUnification/Core) | 556 | Record, heat, Einstein's equation, in one theorem |
-| [`Hangs/`](DimensionalUnification/Hangs) | 14,826 | What derives an assumption of the core, or follows from it |
+| [`Hangs/`](DimensionalUnification/Hangs) | 14,039 | What derives an assumption of the core, or follows from it |
 | [`Chapters/`](Chapters) | 2,953 | Earlier results that the core does not use. Not part of the spine |
 | [`domains/`](domains/README.md) | 842 | Science modules, built on the chapters |
 
@@ -43,7 +43,7 @@ A record is made when two modes of the whole beat against each other, and the wh
   shows what is read at the other (`each_shows`).
 - **The view becomes the record.** Take modes that were made ready to hold a reading, and let them take on what other modes stand at.
   The view of those other modes loses all its interference, and both sides have the weights of the record
-  ([`MakingARecord`](DimensionalUnification/Hangs/MakingARecord.lean): `written_view`, `holders_hold`). Its entropy goes from `0` to
+  ([`Record`](DimensionalUnification/Hangs/Record.lean): `made`, `holders_hold`). Its entropy goes from `0` to
   `d log N` (`one_record`).
 - **No record is free.** If a record shows anything, the whole is no longer what it was (`make_ne`). Yet nothing is lost
   (`norm_make`).
@@ -54,7 +54,7 @@ A record is made when two modes of the whole beat against each other, and the wh
   clock, and only a whole with infinitely many dimensions has room for it (`History.infinite`).
 
 A record is an alignment of phases, which the history below keeps but does not make
-([`RecordIsAlignment`](DimensionalUnification/Hangs/RecordIsAlignment.lean)). If energy is never negative, the primes are the parts,
+([`Record`](DimensionalUnification/Hangs/Record.lean)). If energy is never negative, the primes are the parts,
 and then no record is perfect, only as near to it as we like
 ([`ForwardOnly`](DimensionalUnification/Hangs/ForwardOnly.lean)). So the statement about modes made ready is about a
 limit that such a whole comes near and does not reach.
@@ -223,8 +223,8 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   Newton's law. This is a reading, and there is no energy in it. The whole's history never changes how far two things meet
   (`history_links_nothing`). So a link that forms and holds has to be looked for between parts of one state, and that is not shown.
 - `When`: where in the one state there is a record. See the top of this page.
-- `Making`, `Mutual`: each of two modes records the other. See the top of this page. `WholeMaking` puts `MakingARecord` below, for one
-  mode, in the terms of `Making`.
+- `Making`, `Mutual`: each of two modes records the other. See the top of this page. `WholeMaking` puts
+  `Making` in the terms of the prime modes.
 - `Dimension`: how many dimensions the whole has, with nothing counted. See the thesis above.
 - `Cut`: a horizon as a cut of a wave, with nothing registered. The unseen side has infinitely many dimensions, and only the view
   is finite. The proofs do not use how many. `WholeCut` below takes the wave from the prime modes. It replaces "area counts what is registered" by a limit that need not
@@ -244,41 +244,16 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   round each prime's phase as often as that prime divides `n`. The one history turns it at the rate `log n`, so that is its energy
   (`level_flow`), and different levels do not overlap (`level_orthonormal`). The limit holds for any view of the levels, also when they
   interfere (`entropy_le_most`), and it is reached (`most_reached`). Taken: the whole's states wind forwards only.
-- `MakingARecord`: how the whole changes when a record is made. Some of its modes are read, and others hold what is read. The change is
-  reversible and all inside the whole (`measurePreserving_write`, `after_undone`). Afterwards the view of the modes that were read has
-  no interference left, and it is the record (`written_view`). The holders have the same weights (`holders_hold`). Its entropy goes
-  from `0` to `d log N` (`one_record`). A holder must be made ready first: an undisturbed mode holds nothing (`nothing_written`), if
-  it is read by where it stands. Read by its beat it is ready as it is (`Mutual.undisturbed_blank`). Not
-  shown: what makes the whole change in this way.
-- `WhatWrites`: what in the whole could make `MakingARecord`'s change. Not its free history: that is translation, and `write` is no
-  translation (`write_not_translation`, `write_not_flow`); a fixed turn of each mode never brings a ready holder into agreement
-  (`translate_not_agree`). The composite modes carry every `log n` (`compositePhase_flow`), and turning a holder by the phase of the read
-  mode makes it the mode `p q` (`cwrite_holder`), reversibly and keeping the measure (`measurePreserving_cwrite`). That is only a
-  relabelling, and the two steps need not come out equal (`cwrite_not_agree`). For that `write` has a snap, turning the holder by the
-  read mode's step and not its phase, which is no automorphism of the whole (`write_not_additive`).
-- `RecordIsAlignment`: the snap is not needed, because a record is an alignment. Let each holder's phase be within one step of the phase of
-  the mode it holds, up to a fixed turn. Then the view of those modes has no interference left and is the record, exactly
-  (`aligned_view`). The smooth turn of `WhatWrites` makes this from ready holders (`smooth_record`). The whole's own history keeps every
-  alignment (`history_keeps`). And as the smooth turn is a relabelling, one state holds no record when the holder is counted as the mode
-  `q`, and a full one when it is counted as `p q`. `ForwardOnly` says which count is right.
-- `ForwardOnly`: what follows when energy is never negative. Any relabelling of the levels that keeps products takes primes to primes, so
-  the primes are the parts and `p q` is not one (`parts_are_primes`). And no record is perfect. Lowest energies add, so two states never
-  multiply to zero (`no_zero_product`), and so none is exactly ready or exactly aligned (`never_ready`, `never_aligned`). Any state
-  is as near as we like to one with no negative energy, once raised far enough (`forward_near`), and with the weight `ε` out of alignment
-  no interference is left above `2 √ε` (`nearly_aligned`). So the exact results of `MakingARecord`, `RecordIsAlignment` and `RecordLasts`
-  are about a limit. Taken: states wind forwards only. Not shown: what a given nearness costs.
-- `ApproxRecord`: records are approximate, and that is enough. With the weight `ε` out of alignment (`miss`), every entry of the view is
-  within `2 √ε` of the record (`view_near`), and with `ε = 0` the view is the record (`record_of_miss_zero`, so `aligned_view` is a special
-  case). The entropy of the view is at least `- log (∑ P² + 4 ε M²)`, with `P` the Born weights and `M = N ^ d` the number of readings, and
-  at most `d log N` (`view_entropy`); if the weights are also uniform it is within `4 ε M³` of `d log N` (`uniform_entropy`). Alignment
-  alone does not make the weights uniform. For every `δ > 0` some normalised state with no negative energy has a view within `δ` of the
-  record, entry by entry, and entropy within `δ` of `d log N` (`forward_record`). Not shown: how much energy a given `δ` costs, since
-  `forward_near` gives no rate; and the factor `M³` is not claimed sharp.
-- `RecordLasts`: why a record lasts. Undoing it takes every holder. While one is left alone, whatever reversible change is made to all the
-  other modes, no view without that holder shows interference between the readings, and their weights stay those of the record
-  (`lasts`). The infinite whole has holders outside any finite reach (`room_for_more`). Energy
-  sets the reach: with energy `E` one can touch only the primes up to `e^E`, so a record held above that stands against everything done
-  with less (`lasts_beyond`). Not shown: that a given record does come to be held there.
+- `Record`: what a record is, how it is made and why it lasts. A record is an alignment of phases: the rest of the whole tells the readings
+  apart (`Tells`). Then the view has no interference left and is the record (`record`), and with the weight `ε` out of alignment it is
+  within `2 √ε` of it (`view_near`). A reversible turn of the holders makes one from ready holders (`made`), and entropy goes from `0` to
+  `d log N` (`one_record`). The whole's own history keeps every alignment (`history_keeps`) and makes none (`history_makes_none`). While
+  one holder is left alone, no change to the other modes undoes it (`lasts`), and with energy `E` one can touch only the primes up to
+  `e^E` (`lasts_beyond`). Not shown: what makes the holders turn, or that a given record comes to be held out of reach.
+- `ForwardOnly`: what follows when energy is never negative. The primes are the parts and `p q` is not one (`parts_are_primes`). No record is
+  perfect (`never`), because lowest energies add and so two states never multiply to zero (`no_zero_product`). But for every `δ > 0` some
+  state has a view within `δ` of a full record, with entropy within `δ` of `d log N` (`forward_record`). So the exact statements of
+  `Record` are about a limit. Taken: states wind forwards only. Not shown: what a given nearness costs in energy.
 - `HorizonReach`: what a horizon holds is out of reach. Fix any energy. As the whole comes to its own temperature, which is a horizon's, the
   share of it in which only modes within reach are excited goes to zero (`horizon_out_of_reach`). Away from that temperature the share
   is never zero (`within_pos`). It takes the infinite whole.

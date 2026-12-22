@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "spine": {
-    "files": 60,
-    "lines": 16070,
-    "axiom_checks": 311,
+    "files": 56,
+    "lines": 15283,
+    "axiom_checks": 283,
     "chapters": [
       {
         "file": "DimensionalUnification/Core/Chain.lean",
@@ -20,10 +20,6 @@
       {
         "file": "DimensionalUnification/Hangs/Alignment.lean",
         "lines": 234
-      },
-      {
-        "file": "DimensionalUnification/Hangs/ApproxRecord.lean",
-        "lines": 436
       },
       {
         "file": "DimensionalUnification/Hangs/AreaCount.lean",
@@ -87,7 +83,7 @@
       },
       {
         "file": "DimensionalUnification/Hangs/ForwardOnly.lean",
-        "lines": 485
+        "lines": 562
       },
       {
         "file": "DimensionalUnification/Hangs/Geometry.lean",
@@ -112,10 +108,6 @@
       {
         "file": "DimensionalUnification/Hangs/Making.lean",
         "lines": 459
-      },
-      {
-        "file": "DimensionalUnification/Hangs/MakingARecord.lean",
-        "lines": 280
       },
       {
         "file": "DimensionalUnification/Hangs/Matter.lean",
@@ -158,16 +150,12 @@
         "lines": 459
       },
       {
+        "file": "DimensionalUnification/Hangs/Record.lean",
+        "lines": 493
+      },
+      {
         "file": "DimensionalUnification/Hangs/RecordCone.lean",
         "lines": 233
-      },
-      {
-        "file": "DimensionalUnification/Hangs/RecordIsAlignment.lean",
-        "lines": 156
-      },
-      {
-        "file": "DimensionalUnification/Hangs/RecordLasts.lean",
-        "lines": 150
       },
       {
         "file": "DimensionalUnification/Hangs/SecondLaw.lean",
@@ -206,12 +194,8 @@
         "lines": 225
       },
       {
-        "file": "DimensionalUnification/Hangs/WhatWrites.lean",
-        "lines": 315
-      },
-      {
         "file": "DimensionalUnification/Hangs/When.lean",
-        "lines": 336
+        "lines": 334
       },
       {
         "file": "DimensionalUnification/Hangs/WholeCells.lean",
@@ -227,7 +211,7 @@
       },
       {
         "file": "DimensionalUnification/Hangs/WholeMaking.lean",
-        "lines": 194
+        "lines": 176
       },
       {
         "file": "DimensionalUnification/Hangs/WholeReadings.lean",
@@ -328,7 +312,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 19865,
-    "axiom_checks": 420
+    "lean_lines": 19078,
+    "axiom_checks": 392
   }
 }
