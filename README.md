@@ -6,7 +6,7 @@
 >
 > Ian Todd, 22 December 2026
 
-A minimal, **5,464-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **124 core + 18 domain = 142 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
+A minimal, **5,661-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **133 core + 32 domain = 165 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
 
 > **Start here:**
 > **[Read the 8-Page Plain-English Field Guide (PDF)](docs/Dimensional_Unification_Field_Guide.pdf)** — illustrated 10-minute guide with engineering & biology analogies, zero jargon wall, and an honest proved-vs-open summary.
@@ -64,7 +64,7 @@ It is conditional. These inputs are assumed, and removing one is the most valuab
 | Every phase that a registration's own count passes through is written | `S6b.SeparationsShared` | assumed |
 | Registrations synchronise: a registration's own count separates each direction, without winding | hypothesis `hsync` (`S6b.Separates`, `S6b.NoWinding`) | assumed |
 | A registration writes one record; each index of the job is passed between two of the parties; the record reads each holder, and merges | `PrimePairs.PrimeRegistration` | assumed |
-| Each holder is one prime mode, and the holders share one exact phase at some `t ≠ 0` | `PrimeRegistration.mode`, `.aligned` | assumed; no three primes ever can (`no_triple_aligns`), so with the row above there are **two** holders and **three** indices |
+| Each holder is one prime mode, and the holders share one exact phase at some `t ≠ 0` | `PrimeRegistration.mode`, `.aligned` | assumed; no three primes ever can (`no_triple_aligns`), so with the row above there are **two** holders and **three** indices. The single `t` matters: if each pair of holders may meet at its own `t`, three holders fit (`own_labels_three`) |
 | `S6b`'s readout and that record are two readings of the same job: they merge the same histories | hypothesis `hφ` of `nine_fourths_of_registration` | assumed; then there are as many directions as indices, the count is `n^(9/4)`, and the record reads two indices in full and the third at `n^(1/4)` |
 | *Instead of the prime modes:* the count of registrations is `n^(9/4)`, and the record has one time count | hypotheses of `EfficientRecord.shape` | assumed; then two holders, three indices and three directions follow |
 | Displacements of the record have an interval, and it is quadratic | `RecordCone.RecordInterval` | assumed (a smooth limit of the record) |
@@ -90,7 +90,10 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   assumption, not two: either gives the other.
 - `PrimePairs`: why two holders. Two prime modes come back into exact phase, and three never do, because factorisation into primes is
   unique (`no_triple_aligns`). If a holder is one prime mode, a registration in one exact phase has two holders, and then three
-  indices and `9/4` follow (`nine_fourths_of_primes`). That a holder is a single prime mode, not a mixture, is assumed.
+  indices and `9/4` follow (`nine_fourths_of_primes`). That a holder is a single prime mode is assumed.
+- `PrimeMixtures`: what that assumption is worth. Holders may be mixtures of prime modes, and there are still two, if no mode is shared
+  and all meet at one `t`. With a shared mode, separate meetings, or only summed signals in agreement, three fit. Also, if the record
+  has no frequency of its own, no index passes between three parties; that it passes between at least two is assumed (`pair_of_beats`).
 - `NullEnergy`: horizon area never shrinks, light is focused, and the energy that crosses is never negative, all from entropy being nonnegative.
 - `ThoughtExperiments`: the puzzles before 1950, sorted by whether a statement belongs to the system or to its record: the train, the
   twins, the hole, Loschmidt, Zermelo, Maxwell's demon, Szilard, two slits, the EPR pair and Schrödinger's cat. The core theorem
@@ -111,7 +114,7 @@ Only **Regime 6** — an entangled `3+1` hysteretic anchor coupled to a variable
 
 ---
 
-## Architecture of the 5,464-Line Spine
+## Architecture of the 5,661-Line Spine
 
 ![Dimensional Unification 8-chapter Lean 4 proof chain](docs/figures/proof_chain.png)
 
@@ -119,7 +122,7 @@ Only **Regime 6** — an entangled `3+1` hysteretic anchor coupled to a variable
 Thesis                         79 lines  One record translates into another iff the join is no bigger
 Core/ (Heat, Horizon, Chain)  572 lines  Record ⇒ heat ⇒ Einstein in one theorem; Mathlib only
 ─────────────────────────────────────────────────────────────────────────────────────────────
-Hangs/                        1534 lines  The record's light cone; three indices; null energy; thought experiments; a witness
+Hangs/                        1730 lines  The record's light cone; three indices; null energy; thought experiments; a witness
 S0_HomogeneousSubstrate       286 lines  Homogeneous ∞-D substrate, entropy deficit = 0,
                                          necessity of Infinite Ω for any lossless arrow
 S1_FirstFold                  193 lines  1st fold: 1 DoF (2 sectors), I = β·L − D ≤ β·L,
@@ -156,7 +159,7 @@ S11_FoldRelaxationAndPreds    132 lines  Dark-bulk gravitational excess (R_GL > 
                                          relaxation arch & mid-epoch living window
 Capstone.lean + root          176 lines  Capstone + master bundle + 72 #print axioms checks
 ─────────────────────────────────────────────────────────────────────────────────────────────
-Total                       5,464 lines  Mathlib v4.36.0 only (~2.7s incremental build)
+Total                       5,661 lines  Mathlib v4.36.0 only (~2.7s incremental build)
 ```
 
 ---
