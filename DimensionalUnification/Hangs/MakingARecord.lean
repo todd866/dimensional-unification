@@ -22,7 +22,7 @@ can be put in this way is von Neumann's (1932). What is new here is only that it
 
 **Not shown.** What makes the whole change by `write`. The whole's own history turns every mode at its own rate and no mode by what
 another reads, so `write` is not a part of it. Alignment (`Alignment`) says when a visit registers and not that it acts like this.
-Nor is it shown why a record lasts. While the holders can be got at, the writing can be undone. Getting them ready is an erasure, and
+While the holders can be got at, the writing can be undone: `RecordLasts` says why a record lasts. Getting them ready is an erasure, and
 `Core/Heat` gives its cost.
 -/
 
