@@ -150,9 +150,14 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
 - `SharedEvent`: when things meet. Three holders that meet in pairs, with no mode in common, need three different moments
   (`pairwise_needs_distinct_events`). In one registration, the moment the holders share and the moments at which each comes back to
   the record are all different (`registration_events`). For the primes 2 and 3 they are `2π/log(3/2)`, `2π/log 2` and `2π/log 3`.
-- `BeatTicks`: can the counts of a record be the beats of its prime modes? Read at one moment for the whole record, no: the three beats of
-  two holders and the record are locked together, so some phases are never reached. Read at a separate moment for each index, every
-  combination is reached (`own_labels_reach_all`). That what is reached is written is still assumed.
+- `Whole`: the high-dimensional whole itself, beside the core: one reversible history of all the prime modes on the infinite torus, never
+  repeating (`flow_injective`), with the `log p` independent over ℚ (`log_independent`) and every finite reading dense after every label
+  (`dense_reading`, Kronecker by Weyl's proof). So any finite record, read through distinct primes at any resolution, is visited in every
+  combination (`visits_after`).
+- `BeatTicks`: where a record's combinations come from. Not from one registration's own beats: read at one label, the three beats of two
+  holders and the record are locked, so some combinations are never reached (`triangle_not_shared`). From the whole: its history visits
+  every combination at one label, so the visited set shares its separations (`whole_supplies`). Open: that a visit is a registration,
+  alignment with enough energy (premise 20, `VisitRegisters`).
 - `NullEnergy`: horizon area never shrinks, light is focused, and the energy that crosses is never negative, all from entropy being nonnegative.
 - `ThoughtExperiments`: the puzzles before 1950, sorted by whether a statement belongs to the system or to its record: the train, the
   twins, the hole, Loschmidt, Zermelo, Maxwell's demon, Szilard, two slits, the EPR pair and Schrödinger's cat. The core theorem
