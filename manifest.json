@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "spine": {
-    "files": 51,
-    "lines": 13556,
-    "axiom_checks": 254,
+    "files": 55,
+    "lines": 14625,
+    "axiom_checks": 282,
     "chapters": [
       {
         "file": "DimensionalUnification/Core/Chain.lean",
@@ -78,8 +78,16 @@
         "lines": 540
       },
       {
+        "file": "DimensionalUnification/Hangs/ForwardOnly.lean",
+        "lines": 485
+      },
+      {
         "file": "DimensionalUnification/Hangs/Geometry.lean",
         "lines": 831
+      },
+      {
+        "file": "DimensionalUnification/Hangs/HorizonReach.lean",
+        "lines": 70
       },
       {
         "file": "DimensionalUnification/Hangs/IsotropyFromSync.lean",
@@ -95,7 +103,7 @@
       },
       {
         "file": "DimensionalUnification/Hangs/MakingARecord.lean",
-        "lines": 276
+        "lines": 280
       },
       {
         "file": "DimensionalUnification/Hangs/Matter.lean",
@@ -138,8 +146,12 @@
         "lines": 233
       },
       {
+        "file": "DimensionalUnification/Hangs/RecordIsAlignment.lean",
+        "lines": 156
+      },
+      {
         "file": "DimensionalUnification/Hangs/RecordLasts.lean",
-        "lines": 111
+        "lines": 150
       },
       {
         "file": "DimensionalUnification/Hangs/SecondLaw.lean",
@@ -176,6 +188,10 @@
       {
         "file": "DimensionalUnification/Hangs/Unruh.lean",
         "lines": 225
+      },
+      {
+        "file": "DimensionalUnification/Hangs/WhatWrites.lean",
+        "lines": 315
       },
       {
         "file": "DimensionalUnification/Hangs/WholeCells.lean",
@@ -292,7 +308,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 17351,
-    "axiom_checks": 363
+    "lean_lines": 18420,
+    "axiom_checks": 391
   }
 }

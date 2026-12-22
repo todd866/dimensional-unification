@@ -1,4 +1,5 @@
 import DimensionalUnification.Hangs.MakingARecord
+import DimensionalUnification.Hangs.Levels
 
 /-!
 # Why a record lasts
@@ -14,11 +15,18 @@ has to be got back. While one holder is left alone, the record stands, whatever 
 * `room_for_more`: whatever finite set of modes is worked on, the whole has holders outside it. So no finite reach is enough to be sure
   of undoing a record. A finite whole could be reached in full.
 
+* `mem_reach`, `reach_of_level`: energy sets the reach. One quantum of the mode `p` is `log p`, so a level with energy at most `E` winds
+  round no prime above `e^E`. Whoever has the energy `E` reaches those primes, which are finitely many.
+* `lasts_beyond`: so a record held in modes above `e^E` stands against every reversible change made within the reach of `E`, and there
+  are always such modes (`holders_beyond`).
+
 So a record is not kept by a law that runs one way. It is kept by what is out of reach, and the infinite whole always has more of that.
 That copies in many places make a record firm is Zurek's account of decoherence. Here it is an exact statement about the prime modes.
 
-**Not shown.** That holders do get out of reach. That is a statement about who can reach what, and a horizon is the clear case of it.
-What drives the writing is still open too.
+**What is taken.** That a mode is touched only by whoever can pay for one quantum of it. **Not shown.** That a given record does come
+to be held above `e^E`: the writing into such modes has to be paid for as well, by whatever drives it, and that is open. `HorizonReach`
+says what this means at a horizon. `lasts` and `lasts_beyond` start from holders that are exactly ready, which is a limit when energy is
+never negative (`ForwardOnly`).
 -/
 
 namespace DimensionalUnification.RecordLasts
@@ -102,6 +110,36 @@ theorem room_for_more (reach : Finset Nat.Primes) (d : ℕ) : ∃ q : Fin d → 
   let f := Infinite.natEmbedding {x : Nat.Primes // x ∉ reach}
   exact ⟨fun X => (f X).1, fun X Y h => Fin.val_injective (f.injective (Subtype.ext h)), fun X => (f X).2⟩
 
+/-! ## Energy sets the reach -/
+
+/-- The modes with a quantum of energy at most `E`. -/
+def reach (E : ℝ) : Finset Nat.Primes := (MostHeld.states E).subtype Nat.Prime
+
+theorem mem_reach {E : ℝ} {p : Nat.Primes} : p ∈ reach E ↔ Real.log (p : ℕ) ≤ E := by
+  have h : p ∈ reach E ↔ (p : ℕ) ∈ MostHeld.states E := Finset.mem_subtype
+  rw [h, MostHeld.mem_states, and_iff_right p.2.pos]
+
+/-- A level with energy at most `E` winds round no mode outside the reach of `E`. -/
+theorem reach_of_level {E : ℝ} {n : ℕ} (hn : n ∈ MostHeld.states E) : Levels.primesOf n ⊆ reach E := fun p hp => by
+  obtain ⟨hpos, hE⟩ := MostHeld.mem_states.1 hn
+  rw [Levels.mem_primesOf] at hp
+  exact mem_reach.2 ((Real.log_le_log (Nat.cast_pos.2 p.2.pos) (Nat.cast_le.2 (Nat.le_of_mem_primeFactors hp))).trans hE)
+
+/-- There are always holders beyond the reach of `E`. -/
+theorem holders_beyond (E : ℝ) (d : ℕ) : ∃ q : Fin d → Nat.Primes, Injective q ∧ ∀ X, E < Real.log (q X : ℕ) :=
+  let ⟨q, hq, h⟩ := room_for_more (reach E) d
+  ⟨q, hq, fun X => not_le.1 fun hle => h X (mem_reach.2 hle)⟩
+
+/-- **THEOREM** (a record beyond reach lasts). Let the holders `q` each cost more than `E`. Then no reversible change made within the reach
+of `E` brings back any interference between the readings of the record, in any view without `q`, and it does not change their weights. -/
+theorem lasts_beyond {E : ℝ} (hq : Injective q) (hpq : ∀ X Y, p X ≠ q Y) (far : ∀ X, E < Real.log (q X : ℕ)) {ψ : State → ℂ}
+    (h : MemLp ψ 2 haar) (h1 : ∫ θ, Complex.normSq (ψ θ) ∂haar = 1) (r : Ready N q ψ) (V : State ≃ᵐ State)
+    (hV : MeasurePreserving V haar haar) (within : ∀ θ m, m ∉ reach E → V θ m = θ m) (hv : ∀ X Y, v X ≠ q Y) :
+    let later : MemLp (fun θ => after N p q ψ (V θ)) 2 haar := (memLp_after (N := N) hpq h).comp_measurePreserving hV
+    view N v later = ∑ c : Fin d → ZMod N, view N v (memLp_term (N := N) (q := q) later c) ∧
+      ∀ c, ∫ θ, Complex.normSq (term N q (fun θ => after N p q ψ (V θ)) c θ) ∂haar = (weights N p ψ h1).prob c :=
+  lasts hq hpq h h1 r V hV (fun θ X => within θ _ fun hm => absurd (mem_reach.1 hm) (not_le.2 (far X))) hv
+
 end
 
 end DimensionalUnification.RecordLasts
@@ -109,3 +147,4 @@ end DimensionalUnification.RecordLasts
 #print axioms DimensionalUnification.RecordLasts.view_mix
 #print axioms DimensionalUnification.RecordLasts.lasts
 #print axioms DimensionalUnification.RecordLasts.room_for_more
+#print axioms DimensionalUnification.RecordLasts.lasts_beyond

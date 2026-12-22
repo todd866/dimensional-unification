@@ -25,6 +25,10 @@ can be put in this way is von Neumann's (1932). What is new here is only that it
 another reads, so `write` is not a part of it. Alignment (`Alignment`) says when a visit registers and not that it acts like this.
 While the holders can be got at, the writing can be undone: `RecordLasts` says why a record lasts. Getting them ready is an erasure, and
 `Core/Heat` gives its cost.
+
+**A limit.** If the whole's states wind forwards only, so that energy is never negative (`Levels`), then no state is exactly ready
+(`ForwardOnly.never_ready`). States come as near to it as we like, once raised in energy. So a record is as near to perfect as we like
+and never perfect.
 -/
 
 namespace DimensionalUnification.MakingARecord
