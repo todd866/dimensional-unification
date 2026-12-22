@@ -1,4 +1,4 @@
-import DimensionalUnification.S8_EnsemblePredictions
+import DimensionalUnification.S9_LivingIngress
 
 /-!
 # Dimensional Unification: Capstone and Foundation Audit
@@ -7,13 +7,13 @@ Bundles the full chain from homogeneous substrate → first fold → second fold
 hot–cold transition → dimensionality thermodynamics (including the Goldilocks finite mediator) →
 hysteresis programs & entangled anchor → expand–collapse cascade, finite local bubble &
 differential proper time → emergent `3+1` spacetime & Jacobson gravity → six-regime dimensional
-classification → ensemble heat scaling, tick-fraction heat density & explicit projection witness,
-with `#print axioms` checks on every headline theorem.
+classification → ensemble heat scaling, tick-fraction heat density & explicit projection witness →
+thermodynamic ingress of living systems, with `#print axioms` checks on every headline theorem.
 -/
 
 namespace DimensionalUnification
 
-open S0 S1 S2 S3 S4 S5 S6 S7 S8
+open S0 S1 S2 S3 S4 S5 S6 S7 S8 S9
 
 /-- Full chain summary across Chapters 0–7. -/
 theorem dimensional_unification_capstone :
@@ -145,3 +145,7 @@ end DimensionalUnification
 #print axioms DimensionalUnification.S8.ensemble_tick_fraction_heat_density
 #print axioms DimensionalUnification.S8.oscillator_projection_incompatibility
 #print axioms DimensionalUnification.dimensional_unification_master
+#print axioms DimensionalUnification.S9.zero_effort_trapped_at_crust
+#print axioms DimensionalUnification.S9.living_dimensional_ingress
+#print axioms DimensionalUnification.S9.metabolic_budget_bounds_depth
+#print axioms DimensionalUnification.S9.evolutionary_ingress_ladder
