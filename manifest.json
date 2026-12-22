@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "spine": {
-    "files": 32,
-    "lines": 8736,
-    "axiom_checks": 139,
+    "files": 33,
+    "lines": 9222,
+    "axiom_checks": 147,
     "chapters": [
       {
         "file": "DimensionalUnification/Core/Chain.lean",
@@ -19,7 +19,7 @@
       },
       {
         "file": "DimensionalUnification/Hangs/AreaCount.lean",
-        "lines": 220
+        "lines": 221
       },
       {
         "file": "DimensionalUnification/Hangs/AreaFromSync.lean",
@@ -40,6 +40,10 @@
       {
         "file": "DimensionalUnification/Hangs/Curvature.lean",
         "lines": 303
+      },
+      {
+        "file": "DimensionalUnification/Hangs/Cut.lean",
+        "lines": 482
       },
       {
         "file": "DimensionalUnification/Hangs/EfficientRecord.lean",
@@ -119,7 +123,7 @@
       },
       {
         "file": "DimensionalUnification/Hangs/Together.lean",
-        "lines": 385
+        "lines": 388
       },
       {
         "file": "DimensionalUnification/Hangs/Unruh.lean",
@@ -216,7 +220,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 12531,
-    "axiom_checks": 248
+    "lean_lines": 13017,
+    "axiom_checks": 256
   }
 }

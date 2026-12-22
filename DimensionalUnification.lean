@@ -11,6 +11,7 @@ import DimensionalUnification.Hangs.PrimePairs
 import DimensionalUnification.Hangs.PrimeMixtures
 import DimensionalUnification.Hangs.SharedEvent
 import DimensionalUnification.Hangs.BeatTicks
+import DimensionalUnification.Hangs.Cut
 import DimensionalUnification.Hangs.Together
 import DimensionalUnification.Hangs.Expanding
 import DimensionalUnification.Hangs.AreaFromSync

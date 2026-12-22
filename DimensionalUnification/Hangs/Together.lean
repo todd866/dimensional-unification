@@ -1,5 +1,5 @@
 import DimensionalUnification.Hangs.AreaCount
-import DimensionalUnification.Hangs.FirstLaw
+import DimensionalUnification.Hangs.Cut
 import DimensionalUnification.Hangs.Matter
 import DimensionalUnification.Hangs.PrimePairs
 import DimensionalUnification.Hangs.RecordCone
@@ -34,30 +34,33 @@ earlier.
 5. The correlations of a vacuum near a horizon: a function of the interval alone, analytic except at time-like separation, that
    grows without bound towards the light cone (`IsVacuum`). At each point, a bath at a temperature at which they are thermal along
    the horizon's boost (`IsThermal`).
-6. A count of what is registered on a patch of horizon, the same for every horizon. It adds over parts, is finite on bounded parts
-   and not zero, and has no special place (`Registrations`).
+6. A limit on the entropy of a view that is cut along a patch of horizon, the same for every horizon. It adds over parts, is finite
+   on bounded parts and not zero, and has no special place (`Capacity`). Nothing has to be registered there, and the limit need not
+   be reached.
 
 **What it says.** There are two holders and three directions, and the record holds `n^(9/4)` registrations. There is one `η > 0`
-such that the count on a horizon is `η` times area. And at every null crossing a record in its thermal state absorbs the energy
-`δQ` that crosses, with the entropy `η δA` (`FirstLaw.Absorbed`), **exactly when** the metric's own curvature obeys Einstein's
+such that the limit on a horizon is `η` times area. Take the whole as a wave, and a horizon as a cut of it: one side is seen and the
+other is not. At every null crossing the wave can bring the view the energy `δQ` that crosses, while the limit changes by `η δA`,
+with the vacuum leaving the least room under it (`Cut.Holds`), **exactly when** the metric's own curvature obeys Einstein's
 equation with one `Λ` and `G = 1/(4ħη)`. Here `δQ` is the energy of the boost that flows through a small patch of horizon and `δA`
 is what the patch gains, to leading order in its size (`energy_through`, `area_gained`).
 
 Synchronisation and shared separations are used for the number of registrations only. `Gravity.einstein` asks for neither.
 
-That nothing is wasted is not asked. It follows, to first order, from the thermal state (`FirstLaw.SmallChange.waste_rate`), and
-`Gravity.reversible` says the same of finite exchanges.
+Nothing is asked about waste. That what is seen is in a thermal state follows from its correlations (`Cut.gibbs_of_thermal`), and
+that its entropy then changes by `δQ/T` is a theorem (`Cut.Change.first_law`). `Gravity.reversible` says the same of finite exchanges
+with a record, for a measurer who keeps one.
 
-**What is still a physical identification** and not a theorem: that a record in its thermal state stands at each horizon, that what
-crosses goes into it (`δQ`), and that its entropy rises by what is registered on the area gained (`η δA`). The last two are the
-core's `heat_eq` and `area_counts`.
+**What is still a physical identification** and not a theorem: that the energy which crosses is the energy of the view (`δQ`), that the
+limit on a view goes by the area of the cut (`η δA`), and that the vacuum leaves the least room under that limit. The view here has
+finitely many levels, and is tied to the vacuum of premise 5 by its temperature only.
 -/
 
 namespace DimensionalUnification.Together
 
 open MeasureTheory Matrix Filter Topology
 open DimensionalUnification.S3 DimensionalUnification.S6 DimensionalUnification.Geometry DimensionalUnification.Unruh
-open DimensionalUnification.FirstLaw DimensionalUnification.PrimePairs
+open DimensionalUnification.FirstLaw DimensionalUnification.Cut DimensionalUnification.PrimePairs
 open DimensionalUnification.Geometry.Spacetime (Approached)
 open scoped ContDiff
 
@@ -89,17 +92,17 @@ theorem area_gained (S : Spacetime d) {p k : Vec d} (hk : IsNull k) {γ : ℝ �
 unit of the patch (`energy_through`, `area_gained`). -/
 theorem einstein_iff (hd : 3 ≤ d) (S : Spacetime d) {ħ : ℝ} (hħ : 0 < ħ) {κ : Vec d → ℝ} (hκ : ∀ p, 0 < κ p)
     {W : ℂ → ℂ} (vacuum : IsVacuum W) (bath : Vec d → ThermalBath)
-    (thermal : ∀ p, IsThermal (fun z => W (sep 1 (κ p) z)) (ħ / (bath p).kT)) (N : Registrations (d - 2)) :
-    ∃ η : ℝ, 0 < η ∧ (∀ P, (N.count P).toReal = η * (volume P).toReal) ∧
-      ((∀ p k, IsNull k → Absorbed (bath p) (κ p * (k ⬝ᵥ (S.That p *ᵥ k))) (η * S.deltaA 1 p k)) ↔
+    (thermal : ∀ p, IsThermal (fun z => W (sep 1 (κ p) z)) (ħ / (bath p).kT)) (N : Capacity (d - 2)) :
+    ∃ η : ℝ, 0 < η ∧ (∀ P, (N.most P).toReal = η * (volume P).toReal) ∧
+      ((∀ p k, IsNull k → Holds (bath p) (κ p * (k ⬝ᵥ (S.That p *ᵥ k))) (η * S.deltaA 1 p k)) ↔
         ∃ Λ : ℝ, ∀ a b, einsteinTensor S.metric a b + C Λ * S.metric.g a b =
           C (8 * Real.pi * newtonG ħ η) * S.T a b) := by
-  obtain ⟨η, hη, harea⟩ := N.count_eq_area
+  obtain ⟨η, hη, harea⟩ := N.eq_area
   let K : Scales d := ⟨ħ, hħ, η, hη, 1, one_pos, κ, hκ⟩
   refine ⟨η, hη, harea, ?_⟩
-  rw [← S.einstein_iff_absorbed K hd]
+  rw [← S.einstein_iff_cut K hd]
   refine forall_congr' fun p => forall_congr' fun k => imp_congr_right fun _ => ?_
-  rw [absorbed_iff, absorbed_iff, (bath_unique S K p one_pos vacuum (bath p)).mp (thermal p)]
+  rw [holds_iff, holds_iff, (bath_unique S K p one_pos vacuum (bath p)).mp (thermal p)]
   change _ ↔ κ p * 1 * (k ⬝ᵥ (S.That p *ᵥ k)) = _
   rw [mul_one]
   exact Iff.rfl
@@ -251,9 +254,9 @@ structure Gravity {m : ℕ} (T : ℝ) (L : Fin m → ℝ) (pos : 0 < T ∧ ∀ X
   /-- The bath at each point is one at whose temperature that vacuum is thermal along the boost. -/
   bath : Vec (m + 1) → ThermalBath
   thermal : ∀ p, IsThermal (fun z => W (sep 1 (κ p) z)) (ħ / (bath p).kT)
-  /-- What is registered on a patch of horizon, which has `m - 1` directions, adds over its parts and has no special place. It is
-  one count for all horizons. -/
-  registered : Registrations (m - 1)
+  /-- The most entropy that a view cut along a patch of horizon can have. The patch has `m - 1` directions. The limit adds over its
+  parts, has no special place, and is one for all horizons. -/
+  limit : Capacity (m - 1)
 
 namespace Gravity
 
@@ -281,15 +284,15 @@ theorem heat_nonneg (p : Vec (m + 1)) {k : Vec (m + 1)} (hk : IsNull k) : 0 ≤ 
 /-- The area gained there for each unit of the patch (`area_gained`), from the focusing of light by the metric's own curvature. -/
 def area (p k : Vec (m + 1)) : ℝ := S.spacetime.deltaA 1 p k
 
-/-- **From what a record reads to Einstein's equation.** The field is a metric with one direction of time and `m` of space. What is
-registered on a horizon is `η` times its area. And at every null crossing a record in its thermal state absorbs the energy that
-crosses, with the entropy `η δA`, **exactly when** the metric obeys Einstein's equation. -/
+/-- **From what a record reads to Einstein's equation.** The field is a metric with one direction of time and `m` of space. The
+most entropy that a view cut along a horizon can have is `η` times its area. And at every null crossing the vacuum leaves the least
+room under that limit, against a wave that brings the energy that crosses, **exactly when** the metric obeys Einstein's equation. -/
 theorem einstein (hm : 2 ≤ m) :
-    ∃ η : ℝ, 0 < η ∧ (∀ P, (S.registered.count P).toReal = η * (volume P).toReal) ∧
-      ((∀ p k, IsNull k → Absorbed (S.bath p) (S.heat p k) (η * S.area p k)) ↔
+    ∃ η : ℝ, 0 < η ∧ (∀ P, (S.limit.most P).toReal = η * (volume P).toReal) ∧
+      ((∀ p k, IsNull k → Holds (S.bath p) (S.heat p k) (η * S.area p k)) ↔
         ∃ Λ : ℝ, ∀ a b, einsteinTensor S.spacetime.metric a b + C Λ * S.spacetime.metric.g a b =
           C (8 * Real.pi * newtonG S.ħ η) * S.spacetime.T a b) :=
-  einstein_iff (by omega) S.spacetime S.ħ_pos S.κ_pos S.vacuum S.bath S.thermal S.registered
+  einstein_iff (by omega) S.spacetime S.ħ_pos S.κ_pos S.vacuum S.bath S.thermal S.limit
 
 /-- **The same crossings, as exchanges.** A thermal record absorbs what crosses, with the entropy `A`, exactly when finite reversible
 exchanges approach it for a patch of every size `c`. Each clears a quantum record. Its entropy tends to `c A`, and the waste to
@@ -350,8 +353,8 @@ variable (S : Premises m)
 registrations. For what it reads, `Gravity.einstein` says the rest. -/
 theorem einstein (hm : 2 ≤ m) :
     Real.logb S.n (univ.image S.record).card = m * m / (m + 1) ∧
-      ∃ η : ℝ, 0 < η ∧ (∀ P, (S.registered.count P).toReal = η * (volume P).toReal) ∧
-        ((∀ p k, IsNull k → Absorbed (S.bath p) (S.heat p k) (η * S.area p k)) ↔
+      ∃ η : ℝ, 0 < η ∧ (∀ P, (S.limit.most P).toReal = η * (volume P).toReal) ∧
+        ((∀ p k, IsNull k → Holds (S.bath p) (S.heat p k) (η * S.area p k)) ↔
           ∃ Λ : ℝ, ∀ a b, einsteinTensor S.spacetime.metric a b + C Λ * S.spacetime.metric.g a b =
             C (8 * Real.pi * newtonG S.ħ η) * S.spacetime.T a b) :=
   ⟨(routeB_of_sync (by omega) S.many S.record S.root S.sync S.written S.shared).1, S.toGravity.einstein hm⟩
@@ -362,8 +365,8 @@ registrations. So the metric has one direction of time and three of space, and `
 theorem einstein_of_primes {H : Type*} [Fintype H] [DecidableEq H] (J : PrimeRegistration H (Fin m) S.n)
     (same : ∀ x y, S.record x = S.record y ↔ J.toRegistration.record x = J.toRegistration.record y) :
     Fintype.card H = 2 ∧ m = 3 ∧ Real.logb S.n (univ.image S.record).card = 9 / 4 ∧
-      ∃ η : ℝ, 0 < η ∧ (∀ P, (S.registered.count P).toReal = η * (volume P).toReal) ∧
-        ((∀ p k, IsNull k → Absorbed (S.bath p) (S.heat p k) (η * S.area p k)) ↔
+      ∃ η : ℝ, 0 < η ∧ (∀ P, (S.limit.most P).toReal = η * (volume P).toReal) ∧
+        ((∀ p k, IsNull k → Holds (S.bath p) (S.heat p k) (η * S.area p k)) ↔
           ∃ Λ : ℝ, ∀ a b, einsteinTensor S.spacetime.metric a b + C Λ * S.spacetime.metric.g a b =
             C (8 * Real.pi * newtonG S.ħ η) * S.spacetime.T a b) := by
   obtain ⟨two, three, hw⟩ := nine_fourths_of_primes J S.many S.record same S.root S.sync S.written S.shared

@@ -7,7 +7,7 @@
 > Ian Todd, 22 December 2026
 
 The core is **556 lines** of **Lean 4** that use nothing but Mathlib, with no `sorry` and no custom axioms. It is **one theorem with
-named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **8,736 lines**. It is distilled
+named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **9,222 lines**. It is distilled
 from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths). It is not a finished unification: the assumptions that are
 left are listed below, and some of them carry a lot.
 
@@ -18,7 +18,7 @@ left are listed below, and some of them carry a lot.
 |---|---|---|
 | [`Thesis`](DimensionalUnification/Thesis.lean) | 79 | One record translates into another exactly when their join is no bigger |
 | [`Core/`](DimensionalUnification/Core) | 556 | Record, heat, Einstein's equation, in one theorem |
-| [`Hangs/`](DimensionalUnification/Hangs) | 8,101 | What derives an assumption of the core, or follows from it |
+| [`Hangs/`](DimensionalUnification/Hangs) | 8,587 | What derives an assumption of the core, or follows from it |
 | [`Chapters/`](Chapters) | 2,953 | Earlier results that the core does not use. Not part of the spine |
 | [`domains/`](domains/README.md) | 842 | Science modules, built on the chapters |
 
@@ -56,20 +56,25 @@ second table below:
 
 > Take a registration whose holders are prime modes in one exact phase. It has two holders and three indices. Let its record have
 > one direction for each index, be synchronised, and write every phase that its counts pass through. Then the record holds `n^(9/4)`
-> registrations, and a metric that it reads has one direction of time and three of space. What is registered on a horizon is `η`
-> times its area. And at every horizon a record in its thermal state takes in the energy that crosses, while its entropy rises by
-> `η` times the area gained, both to first order, **exactly when** the metric's own curvature obeys Einstein's equation, with one
-> `Λ` and `G = 1/(4ħη)`.
+> registrations, and a metric that it reads has one direction of time and three of space. Now take
+> the whole as one wave, and a horizon as a cut of it: one side is seen and the other is not. The most entropy that a view can have is
+> `η` times the area of the cut. At every horizon the vacuum leaves the least room under that limit, against a wave that brings the
+> energy that crosses, **exactly when** the metric's own curvature obeys Einstein's equation, with one `Λ` and `G = 1/(4ħη)`.
 
 No premise names three, four or `9/4`. The number put in is two: each index passes between two parties. Without the prime modes, the
 theorem holds for a record with any number `m ≥ 2` of directions, which then holds `n^(m²/(m+1))` registrations (`Premises.einstein`).
 Synchronisation is used for that number only. The part about gravity holds for any record (`Gravity.einstein`).
 
-Nothing is asked about waste. A crossing is a small change of a record in its thermal state. What such a change wastes is never
-negative, and it is zero when nothing has changed, so to first order it is zero ([`FirstLaw`](DimensionalUnification/Hangs/FirstLaw.lean)).
-In the core's language, each crossing is a limit of finite exchanges whose waste goes to zero (`Gravity.reversible`).
+**Spacetime is not a record.** Nothing is registered at the horizon here, and area is a limit, not a tally
+([`Cut`](DimensionalUnification/Hangs/Cut.lean)). The whole wave has no heat and no clock. Those belong to a view of one side of it, whose
+entropy changes by energy over temperature, to first order (`Change.first_law`). The limit need not be reached. If a small change of
+the wave, in either direction, never leaves less room under it than the vacuum does, then the balance is exact, because a least value
+has no slope (`balance_of_least_room`). A limit on changes in one direction gives only one side of the equation.
 
-![The chain from a quantum record to Einstein's equation, with what is proved below it and what is still assumed above it](docs/figures/record_to_einstein.png)
+The core tells the same step for a measurer who does keep a record. There each crossing is a limit of finite exchanges whose waste
+goes to zero ([`FirstLaw`](DimensionalUnification/Hangs/FirstLaw.lean), `Gravity.reversible`).
+
+![The chain from one wave to Einstein's equation, with what is proved below it and what is still assumed above it](docs/figures/record_to_einstein.png)
 
 The premises hold together. In [`Expanding`](DimensionalUnification/Hangs/Expanding.lean), the record of a registration between the
 prime modes 2 and 3 reads a curved, expanding universe with matter everywhere. Einstein's equation holds in it, and heat crosses
@@ -78,7 +83,8 @@ every horizon (`primes_hold`). Any record with two or more directions reads such
 | The core assumes | Now derived in | From |
 |---|---|---|
 | The second law, and that a record can be cleared with as little waste as we like | `SecondLaw`, `QuasiStatic` | a reversible step on the record and a finite bath, which starts in its thermal state and uncorrelated with the record |
-| That a crossing wastes nothing, which is the core's condition for Einstein's equation | `FirstLaw`, to first order | a horizon in its thermal state, of which the crossing is a small change |
+| That a crossing wastes nothing, which is the core's condition for Einstein's equation | `Cut`, `FirstLaw`, to first order | a view in its thermal state, of which the crossing is a small change |
+| That a horizon is in its thermal state | `Cut` (`gibbs_of_thermal`) | thermal correlations of what is seen, for finitely many levels |
 | Light is focused by curvature; the Bianchi identity | `Focusing`, `Curvature` | any smooth metric |
 | Energy is conserved | `Matter` | the wave equation of the matter |
 | The temperature of a horizon | `Unruh` | correlations that are an analytic function of the interval alone and have no bound towards the light cone |
@@ -89,9 +95,9 @@ every horizon (`primes_hold`). Any record with two or more directions reads such
 
 | Input | Where | Status |
 |---|---|---|
-| A record in its thermal state stands at each horizon, and the energy that crosses goes into it. That is the energy that the boost measures (`energy_through`) | `FirstLaw.Absorbed`; in the core, `Registers.heat_eq` | assumed |
-| The entropy of that record rises by what is registered on the area gained | `FirstLaw.Absorbed`; in the core, `Registers.area_counts` | assumed. In the core it can be put without mentioning area: what a crossing registers is read from the curvature by one linear rule, the same for every observer (`OneRule`). The two are equally strong. It need only hold up to a vanishing share of the area (`WholeCells`) |
-| What a horizon registers adds over its parts, is finite on bounded parts and is not zero. No place on a horizon is special, and every horizon registers alike | `Registrations` in `AreaCount` | assumed; then it is `η` × area, with one `η`. On a flat synchronised record that shares its separations it is derived: one registration to each unit of area (`AreaFromSync`) |
+| The energy that crosses a horizon is the energy that the view gains. That is the energy that the boost measures (`energy_through`) | `Cut.Holds`; in the core, `Registers.heat_eq` | assumed. The view has finitely many levels, and is tied to the vacuum below by its temperature only |
+| The vacuum leaves the least room under the limit on what a view can hold | `Cut.Holds`; in the core, `Registers.area_counts` | assumed, for a small change of the wave in either direction. The core has a record in its place, whose entropy area counts. In the core it can be put without mentioning area: what a crossing registers is read from the curvature by one linear rule, the same for every observer (`OneRule`). The two are equally strong. It need only hold up to a vanishing share of the area (`WholeCells`) |
+| The limit adds over the parts of a horizon, is finite on bounded parts and is not zero. No place on a horizon is special, and the limit is one for all horizons | `Capacity` in `AreaCount` | assumed; then it is `η` × area, with one `η`. Its size, and so the strength of gravity, is left free |
 | Matter is a scalar field that obeys a wave equation, with any smooth potential | `ScalarField` in `Matter` | assumed; any conserved energy will do (`Together.einstein_iff`) |
 | A vacuum's correlations near a horizon are a function of the interval alone, analytic except at time-like separation, and grow without bound towards the light cone. The bath is at a temperature at which they are thermal along the boost, in the sense of the KMS condition | `IsVacuum`, `IsThermal` in `Unruh` | assumed; nothing is asked about the field, its mass or the dimension |
 | The record reads one smooth field, over one chart, in units where a tick of its count has interval `−1` | `ReadBy` in `Together` | assumed. This asks exactly for a smooth metric with one direction of time and as many of space as the record has directions (`readBy_iff`). What the record gives is that number |
@@ -126,6 +132,9 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   three or more directions (`area_counts_iff`). If the record also shares its separations, each combination is a registration
   (`patch_written`). So on such a record, if it is flat, "area counts registrations", "synchronised" and "Minkowski's interval" are
   one condition. That a crossing adds area for what it registers is still assumed.
+- `Cut`: a horizon as a cut of a wave, with nothing registered. It replaces "area counts what is registered" by a limit that need not
+  be reached. As an input this is weaker in form and as strong in effect (`holds_iff`). It is Jacobson's maximal vacuum entanglement
+  (2015), put for a limit. `AreaFromSync` above, and `OneRule` and `WholeCells` below, are about the core's version, with a record.
 - `OneRule`: why area, and not something else. Suppose that what a crossing registers is read from the curvature by one linear rule, the
   same for every observer and at every point. There is only one such rule, up to a factor, and it reads the change of area
   (`Rule.eq_focusing`). Then Einstein's equation holds exactly when nothing is wasted (`Reads.einstein_iff_nothing_wasted`). About area

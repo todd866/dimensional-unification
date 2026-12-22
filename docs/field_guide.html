@@ -694,15 +694,15 @@
     <li><strong>Its size.</strong> Let every count tell its phases apart and never go round twice (the record is then <strong>synchronised</strong>), and let it write each phase that it passes. The record holds <code>n^(9/4)</code> registrations, out of <code>n³</code> histories. Read backwards: a record that keeps the pace <code>9/4</code> with one count of time can only have three directions.</li>
     <li><strong>Its shape.</strong> Let light go once round the record in one full count. A distance that sees no more than the record does then has one direction of time, which is the count, and one of space for each direction of the record: <strong><code>3+1</code></strong>.</li>
   </ul>
-  <p>Then comes gravity. In 1995 Ted Jacobson showed that Einstein’s equation is a heat law, <strong><code>δQ = T_U · η · δA</code></strong>. We prove it from the record, and we prove the second law, the bending of light, the conservation of energy and the temperature of a horizon on the way (<code>Hangs/</code>). Picture a horizon as a record at rest in its own warmth. Something crosses: its energy goes into the record, and the record’s entropy rises with the area gained. To first order a change like that wastes nothing, because waste is never negative and starts at zero. The result: <strong>every horizon can do this if and only if</strong> <strong><code>G + Λ g = 8π G_N T</code></strong>, with <code>G_N = 1/(4ħη)</code>.</p>
+  <p>Then comes gravity. In 1995 Ted Jacobson showed that Einstein’s equation is a heat law, <strong><code>δQ = T_U · η · δA</code></strong>. We prove when it holds, and we prove the second law, the bending of light, the conservation of energy and the temperature of a horizon on the way (<code>Hangs/</code>). Spacetime is not a record. Picture one wave, and a horizon as the edge of what you can see of it. Only your view has heat, and area limits how much entropy it can hold. Nudge the wave either way. If you never have less room to spare than in the vacuum, energy and area must balance exactly, because the bottom of a valley is flat. The result: <strong>this works at every horizon if and only if</strong> <strong><code>G + Λ g = 8π G_N T</code></strong>, with <code>G_N = 1/(4ħη)</code>.</p>
   <div class="analogy-box" style="margin-top:4pt;">
     <div class="mini">Physical Sanity Check</div>
     Do orbits agree? We prove that a circular orbit is stable <strong>if and only if <code>d &lt; 4</code></strong>. In 4+ space dimensions, planets can’t hold stable circular orbits (they spiral straight in or escape) and hydrogen atoms collapse. In 3D, orbits are valleys — like a marble resting at the bottom of a bowl, or a homeostatic feedback loop that returns to setpoint instead of running away.
   </div>
-  <div class="lean-line"><strong>Proved in Lean:</strong> <code>no_triple_aligns</code> · <code>nine_fourths_of_primes</code> · <code>EfficientRecord.shape</code> · <code>minkowski_iff</code> · <code>ehrenfest_stability_iff_lt_four</code> · <code>clausius_iff_einstein_standard</code> · <code>second_law</code> · <code>waste_rate</code> · <code>Together.Premises.einstein_of_primes</code></div>
+  <div class="lean-line"><strong>Proved in Lean:</strong> <code>no_triple_aligns</code> · <code>nine_fourths_of_primes</code> · <code>EfficientRecord.shape</code> · <code>minkowski_iff</code> · <code>ehrenfest_stability_iff_lt_four</code> · <code>clausius_iff_einstein_standard</code> · <code>second_law</code> · <code>balance_of_least_room</code> · <code>Together.Premises.einstein_of_primes</code></div>
 </div>
 
-<!-- THE CHAIN: A RECORD TO EINSTEIN -->
+<!-- THE CHAIN: A WAVE TO EINSTEIN -->
 <div class="figure" style="margin:7pt 0 6pt 0; padding:6pt 8pt 5pt 8pt;">
   <svg viewBox="0 0 680 214" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica" text-anchor="middle">
     <defs>
@@ -711,29 +711,29 @@
       </marker>
     </defs>
     <rect x="14" y="44" width="133" height="54" rx="5" fill="#172330"/>
-    <text x="80.5" y="62" fill="#fcfaf5" font-size="10.5" font-weight="bold" font-family="Georgia, serif">A quantum record</text>
-    <text x="80.5" y="76" fill="#e3eaf1" font-size="7.8">A reversible copy leaves it</text>
-    <text x="80.5" y="87" fill="#e3eaf1" font-size="7.8">with the Born weights</text>
+    <text x="80.5" y="62" fill="#fcfaf5" font-size="10.5" font-weight="bold" font-family="Georgia, serif">One wave</text>
+    <text x="80.5" y="76" fill="#e3eaf1" font-size="7.8">No clock and no heat. A</text>
+    <text x="80.5" y="87" fill="#e3eaf1" font-size="7.8">record of it is three-dimensional</text>
     <line x1="147" y1="71" x2="184" y2="71" stroke="#4f657a" stroke-width="1.8" marker-end="url(#chain)"/>
     <rect x="187" y="44" width="133" height="54" rx="5" fill="#9e6b21"/>
-    <text x="253.5" y="62" fill="#fcfaf5" font-size="10.5" font-weight="bold" font-family="Georgia, serif">Heat</text>
-    <text x="253.5" y="76" fill="#e3eaf1" font-size="7.8">Clearing it costs kT times</text>
-    <text x="253.5" y="87" fill="#e3eaf1" font-size="7.8">its entropy, or more</text>
+    <text x="253.5" y="62" fill="#fcfaf5" font-size="10.5" font-weight="bold" font-family="Georgia, serif">A view of one side</text>
+    <text x="253.5" y="76" fill="#e3eaf1" font-size="7.8">What is seen has entropy</text>
+    <text x="253.5" y="87" fill="#e3eaf1" font-size="7.8">and heat</text>
     <line x1="320" y1="71" x2="357" y2="71" stroke="#4f657a" stroke-width="1.8" marker-end="url(#chain)"/>
     <rect x="360" y="44" width="133" height="54" rx="5" fill="#233b53"/>
     <text x="426.5" y="62" fill="#fcfaf5" font-size="10.5" font-weight="bold" font-family="Georgia, serif">A horizon</text>
-    <text x="426.5" y="76" fill="#e3eaf1" font-size="7.8">Its area counts</text>
-    <text x="426.5" y="87" fill="#e3eaf1" font-size="7.8">what it registers</text>
+    <text x="426.5" y="76" fill="#e3eaf1" font-size="7.8">Where the view is cut.</text>
+    <text x="426.5" y="87" fill="#e3eaf1" font-size="7.8">Its area limits the entropy</text>
     <line x1="493" y1="71" x2="530" y2="71" stroke="#4f657a" stroke-width="1.8" marker-end="url(#chain)"/>
     <rect x="533" y="44" width="133" height="54" rx="5" fill="#2e5648"/>
     <text x="599.5" y="62" fill="#fcfaf5" font-size="10.5" font-weight="bold" font-family="Georgia, serif">Einstein’s equation</text>
-    <text x="599.5" y="76" fill="#e3eaf1" font-size="7.8">Holds exactly when</text>
-    <text x="599.5" y="87" fill="#e3eaf1" font-size="7.8">nothing is wasted</text>
+    <text x="599.5" y="76" fill="#e3eaf1" font-size="7.8">Holds exactly when the</text>
+    <text x="599.5" y="87" fill="#e3eaf1" font-size="7.8">vacuum leaves least room</text>
     <text x="14" y="12" fill="#8f2828" font-size="7.6" font-weight="bold" text-anchor="start">STILL ASSUMED</text>
     <rect x="100" y="3" width="262" height="17" rx="3" fill="#fbf4f3" stroke="#b83b3b" stroke-dasharray="4 3"/>
-    <text x="231.0" y="14.5" fill="#8f2828" font-size="7.8">The energy that crosses goes into the horizon’s record</text>
+    <text x="231.0" y="14.5" fill="#8f2828" font-size="7.8">The energy that crosses is the energy that the view gains</text>
     <rect x="370" y="3" width="296" height="17" rx="3" fill="#fbf4f3" stroke="#b83b3b" stroke-dasharray="4 3"/>
-    <text x="518.0" y="14.5" fill="#8f2828" font-size="7.8">Its entropy rises by what is registered on the area gained</text>
+    <text x="518.0" y="14.5" fill="#8f2828" font-size="7.8">The vacuum leaves the least room under a limit set by area</text>
     <path d="M 253.5 20 L 253.5 42" fill="none" stroke="#b83b3b" stroke-width="1.4" stroke-dasharray="4 3"/>
     <path d="M 426.5 20 L 426.5 42" fill="none" stroke="#b83b3b" stroke-width="1.4" stroke-dasharray="4 3"/>
     <text x="14" y="117" fill="#1f5c43" font-size="7.6" font-weight="bold" text-anchor="start">PROVED, AND HUNG OFF THE CHAIN</text>
@@ -750,14 +750,14 @@
     <text x="253.5" y="135" fill="#172330" font-size="8" font-weight="bold">SecondLaw</text>
     <text x="253.5" y="145" fill="#374151" font-size="7.8">a theorem about baths</text>
     <rect x="187" y="154" width="133" height="26" rx="3" fill="#eff6f2" stroke="#2e6b54" stroke-width="0.8"/>
-    <text x="253.5" y="165" fill="#172330" font-size="8" font-weight="bold">FirstLaw</text>
-    <text x="253.5" y="175" fill="#374151" font-size="7.8">to first order, no waste</text>
+    <text x="253.5" y="165" fill="#172330" font-size="8" font-weight="bold">Cut</text>
+    <text x="253.5" y="175" fill="#374151" font-size="7.8">entropy = energy / kT, no record</text>
     <rect x="187" y="184" width="133" height="26" rx="3" fill="#eff6f2" stroke="#2e6b54" stroke-width="0.8"/>
     <text x="253.5" y="195" fill="#172330" font-size="8" font-weight="bold">Unruh</text>
     <text x="253.5" y="205" fill="#374151" font-size="7.8">the temperature is ħκ/2π</text>
     <rect x="360" y="124" width="133" height="26" rx="3" fill="#eff6f2" stroke="#2e6b54" stroke-width="0.8"/>
     <text x="426.5" y="135" fill="#172330" font-size="8" font-weight="bold">AreaCount</text>
-    <text x="426.5" y="145" fill="#374151" font-size="7.8">the count is η × area</text>
+    <text x="426.5" y="145" fill="#374151" font-size="7.8">the limit is η × area</text>
     <rect x="360" y="154" width="133" height="26" rx="3" fill="#eff6f2" stroke="#2e6b54" stroke-width="0.8"/>
     <text x="426.5" y="165" fill="#172330" font-size="8" font-weight="bold">Focusing</text>
     <text x="426.5" y="175" fill="#374151" font-size="7.8">curvature focuses light</text>
@@ -774,7 +774,7 @@
     <text x="599.5" y="195" fill="#172330" font-size="8" font-weight="bold">Together, Expanding</text>
     <text x="599.5" y="205" fill="#374151" font-size="7.8">one theorem, one universe</text>
   </svg>
-  <div class="fig-cap"><strong>Figure 3.</strong> From a quantum record to Einstein’s equation. Each green box is a file that removes an assumption or follows from the chain. The dashed boxes are the two physical identifications that are left. The <code>README</code> lists every premise.</div>
+  <div class="fig-cap"><strong>Figure 3.</strong> The chain to Einstein’s equation. Each green box is a file that removes an assumption or follows from the chain. The dashed boxes are the two physical identifications that are left. The <code>README</code> lists every premise.</div>
 </div>
 
 <!-- SVG 3: STRATIFIED SPHERE + GOLDILOCKS V-CURVE -->
@@ -1003,14 +1003,14 @@
       <li><code>n</code>-latch hysteresis forces <code>≥ 2^n</code> states (no fixed number of states suffices).</li>
       <li>Two-way anchor⇄substrate entanglement, silent subroutines, tick-only history tape, and 4-domain reversible translation.</li>
       <li>Two independent sites tick differently at the same metatime step (local proper time &amp; heat).</li>
-      <li>A registration between prime modes in exact phase has two holders and three indices. If its record is synchronised and writes every phase it counts through, it has <code>n^(9/4)</code> registrations. A metric that it reads is <code>3+1</code>, and Einstein’s equation is the heat law of the horizons.</li>
+      <li>A registration between prime modes in exact phase has two holders and three indices. If its record is synchronised and writes every phase it counts through, it has <code>n^(9/4)</code> registrations. A metric that it reads is <code>3+1</code>, and Einstein’s equation is the heat law of every view cut at a horizon.</li>
       <li>All these premises hold together in one expanding universe.</li>
     </ul>
   </div>
   <div class="callout red">
     <div class="callout-title">Still Open (Explicit Next Engineering)</div>
     <ul style="margin-bottom:0;font-size:7.9pt;line-height:1.3;">
-      <li><strong>Two identifications on the way to gravity:</strong> that a record in its thermal state stands at each horizon and takes in the energy that crosses, and that its entropy rises by what is registered on the area gained. (<code>nine-fourths</code> works on the same gap from the links: <code>Whole.Links</code>, <code>Whole.Balanced</code>.)</li>
+      <li><strong>Two identifications on the way to gravity:</strong> a horizon is a cut of a wave, not a record. The energy that crosses is taken to be what the view gains, and the vacuum to leave the least room under a limit set by area. (<code>nine-fourths</code> works on the same gap from the links: <code>Whole.Links</code>, <code>Whole.Balanced</code>.)</li>
       <li><strong>Wiring local clocks into gravity:</strong> our <code>LocalAnchorNetwork</code> proves differential ticks across sites, while PR <code>#456</code> in <code>nine-fourths</code> still uses a uniform global 1-bit tick between QM and GR. Connecting the two is the #1 seam left.</li>
       <li><strong>Full analytic ζ(s) / Type-III algebra:</strong> <code>S2</code> proves the real-axis transition at <code>β = 1</code>; the complex zeros on <code>Re(s) = 1/2</code> and infinite von Neumann algebras are outside this lean repo.</li>
       <li><strong>Why records are like this:</strong> why they synchronise and write every phase they count through, with one direction for each index; why each holder is one prime mode; and why there is a metric for them to read.</li>

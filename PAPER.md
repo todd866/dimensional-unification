@@ -244,9 +244,8 @@ conservation of energy and the Unruh temperature as given. In `Hangs/` each of t
   except at time-like separation, that grows without bound towards the light cone. They are thermal
   along a boost of strength `κ` at `ħκ/2π` and at no other temperature (`temperature_unique`). Nothing is
   asked about the field, its mass or the dimension.
-- **Area (`AreaCount`).** A count of what is registered that adds over parts, is finite on bounded parts
-  and not zero, and has no special place is `η` times area. On a flat synchronised record that shares its
-  separations it is one registration to each unit of area (`AreaFromSync`). As a patch of horizon shrinks, the energy through it and the area it gains fall
+- **Area (`AreaCount`).** Area is a limit on the entropy of a view, not a tally of registrations. A limit
+  that adds over parts, is finite on bounded parts and not zero, and has no special place is `η` times area. As a patch of horizon shrinks, the energy through it and the area it gains fall
   in the same proportion.
 - **The shape of the metric (`RecordCone`, `Together`).** A record reads a field as its interval when the
   interval is quadratic, does not tell a phase from its reverse, and makes a full turn of the record
@@ -262,16 +261,26 @@ conservation of energy and the Unruh temperature as given. In `Hangs/` each of t
 `Together.Premises.einstein_of_primes` is the result. A registration between prime modes in one exact
 phase has two holders and three indices. Let its record be synchronised and write every phase that its
 counts pass through. It holds `n^(9/4)` registrations, and a metric that it reads has signature
-`− + + +`. Then, at every null crossing, a record in its
-thermal state takes in the energy `δQ` that crosses while its entropy rises by `η δA`, to leading order
-in the size of the patch, **exactly when** that metric obeys Einstein's equation, with one `Λ` and
+`− + + +`. Take the whole as one wave, and a
+horizon as a cut of it. Then, at every null crossing, the vacuum leaves the least room under the limit
+`η × area`, against a wave that brings the view the energy `δQ` that crosses, to leading order in the size
+of the patch, **exactly when** that metric obeys Einstein's equation, with one `Λ` and
 `G_N = 1/(4ħη)`. No premise names three, four or `9/4`. The number put in is two: an index passes
 between two parties. Without the prime modes the equivalence holds for a record with any number
 `m ≥ 2` of directions, in `m + 1` dimensions, and the record holds `n^(m²/(m+1))` registrations
 (`Premises.einstein`). Synchronisation is used for that number only: the equivalence holds for what any
 record reads (`Gravity.einstein`).
 
-Nothing is asked about waste. The same crossings are limits of finite exchanges, each clearing a record.
+**A cut, not a record (`Cut`).** Nothing is registered at the horizon. The whole wave does not change under
+the boost, so it has no clock (`thermalWave_still`), and what is done to the unseen side is not seen
+(`cut_blind`). If what is seen has thermal correlations, it is in its thermal state (`gibbs_of_thermal`), and
+when the wave changes its von Neumann entropy changes by `δQ/T` to first order (`first_law`). Let a limit
+stand over that entropy. If the wave can change in either direction and never leaves less room than the
+vacuum does, the limit changes by exactly `δQ/T` (`balance_of_least_room`), whether or not it is reached. If
+only one direction is allowed, only an inequality follows (`le_of_least_room_ahead`). The hypothesis is
+Jacobson's (2015), that the vacuum's entanglement is maximal, put for a limit.
+
+For a measurer who does keep a record, the same crossings are limits of finite exchanges, each clearing it.
 Its entropy tends to `η δA`, the heat to `δQ` and the waste to zero (`Gravity.reversible`). Where the equation
 fails, waste measures by how much: on a patch of size `c`, a finite exchange that matches heat and area
 exactly wastes `T_U η c (8πG_N T − R)(k, k)` (`waste_is_the_defect`).
@@ -281,9 +290,10 @@ expanding universe with matter everywhere. Einstein's equation holds in it, and 
 horizon (`Expanding.primes_hold`). Any record with two or more directions reads such a universe,
 synchronised or not (`Expanding.gravity_holds`).
 
-Two physical identifications are left, and both are about the record that stands at the horizon. The
-energy that crosses goes into it (`δQ`), and its entropy rises by what is registered on the area gained
-(`η δA`).
+Two physical identifications are left, and both are about the view from one side of the cut. The energy
+that crosses is the energy it gains (`δQ`), and the vacuum leaves the least room under a limit that goes by
+the area of the cut (`η δA`). The view has finitely many levels. It is tied to the vacuum's correlations by
+its temperature, and is not computed from the field.
 
 ---
 

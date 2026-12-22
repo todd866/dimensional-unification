@@ -3,13 +3,14 @@ import DimensionalUnification.Hangs.Focusing
 /-!
 # Why area, and why heat and area share a factor
 
-The core assumes that the entropy registered at a horizon is `η` times area, and that the heat and the area change of a
+The core assumes that entropy at a horizon goes by `η` times area, and that the heat and the area change of a
 crossing carry the same factor `c`. This file says where both come from.
 
-**Area.** `Registrations` is a count of what is registered on each part of a small patch of horizon. It adds over separate
-parts, it is finite on bounded parts, it is not zero, and no place on the patch is special. `count_eq_area`: any such count is
-`η` times area, for one `η > 0`. Nothing about area is put in. `count_after_transport`: when the rays carry the patch along with
-expansion `θ`, the count changes at the rate `θ` times itself.
+**Area.** `Capacity` is the most entropy that a view cut along each part of a small patch of horizon can have. It is a limit, not a
+tally: nothing has to be registered there, and the limit need not be reached. It adds over separate parts, it is finite on bounded
+parts, it is not zero, and no place on the patch is special. `eq_area`: any such limit is `η` times area, for one `η > 0`. Nothing
+about area is put in. `after_transport`: when the rays carry the patch along with expansion `θ`, the limit changes at the rate `θ`
+times itself.
 
 **The factor.** Let the rays reach a point `p` with no expansion there, and take the piece of horizon within the distance `ℓ`
 before `p`.
@@ -28,42 +29,42 @@ open scoped ContDiff
 
 noncomputable section
 
-/-! ## 1. A count that adds and has no special place is area -/
+/-! ## 1. A limit that adds and has no special place is area -/
 
-/-- What is registered on each part of a small patch of horizon with `n` directions across it. -/
-structure Registrations (n : ℕ) where
+/-- The most entropy that a view cut along each part of a small patch of horizon can have. The patch has `n` directions across it. -/
+structure Capacity (n : ℕ) where
   /-- It adds over separate parts: it is a measure. -/
-  count : Measure (EuclideanSpace ℝ (Fin n))
-  finite : IsFiniteMeasureOnCompacts count
+  most : Measure (EuclideanSpace ℝ (Fin n))
+  finite : IsFiniteMeasureOnCompacts most
   /-- No place on the patch is special. -/
-  even : count.IsAddLeftInvariant
-  something : count ≠ 0
+  even : most.IsAddLeftInvariant
+  something : most ≠ 0
 
 variable {n : ℕ}
 
-/-- **What is registered is `η` times area.** -/
-theorem Registrations.count_eq_area (N : Registrations n) :
-    ∃ η : ℝ, 0 < η ∧ ∀ P : Set (EuclideanSpace ℝ (Fin n)), (N.count P).toReal = η * (volume P).toReal := by
+/-- **The limit is `η` times area.** -/
+theorem Capacity.eq_area (N : Capacity n) :
+    ∃ η : ℝ, 0 < η ∧ ∀ P : Set (EuclideanSpace ℝ (Fin n)), (N.most P).toReal = η * (volume P).toReal := by
   have := N.finite
   have := N.even
-  have h := Measure.isAddLeftInvariant_eq_smul N.count (volume : Measure (EuclideanSpace ℝ (Fin n)))
-  set r := Measure.addHaarScalarFactor N.count (volume : Measure (EuclideanSpace ℝ (Fin n)))
+  have h := Measure.isAddLeftInvariant_eq_smul N.most (volume : Measure (EuclideanSpace ℝ (Fin n)))
+  set r := Measure.addHaarScalarFactor N.most (volume : Measure (EuclideanSpace ℝ (Fin n)))
   have hr : r ≠ 0 := fun h0 => N.something (by rw [h, h0, zero_smul])
   refine ⟨r, NNReal.coe_pos.mpr (pos_iff_ne_zero.mpr hr), fun P => ?_⟩
   rw [h]
   simp [ENNReal.toReal_mul]
 
-/-- **The count changes at the rate of the expansion.** Neighbouring rays move the patch by `1 + t B` to first order in the
+/-- **The limit changes at the rate of the expansion.** Neighbouring rays move the patch by `1 + t B` to first order in the
 distance `t` along them. The trace of `B` is the expansion. -/
-theorem Registrations.count_after_transport (N : Registrations n) (B : Matrix (Fin n) (Fin n) ℝ)
+theorem Capacity.after_transport (N : Capacity n) (B : Matrix (Fin n) (Fin n) ℝ)
     (P : Set (EuclideanSpace ℝ (Fin n))) :
-    HasDerivAt (fun t : ℝ => (N.count (Matrix.toEuclideanLin (1 + t • B) '' P)).toReal)
-      (B.trace * (N.count P).toReal) 0 := by
+    HasDerivAt (fun t : ℝ => (N.most (Matrix.toEuclideanLin (1 + t • B) '' P)).toReal)
+      (B.trace * (N.most P).toReal) 0 := by
   have := N.finite
   have := N.even
-  have h := Measure.isAddLeftInvariant_eq_smul N.count (volume : Measure (EuclideanSpace ℝ (Fin n)))
-  have himage : ∀ t : ℝ, (N.count (Matrix.toEuclideanLin (1 + t • B) '' P)).toReal =
-      |(1 + t • B).det| * (N.count P).toReal := fun t => by
+  have h := Measure.isAddLeftInvariant_eq_smul N.most (volume : Measure (EuclideanSpace ℝ (Fin n)))
+  have himage : ∀ t : ℝ, (N.most (Matrix.toEuclideanLin (1 + t • B) '' P)).toReal =
+      |(1 + t • B).det| * (N.most P).toReal := fun t => by
     have hdet : LinearMap.det (Matrix.toEuclideanLin (1 + t • B)) = (1 + t • B).det := by
       rw [Matrix.toEuclideanLin_eq_toLin_orthonormal, LinearMap.det_toLin]
     rw [h, smul_apply, smul_apply, Measure.addHaar_image_linearMap, hdet]
@@ -214,7 +215,7 @@ end
 
 end DimensionalUnification.Geometry
 
-#print axioms DimensionalUnification.Geometry.Registrations.count_eq_area
-#print axioms DimensionalUnification.Geometry.Registrations.count_after_transport
+#print axioms DimensionalUnification.Geometry.Capacity.eq_area
+#print axioms DimensionalUnification.Geometry.Capacity.after_transport
 #print axioms DimensionalUnification.Geometry.heat_of_patch
 #print axioms DimensionalUnification.Geometry.area_of_patch
