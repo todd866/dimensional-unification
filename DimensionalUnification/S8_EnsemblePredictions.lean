@@ -154,7 +154,7 @@ theorem ensemble_tick_fraction_heat_density
 /-! ## Section 3: Explicit 2-Bit Misaligned-Projection Witness -/
 
 /-- **Explicit oscillator/basis projection incompatibility witness:** on a 2-bit joint state
-(`Fin 2 → Bool`), the two 1-bit readouts `π₁ x := x 0` and `π₂ x := xor (x 0) (x 1)` admit no
+(`Fin 2 → Bool`), the two 1-bit readouts `π₁ x := x 0` and `π₂ x := xor (x 0) (x 1)` have no
 direct 1-bit translator, force mandatory erasure heat for every 1-bit bridge, and are bridged
 losslessly at the unique Goldilocks thermodynamic minimum by a finite 2-bit mediator (`W = Fin 2 → Bool`). -/
 theorem oscillator_projection_incompatibility
