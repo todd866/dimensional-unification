@@ -1,6 +1,6 @@
 use dimensional_unification_domains::{
     criticality, landauer_bit, machine_learning, molecular_bio, neurophysiology, quantum_chemistry,
-    turbulence_fluids, K_B,
+    quantum_horizon, turbulence_fluids, K_B,
 };
 
 fn main() {
@@ -60,5 +60,15 @@ fn main() {
         100 - stiff,
         s100 / s10,
         criticality::ising_2d_corr_length_nm(1.0, 0.01)
+    );
+
+    let inv_s2 = 1.0 / 2.0_f64.sqrt();
+    let (pg, pb, pa, _) = quantum_horizon::stinespring_cnot_dephasing((inv_s2, 0.0), (inv_s2, 0.0));
+    println!(
+        "[QuantumHorizon]   CNOT global_purity={:.1}  local_purity {:.1}->{:.1}  ΔA/bit={:.3e} m² (4 ln2 ℓ_P²)",
+        pg,
+        pb,
+        pa,
+        quantum_horizon::horizon_area_per_bits_m2(1)
     );
 }

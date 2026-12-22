@@ -39,7 +39,7 @@ each site's finite mediator `k = m i` yields exact summed heat savings
 bridge. -/
 theorem ensemble_bridge_heat_scaling
     {bath : ThermalBath} {N b : ℕ} {m : Fin N → ℕ} {α : ℝ}
-    (hN : 0 < N) (hbm : ∀ i : Fin N, b < m i) (hα0 : 0 < α) (hα1 : α < 1) :
+    (hN : 0 < N) (hbm : ∀ i : Fin N, b < m i) (_hα0 : 0 < α) (hα1 : α < 1) :
     (∑ i : Fin N, totalBridgeFloor bath (m i) α b -
         ∑ i : Fin N, totalBridgeFloor bath (m i) α (m i) =
       ∑ i : Fin N, (1 - α) * ((m i - b : ℕ) : ℝ) * (bath.kT * Real.log 2)) ∧

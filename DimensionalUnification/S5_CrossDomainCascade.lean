@@ -123,7 +123,7 @@ theorem incompatible_low_dim_needs_higher_dim_translator
       if h : ∃ x : Fin n → Bool, embed x = w then π₂ (Classical.choose h) else defaultR₂
     refine ⟨embed, decode, fun x => ?_⟩
     have hx : ∃ y : Fin n → Bool, embed y = embed x := ⟨x, rfl⟩
-    simp only [decode, dif_pos hx]
+    simp only [decode, hx, ↓reduceDIte]
     have hEq : Classical.choose hx = x := embed.injective (Classical.choose_spec hx)
     rw [hEq]
 

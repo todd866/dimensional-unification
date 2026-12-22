@@ -1,4 +1,4 @@
-import DimensionalUnification.S9_LivingIngress
+import DimensionalUnification.S10_QuantumHorizonBridge
 
 /-!
 # Dimensional Unification: Capstone and Foundation Audit
@@ -8,12 +8,14 @@ hot–cold transition → dimensionality thermodynamics (including the Goldilock
 hysteresis programs & entangled anchor → expand–collapse cascade, finite local bubble &
 differential proper time → emergent `3+1` spacetime & Jacobson gravity → six-regime dimensional
 classification → ensemble heat scaling, tick-fraction heat density & explicit projection witness →
-thermodynamic ingress of living systems, with `#print axioms` checks on every headline theorem.
+thermodynamic ingress of living systems → exact quantum pinching, Stinespring CNOT dephasing &
+Bekenstein–Hawking–Jacobson area quantum per registered bit, with `#print axioms` checks on every
+headline theorem.
 -/
 
 namespace DimensionalUnification
 
-open S0 S1 S2 S3 S4 S5 S6 S7 S8 S9
+open S0 S1 S2 S3 S4 S5 S6 S7 S8 S9 S10
 
 /-- Full chain summary across Chapters 0–7. -/
 theorem dimensional_unification_capstone :
@@ -149,3 +151,10 @@ end DimensionalUnification
 #print axioms DimensionalUnification.S9.living_dimensional_ingress
 #print axioms DimensionalUnification.S9.metabolic_budget_bounds_depth
 #print axioms DimensionalUnification.S9.evolutionary_ingress_ladder
+#print axioms DimensionalUnification.S10.pinch_trace_and_idempotent
+#print axioms DimensionalUnification.S10.pinching_strictly_reduces_purity_iff
+#print axioms DimensionalUnification.S10.unitary_preserves_trace_and_purity
+#print axioms DimensionalUnification.S10.cnot4_unitary
+#print axioms DimensionalUnification.S10.qubit_stinespring_cnot_dephasing
+#print axioms DimensionalUnification.S10.bekenstein_jacobson_area_per_bit
+#print axioms DimensionalUnification.S10.differential_local_horizon_area_shift

@@ -5,6 +5,7 @@ pub mod machine_learning;
 pub mod molecular_bio;
 pub mod neurophysiology;
 pub mod quantum_chemistry;
+pub mod quantum_horizon;
 pub mod turbulence_fluids;
 
 /// Exact SI Boltzmann constant (J/K, 2019 redefinition).
