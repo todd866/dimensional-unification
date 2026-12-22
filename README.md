@@ -7,7 +7,7 @@
 > Ian Todd, 22 December 2026
 
 The core is **556 lines** of **Lean 4** that use nothing but Mathlib, with no `sorry` and no custom axioms. It is **one theorem with
-named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **15,307 lines**. It is distilled
+named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **15,534 lines**. It is distilled
 from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths). It is not a finished unification: the assumptions that are
 left are listed below, and some of them carry a lot.
 
@@ -19,7 +19,7 @@ left are listed below, and some of them carry a lot.
 | [`Whole`](DimensionalUnification/Whole.lean) | 607 | The high-dimensional whole: one reversible history of all the prime modes |
 | [`Thesis`](DimensionalUnification/Thesis.lean) | 81 | One record translates into another exactly when their join is no bigger |
 | [`Core/`](DimensionalUnification/Core) | 556 | Record, heat, Einstein's equation, in one theorem |
-| [`Hangs/`](DimensionalUnification/Hangs) | 14,063 | What derives an assumption of the core, or follows from it |
+| [`Hangs/`](DimensionalUnification/Hangs) | 14,290 | What derives an assumption of the core, or follows from it |
 | [`Chapters/`](Chapters) | 2,953 | Earlier results that the core does not use. Not part of the spine |
 | [`domains/`](domains/README.md) | 842 | Science modules, built on the chapters |
 
@@ -206,6 +206,12 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   is finite. The proofs do not use how many. `WholeCut` below takes the wave from the prime modes. It replaces "area counts what is registered" by a limit that need not
   be reached. As an input this is weaker in form and as strong in effect (`holds_iff`). It is Jacobson's maximal vacuum entanglement
   (2015), put for a limit. `AreaFromSync` above, and `OneRule` and `WholeCells` below, are about the core's version, with a record.
+- `Reached`: what "the vacuum leaves the least room" comes to. It follows when the cap bounds every view and the vacuum's view fills
+  it (`holds_of_fills`), but that says no more than the balance itself (`fills_iff`): the view and the cap in `Cut.Holds` are chosen
+  for each crossing, so the row stays until a cap fixed in advance, read from the whole, is shown to be filled. Filling need not be
+  exact. Views whose room at the vacuum goes to zero give the balance exactly, if one bound `C` holds the room within `C x²` of its
+  tangent (`balance_of_nearly_fills`); one view gives the slope to within `2 √(C ε)` (`abs_slope_le_sqrt`); and without one `C` any
+  slope fits (`any_slope_without_one_curvature`). Changes of the wave in one direction give one side only (`le_of_nearly_fills_ahead`).
 - `FixedBackground`: what the premise "spacetime is read from the whole" does. Without it the geometry is a stage. Every view can still
   be thermal, take in the energy that crosses, and stay under `η × area`, but there is no gravity (`limit_without_gravity`). On one
   geometry the vacuum can leave the least room for one amount of matter only (`one_matter`). With the premise, `WholeReadings` below

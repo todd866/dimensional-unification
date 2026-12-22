@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "spine": {
-    "files": 57,
-    "lines": 15307,
-    "axiom_checks": 295,
+    "files": 58,
+    "lines": 15534,
+    "axiom_checks": 302,
     "chapters": [
       {
         "file": "DimensionalUnification/Core/Chain.lean",
@@ -148,6 +148,10 @@
       {
         "file": "DimensionalUnification/Hangs/QuasiStatic.lean",
         "lines": 459
+      },
+      {
+        "file": "DimensionalUnification/Hangs/Reached.lean",
+        "lines": 227
       },
       {
         "file": "DimensionalUnification/Hangs/RecordCone.lean",
@@ -316,7 +320,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 19102,
-    "axiom_checks": 404
+    "lean_lines": 19329,
+    "axiom_checks": 411
   }
 }

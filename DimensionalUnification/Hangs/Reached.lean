@@ -71,6 +71,12 @@ theorem exists_fills {Q A : ℝ} (h : Q = b.kT * A) :
     linarith
   · unfold Change.room; ring
 
+/-- **Filling says no more than the balance.** Some view fills some cap that changes by `A` exactly when `Q = kT · A`. So `Fills` is
+`Cut.Holds` in another form, and removes nothing by itself: what would remove it is a cap fixed in advance, not chosen for the view. -/
+theorem fills_iff {Q A : ℝ} :
+    (∃ (X : Change b) (cap : ℝ → ℝ), HasDerivAt X.energy Q 0 ∧ HasDerivAt cap A 0 ∧ Fills X cap) ↔ Q = b.kT * A :=
+  ⟨fun ⟨X, _, hQ, hA, h⟩ => balance_of_fills X hQ hA h, exists_fills⟩
+
 end Fills
 
 /-! ## Nearly filled -/
@@ -157,6 +163,20 @@ theorem slope_nonneg_of_nearly_ahead {f : ℕ → ℝ → ℝ} {D C r : ℝ} {ε
   have h3 : C * t ^ 2 ≤ |C| * t ^ 2 := mul_le_mul_of_nonneg_right (le_abs_self C) (sq_nonneg t)
   nlinarith [abs_nonneg C]
 
+/-- **The premises of `slope_zero_of_nearly` hold together**, for any slack that goes to zero. -/
+theorem nearly_witness {ε : ℕ → ℝ} (hε : ∀ n, 0 ≤ ε n) (C : ℝ) (hC : 0 ≤ C) :
+    ∀ n x, 0 ≤ ε n + C * x ^ 2 ∧ (ε n + C * x ^ 2 ≤ (ε n + C * 0 ^ 2) + 0 * x + C * x ^ 2) := fun n x =>
+  ⟨by have := hε n; positivity, by simp⟩
+
+/-- **One curvature bound is needed.** Without it any slope fits: with slack `ε > 0`, the room `ε + D x + D² x² / (4 ε)` is never
+negative, is `ε` at the vacuum, and has slope `D`, whatever `D` is. Its curvature `D² / (4 ε)` grows without bound as `ε` goes to
+zero. -/
+theorem any_slope_without_one_curvature (D : ℝ) {ε : ℝ} (hε : 0 < ε) (x : ℝ) :
+    0 ≤ ε + D * x + D ^ 2 / (4 * ε) * x ^ 2 := by
+  have h : ε + D * x + D ^ 2 / (4 * ε) * x ^ 2 = (2 * ε + D * x) ^ 2 / (4 * ε) := by field_simp; ring
+  rw [h]
+  positivity
+
 /-! ## The balance from views that nearly fill the cap -/
 
 variable {b : ThermalBath}
@@ -200,6 +220,8 @@ end DimensionalUnification.Reached
 
 #print axioms DimensionalUnification.Reached.holds_of_fills
 #print axioms DimensionalUnification.Reached.exists_fills
+#print axioms DimensionalUnification.Reached.fills_iff
+#print axioms DimensionalUnification.Reached.any_slope_without_one_curvature
 #print axioms DimensionalUnification.Reached.abs_slope_le_sqrt
 #print axioms DimensionalUnification.Reached.balance_of_nearly_fills
 #print axioms DimensionalUnification.Reached.le_of_nearly_fills_ahead
