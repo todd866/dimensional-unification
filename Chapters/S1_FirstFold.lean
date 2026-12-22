@@ -47,28 +47,6 @@ section Gibbs
 
 variable {ι : Type*} [Fintype ι] [Nonempty ι]
 
-/-- Partition function `Z(β) = ∑ i, exp (-β E_i)`. -/
-noncomputable def partition (E : ι → ℝ) (β : ℝ) : ℝ :=
-  ∑ i, Real.exp (-β * E i)
-
-theorem partition_pos (E : ι → ℝ) (β : ℝ) : 0 < partition E β :=
-  Finset.sum_pos (fun _ _ => Real.exp_pos _) Finset.univ_nonempty
-
-/-- Gibbs state produced by a fold at inverse temperature `β`. -/
-noncomputable def gibbsDist (E : ι → ℝ) (β : ℝ) : ProbDist ι where
-  prob i := Real.exp (-β * E i) / partition E β
-  nonneg i := div_nonneg (Real.exp_pos _).le (partition_pos E β).le
-  sum_eq_one := by
-    rw [← Finset.sum_div]
-    exact div_self (partition_pos E β).ne'
-
-theorem gibbsDist_pos (E : ι → ℝ) (β : ℝ) (i : ι) : 0 < (gibbsDist E β).prob i :=
-  div_pos (Real.exp_pos _) (partition_pos E β)
-
-/-- Expected energy under a distribution `p`. -/
-noncomputable def meanEnergy (E : ι → ℝ) (p : ProbDist ι) : ℝ :=
-  ∑ i, p.prob i * E i
-
 /-- Energy locked by the fold relative to the unfolded homogeneous state `uniform`. -/
 noncomputable def lockedEnergy (E : ι → ℝ) (β : ℝ) : ℝ :=
   meanEnergy E ProbDist.uniform - meanEnergy E (gibbsDist E β)
@@ -76,23 +54,6 @@ noncomputable def lockedEnergy (E : ι → ℝ) (β : ℝ) : ℝ :=
 /-- Information created by the fold: `I(β) = H(uniform) - H(gibbsDist E β)`. -/
 noncomputable def foldInfo (E : ι → ℝ) (β : ℝ) : ℝ :=
   infoDeficit (gibbsDist E β)
-
-theorem log_gibbsDist (E : ι → ℝ) (β : ℝ) (i : ι) :
-    Real.log ((gibbsDist E β).prob i) = -β * E i - Real.log (partition E β) := by
-  unfold gibbsDist
-  rw [Real.log_div (Real.exp_pos _).ne' (partition_pos E β).ne', Real.log_exp]
-
-theorem shannonEntropy_gibbsDist (E : ι → ℝ) (β : ℝ) :
-    shannonEntropy (gibbsDist E β) = β * meanEnergy E (gibbsDist E β) + Real.log (partition E β) := by
-  unfold shannonEntropy meanEnergy
-  simp_rw [log_gibbsDist]
-  have hrew : ∀ i : ι,
-      (gibbsDist E β).prob i * (-β * E i - Real.log (partition E β)) =
-        -β * ((gibbsDist E β).prob i * E i) - (gibbsDist E β).prob i * Real.log (partition E β) := by
-    intro i; ring
-  simp_rw [hrew, Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.sum_mul,
-    (gibbsDist E β).sum_eq_one, one_mul]
-  ring
 
 /-- **Exact locked-energy identity:**
 `I(ρ_β) = β · L(ρ_β) - D(ρ₀ ‖ ρ_β)`. -/

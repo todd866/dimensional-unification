@@ -226,19 +226,15 @@ theorem jacobson_pointwise {d : ℕ} (hd : 3 ≤ d) (H : HorizonThermo d) :
   obtain ⟨f, hf, huniq⟩ := symm_eq_smul_minkowski_of_null_vanish hd (α • H.T - H.R) hSymm hNull
   exact ⟨f, eq_add_of_sub_eq' hf, fun f' hf' => huniq f' (sub_eq_of_eq_add' hf')⟩
 
-def scalarMetricField {M : Type*} (d : ℕ) (f : M → ℝ) : M → Matrix (Fin d) (Fin d) ℝ :=
-  fun x => f x • minkowskiMatrix d
-
+/-- What the gravity step takes from geometry: the stress tensor and the Ricci tensor in a frame at each point, and one
+identity that joins them. -/
 structure SpacetimeDiffGeom (M : Type*) (d : ℕ) where
   T : M → Matrix (Fin d) (Fin d) ℝ
   R : M → Matrix (Fin d) (Fin d) ℝ
-  div : (M → Matrix (Fin d) (Fin d) ℝ) →ₗ[ℝ] (M → Fin d → ℝ)
-  extDeriv : (M → ℝ) →ₗ[ℝ] (M → Fin d → ℝ)
-  div_T_eq_zero : div T = 0
-  contracted_bianchi :
-    div R = ((1 / 2 : ℝ)) • extDeriv (fun x => minkowskiTrace (R x))
-  div_scalar_metric : ∀ f : M → ℝ, div (scalarMetricField d f) = extDeriv f
-  connected_const : ∀ f : M → ℝ, extDeriv f = 0 → ∃ c : ℝ, ∀ x : M, f x = c
+  /-- Conservation of `T` with the Bianchi identity, in the only form that is used: if `α T - R` is a multiple `f` of the
+  metric at every point, then `f + ½ tr R` is one constant. -/
+  bianchi : ∀ (α : ℝ) (f : M → ℝ), (∀ x, α • T x = R x + f x • minkowskiMatrix d) →
+    ∃ Λ : ℝ, ∀ x, f x + (1 / 2 : ℝ) * minkowskiTrace (R x) = Λ
 
 theorem einstein_of_proportional_and_bianchi {M : Type*} {d : ℕ}
     (S : SpacetimeDiffGeom M d) (α : ℝ) (f : M → ℝ)
@@ -246,22 +242,10 @@ theorem einstein_of_proportional_and_bianchi {M : Type*} {d : ℕ}
     ∃ Λ : ℝ, ∀ x : M,
       S.R x - ((1 / 2 : ℝ) * minkowskiTrace (S.R x)) • minkowskiMatrix d +
         Λ • minkowskiMatrix d = α • S.T x := by
-  have hField : α • S.T = S.R + scalarMetricField d f := funext hEq
-  have hDiv : (0 : M → Fin d → ℝ) =
-      ((1 / 2 : ℝ)) • S.extDeriv (fun x => minkowskiTrace (S.R x)) + S.extDeriv f := by
-    have h := congrArg S.div hField
-    rw [map_smul, map_add, S.div_T_eq_zero, smul_zero, S.contracted_bianchi,
-      S.div_scalar_metric] at h
-    exact h
-  have hZero : S.extDeriv (f + ((1 / 2 : ℝ)) • (fun x => minkowskiTrace (S.R x))) = 0 := by
-    rw [map_add, map_smul, add_comm]; exact hDiv.symm
-  obtain ⟨Λ, hΛ⟩ := S.connected_const _ hZero
+  obtain ⟨Λ, hΛ⟩ := S.bianchi α f hEq
   refine ⟨Λ, fun x => ?_⟩
-  have hfx : f x = -(1 / 2 : ℝ) * minkowskiTrace (S.R x) + Λ := by
-    have hx := hΛ x; simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul] at hx; linarith
-  have hx := hEq x
-  rw [hfx, add_smul, neg_mul, neg_smul] at hx
-  rw [hx, sub_eq_add_neg, add_assoc]
+  have hfx : f x = -((1 / 2 : ℝ) * minkowskiTrace (S.R x)) + Λ := by linarith [hΛ x]
+  rw [hEq x, hfx, add_smul, neg_smul, sub_eq_add_neg, add_assoc]
 
 structure SpacetimeHorizonField (M : Type*) (d : ℕ) extends SpacetimeDiffGeom M d where
   η : ℝ

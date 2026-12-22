@@ -6,11 +6,12 @@ and strictly audited while welcoming domain-specific Lean 4 and pure-`std` Rust 
 
 ## Architecture & Isolation Rules
 
-- **Core spine (`DimensionalUnification/`):** Minimal chapter chain (`S0`–`S11`+) plus `Capstone`.
-  Keep new domain applications out of the core spine unless they prove a genuinely cross-domain
-  structural theorem.
+- **Spine (`DimensionalUnification/`):** `Thesis`, `Core/` and `Hangs/`. The core never imports what hangs
+  off it. A file hangs there if it derives an input of the core or follows from its theorem.
+- **Chapters (`Chapters/`):** `S0`–`S11` and `Capstone`, which the core does not use. A chapter may import
+  the spine, and the spine never imports a chapter.
 - **Granular domain bridges (`domains/lean/Domains/`):** Optional Lake library (`Domains`) importing
-  only the spine chapters it needs. Register every headline theorem in `domains/lean/Domains.lean`
+  only the chapters it needs. Register every headline theorem in `domains/lean/Domains.lean`
   with `#print axioms`.
 - **Numerical evaluators (`domains/rust/`):** Zero-dependency pure-`std` Rust crate mirroring the
   Lean bridges with unit tests and CLI/JSON output (`--json`).
@@ -42,7 +43,7 @@ output must be a subset of `[propext, Classical.choice, Quot.sound]`.
 
 ## Adding a New Domain Bridge
 
-1. Create `domains/lean/Domains/<Topic>.lean` importing the lowest spine chapter required.
+1. Create `domains/lean/Domains/<Topic>.lean` importing the lowest chapter required.
 2. Add `#print axioms` entries for its headline theorems in `domains/lean/Domains.lean`.
 3. Add a matching pure-`std` Rust evaluator and unit tests in `domains/rust/src/<topic>.rs`, export
    it in `domains/rust/src/lib.rs`, and wire it into `domains/rust/src/main.rs` (both text and

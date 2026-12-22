@@ -38,16 +38,6 @@ theorem landauer_m_bit_erasure {bath : ThermalBath} (m : ℕ)
   rw [hinit, hfinal, uniformBits_entropy, shannonEntropy_pointMass, sub_zero] at hlaw
   linarith
 
-/-- **Zero erasure in reversible bijective dynamics:** pushing any distribution through a
-bijection `U : Ω ≃ Ω` leaves Shannon entropy strictly unchanged (`ΔH = 0`). -/
-theorem reversible_bijection_zero_entropy_change {Ω : Type*} [Fintype Ω]
-    (U : Ω ≃ Ω) (p : ProbDist Ω) :
-    shannonEntropy (p.mapEquiv U) = shannonEntropy p := by
-  unfold shannonEntropy ProbDist.mapEquiv
-  simp only
-  congr 1
-  exact Equiv.sum_comp U.symm (fun x => p.prob x * Real.log (p.prob x))
-
 /-- **Thermodynamic incentive for dimensional expansion + minimal collapse:**
 for any `b < m` and positive bath temperature `0 < bath.kT`:
 - collapsing all `m` bits pays at least `m k_B T ln 2`;

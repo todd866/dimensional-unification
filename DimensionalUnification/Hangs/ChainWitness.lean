@@ -97,12 +97,7 @@ def dustHorizon (d : ℕ) : HorizonGeometry d where
 def dustField (d : ℕ) : SpacetimeHorizonField Unit d where
   T _ := dust d
   R _ := (2 * Real.pi) • dust d
-  div := 0
-  extDeriv := 0
-  div_T_eq_zero := rfl
-  contracted_bianchi := by simp
-  div_scalar_metric _ := rfl
-  connected_const f _ := ⟨f (), fun _ => rfl⟩
+  bianchi _ f _ := ⟨f () + (1 / 2 : ℝ) * minkowskiTrace ((2 * Real.pi) • dust d), fun _ => rfl⟩
   η := 1
   η_pos := one_pos
   ħ := 1

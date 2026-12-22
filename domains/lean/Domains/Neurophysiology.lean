@@ -10,7 +10,7 @@ Maps excitable-membrane hysteresis and cortical dimensionality onto the core spi
   states in every equivalent finite-state realization;
 - `subthreshold_hold_zero_spikes` and `action_potential_cycle_ticks_and_heat`: subthreshold holds
   (`-62 mV`) emit `0` ticks, while a depolarize/repolarize cycle (`-50 → -62 → -75 → -62 mV`)
-  emits `2` ticks and pays `≥ 2 k_B T ln 2`;
+  emits `2` ticks, and pays `≥ 2 k_B T ln 2` when neither switch can predict the bit it overwrites;
 - `cortical_ingress_gain`: instantiates `S9.living_dimensional_ingress` for lifting active neural
   dimensionality `k₁ < k₂ ≤ m`.
 -/
@@ -48,8 +48,9 @@ theorem subthreshold_hold_zero_spikes (b₀ : Bool) (n : ℕ) :
   have h := closed_hold_zero_ticks_preserves_state hhold b₀
   exact ⟨h.1, h.2.2⟩
 
-/-- A full depolarize/hold/repolarize/hold spike cycle (`-50, -62, -75, -62 mV`) emits `2` ticks
-and pays at least `2 k_B T ln 2` across set and reset baths. -/
+/-- A full depolarize/hold/repolarize/hold spike cycle (`-50, -62, -75, -62 mV`) emits `2` ticks.
+When neither switch can predict the bit it overwrites (`uniformBits 1`), the two pay at least
+`2 k_B T ln 2`. -/
 theorem action_potential_cycle_ticks_and_heat (b₀ : Bool) {bath : ThermalBath}
     (setProc resetProc : ThermodynamicProcess (Fin 1 → Bool) bath)
     (hset_init : setProc.initial = uniformBits 1)

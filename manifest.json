@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "spine": {
-    "files": 19,
-    "lines": 4005,
-    "axiom_checks": 86,
+    "files": 32,
+    "lines": 8736,
+    "axiom_checks": 139,
     "chapters": [
       {
         "file": "DimensionalUnification/Core/Chain.lean",
@@ -15,7 +15,11 @@
       },
       {
         "file": "DimensionalUnification/Core/Horizon.lean",
-        "lines": 345
+        "lines": 329
+      },
+      {
+        "file": "DimensionalUnification/Hangs/AreaCount.lean",
+        "lines": 220
       },
       {
         "file": "DimensionalUnification/Hangs/AreaFromSync.lean",
@@ -27,19 +31,47 @@
       },
       {
         "file": "DimensionalUnification/Hangs/ChainWitness.lean",
-        "lines": 143
+        "lines": 138
       },
       {
         "file": "DimensionalUnification/Hangs/ClockRates.lean",
         "lines": 120
       },
       {
+        "file": "DimensionalUnification/Hangs/Curvature.lean",
+        "lines": 303
+      },
+      {
         "file": "DimensionalUnification/Hangs/EfficientRecord.lean",
         "lines": 155
       },
       {
+        "file": "DimensionalUnification/Hangs/Einstein.lean",
+        "lines": 206
+      },
+      {
+        "file": "DimensionalUnification/Hangs/Expanding.lean",
+        "lines": 517
+      },
+      {
+        "file": "DimensionalUnification/Hangs/FirstLaw.lean",
+        "lines": 203
+      },
+      {
+        "file": "DimensionalUnification/Hangs/Focusing.lean",
+        "lines": 540
+      },
+      {
+        "file": "DimensionalUnification/Hangs/Geometry.lean",
+        "lines": 831
+      },
+      {
         "file": "DimensionalUnification/Hangs/IsotropyFromSync.lean",
         "lines": 283
+      },
+      {
+        "file": "DimensionalUnification/Hangs/Matter.lean",
+        "lines": 225
       },
       {
         "file": "DimensionalUnification/Hangs/NullEnergy.lean",
@@ -58,12 +90,24 @@
         "lines": 198
       },
       {
+        "file": "DimensionalUnification/Hangs/QuasiStatic.lean",
+        "lines": 459
+      },
+      {
         "file": "DimensionalUnification/Hangs/RecordCone.lean",
-        "lines": 223
+        "lines": 233
+      },
+      {
+        "file": "DimensionalUnification/Hangs/SecondLaw.lean",
+        "lines": 433
       },
       {
         "file": "DimensionalUnification/Hangs/SharedEvent.lean",
         "lines": 141
+      },
+      {
+        "file": "DimensionalUnification/Hangs/ThermalState.lean",
+        "lines": 195
       },
       {
         "file": "DimensionalUnification/Hangs/ThoughtExperiments.lean",
@@ -72,6 +116,14 @@
       {
         "file": "DimensionalUnification/Hangs/ThreeSlots.lean",
         "lines": 250
+      },
+      {
+        "file": "DimensionalUnification/Hangs/Together.lean",
+        "lines": 385
+      },
+      {
+        "file": "DimensionalUnification/Hangs/Unruh.lean",
+        "lines": 225
       },
       {
         "file": "DimensionalUnification/Hangs/WholeCells.lean",
@@ -85,13 +137,13 @@
   },
   "chapters": {
     "files": 13,
-    "lines": 2985,
-    "axiom_checks": 72
+    "lines": 2953,
+    "axiom_checks": 77
   },
   "domains_lean": {
     "bridge_count": 10,
     "files": 11,
-    "lines": 841,
+    "lines": 842,
     "axiom_checks": 32,
     "bridges": [
       {
@@ -127,7 +179,7 @@
       {
         "name": "Neurophysiology",
         "file": "domains/lean/Domains/Neurophysiology.lean",
-        "lines": 83
+        "lines": 84
       },
       {
         "name": "QuantumChemistry",
@@ -164,7 +216,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 7831,
-    "axiom_checks": 190
+    "lean_lines": 12531,
+    "axiom_checks": 248
   }
 }

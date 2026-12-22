@@ -80,8 +80,10 @@ theorem pipeline3_translates_signal {W₁ A₁₂ W₂ A₂₃ W₃ A₃₄ W₄
       (pipeline3Equiv S₁₂ S₂₃ S₃₄ (w₁', w₂, w₃, w₄)).2.2.2 :=
   h₃₄ _ _ (h₂₃ _ _ h₁₂)
 
-/-- **Incompatible low-dimensional records require a higher-dimensional reversible translator:**
-if two low-dimensional record spaces `R₁, R₂` are strictly smaller than the `2^n`-state joint
+/-- **Incompatible low-dimensional records do not translate, and a space as large as the joint one translates reversibly.** A space
+that produces both records is at least as large as their join (`Thesis.join_le`).
+
+If two low-dimensional record spaces `R₁, R₂` are strictly smaller than the `2^n`-state joint
 reality (`|R₁| < 2^n`, `|R₂| < 2^n`) and incompatible (`∃ x₁ x₂, π₁ x₁ = π₁ x₂ ∧ π₂ x₁ ≠ π₂ x₂`),
 then:
 1. No direct low-dimensional function `τ : R₁ → R₂` translates `π₁` into `π₂`;
@@ -133,9 +135,10 @@ crust width `b < m`), any thermal bath `bath`, and any mediator upkeep fraction 
 1. No direct crust-to-crust map `τ : R₁ → R₂` translates `π₁` into `π₂`;
 2. Every `k`-bit crust-width bridge (`k ≤ b`) merges states AND pays strictly positive
    mandatory Landauer heat `≥ (m - k) k_B T ln 2 > 0`;
-3. A **finite** higher-dimensional mediator `W := Fin m → Bool` (`b < m`, `Finite W`)
-   embeds and decodes `R₁ → R₂` losslessly (`ΔH = 0` on every `WavepulseStage` bijection)
-   AND strictly minimizes `totalBridgeFloor bath m α k` over all `k : ℕ`;
+3. A **finite** higher-dimensional mediator, the joint space `W := Fin m → Bool` itself (`b < m`),
+   holds both records losslessly (`ΔH = 0` on every `WavepulseStage` bijection) AND strictly
+   minimizes `totalBridgeFloor bath m α k` over all `k : ℕ`, a cost in which each active bit is
+   given the upkeep `α`;
 4. Inflating an active mediator toward `∞` incurs unbounded thermodynamic upkeep. -/
 theorem crust_translation_via_finite_sa_bubble
     {bath : ThermalBath} {b m : ℕ} {α : ℝ}

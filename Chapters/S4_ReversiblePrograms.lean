@@ -13,8 +13,9 @@ arbitrarily high-dimensional reversible substrate.
   `HysteresisProg`, `card_state_ge_of_distinguishable` (Myhill–Nerode),
   `latchProg_not_memoryless`, `bankProg_state_lower_bound` (`2 ^ n ≤ |τ|`),
   `fixed_dim_capacity_fails`, `fixed_dim_direct_map_merges`.
-- **Closed holds (0 ticks) vs. open hysteresis cycles (2 ticks, `≥ 2 k_B T ln 2`):**
-  `closed_hold_zero_ticks_preserves_state`, `open_hysteresis_cycle_ticks_and_heat`.
+- **Closed holds (0 ticks) vs. open hysteresis cycles (2 ticks):**
+  `closed_hold_zero_ticks_preserves_state`, `open_hysteresis_cycle_ticks_and_heat`. A switch pays for the uncertainty that it
+  overwrites (`switch_heat_ge_overwritten`): `k_B T ln 2` when it cannot predict the bit, and nothing when it can read it.
 - **Entangled anchor–substrate machines (`EntangledAnchorMachine`):**
   `silent_subroutine_eq_iterate`, `programmableDelayMachine`, `programmable_metatime_decoupling`,
   `anchor_not_autonomous`, `substrate_not_autonomous`, `hysteresis_reprograms_upstream`,
@@ -250,8 +251,15 @@ theorem closed_hold_zero_ticks_preserves_state {θ_lo θ_hi : ℝ} {xs : List �
          by change ((latchProg θ_lo θ_hi b₀).runFrom b₀ xs).2 = List.replicate xs.length b₀; rw [hrun],
          regTicks_eq_zero_of_allHold hhold⟩
 
-/-- An open high/hold/low/hold cycle records `2` ticks, visits both states, and pays
-`≥ 2 k_B T ln 2`. -/
+/-- **A switch pays for the uncertainty that it overwrites**: at least `k_B T` times the entropy of the latch before the switch. If
+the drive can read the latch, only the entropy that its reading leaves counts (`SecondLaw.overwrite_heat_floor`). -/
+theorem switch_heat_ge_overwritten {bath : ThermalBath} (b : Bool) (proc : ThermodynamicProcess (Fin 1 → Bool) bath)
+    (hfinal : proc.final = ProbDist.pointMass (fun _ => b)) : bath.kT * shannonEntropy proc.initial ≤ proc.heat := by
+  have h := proc.second_law
+  rwa [hfinal, shannonEntropy_pointMass, sub_zero] at h
+
+/-- An open high/hold/low/hold cycle records `2` ticks and visits both states. When neither switch can predict the bit that it
+overwrites (`uniformBits 1`), the two pay at least `2 k_B T ln 2`. For the general floor see `switch_heat_ge_overwritten`. -/
 theorem open_hysteresis_cycle_ticks_and_heat
     {θ_lo θ_hi u_lo u_hi : ℝ} (hlt : θ_lo < θ_hi)
     (hhi : θ_hi ≤ u_hi) (hlo : u_lo ≤ θ_lo)

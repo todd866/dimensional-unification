@@ -33,7 +33,7 @@
 ## 2. Reversible Silent Holds vs. Spontaneous Collapse Heating
 
 - **Anchored Lean theorems:** `S3.reversible_bijection_zero_entropy_change`, `S4.programmable_metatime_decoupling`, `S4.closed_hold_zero_ticks_preserves_state`, `S4.open_hysteresis_cycle_ticks_and_heat`.
-- **What is predicted:** Irreversible heating occurs **only** when a low-dimensional anchor registers a switch (crossing threshold `θ_lo` or `θ_hi`). During isolated, deadband-protected reversible holds (`AllHold`), a system can evolve through arbitrarily many internal unitary steps with **zero** tick count and **zero** mandatory Landauer heat (`ΔH = 0`).
+- **What is predicted:** A low-dimensional anchor that switches (crossing threshold `θ_lo` or `θ_hi`) and overwrites a bit that its drive cannot predict must release heat (`S4.switch_heat_ge_overwritten`). During isolated, deadband-protected reversible holds (`AllHold`), a system can evolve through arbitrarily many internal unitary steps with **zero** tick count and **zero** mandatory Landauer heat (`ΔH = 0`).
 - **Strongest rival:** Objective spontaneous-collapse models (CSL, Diósi–Penrose), which predict continuous, unprompted Brownian/radiation heating even for completely isolated systems with no measurement anchor flipping.
 - **What reduces confidence / falsifies:** Positive detection of spontaneous collapse heating in an isolated, anchor-free system whose energy budget cannot be attributed to environmental noise or registration coupling.
 

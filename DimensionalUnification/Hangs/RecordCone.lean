@@ -143,17 +143,22 @@ theorem interval_eq (h : RecordInterval T L g) (hL : ∀ X, L X ≠ 0) :
     refine Fin.cases (fun hij => absurd rfl hij) (fun X hij => ?_) i
     rw [← h.symm.apply, h.off_diag (Ne.symm hij)]
 
+end RecordInterval
+
+theorem minkowskiMatrix_eq (m : ℕ) : minkowskiMatrix (m + 1) = diagonal (Fin.cons (-1) fun _ => 1) := by
+  unfold minkowskiMatrix
+  congr 1
+  funext i
+  refine Fin.cases (by simp) (fun X => by simp) i
+
+namespace RecordInterval
+
 /-- **In ticks the interval is Minkowski's exactly when the record is synchronised**: the count equals every extent. -/
 theorem minkowski_iff (h : RecordInterval T L g) (hT : 0 < T) (hL : ∀ X, 0 < L X) (h0 : g 0 0 = -1) :
     g = minkowskiMatrix (m + 1) ↔ ∀ X, T = L X := by
   have e := h.interval_eq fun X => (hL X).ne'
   rw [h0, neg_neg, one_smul] at e
-  have hm : minkowskiMatrix (m + 1) = diagonal (Fin.cons (-1) fun _ => 1) := by
-    unfold minkowskiMatrix
-    congr 1
-    funext i
-    refine Fin.cases (by simp) (fun X => by simp) i
-  rw [e, hm, diagonal_injective.eq_iff]
+  rw [e, minkowskiMatrix_eq, diagonal_injective.eq_iff]
   constructor
   · intro hd X
     have := congrFun hd X.succ
@@ -165,18 +170,23 @@ theorem minkowski_iff (h : RecordInterval T L g) (hT : 0 < T) (hL : ∀ X, 0 < L
     funext X
     rw [hs X, div_self (hL X).ne', one_pow]
 
-/-- Such intervals exist: Minkowski's is one for every synchronised record. -/
-theorem minkowski (T : ℝ) : RecordInterval T (fun _ : Fin m => T) (minkowskiMatrix (m + 1)) where
-  symm := minkowskiMatrix_isSymm _
+/-- Such intervals exist, whatever the extents are. -/
+theorem of_diagonal {s : Fin m → ℝ} (h : ∀ X, T ^ 2 = s X * L X ^ 2) : RecordInterval T L (diagonal (Fin.cons (-1) s)) where
+  symm := isSymm_diagonal _
   blind X v := by
-    simp only [quad, minkowskiMatrix, mulVec_diagonal, dotProduct]
+    simp only [quad, mulVec_diagonal, dotProduct]
     refine Finset.sum_congr rfl fun i _ => ?_
     by_cases hi : i = X.succ
     · subst hi; simp
     · simp [hi]
   light X := by
-    rw [turn, quad_pair (minkowskiMatrix_isSymm _)]
-    simp [minkowskiMatrix, (Fin.succ_ne_zero X).symm]
+    rw [turn, quad_pair (isSymm_diagonal _), diagonal_apply_eq, diagonal_apply_eq, diagonal_apply_ne _ (Fin.succ_ne_zero X).symm,
+      Fin.cons_zero, Fin.cons_succ]
+    linarith [h X]
+
+/-- Minkowski's is one for every synchronised record. -/
+theorem minkowski (T : ℝ) : RecordInterval T (fun _ : Fin m => T) (minkowskiMatrix (m + 1)) :=
+  minkowskiMatrix_eq m ▸ of_diagonal fun _ => (one_mul _).symm
 
 end RecordInterval
 
