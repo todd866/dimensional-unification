@@ -1,4 +1,4 @@
-import Mathlib
+import DimensionalUnification.Whole
 
 /-!
 # How many dimensions the whole has
@@ -18,9 +18,13 @@ small change of `M` changes the phase by a small amount at most (`LipschitzWith`
   nothing with fewer than six.
 * `no_finite_dimension`: if there are infinitely many modes, nothing with finitely many dimensions carries the history.
 
-**Assumed**: that the phases can be read in this sense, and that the history comes near every combination. For prime modes the second
-is Kronecker's theorem, because the logarithms of the primes are independent. The dimension is that of the states of the
-whole. It is not a number of directions in space, which belongs to a record.
+**The whole of the prime modes.** `Whole.flow` comes near every combination of its phases, so for it nothing of that kind is assumed.
+* `whole_has_no_finite_dimension`: nothing with finitely many dimensions carries it.
+* `prime_records_need_six`: two records that read three primes each, all different, are joined by nothing with fewer than six.
+* `exists_carrier`: something does carry the whole, so the first of these is not empty.
+
+**Assumed**: that the phases can be read in this sense. The dimension is that of the states of the whole. It is not a number of
+directions in space, which belongs to a record.
 -/
 
 namespace DimensionalUnification.Dimension
@@ -31,9 +35,7 @@ open scoped NNReal ENNReal
 noncomputable section
 
 /-- The phase of one mode, on its circle. -/
-abbrev Phase := AddCircle (2 * Real.pi)
-
-instance : Fact (0 < 2 * Real.pi) := ⟨Real.two_pi_pos⟩
+abbrev Phase := Whole.ModePhase
 
 variable {ι : Type*} [Fintype ι]
 
@@ -142,6 +144,72 @@ theorem no_finite_dimension {P : Type*} [Infinite P] {read : M → P → Phase} 
   rw [Fintype.card_coe, hs] at this
   exact (by exact_mod_cast hn : (r : ℝ≥0∞) ≤ n).trans this
 
+/-! ## The whole of the prime modes -/
+
+/-- **`M` carries the modes `p` of the whole.** Each of them can be read from it, and their history runs in it. -/
+structure Carries (M : Type*) [MetricSpace M] {κ : Type*} (p : κ → Nat.Primes) where
+  read : M → κ → Phase
+  lipschitz : ∀ i, ∃ K, LipschitzWith K fun x => read x i
+  path : ℝ → M
+  runs : ∀ t i, read (path t) i = Whole.flow t (p i)
+
+/-- Different primes come near every combination of phases. -/
+theorem dense_modes {κ : Type*} {p : κ → Nat.Primes} (hp : Function.Injective p) :
+    Dense (range fun t i => Whole.flow t (p i)) := by
+  have hc : Continuous fun (θ : Whole.State) i => θ (p i) := continuous_pi fun i => continuous_apply (p i)
+  have hs : Function.Surjective fun (θ : Whole.State) i => θ (p i) := fun y =>
+    ⟨Function.extend p y 0, funext fun i => hp.extend_apply y 0 i⟩
+  refine (hs.denseRange.dense_image hc (Whole.dense_flow_tail 0)).mono ?_
+  rintro _ ⟨_, ⟨t, -, rfl⟩, rfl⟩
+  exact ⟨t, rfl⟩
+
+omit [CompactSpace M] in
+theorem Carries.dense {κ ν : Type*} {p : κ → Nat.Primes} (C : Carries M p) (hp : Function.Injective p) {e : ν → κ}
+    (he : Function.Injective e) : Dense (range fun x i => C.read x (e i)) := by
+  refine (dense_modes (hp.comp he)).mono ?_
+  rintro _ ⟨t, rfl⟩
+  exact ⟨C.path t, funext fun i => C.runs t (e i)⟩
+
+/-- **Nothing with finitely many dimensions carries the whole.** -/
+theorem whole_has_no_finite_dimension (C : Carries M (id : Nat.Primes → Nat.Primes)) : dimH (univ : Set M) = ⊤ :=
+  no_finite_dimension C.lipschitz fun _ => C.dense Function.injective_id Subtype.val_injective
+
+/-- **Two records of the whole read three primes each, all different. What carries those six modes, and no more, has six dimensions at
+least.** -/
+theorem prime_records_need_six {p q : Fin 3 → Nat.Primes} (h : Function.Injective (Sum.elim p q))
+    (C : Carries M (Sum.elim p q)) : 6 ≤ dimH (univ : Set M) := by
+  choose K hK using C.lipschitz
+  have hr : LipschitzWith (Finset.univ.sup K) C.read := LipschitzWith.of_dist_le_mul fun x y =>
+    (dist_pi_le_iff (by positivity)).mpr fun i => ((hK i).dist_le_mul x y).trans
+      (mul_le_mul_of_nonneg_right (NNReal.coe_le_coe.mpr (Finset.le_sup (Finset.mem_univ i))) dist_nonneg)
+  have := modes_le_dimH hr (C.dense h Function.injective_id)
+  norm_num at this
+  exact this
+
+/-- **Such a thing exists for the whole**: the torus of all the prime modes, with a metric in which later modes weigh less. -/
+theorem exists_carrier : ∃ (M : Type) (_ : MetricSpace M) (_ : CompactSpace M),
+    Nonempty (Carries M (id : Nat.Primes → Nat.Primes)) := by
+  let _ := Encodable.ofCountable Nat.Primes
+  let _ : MetricSpace Whole.State := PiCountable.metricSpace
+  refine ⟨Whole.State, inferInstance, inferInstanceAs (CompactSpace (Nat.Primes → Phase)), ⟨⟨id, fun p => ?_, Whole.flow, fun _ _ => rfl⟩⟩⟩
+  obtain ⟨D, hD⟩ := Metric.isBounded_iff.mp (isCompact_univ (X := Phase)).isBounded
+  set w : ℝ := 2⁻¹ ^ Encodable.encode p
+  have hw : 0 < w := by positivity
+  have hD0 : 0 ≤ D := dist_nonneg.trans (hD (mem_univ (0 : Phase)) (mem_univ 0))
+  refine ⟨Real.toNNReal (1 + D / w), LipschitzWith.of_dist_le_mul fun x y => ?_⟩
+  rw [Real.coe_toNNReal _ (by positivity)]
+  have hmin : min w (dist (x p) (y p)) ≤ dist x y := PiCountable.min_dist_le_dist_pi x y p
+  have hd := hD (mem_univ (x p)) (mem_univ (y p))
+  change dist (x p) (y p) ≤ (1 + D / w) * dist x y
+  have h0 : 0 ≤ dist x y := dist_nonneg
+  rcases min_le_iff.mp hmin with h | h
+  · have : D ≤ D / w * dist x y := by
+      calc D = D / w * w := (div_mul_cancel₀ D hw.ne').symm
+        _ ≤ _ := mul_le_mul_of_nonneg_left h (by positivity)
+    nlinarith
+  · have : 0 ≤ D / w * dist x y := by positivity
+    nlinarith
+
 end
 
 end DimensionalUnification.Dimension
@@ -151,3 +219,6 @@ end DimensionalUnification.Dimension
 #print axioms DimensionalUnification.Dimension.join_needs_both
 #print axioms DimensionalUnification.Dimension.two_records_need_six_dimensions
 #print axioms DimensionalUnification.Dimension.no_finite_dimension
+#print axioms DimensionalUnification.Dimension.whole_has_no_finite_dimension
+#print axioms DimensionalUnification.Dimension.prime_records_need_six
+#print axioms DimensionalUnification.Dimension.exists_carrier

@@ -1,4 +1,5 @@
 import DimensionalUnification.Thesis
+import DimensionalUnification.Whole
 import DimensionalUnification.Core.Chain
 import DimensionalUnification.Hangs.NullEnergy
 import DimensionalUnification.Hangs.ChainWitness

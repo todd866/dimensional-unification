@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "spine": {
-    "files": 34,
-    "lines": 9397,
-    "axiom_checks": 152,
+    "files": 35,
+    "lines": 10139,
+    "axiom_checks": 173,
     "chapters": [
       {
         "file": "DimensionalUnification/Core/Chain.lean",
@@ -27,7 +27,7 @@
       },
       {
         "file": "DimensionalUnification/Hangs/BeatTicks.lean",
-        "lines": 195
+        "lines": 259
       },
       {
         "file": "DimensionalUnification/Hangs/ChainWitness.lean",
@@ -47,7 +47,7 @@
       },
       {
         "file": "DimensionalUnification/Hangs/Dimension.lean",
-        "lines": 153
+        "lines": 224
       },
       {
         "file": "DimensionalUnification/Hangs/EfficientRecord.lean",
@@ -140,6 +140,10 @@
       {
         "file": "DimensionalUnification/Thesis.lean",
         "lines": 79
+      },
+      {
+        "file": "DimensionalUnification/Whole.lean",
+        "lines": 607
       }
     ]
   },
@@ -224,7 +228,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 13192,
-    "axiom_checks": 261
+    "lean_lines": 13934,
+    "axiom_checks": 282
   }
 }

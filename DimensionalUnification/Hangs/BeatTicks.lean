@@ -1,43 +1,51 @@
 import DimensionalUnification.Hangs.SharedEvent
+import DimensionalUnification.Whole
 
 /-!
-# Ticks as beats: where a prime registration shares its separations (premises 0, 5, 6, 25)
+# Ticks as beats: the whole supplies the combinations; one registration's beats cannot
+(premises 0, 4, 5, 6, 20, 25)
 
-`t` labels the whole's reversible history, not a clock. Test: can `S6b.SeparationsShared` come from
-the prime events? Two distinct primes align exactly at every `kτ`, `τ = 2π/(log q − log p)`
-(`signal_eq_iff`). Three ways to read a direction's tick from them; the first two fail.
+**Main statement.** One reversible history of the prime whole visits every combination, and a
+finite record reads some of its modes. The whole is `Whole.flow`: mode `p` at phase `t · log p`,
+one label `t` for all of them, `t` the whole's history and not a clock. A record whose direction
+`X` reads mode `p X` (distinct primes) sees, after every label, every combination of windows
+(`whole_visits_all`, from `Whole.visits_after`: Kronecker density, from the `ℚ`-independence of
+the `log p`), and the history passes from each combination to its neighbour one tick along any
+one direction (`whole_passes_axis`, from `Whole.axis_passes`). So the set the whole visits shares
+its separations (`whole_supplies`). One label for the whole; no slot has its own label.
 
+**Contrast: one registration's own beats cannot.** Two distinct primes align exactly at every
+`kτ`, `τ = 2π/(log q − log p)` (`signal_eq_iff`).
 * **The tick is the phase the holders share** at successive beats, `w = signal p τ`, the `k`-th
   being `w^k` (`beat_phase`). Then `w^T ≠ 1` for every `T > 0` (`beat_phase_never_closes`: at `Tτ`
-  both primes would stand at the fold's phase, `no_two_return`), so `w` is no root of unity and
-  `S6b.Separates w L T` fails for every `L ≥ 2`, `T > 0`. The relative phase at a beat is `1`, a
-  primitive `L`-th root only for `L = 1`. No count closes at `T = L ≥ 2`.
+  both primes would stand at the fold's phase, `no_two_return`), so `S6b.Separates w L T` fails
+  for every `L ≥ 2`, `T > 0`.
 * **The tick is one event, counted** (`count`, from the fold `t = 0`, premise 5), read modulo a
-  resolution `T` (`beatRecord`). Closing at `T` is then put in by hand: it is the missing input of
-  the first reading. **Read at one label for the whole record**, the slots are locked. Slots are
-  pairs of legs (`ThreeSlots`) and their beats are differences of logs, so a
-  triangle of legs `1, p, q` has `f Z = f X + f Y` (`log q = log p + (log q − log p)`). Then
-  `count Z − count X − count Y ∈ {0, 1}` at every label (`locked`), and `triangle_not_shared`:
-  no nonempty set of combinations the counts reach shares its separations once `T ≥ 4`.
-  `r + 2 • axis Z` is never reached. Two holders and the record have three beats, the triangle's,
-  so three directions on distinct beats of one registration, read at one label, are locked
-  (directions repeating a beat have equal or opposite counts; not proved here).
-* **Each slot at its own label** (`SharedEvent`'s READING, `ownRecord`). Every nonzero beat reaches
-  every count at an exact alignment (`count_at`), whatever relation the beats satisfy, so the
-  record reaches every combination (`own_labels_reach_all`). If every reached combination is
-  written, the separations are shared (`own_labels_shared`).
+  resolution `T` (`beatRecord`), at one label for the whole record. Slots are pairs of legs
+  (`ThreeSlots`) and their beats are differences of logs, so a triangle of legs `1, p, q` has
+  `f Z = f X + f Y`: the registration's beats are dependent over `ℚ`, unlike the whole's modes.
+  Then `count Z − count X − count Y ∈ {0, 1}` at every label (`locked`), and
+  `triangle_not_shared`: no nonempty set of combinations the counts reach shares its separations
+  once `T ≥ 4`. The beats of one registration are a low-dimensional shadow of a few modes; they
+  are locked where the whole is not (`Whole.not_locked`).
 
-`SeparationsShared` moves one slot at a time, so it already needs `SharedEvent`'s READING: one label
-moves every count together. At one label, "an exact alignment is written" does not help: the
-failure holds for every subset of what the counts reach. At own labels it is what is needed.
+**What is NOT derived.** A visit is not a registration. `whole_supplies` is about the set the
+whole visits, not about what a record writes. What turns a visit into a registration is alignment
+with enough energy (premise 20: waves "have to line up at some point if they are to create any
+kind of structure"). That step is **open**, named `VisitRegisters`; with it, the written set shares
+its separations (`shared_of_visitRegisters`). Nothing here says how much energy, or which visits.
 
-**NAMED IDENTIFICATIONS**: `beatRecord` (one label: direction `X`'s phase is its events since the
-fold, modulo `T`) and `ownRecord` (the same, each slot at its own label). **What `SeparationsShared`
-rests on** (`own_labels_shared`): `SharedEvent`'s READING, "reached, therefore written", and one
-resolution `T` for every slot. The second is close to `all_written`'s conclusion, so the assumption
-is moved, not removed; the gain is that `SharedEvent`'s READING carries it, as it carries the three
-slots. No independence of frequencies and no density is needed.
-Trivial: `beat_phase` (`exp` of a multiple), `step_is_event` (`signal_eq_iff`), `locked` (floors).
+**REMARK (superseded).** `own_labels_reach_all` and `own_labels_shared` are kept at the end as a
+remark only. They read each slot at its own label (`ownRecord`), which gives every combination
+without any property of the frequencies. That replaced the whole by an assumption about records:
+the combinations came from letting each slot pick its own moment, not from the history that
+passes through them. The whole does it at one label.
+
+**NAMED.** `beatRecord` (identification: direction `X`'s phase is its events since the fold,
+modulo `T`); `VisitRegisters` (open step, premise 20); `ownRecord` (superseded reading).
+Trivial: `beat_phase` (`exp` of a multiple), `step_is_event` (`signal_eq_iff`), `locked` (floors),
+`whole_supplies` once `whole_visits_all` is in hand (every combination is in the set),
+`shared_of_visitRegisters` (the written set contains the visited one, which is everything).
 Numerals in hypotheses: `2 ≤ L`, `4 ≤ T`, `2π` (one turn).
 -/
 
@@ -129,40 +137,6 @@ theorem triangle_not_shared {d T : ℕ} [NeZero T] (hT : 4 ≤ T) {f : Fin d →
   have := Int.le_of_dvd (by omega) hd
   omega
 
-/-- **NAMED IDENTIFICATION** (`SharedEvent`'s READING): each slot read at its own label. -/
-noncomputable def ownRecord {d : ℕ} (T : ℕ) [NeZero T] (f : Fin d → ℝ) (t : Fin d → ℝ) :
-    Phase (fun _ : Fin d => T) := fun X => (count (f X) (t X) : ZMod T)
-
-/-- A nonzero beat reaches every count, at the exact alignment `2πk/f`. -/
-theorem count_at {f : ℝ} (hf : f ≠ 0) (k : ℤ) : count f (2 * Real.pi * k / f) = k := by
-  unfold count
-  rw [show 2 * Real.pi * k / f * f / (2 * Real.pi) = k by field_simp]
-  exact Int.floor_intCast k
-
-/-- **THEOREM** (own labels: every combination reached). With each slot at its own label and every
-beat nonzero, the record reaches every combination, whatever relation the beats satisfy. -/
-theorem own_labels_reach_all {d T : ℕ} [NeZero T] {f : Fin d → ℝ} (hf : ∀ X, f X ≠ 0) :
-    Set.range (ownRecord T f) = Set.univ := by
-  refine Set.eq_univ_of_forall fun c => ⟨fun X => 2 * Real.pi * ((c X).val : ℤ) / f X, ?_⟩
-  funext X
-  simp only [ownRecord, count_at (hf X)]
-  push_cast
-  exact ZMod.natCast_zmod_val (c X)
-
-/-- **THEOREM** (own labels: separations shared). If every reached combination is written, the
-record's separations are shared. Inputs: `SharedEvent`'s READING (`ownRecord`), "reached, therefore
-written" (`S` is the reached set), and one resolution `T` for every slot. -/
-theorem own_labels_shared {d T : ℕ} [NeZero T] {f : Fin d → ℝ} (hf : ∀ X, f X ≠ 0) :
-    SeparationsShared (Set.range (ownRecord T f)) T := by
-  rw [own_labels_reach_all hf]
-  intro r _ X m hm hmT
-  refine ⟨⟨trivial, X, m, hmT, rfl⟩, ⟨trivial, X, T - m, by omega, ?_⟩⟩
-  have hT : (T : ℕ) • axis (fun _ : Fin d => T) X = 0 := by
-    funext Y; by_cases hY : Y = X
-    · subst hY; simp [axis]
-    · simp [axis, hY]
-  rw [add_assoc, ← add_smul, Nat.add_sub_cancel' hmT.le, hT, add_zero]
-
 /-- **THEOREM** (witness). Holders `2`, `3` and the record (mode `1`): directions the returns of
 `2`, `3` and their beat, each step an exact alignment; at `T = 8` the separations are not shared. -/
 theorem witness :
@@ -184,6 +158,92 @@ theorem witness :
     triangle_not_shared (by norm_num) (X := 0) (Y := 2) (Z := 1) (by decide) (by decide) hf
       subset_rfl ⟨_, 0, rfl⟩⟩
 
+/-! ## The whole supplies the combinations -/
+
+/-- The combinations the whole's history visits after label `a`, read through modes `p`. -/
+def visited {d : ℕ} (p : Fin d → Nat.Primes) (L : Fin d → ℕ) (a : ℝ) : Set (Phase L) :=
+  {c | ∃ t > a, Whole.Visits p c t}
+
+/-- **THEOREM** (the whole visits every combination). Distinct primes per direction, any
+resolutions, any label: the history visits every combination after it. -/
+theorem whole_visits_all {d : ℕ} {p : Fin d → Nat.Primes} (hp : Function.Injective p)
+    (L : Fin d → ℕ) [∀ X, NeZero (L X)] (a : ℝ) : visited p L a = Set.univ :=
+  Set.eq_univ_of_forall fun c => Whole.visits_after p hp L c a
+
+/-- **THEOREM** (the whole makes the axis ticks). From every combination the history passes, at
+one label for the whole reading, to the combination `m` ticks along `X` alone. -/
+theorem whole_passes_axis {d : ℕ} {p : Fin d → Nat.Primes} (hp : Function.Injective p)
+    {L : Fin d → ℕ} [∀ X, NeZero (L X)] (r : Phase L) (X : Fin d) (m : ℕ) (a : ℝ) :
+    ∃ t > a, Whole.Visits p r t ∧ ∃ t' > t, Whole.Visits p (r + m • axis L X) t' :=
+  Whole.passes hp r _ a
+
+/-- **THEOREM** (the whole supplies shared separations). For distinct primes per direction and
+one resolution `T`, the set of combinations the whole visits after any label shares its
+separations. This is about visits, not registrations (`VisitRegisters`). -/
+theorem whole_supplies {d T : ℕ} [NeZero T] {p : Fin d → Nat.Primes} (hp : Function.Injective p)
+    (a : ℝ) : SeparationsShared (visited p (fun _ => T) a) T := by
+  rw [whole_visits_all hp]
+  intro r _ X m hm hmT
+  refine ⟨⟨trivial, X, m, hmT, rfl⟩, ⟨trivial, X, T - m, by omega, ?_⟩⟩
+  have hT : (T : ℕ) • axis (fun _ : Fin d => T) X = 0 := by
+    funext Y; by_cases hY : Y = X
+    · subst hY; simp [axis]
+    · simp [axis, hY]
+  rw [add_assoc, ← add_smul, Nat.add_sub_cancel' hmT.le, hT, add_zero]
+
+/-- **NAMED OPEN STEP** (premise 20: alignment with enough energy turns a visit into a
+registration). Every combination the whole visits after label `a` is written in `S`. Not derived:
+which visits carry the energy to register is open. -/
+def VisitRegisters {d : ℕ} (p : Fin d → Nat.Primes) {L : Fin d → ℕ} (S : Set (Phase L))
+    (a : ℝ) : Prop :=
+  visited p L a ⊆ S
+
+/-- **THEOREM**. If every visit after some label registers (`VisitRegisters`, open), the written
+set shares its separations. -/
+theorem shared_of_visitRegisters {d T : ℕ} [NeZero T] {p : Fin d → Nat.Primes}
+    (hp : Function.Injective p) {S : Set (Phase (fun _ : Fin d => T))} {a : ℝ}
+    (h : VisitRegisters p S a) : SeparationsShared S T := by
+  have hS : S = Set.univ := Set.eq_univ_of_univ_subset (whole_visits_all hp (fun _ => T) a ▸ h)
+  have := whole_supplies (T := T) hp a
+  rwa [whole_visits_all hp, ← hS] at this
+
+/-! ## Remark: own labels (superseded) -/
+
+/-- **REMARK (superseded reading)**: each slot read at its own label. This replaces the whole by an
+assumption about records; the whole supplies the combinations at one label (`whole_supplies`). -/
+noncomputable def ownRecord {d : ℕ} (T : ℕ) [NeZero T] (f : Fin d → ℝ) (t : Fin d → ℝ) :
+    Phase (fun _ : Fin d => T) := fun X => (count (f X) (t X) : ZMod T)
+
+/-- A nonzero beat reaches every count, at the exact alignment `2πk/f`. -/
+theorem count_at {f : ℝ} (hf : f ≠ 0) (k : ℤ) : count f (2 * Real.pi * k / f) = k := by
+  unfold count
+  rw [show 2 * Real.pi * k / f * f / (2 * Real.pi) = k by field_simp]
+  exact Int.floor_intCast k
+
+/-- **REMARK** (own labels: every combination reached; superseded by `whole_visits_all`). With each slot at its own label and every
+beat nonzero, the record reaches every combination, whatever relation the beats satisfy. -/
+theorem own_labels_reach_all {d T : ℕ} [NeZero T] {f : Fin d → ℝ} (hf : ∀ X, f X ≠ 0) :
+    Set.range (ownRecord T f) = Set.univ := by
+  refine Set.eq_univ_of_forall fun c => ⟨fun X => 2 * Real.pi * ((c X).val : ℤ) / f X, ?_⟩
+  funext X
+  simp only [ownRecord, count_at (hf X)]
+  push_cast
+  exact ZMod.natCast_zmod_val (c X)
+
+/-- **REMARK** (own labels: separations shared; superseded by `whole_supplies`). If every reached combination is written, the
+record's separations are shared. Inputs: `SharedEvent`'s READING (`ownRecord`), "reached, therefore
+written" (`S` is the reached set), and one resolution `T` for every slot. -/
+theorem own_labels_shared {d T : ℕ} [NeZero T] {f : Fin d → ℝ} (hf : ∀ X, f X ≠ 0) :
+    SeparationsShared (Set.range (ownRecord T f)) T := by
+  rw [own_labels_reach_all hf]
+  intro r _ X m hm hmT
+  refine ⟨⟨trivial, X, m, hmT, rfl⟩, ⟨trivial, X, T - m, by omega, ?_⟩⟩
+  have hT : (T : ℕ) • axis (fun _ : Fin d => T) X = 0 := by
+    funext Y; by_cases hY : Y = X
+    · subst hY; simp [axis]
+    · simp [axis, hY]
+  rw [add_assoc, ← add_smul, Nat.add_sub_cancel' hmT.le, hT, add_zero]
+
 end DimensionalUnification.BeatTicks
 
 #print axioms DimensionalUnification.BeatTicks.beat_phase_never_closes
@@ -191,5 +251,9 @@ end DimensionalUnification.BeatTicks
 #print axioms DimensionalUnification.BeatTicks.locked
 #print axioms DimensionalUnification.BeatTicks.triangle_not_shared
 #print axioms DimensionalUnification.BeatTicks.witness
+#print axioms DimensionalUnification.BeatTicks.whole_visits_all
+#print axioms DimensionalUnification.BeatTicks.whole_passes_axis
+#print axioms DimensionalUnification.BeatTicks.whole_supplies
+#print axioms DimensionalUnification.BeatTicks.shared_of_visitRegisters
 #print axioms DimensionalUnification.BeatTicks.own_labels_reach_all
 #print axioms DimensionalUnification.BeatTicks.own_labels_shared
