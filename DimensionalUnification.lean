@@ -14,6 +14,7 @@ import DimensionalUnification.Hangs.SharedEvent
 import DimensionalUnification.Hangs.BeatTicks
 import DimensionalUnification.Hangs.Cut
 import DimensionalUnification.Hangs.Dimension
+import DimensionalUnification.Hangs.Undivided
 import DimensionalUnification.Hangs.Alignment
 import DimensionalUnification.Hangs.Together
 import DimensionalUnification.Hangs.Expanding
