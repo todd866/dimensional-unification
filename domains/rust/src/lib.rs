@@ -2,10 +2,14 @@
 
 pub mod cosmology_dark_bulk;
 pub mod criticality;
+pub mod finite_time_thermo;
+pub mod game_theory;
 pub mod machine_learning;
+pub mod metric_graph_gravity;
 pub mod molecular_bio;
 pub mod neurophysiology;
 pub mod quantum_chemistry;
+pub mod quantum_error_correction;
 pub mod quantum_horizon;
 pub mod turbulence_fluids;
 

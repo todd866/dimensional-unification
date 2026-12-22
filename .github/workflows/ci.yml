@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Lean/doc audit and manifest check
+        run: python3 scripts/audit.py --check-manifest
+
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run Rust unit tests
+        run: cargo test --manifest-path domains/rust/Cargo.toml
+      - name: Verify CLI text and JSON outputs
+        run: |
+          cargo run --quiet --manifest-path domains/rust/Cargo.toml
+          cargo run --quiet --manifest-path domains/rust/Cargo.toml -- --json | python3 -m json.tool > /dev/null
+
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Lean 4 spine and domain bridges
+        uses: leanprover/lean-action@v1
+        with:
+          mathlib-cache: true
+          test: false
+          build: false
+      - name: Build DimensionalUnification and Domains and verify axioms
+        run: |
+          set -euo pipefail
+          lake build DimensionalUnification 2>&1 | tee /tmp/spine.log
+          lake build Domains 2>&1 | tee /tmp/domains.log
+          python3 - <<'PY'
+          import pathlib, re, sys
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          bad = []
+          count = 0
+          for name in ("/tmp/spine.log", "/tmp/domains.log"):
+              text = pathlib.Path(name).read_text(encoding="utf-8", errors="replace")
+              for m in re.finditer(r"'([^']+)' depends on axioms: \[([^\]]*)\]", text):
+                  count += 1
+                  decl = m.group(1)
+                  axs = {a.strip() for a in m.group(2).split(",") if a.strip()}
+                  extra = axs - allowed
+                  if extra:
+                      bad.append(f"{decl}: unexpected axioms {sorted(extra)}")
+          if count == 0:
+              print("ERROR: no #print axioms lines found in build logs", file=sys.stderr)
+              sys.exit(1)
+          if bad:
+              print("ERROR: non-standard axioms detected:", file=sys.stderr)
+              for b in bad:
+                  print("  -", b, file=sys.stderr)
+              sys.exit(1)
+          print(f"OK: {count} #print axioms declarations use only standard Lean foundations")
+          PY

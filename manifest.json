@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "spine": {
+    "files": 13,
+    "lines": 3334,
+    "axiom_checks": 65,
+    "chapters": [
+      {
+        "file": "DimensionalUnification/Capstone.lean",
+        "lines": 163
+      },
+      {
+        "file": "DimensionalUnification/S0_HomogeneousSubstrate.lean",
+        "lines": 308
+      },
+      {
+        "file": "DimensionalUnification/S10_QuantumHorizonBridge.lean",
+        "lines": 281
+      },
+      {
+        "file": "DimensionalUnification/S11_FoldRelaxationAndPredictions.lean",
+        "lines": 132
+      },
+      {
+        "file": "DimensionalUnification/S1_FirstFold.lean",
+        "lines": 193
+      },
+      {
+        "file": "DimensionalUnification/S2_SecondFoldPrimes.lean",
+        "lines": 166
+      },
+      {
+        "file": "DimensionalUnification/S3_DimensionalThermo.lean",
+        "lines": 217
+      },
+      {
+        "file": "DimensionalUnification/S4_ReversiblePrograms.lean",
+        "lines": 600
+      },
+      {
+        "file": "DimensionalUnification/S5_CrossDomainCascade.lean",
+        "lines": 296
+      },
+      {
+        "file": "DimensionalUnification/S6_EmergentSpacetime.lean",
+        "lines": 505
+      },
+      {
+        "file": "DimensionalUnification/S7_DimensionalClassification.lean",
+        "lines": 127
+      },
+      {
+        "file": "DimensionalUnification/S8_EnsemblePredictions.lean",
+        "lines": 188
+      },
+      {
+        "file": "DimensionalUnification/S9_LivingIngress.lean",
+        "lines": 158
+      }
+    ]
+  },
+  "domains_lean": {
+    "bridge_count": 10,
+    "files": 11,
+    "lines": 840,
+    "axiom_checks": 32,
+    "bridges": [
+      {
+        "name": "AdversarialGameTheory",
+        "file": "domains/lean/Domains/AdversarialGameTheory.lean",
+        "lines": 69
+      },
+      {
+        "name": "Criticality",
+        "file": "domains/lean/Domains/Criticality.lean",
+        "lines": 110
+      },
+      {
+        "name": "FiniteTimeThermo",
+        "file": "domains/lean/Domains/FiniteTimeThermo.lean",
+        "lines": 114
+      },
+      {
+        "name": "MachineLearning",
+        "file": "domains/lean/Domains/MachineLearning.lean",
+        "lines": 59
+      },
+      {
+        "name": "MetricGraphGravity",
+        "file": "domains/lean/Domains/MetricGraphGravity.lean",
+        "lines": 121
+      },
+      {
+        "name": "MolecularBio",
+        "file": "domains/lean/Domains/MolecularBio.lean",
+        "lines": 60
+      },
+      {
+        "name": "Neurophysiology",
+        "file": "domains/lean/Domains/Neurophysiology.lean",
+        "lines": 83
+      },
+      {
+        "name": "QuantumChemistry",
+        "file": "domains/lean/Domains/QuantumChemistry.lean",
+        "lines": 54
+      },
+      {
+        "name": "QuantumErrorCorrection",
+        "file": "domains/lean/Domains/QuantumErrorCorrection.lean",
+        "lines": 79
+      },
+      {
+        "name": "TurbulenceFluids",
+        "file": "domains/lean/Domains/TurbulenceFluids.lean",
+        "lines": 39
+      }
+    ]
+  },
+  "domains_rust": {
+    "evaluator_count": 12,
+    "evaluators": [
+      "cosmology_dark_bulk",
+      "criticality",
+      "finite_time_thermo",
+      "game_theory",
+      "machine_learning",
+      "metric_graph_gravity",
+      "molecular_bio",
+      "neurophysiology",
+      "quantum_chemistry",
+      "quantum_error_correction",
+      "quantum_horizon",
+      "turbulence_fluids"
+    ]
+  },
+  "totals": {
+    "lean_lines": 4174,
+    "axiom_checks": 97
+  }
+}
