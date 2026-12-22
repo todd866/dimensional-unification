@@ -189,11 +189,16 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   given. It needs the infinite whole: the share that finitely many primes can hold goes to zero (`finite_part_holds_none`). `η × area`
   is this limit at every horizon exactly when Einstein's equation holds, for energy that is never negative (`einstein_iff_most`). That
   a horizon's area is this limit is the premise that spacetime is read from the whole, made exact. Why the whole's unit of energy is
-  the horizon's temperature is not shown.
+  the horizon's temperature is in `OwnTemperature`.
 - `Levels`: the phases that `WholeCut` cuts and the levels that `MostHeld` counts are one description. The level `n` is a wave that winds
   round each prime's phase as often as that prime divides `n`. The one history turns it at the rate `log n`, so that is its energy
   (`level_flow`), and different levels do not overlap (`level_orthonormal`). The limit holds for any view of the levels, also when they
   interfere (`entropy_le_most`), and it is reached (`most_reached`). Taken: the whole's states wind forwards only.
+- `OwnTemperature`: why those units agree. The whole can hold any amount of energy at one temperature only, its own (`own_temperature`), and
+  there it holds its energy as entropy (`holds_its_energy`). A horizon takes in any amount and its temperature does not change. So its
+  temperature is the whole's (`anySize_iff`), and Einstein's equation follows with the unit left free (`einstein_iff_most_any_size`).
+  Finitely many primes have a thermal state at every temperature and so none of their own (`finite_part_any_heat`). Taken: that a
+  horizon is a view of the whole in a thermal state, and takes in any amount.
 - `OneRule`: why area, and not something else. Suppose that what a crossing registers is read from the curvature by one linear rule, the
   same for every observer and at every point. There is only one such rule, up to a factor, and it reads the change of area
   (`Rule.eq_focusing`). Then Einstein's equation holds exactly when nothing is wasted (`Reads.einstein_iff_nothing_wasted`). About area
