@@ -15,7 +15,9 @@ together. It is the smallest system that produces both (`join_le`).
 * `join_card_of_independent`: when every pair of readings occurs, sizes multiply, so dimensions add. Two records with
   `N ^ 3` readings each need a system with at least `N ^ 6` states (`two_records_need_six`).
 
-This is counting, on finite records. That the records of physics are of this kind is the claim, and not something proved here.
+This is counting, for a system with finitely many states. `Hangs/WholeJoin` proves it for the infinite whole of prime modes, where
+that every pair of readings occurs is a theorem. That the records of physics are of this kind is the claim, and not something
+proved here.
 -/
 
 namespace DimensionalUnification.Thesis

@@ -1,4 +1,5 @@
 import DimensionalUnification.Thesis
+import DimensionalUnification.Whole
 import DimensionalUnification.Core.Chain
 import DimensionalUnification.Hangs.NullEnergy
 import DimensionalUnification.Hangs.ChainWitness
@@ -14,6 +15,7 @@ import DimensionalUnification.Hangs.BeatTicks
 import DimensionalUnification.Hangs.Together
 import DimensionalUnification.Hangs.Expanding
 import DimensionalUnification.Hangs.AreaFromSync
+import DimensionalUnification.Hangs.WholeJoin
 import DimensionalUnification.Hangs.WholeCells
 import DimensionalUnification.Hangs.WholeReadings
 import DimensionalUnification.Hangs.OneRule
