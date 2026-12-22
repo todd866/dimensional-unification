@@ -213,9 +213,11 @@ theorem independent : LinearIndependent ℂ T.state := by
     rw [hn, Nat.succ_eq_add_one, T.step, Making.shown_make (T.new n n le_rfl)] at this
     exact hx (((T.making n).turn j).injective (this.trans (map_zero _).symm))
 
+omit [DecidableEq ι] in
 /-- **The whole never comes back.** -/
 theorem never_returns : Function.Injective T.state := T.independent.injective
 
+omit [DecidableEq ι] in
 include T in
 /-- **Such a history needs infinitely many dimensions.** -/
 theorem infinite : ¬ FiniteDimensional ℂ 𝓗 := fun _ => not_finite_iff_infinite.mpr inferInstance T.independent.finite

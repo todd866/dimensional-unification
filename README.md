@@ -7,7 +7,7 @@
 > Ian Todd, 22 December 2026
 
 The core is **556 lines** of **Lean 4** that use nothing but Mathlib, with no `sorry` and no custom axioms. It is **one theorem with
-named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **11,133 lines**. It is distilled
+named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **11,796 lines**. It is distilled
 from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths). It is not a finished unification: the assumptions that are
 left are listed below, and some of them carry a lot.
 
@@ -19,7 +19,7 @@ left are listed below, and some of them carry a lot.
 | [`Whole`](DimensionalUnification/Whole.lean) | 607 | The high-dimensional whole: one reversible history of all the prime modes |
 | [`Thesis`](DimensionalUnification/Thesis.lean) | 81 | One record translates into another exactly when their join is no bigger |
 | [`Core/`](DimensionalUnification/Core) | 556 | Record, heat, Einstein's equation, in one theorem |
-| [`Hangs/`](DimensionalUnification/Hangs) | 9,889 | What derives an assumption of the core, or follows from it |
+| [`Hangs/`](DimensionalUnification/Hangs) | 10,552 | What derives an assumption of the core, or follows from it |
 | [`Chapters/`](Chapters) | 2,953 | Earlier results that the core does not use. Not part of the spine |
 | [`domains/`](domains/README.md) | 842 | Science modules, built on the chapters |
 
@@ -36,8 +36,20 @@ system:
 - **A cut has one spectrum, seen from either side** (`both_sides_share`). So its entropy belongs to the cut, and neither side has it
   first.
 
-That is so at any moment. How the one state changes when a record is made is open: the history below is fixed, and no record has a part
-in making it.
+A record is made when one mode of the whole comes into step with another. The whole changes with it
+([`Making.lean`](DimensionalUnification/Hangs/Making.lean), [`WholeMaking.lean`](DimensionalUnification/Hangs/WholeMaking.lean)):
+
+- **Nothing outside does it.** What the one state reads at one mode decides how far its other mode turns (`align`), and nothing else
+  happens (`align_apply`).
+- **No record is free.** If a record shows anything, the whole is no longer what it was (`make_ne`). Yet nothing is lost
+  (`norm_make`).
+- **A record colours what comes next.** Readings that do not look at the record lose the interference between its alternatives, and
+  nothing more (`next_reading`).
+- **Records that are always new never bring the whole back** (`History.never_returns`). That gives a before and an after with no
+  clock, and only a whole with infinitely many dimensions has room for it (`History.infinite`).
+
+Which modes come into step, and when, is still put in by hand. So is quantum mechanics itself. The state keeps every alternative, and
+nothing here says why we meet one of them. The unending history is shown for a wave of its own (`forever`), not yet for the prime modes.
 
 In [`Whole.lean`](DimensionalUnification/Whole.lean) the whole is one reversible history of infinitely many
 oscillators, one for each prime. It never repeats, and it has no clock, position or metric. A record sees a few of its modes, each
@@ -175,9 +187,10 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   (`patch_written`). So on such a record, if it is flat, "area counts registrations", "synchronised" and "Minkowski's interval" are
   one condition. That a crossing adds area for what it registers is still assumed.
 - `Undivided`: the record and the whole as one state. See the top of this page.
+- `Making`, `WholeMaking`: how the one state changes when a record is made. See the top of this page.
 - `Dimension`: how many dimensions the whole has, with nothing counted. See the thesis above.
 - `Cut`: a horizon as a cut of a wave, with nothing registered. The unseen side has infinitely many dimensions, and only the view
-  is finite. The proofs do not use how many. This wave is not yet the whole of the prime modes, and joining the two is open. It replaces "area counts what is registered" by a limit that need not
+  is finite. The proofs do not use how many. `WholeCut` gets such a wave from the state of all the prime modes. It replaces "area counts what is registered" by a limit that need not
   be reached. As an input this is weaker in form and as strong in effect (`holds_iff`). It is Jacobson's maximal vacuum entanglement
   (2015), put for a limit. `AreaFromSync` above, and `OneRule` and `WholeCells` below, are about the core's version, with a record.
 - `OneRule`: why area, and not something else. Suppose that what a crossing registers is read from the curvature by one linear rule, the

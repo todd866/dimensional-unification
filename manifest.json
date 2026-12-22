@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "spine": {
-    "files": 41,
-    "lines": 11133,
-    "axiom_checks": 200,
+    "files": 43,
+    "lines": 11796,
+    "axiom_checks": 210,
     "chapters": [
       {
         "file": "DimensionalUnification/Core/Chain.lean",
@@ -47,7 +47,7 @@
       },
       {
         "file": "DimensionalUnification/Hangs/Cut.lean",
-        "lines": 518
+        "lines": 519
       },
       {
         "file": "DimensionalUnification/Hangs/Dimension.lean",
@@ -80,6 +80,10 @@
       {
         "file": "DimensionalUnification/Hangs/IsotropyFromSync.lean",
         "lines": 283
+      },
+      {
+        "file": "DimensionalUnification/Hangs/Making.lean",
+        "lines": 458
       },
       {
         "file": "DimensionalUnification/Hangs/Matter.lean",
@@ -152,6 +156,10 @@
       {
         "file": "DimensionalUnification/Hangs/WholeJoin.lean",
         "lines": 106
+      },
+      {
+        "file": "DimensionalUnification/Hangs/WholeMaking.lean",
+        "lines": 204
       },
       {
         "file": "DimensionalUnification/Hangs/WholeReadings.lean",
@@ -252,7 +260,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 14928,
-    "axiom_checks": 309
+    "lean_lines": 15591,
+    "axiom_checks": 319
   }
 }

@@ -29,7 +29,8 @@ brings the energy that crosses. That is possible at all of them **exactly when**
 stands in its place is that the vacuum leaves the least room. This is Jacobson's maximal vacuum entanglement (2015), put for a
 cap, and here it is an assumption. So the input is weaker in form and as strong in effect (`holds_iff`). The view here has finitely
 many levels, which a field's does not, though the whole has infinitely many dimensions. The
-proofs do not use how many there are. This wave is not yet the whole of the prime modes (`Whole`). The change of the wave is one that brings the given energy, and it is not computed from the field.
+proofs do not use how many there are. `WholeCut` gets such a wave from the state of all the
+prime modes. The change of the wave is one that brings the given energy, and it is not computed from the field.
 -/
 
 namespace DimensionalUnification.Cut
