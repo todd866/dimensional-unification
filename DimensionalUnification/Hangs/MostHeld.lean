@@ -21,8 +21,8 @@ Julia 1990 and Spector 1990).
 **What is still taken.** That a horizon's area is this limit, for this whole. That is the premise "spacetime is read from the whole"
 made exact, and it is as strong as the equation. Energy is counted in units of the horizon's temperature. In those units the number
 of states of the whole grows as `e^E`, which is why the balance has no factor in it. Why the whole's unit and the horizon's
-temperature are the same is not shown. The states here are the whole's levels of excitation. `WholeCut` cuts a state of its phases, and
-the two descriptions are not joined.
+temperature are the same is not shown. The states here are the whole's levels of excitation. `Levels` finds
+them among the waves over its phases, which `WholeCut` cuts.
 -/
 
 namespace DimensionalUnification.MostHeld

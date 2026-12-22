@@ -27,4 +27,5 @@ import DimensionalUnification.Hangs.WholeRecord
 import DimensionalUnification.Hangs.WholeCut
 import DimensionalUnification.Hangs.FixedBackground
 import DimensionalUnification.Hangs.MostHeld
+import DimensionalUnification.Hangs.Levels
 import DimensionalUnification.Hangs.OneRule
