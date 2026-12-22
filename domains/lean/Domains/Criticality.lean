@@ -45,16 +45,16 @@ for a geometrically decaying Fisher spectrum `λ₀ * r^j` (`λ₀ > 0`, `0 < r 
 strictly with mode index and drops permanently below any positive measurement resolution `ε > 0`
 past a finite stiff-mode cutoff `j_c`. -/
 theorem sloppy_fim_eigenvalue_compression
-    {λ₀ r : ℝ} (hλ : 0 < λ₀) (hr0 : 0 < r) (hr1 : r < 1) :
-    (∀ j₁ j₂ : ℕ, j₁ < j₂ → λ₀ * r ^ j₂ < λ₀ * r ^ j₁) ∧
-    (∀ ε : ℝ, 0 < ε → ∃ j_c : ℕ, ∀ j : ℕ, j_c ≤ j → λ₀ * r ^ j < ε) := by
-  refine ⟨fun j₁ j₂ hlt => mul_lt_mul_of_pos_left (pow_lt_pow_of_lt_pos hr0 hr1 hlt) hλ, ?_⟩
+    {lam0 r : ℝ} (hlam : 0 < lam0) (hr0 : 0 < r) (hr1 : r < 1) :
+    (∀ j₁ j₂ : ℕ, j₁ < j₂ → lam0 * r ^ j₂ < lam0 * r ^ j₁) ∧
+    (∀ ε : ℝ, 0 < ε → ∃ j_c : ℕ, ∀ j : ℕ, j_c ≤ j → lam0 * r ^ j < ε) := by
+  refine ⟨fun j₁ j₂ hlt => mul_lt_mul_of_pos_left (pow_lt_pow_of_lt_pos hr0 hr1 hlt) hlam, ?_⟩
   intro ε hε
-  obtain ⟨j_c, hjc⟩ := exists_pow_lt_of_lt_one (div_pos hε hλ) hr1
+  obtain ⟨j_c, hjc⟩ := exists_pow_lt_of_lt_one (div_pos hε hlam) hr1
   refine ⟨j_c, fun j hj => ?_⟩
   have hle : r ^ j ≤ r ^ j_c := pow_le_pow_of_le_one hr0.le hr1.le hj
-  have hlt : r ^ j < ε / λ₀ := lt_of_le_of_lt hle hjc
-  have hmul : r ^ j * λ₀ < ε := (lt_div_iff₀ hλ).mp hlt
+  have hlt : r ^ j < ε / lam0 := lt_of_le_of_lt hle hjc
+  have hmul : r ^ j * lam0 < ε := (lt_div_iff₀ hlam).mp hlt
   linarith
 
 /-- **Thermodynamic Uncertainty Relation (Barato & Seifert 2015):**
