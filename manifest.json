@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "spine": {
-    "files": 57,
-    "lines": 15307,
-    "axiom_checks": 295,
+    "files": 58,
+    "lines": 15552,
+    "axiom_checks": 300,
     "chapters": [
       {
         "file": "DimensionalUnification/Core/Chain.lean",
@@ -44,6 +44,10 @@
       {
         "file": "DimensionalUnification/Hangs/ClockRates.lean",
         "lines": 120
+      },
+      {
+        "file": "DimensionalUnification/Hangs/CommonMode.lean",
+        "lines": 245
       },
       {
         "file": "DimensionalUnification/Hangs/Curvature.lean",
@@ -316,7 +320,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 19102,
-    "axiom_checks": 404
+    "lean_lines": 19347,
+    "axiom_checks": 409
   }
 }
