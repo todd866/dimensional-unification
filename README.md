@@ -56,7 +56,8 @@ A record is made when two modes of the whole beat against each other, and the wh
 A record is an alignment of phases, which the history below keeps but does not make
 ([`RecordIsAlignment`](DimensionalUnification/Hangs/RecordIsAlignment.lean)). If energy is never negative, the primes are the parts,
 and then no record is perfect, only as near to it as we like
-([`ForwardOnly`](DimensionalUnification/Hangs/ForwardOnly.lean)). So the exact statements above are about that limit.
+([`ForwardOnly`](DimensionalUnification/Hangs/ForwardOnly.lean)). So the statement about modes made ready is about a
+limit that such a whole comes near and does not reach.
 
 Which modes beat, and when, is put in by hand, and so is quantum mechanics itself. The change is not yet the history of the whole
 described next, which is fixed, and in which no record has a part. The state keeps every alternative, and nothing here says why we meet
@@ -222,7 +223,8 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
 - `MakingARecord`: how the whole changes when a record is made. Some of its modes are read, and others hold what is read. The change is
   reversible and all inside the whole (`measurePreserving_write`, `after_undone`). Afterwards the view of the modes that were read has
   no interference left, and it is the record (`written_view`). The holders have the same weights (`holders_hold`). Its entropy goes
-  from `0` to `d log N` (`one_record`). A holder must be made ready first: an undisturbed mode holds nothing (`nothing_written`). Not
+  from `0` to `d log N` (`one_record`). A holder must be made ready first: an undisturbed mode holds nothing (`nothing_written`), if
+  it is read by where it stands. Read by its beat it is ready as it is (`Mutual.undisturbed_blank`). Not
   shown: what makes the whole change in this way.
 - `WhatWrites`: what in the whole could make `MakingARecord`'s change. Not its free history: that is translation, and `write` is no
   translation (`write_not_translation`, `write_not_flow`); a fixed turn of each mode never brings a ready holder into agreement
