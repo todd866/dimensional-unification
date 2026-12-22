@@ -6,7 +6,7 @@
 >
 > Ian Todd, 22 December 2026
 
-A minimal, **4,988-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **105 core + 18 domain = 123 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
+A minimal, **5,109-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **111 core + 18 domain = 129 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
 
 > **Start here:**
 > **[Read the 8-Page Plain-English Field Guide (PDF)](docs/Dimensional_Unification_Field_Guide.pdf)** — illustrated 10-minute guide with engineering & biology analogies, zero jargon wall, and an honest proved-vs-open summary.
@@ -88,6 +88,7 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   twins, the hole, Loschmidt, Zermelo, Maxwell's demon, Szilard, two slits, the EPR pair and Schrödinger's cat. The core theorem
   becomes: Einstein's equation holds exactly when a demon at every horizon breaks even. **[Read the page](docs/THOUGHT_EXPERIMENTS.md)**,
   which also lists what is not covered.
+- `ClockRates`: the elevator, the rotating disk and the photon box. Each place keeps its own count, and the whole need not have one.
 - `ChainWitness`: the inputs hold together with matter present (dust at one point), so the theorem is not empty.
 
 ---
@@ -102,7 +103,7 @@ Only **Regime 6** — an entangled `3+1` hysteretic anchor coupled to a variable
 
 ---
 
-## Architecture of the 4,988-Line Spine
+## Architecture of the 5,109-Line Spine
 
 ![Dimensional Unification 8-chapter Lean 4 proof chain](docs/figures/proof_chain.png)
 
@@ -110,7 +111,7 @@ Only **Regime 6** — an entangled `3+1` hysteretic anchor coupled to a variable
 Thesis                         79 lines  One record translates into another iff the join is no bigger
 Core/ (Heat, Horizon, Chain)  572 lines  Record ⇒ heat ⇒ Einstein in one theorem; Mathlib only
 ─────────────────────────────────────────────────────────────────────────────────────────────
-Hangs/                        1061 lines  The record's light cone; three indices; null energy; thought experiments; a witness
+Hangs/                        1181 lines  The record's light cone; three indices; null energy; thought experiments; a witness
 S0_HomogeneousSubstrate       286 lines  Homogeneous ∞-D substrate, entropy deficit = 0,
                                          necessity of Infinite Ω for any lossless arrow
 S1_FirstFold                  193 lines  1st fold: 1 DoF (2 sectors), I = β·L − D ≤ β·L,
@@ -147,7 +148,7 @@ S11_FoldRelaxationAndPreds    132 lines  Dark-bulk gravitational excess (R_GL > 
                                          relaxation arch & mid-epoch living window
 Capstone.lean + root          176 lines  Capstone + master bundle + 72 #print axioms checks
 ─────────────────────────────────────────────────────────────────────────────────────────────
-Total                       4,988 lines  Mathlib v4.36.0 only (~2.7s incremental build)
+Total                       5,109 lines  Mathlib v4.36.0 only (~2.7s incremental build)
 ```
 
 ---
