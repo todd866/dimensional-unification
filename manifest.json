@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "spine": {
-    "files": 58,
-    "lines": 15570,
-    "axiom_checks": 301,
+    "files": 60,
+    "lines": 16070,
+    "axiom_checks": 311,
     "chapters": [
       {
         "file": "DimensionalUnification/Core/Chain.lean",
@@ -142,6 +142,10 @@
         "lines": 261
       },
       {
+        "file": "DimensionalUnification/Hangs/Pinned.lean",
+        "lines": 164
+      },
+      {
         "file": "DimensionalUnification/Hangs/PrimeMixtures.lean",
         "lines": 196
       },
@@ -204,6 +208,10 @@
       {
         "file": "DimensionalUnification/Hangs/WhatWrites.lean",
         "lines": 315
+      },
+      {
+        "file": "DimensionalUnification/Hangs/When.lean",
+        "lines": 336
       },
       {
         "file": "DimensionalUnification/Hangs/WholeCells.lean",
@@ -320,7 +328,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 19365,
-    "axiom_checks": 410
+    "lean_lines": 19865,
+    "axiom_checks": 420
   }
 }
