@@ -23,4 +23,5 @@ import DimensionalUnification.Hangs.WholeJoin
 import DimensionalUnification.Hangs.WholeCells
 import DimensionalUnification.Hangs.WholeReadings
 import DimensionalUnification.Hangs.WholeRecord
+import DimensionalUnification.Hangs.WholeCut
 import DimensionalUnification.Hangs.OneRule
