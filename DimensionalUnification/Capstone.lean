@@ -1,17 +1,19 @@
-import DimensionalUnification.S7_DimensionalClassification
+import DimensionalUnification.S8_EnsemblePredictions
 
 /-!
 # Dimensional Unification: Capstone and Foundation Audit
 
 Bundles the full chain from homogeneous substrate → first fold → second fold / primes / Bost–Connes
-hot–cold transition → dimensionality thermodynamics → hysteresis programs & entangled anchor →
-expand–collapse cascade & differential proper time → emergent `3+1` spacetime & Jacobson gravity →
-six-regime dimensional classification, with `#print axioms` checks on every headline theorem.
+hot–cold transition → dimensionality thermodynamics (including the Goldilocks finite mediator) →
+hysteresis programs & entangled anchor → expand–collapse cascade, finite local bubble &
+differential proper time → emergent `3+1` spacetime & Jacobson gravity → six-regime dimensional
+classification → ensemble heat scaling, tick-fraction heat density & explicit projection witness,
+with `#print axioms` checks on every headline theorem.
 -/
 
 namespace DimensionalUnification
 
-open S0 S1 S2 S3 S4 S5 S6 S7
+open S0 S1 S2 S3 S4 S5 S6 S7 S8
 
 /-- Full chain summary across Chapters 0–7. -/
 theorem dimensional_unification_capstone :
@@ -34,6 +36,60 @@ theorem dimensional_unification_capstone :
    ⟨primeFlow_folds_once_globally, primeFlow_injective, bost_connes_hot_cold_transition⟩,
    bidirectional_entanglement_witness,
    nine_fourths_matching_dim_eq_three⟩
+
+/-- Master bundle covering Chapters 0–8: infinite whole necessity, first-fold metatime,
+prime flow and Bost–Connes transition, Goldilocks finite higher-dimensional translator,
+bidirectional anchor–substrate entanglement, differential proper time, both `d = 3` selection
+routes, and explicit incompatible-projection bridge witness. -/
+theorem dimensional_unification_master
+    {bath : ThermalBath} {b m : ℕ} {α : ℝ}
+    (hbm : b < m) (hα0 : 0 < α) (hα1 : α < 1) (hb1 : 1 ≤ b) :
+    -- Ch 0: Infinite whole necessary for lossless intrinsic arrow
+    (∀ (Ω : Type*) [Finite Ω] (W : InjectiveWhole Ω), ¬ W.HasIntrinsicForwardArrow) ∧
+    -- Ch 1: First fold creates metatime
+    growingHistoryWhole.HasIntrinsicForwardArrow ∧
+    -- Ch 2: Prime flow folds once, never repeats, Bost–Connes transition at β = 1
+    ((∀ t : ℝ, primeFlow t = 0 ↔ t = 0) ∧
+      Function.Injective primeFlow ∧
+      (∀ β : ℝ, Summable (fun n : ℕ => ((n : ℝ) ^ β)⁻¹) ↔ 1 < β)) ∧
+    -- Ch 3: Goldilocks finite mediator k = m uniquely minimizes totalBridgeFloor
+    (Finite (Fin m → Bool) ∧ bridgeErasureFloor bath m m = 0 ∧
+      ∀ k : ℕ, k ≠ m → totalBridgeFloor bath m α m < totalBridgeFloor bath m α k) ∧
+    -- Ch 4: Bidirectional anchor–substrate entanglement
+    (∃ M : EntangledAnchorMachine Bool Bool Bool,
+      (¬ ∃ F : Bool → Bool, ∀ a w : Bool, (M.jointStep (a, w)).1 = F a) ∧
+      (¬ ∃ G : Bool → Bool, ∀ a w : Bool, (M.jointStep (a, w)).2 = G w)) ∧
+    -- Ch 5: Differential proper time and local Landauer heat floors
+    (let A : Bool → Type := fun _ => Bool
+     let W : Bool → Type := fun p => if p then Fin 5 else Fin 3
+     let N : LocalAnchorNetwork Bool A W W :=
+       { machine := fun p => by
+           cases p
+           · exact programmableDelayMachine 0
+           · exact programmableDelayMachine 2 }
+     let cfg : LocalAnchorNetwork.Config A W :=
+       fun p => by
+         cases p
+         · exact (false, (0 : Fin 3))
+         · exact (false, (0 : Fin 5))
+     N.localTickCount cfg false 1 = 1 ∧
+     N.localTickCount cfg true 1 = 0 ∧
+     N.localHeatFloor bath b cfg true 1 < N.localHeatFloor bath b cfg false 1 ∧
+     N.dilatedWhole.HasIntrinsicForwardArrow) ∧
+    -- Ch 6: Arithmetic matching locks d = 3
+    (∀ d : ℕ, ((d : ℝ) = ((9 : ℝ) / 4) / (3 - (9 : ℝ) / 4)) ↔ d = 3) ∧
+    -- Ch 8: Explicit 2-bit incompatible-projection witness has no direct 1-bit translator
+    (¬ ∃ τ : Bool → Bool, ∀ x : Fin 2 → Bool, τ (x 0) = xor (x 0) (x 1)) := by
+  have hgold := goldilocks_translator_dimension (bath := bath) hbm hα0 hα1
+  have hwit := oscillator_projection_incompatibility (bath := bath) hα0 hα1
+  exact ⟨fun _ _ W => finite_injective_whole_no_arrow W,
+         first_fold_creates_metatime.2,
+         ⟨primeFlow_folds_once_globally, primeFlow_injective, bost_connes_hot_cold_transition⟩,
+         ⟨hgold.2.1.2.1, hgold.2.1.2.2.1, hgold.2.1.2.2.2⟩,
+         bidirectional_entanglement_witness,
+         local_network_differential_proper_time (bath := bath) hb1,
+         nine_fourths_matching_dim_eq_three,
+         hwit.1⟩
 
 end DimensionalUnification
 
@@ -85,3 +141,7 @@ end DimensionalUnification
 #print axioms DimensionalUnification.S7.compactified_dim_dilemma
 #print axioms DimensionalUnification.S7.dimensional_unification_classification
 #print axioms DimensionalUnification.dimensional_unification_capstone
+#print axioms DimensionalUnification.S8.ensemble_bridge_heat_scaling
+#print axioms DimensionalUnification.S8.ensemble_tick_fraction_heat_density
+#print axioms DimensionalUnification.S8.oscillator_projection_incompatibility
+#print axioms DimensionalUnification.dimensional_unification_master
