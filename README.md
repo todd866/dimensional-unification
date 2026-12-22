@@ -7,7 +7,7 @@
 > Ian Todd, 22 December 2026
 
 The core is **556 lines** of **Lean 4** that use nothing but Mathlib, with no `sorry` and no custom axioms. It is **one theorem with
-named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **12,923 lines**. It is distilled
+named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **13,445 lines**. It is distilled
 from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths). It is not a finished unification: the assumptions that are
 left are listed below, and some of them carry a lot.
 
@@ -19,7 +19,7 @@ left are listed below, and some of them carry a lot.
 | [`Whole`](DimensionalUnification/Whole.lean) | 607 | The high-dimensional whole: one reversible history of all the prime modes |
 | [`Thesis`](DimensionalUnification/Thesis.lean) | 81 | One record translates into another exactly when their join is no bigger |
 | [`Core/`](DimensionalUnification/Core) | 556 | Record, heat, Einstein's equation, in one theorem |
-| [`Hangs/`](DimensionalUnification/Hangs) | 11,679 | What derives an assumption of the core, or follows from it |
+| [`Hangs/`](DimensionalUnification/Hangs) | 12,201 | What derives an assumption of the core, or follows from it |
 | [`Chapters/`](Chapters) | 2,953 | Earlier results that the core does not use. Not part of the spine |
 | [`domains/`](domains/README.md) | 842 | Science modules, built on the chapters |
 
@@ -41,6 +41,10 @@ A record is made when two modes of the whole beat against each other, and the wh
 
 - **Each records the other.** Exchange the two modes, and it is the same change of the same state (`both_symm`). Afterwards each
   shows what is read at the other (`each_shows`).
+- **The view becomes the record.** Take modes that were made ready to hold a reading, and let them take on what other modes stand at.
+  The view of those other modes loses all its interference, and both sides have the weights of the record
+  ([`MakingARecord`](DimensionalUnification/Hangs/MakingARecord.lean): `written_view`, `holders_hold`). Its entropy goes from `0` to
+  `d log N` (`one_record`).
 - **No record is free.** If a record shows anything, the whole is no longer what it was (`make_ne`). Yet nothing is lost
   (`norm_make`).
 - **A record colours what comes next.** Take a later reading that leaves alone both the record and the way it was made. It has lost
@@ -189,7 +193,8 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   (`patch_written`). So on such a record, if it is flat, "area counts registrations", "synchronised" and "Minkowski's interval" are
   one condition. That a crossing adds area for what it registers is still assumed.
 - `Undivided`: the record and the whole as one state. See the top of this page.
-- `Making`, `WholeMaking`, `Mutual`: how the one state changes when a record is made. See the top of this page.
+- `Making`, `Mutual`: each of two modes records the other. See the top of this page. `WholeMaking` puts `MakingARecord` below, for one
+  mode, in the terms of `Making`.
 - `Dimension`: how many dimensions the whole has, with nothing counted. See the thesis above.
 - `Cut`: a horizon as a cut of a wave, with nothing registered. The unseen side has infinitely many dimensions, and only the view
   is finite. The proofs do not use how many. `WholeCut` below takes the wave from the prime modes. It replaces "area counts what is registered" by a limit that need not
@@ -204,11 +209,22 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   given. It needs the infinite whole: the share that finitely many primes can hold goes to zero (`finite_part_holds_none`). `η × area`
   is this limit at every horizon exactly when Einstein's equation holds, for energy that is never negative (`einstein_iff_most`). That
   a horizon's area is this limit is the premise that spacetime is read from the whole, made exact. Why the whole's unit of energy is
-  the horizon's temperature is not shown.
+  the horizon's temperature is in `OwnTemperature`.
 - `Levels`: the phases that `WholeCut` cuts and the levels that `MostHeld` counts are one description. The level `n` is a wave that winds
   round each prime's phase as often as that prime divides `n`. The one history turns it at the rate `log n`, so that is its energy
   (`level_flow`), and different levels do not overlap (`level_orthonormal`). The limit holds for any view of the levels, also when they
   interfere (`entropy_le_most`), and it is reached (`most_reached`). Taken: the whole's states wind forwards only.
+- `MakingARecord`: how the whole changes when a record is made. Some of its modes are read, and others hold what is read. The change is
+  reversible and all inside the whole (`measurePreserving_write`, `after_undone`). Afterwards the view of the modes that were read has
+  no interference left, and it is the record (`written_view`). The holders have the same weights (`holders_hold`). Its entropy goes
+  from `0` to `d log N` (`one_record`). A holder must be made ready first: an undisturbed mode holds nothing (`nothing_written`), if it is read by where it stands. Read by its
+  beat it is ready as it is (`Mutual.undisturbed_blank`). Not
+  shown: what makes the whole change in this way, and why a record lasts.
+- `OwnTemperature`: why those units agree. The whole can hold any amount of energy at one temperature only, its own (`own_temperature`), and
+  there it holds its energy as entropy (`holds_its_energy`). A horizon takes in any amount and its temperature does not change. So its
+  temperature is the whole's (`anySize_iff`), and Einstein's equation follows with the unit left free (`einstein_iff_most_any_size`).
+  Finitely many primes have a thermal state at every temperature and so none of their own (`finite_part_any_heat`). Taken: that a
+  horizon is a view of the whole in a thermal state, and takes in any amount.
 - `OneRule`: why area, and not something else. Suppose that what a crossing registers is read from the curvature by one linear rule, the
   same for every observer and at every point. There is only one such rule, up to a factor, and it reads the change of area
   (`Rule.eq_focusing`). Then Einstein's equation holds exactly when nothing is wasted (`Reads.einstein_iff_nothing_wasted`). About area

@@ -1,5 +1,5 @@
 import DimensionalUnification.Hangs.Making
-import DimensionalUnification.Hangs.WholeRecord
+import DimensionalUnification.Hangs.MakingARecord
 
 /-!
 # A record is made when one prime mode comes into step with another
@@ -8,10 +8,7 @@ import DimensionalUnification.Hangs.WholeRecord
 phases (`WholeRecord`). Both readings are of modes of that one state. Nothing else is there.
 
 * `align`: mode `q` turns by as many steps as mode `p` reads. This is a making of a record in the sense of `Making`.
-* `align_apply`: that is all that happens. The new amplitude at any phases is the old one, with mode `q` turned back by what `p` reads.
-* `align_changes`: there are states in which mode `q` shows nothing yet, and the whole is changed by the making.
-
-So a record is two modes of the one whole in step, and to come into step is to change the whole.
+* `align_eq_write`: this is `MakingARecord.write`, for one mode. So all that is proved there holds here, and all of `Making` holds there.
 
 Here `p` is read and `q` turns. In `Mutual` neither leads: each of the two shows the other.
 
@@ -157,7 +154,18 @@ def align (N : ℕ) [NeZero N] {p q : Nat.Primes} (h : p ≠ q) : Making Amp (ZM
     · rw [indicator_of_mem hθ]
     · rw [indicator_of_notMem hθ, h2, indicator_of_notMem (mt (on_self q c θ).mp hθ)]
 
-/-- **That is all that happens.** The new amplitude is the old one, with mode `q` turned back by what mode `p` reads. -/
+theorem by_eq_shift (q : Nat.Primes) (c : ZMod N) : by_ q c = WholeCut.shift N (fun _ : Fin 1 => q) fun _ => c := by
+  have hq : Function.Injective fun _ : Fin 1 => q := Function.injective_of_subsingleton _
+  funext r
+  by_cases h : r = q
+  · subst h
+    have e := hq.extend_apply (fun _ => turn c) (0 : State) (0 : Fin 1)
+    rw [WholeCut.shift, by_, Pi.single_eq_same]
+    exact e.symm
+  · rw [WholeCut.shift, by_, Pi.single_eq_of_ne h, Function.extend_apply' _ _ _ fun ⟨_, e⟩ => h e.symm]
+    rfl
+
+/-- The new amplitude is the old one, with mode `q` turned back by what mode `p` reads. -/
 theorem align_apply {p q : Nat.Primes} (h : p ≠ q) (ψ : Amp) :
     (align N h).make ψ =ᵐ[haar] fun θ => ψ (-by_ q (step N (θ p)) + θ) := by
   have h1 : ∀ᵐ θ ∂haar, ∀ c : ZMod N, turned q c (part (on p c) (measurableSet_on p c) ψ) θ =
@@ -171,37 +179,16 @@ theorem align_apply {p q : Nat.Primes} (h : p ≠ q) (ψ : Amp) :
   · exact fun c _ hc => indicator_of_notMem (fun hm => hc ((on_other h c c θ).mp hm).symm) _
   · simp
 
-/-- **To come into step is to change the whole.** In some state mode `q` shows nothing yet, and making the record changes that state. -/
-theorem align_changes (hN : 2 ≤ N) {p q : Nat.Primes} (h : p ≠ q) :
-    ∃ ψ : Amp, (align N h).Blank ψ ∧ (align N h).make ψ ≠ ψ := by
-  have : Fact (1 < N) := ⟨hN⟩
-  let one : Amp := (memLp_const (1 : ℂ)).toLp
-  refine ⟨(mode N q).at_ 0 one, (mode N q).same 0 one, ?_⟩
-  refine Making.make_ne (i := 1) ((mode N q).same 0 one) (show (1 : ZMod N) ≠ 0 from one_ne_zero) fun h0 => ?_
-  have hv : Function.Injective ![p, q] := by
-    intro a b
-    fin_cases a <;> fin_cases b <;> simp [h, h.symm]
-  have hs := share (N := N) hv ![1, 0]
-  have hz : haar.real (WholeRecord.read N ![p, q] ⁻¹' {![1, 0]}) = 0 := by
-    rw [measureReal_def, ENNReal.toReal_eq_zero_iff]
-    refine Or.inl (measure_eq_zero_iff_ae_notMem.mpr ?_)
-    have h0' : part (on p (1 : ZMod N)) (measurableSet_on p 1) (part (on q (0 : ZMod N)) (measurableSet_on q 0) one) = 0 := h0
-    filter_upwards [part_ae (on p (1 : ZMod N)) (measurableSet_on p 1) (part (on q (0 : ZMod N)) (measurableSet_on q 0) one),
-      part_ae (on q (0 : ZMod N)) (measurableSet_on q 0) one, (memLp_const (1 : ℂ) : MemLp (fun _ : State => (1 : ℂ)) 2 haar).coeFn_toLp,
-      Lp.coeFn_zero ℂ 2 haar] with θ h1 h2 h3 h4 hm
-    have hm : WholeRecord.read N ![p, q] θ = ![1, 0] := hm
-    have hp : θ ∈ on p (1 : ZMod N) := congrFun hm 0
-    have hq : θ ∈ on q (0 : ZMod N) := congrFun hm 1
-    rw [h0', h4, indicator_of_mem hp, h2, indicator_of_mem hq] at h1
-    exact zero_ne_one (h1.trans h3)
-  rw [hz] at hs
-  have : (N : ℝ) ^ 2 ≠ 0 := pow_ne_zero _ (Nat.cast_ne_zero.2 (NeZero.ne N))
-  exact absurd hs.symm (one_div_ne_zero this)
+/-- **THEOREM** (one change, two descriptions). To align one mode with another is to write that mode on it. -/
+theorem align_eq_write {p q : Nat.Primes} (h : p ≠ q) (ψ : Amp) :
+    (align N h).make ψ =ᵐ[haar] MakingARecord.after N (fun _ : Fin 1 => p) (fun _ => q) ψ := by
+  filter_upwards [align_apply (N := N) h ψ] with θ e
+  rw [e, by_eq_shift]
+  rfl
 
 end
 
 end DimensionalUnification.WholeMaking
 
 #print axioms DimensionalUnification.WholeMaking.align
-#print axioms DimensionalUnification.WholeMaking.align_apply
-#print axioms DimensionalUnification.WholeMaking.align_changes
+#print axioms DimensionalUnification.WholeMaking.align_eq_write
