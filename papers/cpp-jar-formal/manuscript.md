@@ -33,7 +33,7 @@ We performed an aggressive dependency-minimizing distillation into `dimensional-
 | `S3_DimensionalThermo.lean` | 217 | 6 audited |
 | `S4_ReversiblePrograms.lean` | 600 | 11 audited |
 | `S5_CrossDomainCascade.lean` | 296 | 6 audited |
-| `S6_EmergentSpacetime.lean` | 505 | 5 audited |
+| `S6_EmergentSpacetime.lean` + `Core/Horizon.lean` | 528 | 5 audited |
 | `S7_DimensionalClassification.lean` | 127 | 2 audited |
 | `S8_EnsemblePredictions.lean` | 188 | 3 audited |
 | `Capstone.lean` + root | 148 | 2 bundles (51 total `#print axioms` checks) |

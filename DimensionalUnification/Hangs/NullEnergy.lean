@@ -1,4 +1,4 @@
-import DimensionalUnification.Chain
+import DimensionalUnification.Core.Chain
 
 /-!
 # Hangs off the chain: the arrow of the horizon

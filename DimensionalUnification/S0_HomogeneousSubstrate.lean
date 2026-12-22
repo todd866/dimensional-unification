@@ -1,4 +1,4 @@
-import Mathlib
+import DimensionalUnification.Core.Heat
 
 /-!
 # Chapter 0: The Homogeneous Substrate and Infinite-Whole Necessity
@@ -124,12 +124,6 @@ theorem finite_bijection_periodic {Omega : Type*} [Finite Omega]
 
 /-! ## Section 2: Finite Distributions, Entropy, and the Homogeneous State -/
 
-/-- A discrete probability distribution over a finite type `Ω`. -/
-structure ProbDist (Ω : Type*) [Fintype Ω] where
-  prob : Ω → ℝ
-  nonneg : ∀ x, 0 ≤ prob x
-  sum_eq_one : ∑ x, prob x = 1
-
 namespace ProbDist
 
 variable {Ω : Type*} [Fintype Ω]
@@ -148,12 +142,6 @@ noncomputable def uniform [Nonempty Ω] : ProbDist Ω where
     have hc : (Fintype.card Ω : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
     simp [hc]
 
-/-- Point-mass distribution concentrated on a single outcome `target`. -/
-def pointMass [DecidableEq Ω] (target : Ω) : ProbDist Ω where
-  prob x := if x = target then 1 else 0
-  nonneg x := by split_ifs <;> norm_num
-  sum_eq_one := by simp
-
 /-- Pushforward of a distribution along a bijection `U : Ω ≃ Ω`. -/
 def mapEquiv (U : Ω ≃ Ω) (p : ProbDist Ω) : ProbDist Ω where
   prob y := p.prob (U.symm y)
@@ -163,10 +151,6 @@ def mapEquiv (U : Ω ≃ Ω) (p : ProbDist Ω) : ProbDist Ω where
     exact p.sum_eq_one
 
 end ProbDist
-
-/-- Shannon entropy in nats: `H(p) = -∑ x, p(x) log p(x)` (with `0 * log 0 = 0` in Mathlib). -/
-noncomputable def shannonEntropy {Ω : Type*} [Fintype Ω] (p : ProbDist Ω) : ℝ :=
-  -∑ x, p.prob x * Real.log (p.prob x)
 
 /-- Relative entropy (KL divergence) in nats: `D(p ‖ q) = ∑ x, p(x) log(p(x) / q(x))`. -/
 noncomputable def relEntropy {Ω : Type*} [Fintype Ω] (p q : ProbDist Ω) : ℝ :=
@@ -178,12 +162,6 @@ theorem shannonEntropy_uniform {Ω : Type*} [Fintype Ω] [Nonempty Ω] :
   have hc : (Fintype.card Ω : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
   unfold shannonEntropy ProbDist.uniform
   simp [one_div, Real.log_inv, hc]
-
-/-- Shannon entropy of any point mass is `0`. -/
-theorem shannonEntropy_pointMass {Ω : Type*} [Fintype Ω] [DecidableEq Ω] (target : Ω) :
-    shannonEntropy (ProbDist.pointMass target) = 0 := by
-  unfold shannonEntropy ProbDist.pointMass
-  simp [Finset.sum_ite_eq']
 
 /-- Entropy deficit (structural information relative to the homogeneous uniform state). -/
 noncomputable def infoDeficit {Ω : Type*} [Fintype Ω] [Nonempty Ω] (p : ProbDist Ω) : ℝ :=

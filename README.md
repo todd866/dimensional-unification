@@ -2,7 +2,7 @@
 
 **What a physics unification must look like — and why rival architectures are thermodynamically incompatible with observed reality.**
 
-A minimal, **4,011-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **79 core + 18 domain = 97 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
+A minimal, **4,051-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **79 core + 18 domain = 97 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
 
 > **Start here:**
 > **[Read the 8-Page Plain-English Field Guide (PDF)](docs/Dimensional_Unification_Field_Guide.pdf)** — illustrated 10-minute guide with engineering & biology analogies, zero jargon wall, and an honest proved-vs-open summary.
@@ -27,7 +27,8 @@ This repository does **not** claim a finished equation of everything. It proves 
 
 ## The Core, and What Hangs Off It
 
-The core is one theorem, in [`Chain.lean`](DimensionalUnification/Chain.lean), in which each step uses the step before it:
+The core is one theorem, in which each step uses the step before it. It is **572 lines in three files**
+([`Core/`](DimensionalUnification/Core): `Heat`, `Horizon`, `Chain`) and imports nothing but Mathlib:
 
 1. **Quantum → record.** A reversible copy leaves a diagonal record with the Born weights (`record_is_diagonal`).
 2. **Record → heat.** Clearing that record costs at least `kT` times its entropy. Anything paid beyond that is *waste*.
@@ -68,19 +69,22 @@ Only **Regime 6** — an entangled `3+1` hysteretic anchor coupled to a variable
 
 ---
 
-## Architecture of the 4,011-Line Spine
+## Architecture of the 4,051-Line Spine
 
 ![Dimensional Unification 8-chapter Lean 4 proof chain](docs/figures/proof_chain.png)
 
 ```text
-S0_HomogeneousSubstrate       308 lines  Homogeneous ∞-D substrate, entropy deficit = 0,
+Core/ (Heat, Horizon, Chain)  572 lines  Record ⇒ heat ⇒ Einstein in one theorem; Mathlib only
+─────────────────────────────────────────────────────────────────────────────────────────────
+Hangs/                        207 lines  Null energy and focusing; the inputs hold together
+S0_HomogeneousSubstrate       286 lines  Homogeneous ∞-D substrate, entropy deficit = 0,
                                          necessity of Infinite Ω for any lossless arrow
 S1_FirstFold                  193 lines  1st fold: 1 DoF (2 sectors), I = β·L − D ≤ β·L,
                                          no fold ⇒ no info, metatime (order without a clock)
 S2_SecondFoldPrimes           166 lines  Dimensional ladder (2^k states, k ln 2 nats),
                                          irrational log 3 / log 2, primeFlow folds once,
                                          Bost–Connes hot (β ≤ 1) / cold (β > 1) transition
-S3_DimensionalThermo          217 lines  Landauer m k_B T ln 2 floor, reversible ΔH = 0,
+S3_DimensionalThermo          204 lines  Landauer m k_B T ln 2 floor, reversible ΔH = 0,
                                          compression heat floor & Goldilocks optimum k = m,
                                          anchor-reset upkeep rate ≥ b k_B T ln 2 / tick
 S4_ReversiblePrograms         600 lines  Myhill–Nerode 2^n state bound, fixed-dim failure,
@@ -91,10 +95,9 @@ S5_CrossDomainCascade         296 lines  WavepulseStage controlled-U gates, 4-do
                                          incompatible low-D records need high-D translator,
                                          finite higher-D local-bubble bridge on the 3+1 crust,
                                          dependent LocalAnchorNetwork → differential proper time
-S6_EmergentSpacetime          512 lines  Route A (Ehrenfest d < 4 + escape d ≥ 3 ⇒ d = 3;
+S6_EmergentSpacetime          183 lines  Route A (Ehrenfest d < 4 + escape d ≥ 3 ⇒ d = 3;
                                          a comparison within assumed space),
-                                         Route B (9/4 efficiency + cubic record ⇒ d = 3, 3/4),
-                                         Jacobson (1995) Clausius ⇔ Einstein (G = 1/(4ħη))
+                                         Route B (9/4 efficiency + cubic record ⇒ d = 3, 3/4)
 S6b_IsotropyFromSync          283 lines  Route B's w = 9/4 derived: own count = extent (no clock),
                                          SeparationsShared ⇒ V = T^d, W = T^(d+1), w = md/(d+1);
                                          m = 3 slots ⇒ w = 9/4 ⇒ d = 3; witness at every n = s⁴
@@ -110,8 +113,7 @@ S11_FoldRelaxationAndPreds    132 lines  Dark-bulk gravitational excess (R_GL > 
                                          relaxation arch & mid-epoch living window
 Capstone.lean + root          175 lines  Capstone + master bundle + 72 #print axioms checks
 ─────────────────────────────────────────────────────────────────────────────────────────────
-Chain + Hangs                 375 lines  Record ⇒ heat ⇒ Einstein in one theorem; two results off it
-Total                       4,011 lines  Mathlib v4.36.0 only (~2.7s incremental build)
+Total                       4,051 lines  Mathlib v4.36.0 only (~2.7s incremental build)
 ```
 
 ---

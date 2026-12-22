@@ -26,19 +26,6 @@ namespace DimensionalUnification.S3
 open DimensionalUnification.S0 DimensionalUnification.S2
 open scoped BigOperators
 
-/-- A thermal bath at positive energy scale `kT = k_B T > 0`. -/
-structure ThermalBath where
-  kT : ℝ
-  hkT : 0 < kT
-
-/-- A thermodynamic process over finite state space `Ω` obeying the second law
-`k_B T (H(initial) - H(final)) ≤ heat`. -/
-structure ThermodynamicProcess (Ω : Type*) [Fintype Ω] (bath : ThermalBath) where
-  initial : ProbDist Ω
-  final : ProbDist Ω
-  heat : ℝ
-  second_law : bath.kT * (shannonEntropy initial - shannonEntropy final) ≤ heat
-
 /-- **Landauer's `m`-bit erasure floor:** resetting an `m`-bit uniform state to a point mass
 dissipates at least `m · k_B T ln 2` heat. -/
 theorem landauer_m_bit_erasure {bath : ThermalBath} (m : ℕ)
