@@ -204,7 +204,10 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   other modes, no view without that holder shows interference between the readings, and their weights stay those of the record
   (`lasts`). The infinite whole has holders outside any finite reach (`room_for_more`). Energy
   sets the reach: with energy `E` one can touch only the primes up to `e^E`, so a record held above that stands against everything done
-  with less (`lasts_beyond`). Not shown: that a given record does come to be held there, or that a horizon does this.
+  with less (`lasts_beyond`). Not shown: that a given record does come to be held there.
+- `HorizonReach`: what a horizon holds is out of reach. Fix any energy. As the whole comes to its own temperature, which is a horizon's, the
+  share of it in which only modes within reach are excited goes to zero (`horizon_out_of_reach`). Away from that temperature the share
+  is never zero (`within_pos`). It takes the infinite whole.
 - `OwnTemperature`: why those units agree. The whole can hold any amount of energy at one temperature only, its own (`own_temperature`), and
   there it holds its energy as entropy (`holds_its_energy`). A horizon takes in any amount and its temperature does not change. So its
   temperature is the whole's (`anySize_iff`), and Einstein's equation follows with the unit left free (`einstein_iff_most_any_size`).

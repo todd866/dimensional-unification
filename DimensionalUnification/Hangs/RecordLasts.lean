@@ -24,8 +24,8 @@ So a record is not kept by a law that runs one way. It is kept by what is out of
 That copies in many places make a record firm is Zurek's account of decoherence. Here it is an exact statement about the prime modes.
 
 **What is taken.** That a mode is touched only by whoever can pay for one quantum of it. **Not shown.** That a given record does come
-to be held above `e^E`: the writing into such modes has to be paid for as well, by whatever drives it, and that is open. Nor is it
-shown that a horizon puts holders out of reach in this way.
+to be held above `e^E`: the writing into such modes has to be paid for as well, by whatever drives it, and that is open. `HorizonReach`
+says what this means at a horizon.
 -/
 
 namespace DimensionalUnification.RecordLasts
