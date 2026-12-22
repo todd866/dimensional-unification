@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "spine": {
-    "files": 18,
-    "lines": 3810,
-    "axiom_checks": 79,
+    "files": 19,
+    "lines": 3964,
+    "axiom_checks": 84,
     "chapters": [
       {
         "file": "DimensionalUnification/Core/Chain.lean",
@@ -20,6 +20,10 @@
       {
         "file": "DimensionalUnification/Hangs/AreaFromSync.lean",
         "lines": 146
+      },
+      {
+        "file": "DimensionalUnification/Hangs/BeatTicks.lean",
+        "lines": 154
       },
       {
         "file": "DimensionalUnification/Hangs/ChainWitness.lean",
@@ -160,7 +164,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 7636,
-    "axiom_checks": 183
+    "lean_lines": 7790,
+    "axiom_checks": 188
   }
 }
