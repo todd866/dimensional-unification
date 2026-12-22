@@ -194,6 +194,11 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   round each prime's phase as often as that prime divides `n`. The one history turns it at the rate `log n`, so that is its energy
   (`level_flow`), and different levels do not overlap (`level_orthonormal`). The limit holds for any view of the levels, also when they
   interfere (`entropy_le_most`), and it is reached (`most_reached`). Taken: the whole's states wind forwards only.
+- `MakingARecord`: how the whole changes when a record is made. Some of its modes are read, and others hold what is read. The change is
+  reversible and all inside the whole (`measurePreserving_write`, `after_undone`). Afterwards the view of the modes that were read has
+  no interference left, and it is the record (`written_view`). The holders have the same weights (`holders_hold`). Its entropy goes
+  from `0` to `d log N` (`one_record`). A holder must be made ready first: an undisturbed mode holds nothing (`nothing_written`). Not
+  shown: what makes the whole change in this way, and why a record lasts.
 - `OwnTemperature`: why those units agree. The whole can hold any amount of energy at one temperature only, its own (`own_temperature`), and
   there it holds its energy as entropy (`holds_its_energy`). A horizon takes in any amount and its temperature does not change. So its
   temperature is the whole's (`anySize_iff`), and Einstein's equation follows with the unit left free (`einstein_iff_most_any_size`).
