@@ -7,7 +7,7 @@
 > Ian Todd, 22 December 2026
 
 The core is **556 lines** of **Lean 4** that use nothing but Mathlib, with no `sorry` and no custom axioms. It is **one theorem with
-named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **15,471 lines**. It is distilled
+named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **15,807 lines**. It is distilled
 from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths). It is not a finished unification: the assumptions that are
 left are listed below, and some of them carry a lot.
 
@@ -19,7 +19,7 @@ left are listed below, and some of them carry a lot.
 | [`Whole`](DimensionalUnification/Whole.lean) | 607 | The high-dimensional whole: one reversible history of all the prime modes |
 | [`Thesis`](DimensionalUnification/Thesis.lean) | 81 | One record translates into another exactly when their join is no bigger |
 | [`Core/`](DimensionalUnification/Core) | 556 | Record, heat, Einstein's equation, in one theorem |
-| [`Hangs/`](DimensionalUnification/Hangs) | 14,227 | What derives an assumption of the core, or follows from it |
+| [`Hangs/`](DimensionalUnification/Hangs) | 14,563 | What derives an assumption of the core, or follows from it |
 | [`Chapters/`](Chapters) | 2,953 | Earlier results that the core does not use. Not part of the spine |
 | [`domains/`](domains/README.md) | 842 | Science modules, built on the chapters |
 
@@ -59,7 +59,15 @@ and then no record is perfect, only as near to it as we like
 ([`ForwardOnly`](DimensionalUnification/Hangs/ForwardOnly.lean)). So the statement about modes made ready is about a
 limit that such a whole comes near and does not reach.
 
-Which modes beat, and when, is put in by hand, and so is quantum mechanics itself. The change is not yet the history of the whole
+**When is there a record?** This asks for no act and no clock. It asks where in the one state there is a record, and one answer is:
+where two modes line up ([`When.lean`](DimensionalUnification/Hangs/When.lean)). What the two carry together depends only on how far one
+leads the other (`pair_energy`). In the part of the state where they carry enough for one bit, each holds the record of the other
+(`each_holds_the_other`). The undisturbed whole shows no entropy at a mode, because its parts interfere. That one part of it shows a
+record in full (`record_in_part`). Lining up is enough, and not needed: any fixed lead gives a record (`any_lead`). So the energy does
+not yet do the work that it should. It neither makes the record nor limits what it shows, and here no energy passes. Why we meet that
+part of the state, and not the rest, is not shown.
+
+Which modes beat in `Mutual`, and when, is put in by hand, and so is quantum mechanics itself. The change is not yet the history of the whole
 described next, which is fixed, and in which no record has a part. The state keeps every alternative, and nothing here says why we meet
 one of them.
 
@@ -207,6 +215,7 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   (`patch_written`). So on such a record, if it is flat, "area counts registrations", "synchronised" and "Minkowski's interval" are
   one condition. That a crossing adds area for what it registers is still assumed.
 - `Undivided`: the record and the whole as one state. See the top of this page.
+- `When`: where in the one state there is a record. See the top of this page.
 - `Making`, `Mutual`: each of two modes records the other. See the top of this page. `WholeMaking` puts `MakingARecord` below, for one
   mode, in the terms of `Making`.
 - `Dimension`: how many dimensions the whole has, with nothing counted. See the thesis above.
