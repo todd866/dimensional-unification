@@ -223,7 +223,7 @@ def main(argv: list[str]) -> int:
     write_manifest = "--write-manifest" in argv
     check_manifest = "--check-manifest" in argv
 
-    spine_files = sorted(SPINE_DIR.glob("*.lean"))
+    spine_files = sorted(SPINE_DIR.rglob("*.lean"))
     domain_files = sorted(DOMAINS_LEAN_DIR.rglob("*.lean"))
     rust_files = sorted(RUST_SRC_DIR.glob("*.rs"))
     all_lean = spine_files + domain_files
