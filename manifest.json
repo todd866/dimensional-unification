@@ -1,29 +1,53 @@
 {
   "schema_version": 1,
   "spine": {
-    "files": 17,
-    "lines": 4007,
-    "axiom_checks": 79,
+    "files": 24,
+    "lines": 5135,
+    "axiom_checks": 111,
     "chapters": [
       {
         "file": "DimensionalUnification/Capstone.lean",
         "lines": 171
       },
       {
-        "file": "DimensionalUnification/Chain.lean",
+        "file": "DimensionalUnification/Core/Chain.lean",
         "lines": 168
+      },
+      {
+        "file": "DimensionalUnification/Core/Heat.lean",
+        "lines": 59
+      },
+      {
+        "file": "DimensionalUnification/Core/Horizon.lean",
+        "lines": 345
       },
       {
         "file": "DimensionalUnification/Hangs/ChainWitness.lean",
         "lines": 143
       },
       {
+        "file": "DimensionalUnification/Hangs/EfficientRecord.lean",
+        "lines": 155
+      },
+      {
         "file": "DimensionalUnification/Hangs/NullEnergy.lean",
         "lines": 64
       },
       {
+        "file": "DimensionalUnification/Hangs/RecordCone.lean",
+        "lines": 223
+      },
+      {
+        "file": "DimensionalUnification/Hangs/ThoughtExperiments.lean",
+        "lines": 381
+      },
+      {
+        "file": "DimensionalUnification/Hangs/ThreeSlots.lean",
+        "lines": 250
+      },
+      {
         "file": "DimensionalUnification/S0_HomogeneousSubstrate.lean",
-        "lines": 308
+        "lines": 286
       },
       {
         "file": "DimensionalUnification/S10_QuantumHorizonBridge.lean",
@@ -43,7 +67,7 @@
       },
       {
         "file": "DimensionalUnification/S3_DimensionalThermo.lean",
-        "lines": 217
+        "lines": 204
       },
       {
         "file": "DimensionalUnification/S4_ReversiblePrograms.lean",
@@ -55,7 +79,7 @@
       },
       {
         "file": "DimensionalUnification/S6_EmergentSpacetime.lean",
-        "lines": 512
+        "lines": 183
       },
       {
         "file": "DimensionalUnification/S6b_IsotropyFromSync.lean",
@@ -72,6 +96,10 @@
       {
         "file": "DimensionalUnification/S9_LivingIngress.lean",
         "lines": 158
+      },
+      {
+        "file": "DimensionalUnification/Thesis.lean",
+        "lines": 79
       }
     ]
   },
@@ -151,7 +179,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 4848,
-    "axiom_checks": 111
+    "lean_lines": 5976,
+    "axiom_checks": 143
   }
 }
