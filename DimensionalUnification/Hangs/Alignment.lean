@@ -36,7 +36,7 @@ of the pair, so `3 ≤ N` is needed there. `witness`: the threshold selects. For
 `E = 1`, after every label some visits to each combination register and some do not.
 
 **NAMED.** `Registers` (premise 20: `E` is "enough to erase a bit"; no value is assumed; `k_B T ln 2`
-is one reading of `E`, in the record's units). Which modes supply the alignment is NOT named: the
+is one reading of `E`, in the record's units; `Hangs/Threshold.lean` takes `E = kT(1 + ln 2)` from the whole). Which modes supply the alignment is NOT named: the
 theorems hold for every choice of `N` distinct modes outside the record. Not derived: why the
 record couples to the collective mode with `κ = 1/N`, and how large `E` is.
 **Trivial**: `collective_le` (triangle inequality), `never_registers` (from it), `visitRegisters`
