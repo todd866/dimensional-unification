@@ -1,10 +1,10 @@
 import DimensionalUnification.Hangs.OwnTemperature
-import DimensionalUnification.Hangs.RecordLasts
+import DimensionalUnification.Hangs.Record
 
 /-!
 # What a horizon holds is out of reach
 
-`RecordLasts`: with energy `E` one can touch only the primes up to `e^E`, and what is held above them cannot be undone.
+`Record`: with energy `E` one can touch only the primes up to `e^E`, and what is held above them cannot be undone.
 `OwnTemperature`: a horizon is at the whole's own temperature. This file puts the two together.
 
 * `within`: the share of a thermal state of the whole in which nothing above the reach of `E` is excited.
@@ -20,7 +20,7 @@ there, and what writes a record is open.
 
 namespace DimensionalUnification.HorizonReach
 
-open Filter Topology DimensionalUnification.OwnTemperature DimensionalUnification.RecordLasts
+open Filter Topology DimensionalUnification.OwnTemperature DimensionalUnification.Record
 
 noncomputable section
 

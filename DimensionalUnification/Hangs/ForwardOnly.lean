@@ -1,37 +1,35 @@
-import DimensionalUnification.Hangs.RecordIsAlignment
+import DimensionalUnification.Hangs.Record
 
 /-!
-# With energy never negative, the primes are the parts, and no record is perfect
+# With energy never negative, the primes are the parts, and records come as near to perfect as we like
 
-`RecordIsAlignment` leaves open what picks the modes that count as separate parts. `Levels` takes the whole's states to wind forwards only:
-its levels are the whole numbers `n`, with energy `log n`, which is never negative. This file follows that up.
+`Levels` takes the whole's states to wind forwards only: its levels are the whole numbers `n`, with energy `log n`, which is never
+negative. This file says what that does to records.
 
-**The parts.** `parts_are_primes`: a relabelling of the levels that keeps products, and can be taken back, takes each prime to a prime. So
-the primes are the parts, whichever way the levels are labelled. The smooth turn of `RecordIsAlignment` takes `q` to `p q`, which is not a
-prime (`composite_not_part`). So it is no such relabelling: to take it back `q` would have to go to `q / p`.
+**The parts.** Whether a state holds a record depends on which modes count as separate (`Record`). `parts_are_primes`: a relabelling of the
+levels that keeps products, and can be taken back, takes each prime to a prime. So the primes are the parts, and `p q` is not one
+(`composite_not_part`).
 
-**No perfect record.** `MakingARecord` starts from a holder that is exactly ready. That and never-negative energy exclude each other.
-* `product_coef`, `no_zero_product`: two states of the forward whole whose product is zero everywhere are not both nonzero. The reason is
-  that lowest energies add. If `a` is the lowest level in one and `b` the lowest in the other, the product has the level `a b`.
-* `never_ready`, `never_aligned`: so no state of the forward whole is exactly ready, or exactly aligned. Such a state and the same state
-  with its holders turned by one step would have product zero. (For one mode this is a case of a theorem of F. and M. Riesz.)
+**No record is perfect.** `product_coef`, `no_zero_product`: lowest energies add, so two states of the forward whole whose product is zero
+everywhere are not both nonzero. `never`: so none of them lies inside a telling set, and none has holders that are exactly ready
+(`ready_tells`). The exact statements of `Record` are about a limit. (For one mode this is a case of a theorem of F. and M. Riesz.)
 
-**But as near as we like.** `forward_near`: any state at all is within `ε` of a state of the forward whole, once its levels are all raised by
-one factor `m`. That costs the energy `log m` and does not change where the state is zero, so it stays ready (`ready_raised`).
-* `nearly_aligned`: if at most the weight `ε` is out of alignment, no interference between two steps is larger than `2 √ε`.
+**But as near as we like.** `forward_near`: any state is within `ε` of the forward whole, once its levels are all raised by one factor `m`.
+That costs the energy `log m` and does not change where the state is zero. `forward_record`: so for every `δ > 0` a state of the forward whole
+has a view within `δ` of a full record, with entropy within `δ` of `d log N`. `view_entropy` bounds the entropy of any record that is not
+perfect.
 
-So the results of `MakingARecord`, `RecordLasts` and `RecordIsAlignment` about exactly ready or aligned states are about a limit that the
-forward whole comes near and does not reach. A record of it is never perfect.
-
-**Taken.** That the whole's states wind forwards only, as in `Levels`, and that waves multiply, so a relabelling has to keep products. A
-division into parts that does not keep products is not ruled out here. **Not shown.** How much energy a given nearness costs.
+**Taken.** That the whole's states wind forwards only, and that waves multiply, so a relabelling has to keep products. A division into
+parts that does not keep products is not ruled out. **Not shown.** How much energy a given nearness costs: `m` is found by density
+(Stone and Weierstrass), with no rate.
 -/
 
 namespace DimensionalUnification.ForwardOnly
 
 open MeasureTheory Matrix Function
 open DimensionalUnification.Whole DimensionalUnification.WholeRecord DimensionalUnification.WholeCut
-open DimensionalUnification.MakingARecord DimensionalUnification.RecordIsAlignment DimensionalUnification.Levels
+open DimensionalUnification.S0 DimensionalUnification.Record DimensionalUnification.Levels
+open scoped ComplexOrder
 open scoped ComplexConjugate InnerProductSpace
 
 noncomputable section
@@ -223,40 +221,30 @@ theorem zero_of_turn {ψ : State → ℂ} (h : MemLp ψ 2 haar) (hf : h.toLp ∈
 
 variable {d N : ℕ} [NeZero N] {p q : Fin d → Nat.Primes} {ψ : State → ℂ}
 
-/-- **THEOREM** (never exactly ready). -/
-theorem never_ready (hq : Injective q) (hN : 2 ≤ N) (hd : 0 < d) (h : MemLp ψ 2 haar) (hf : h.toLp ∈ forward) (r : Ready N q ψ) :
-    ψ =ᵐ[haar] 0 := by
+/-- **THEOREM** (never perfect). A state of the forward whole that is inside a telling set is zero. -/
+theorem never (hN : 2 ≤ N) (hd : 0 < d) {W : Set State} (tells : Tells N p W) (h : MemLp ψ 2 haar) (hf : h.toLp ∈ forward)
+    (al : ∀ θ, ψ θ ≠ 0 → θ ∈ W) : ψ =ᵐ[haar] 0 := by
   have : Fact (1 < N) := ⟨hN⟩
-  refine zero_of_turn h hf (shift N q fun _ => 1) fun θ => ?_
+  have z : shift N p 0 = 0 := by
+    funext r
+    by_cases h : ∃ X, p X = r <;> simp [shift, turn, extend_def, h]
+  refine zero_of_turn h hf (shift N p fun _ => 1) fun θ => ?_
   by_contra hne
   obtain ⟨h1, h2⟩ := mul_ne_zero_iff.1 hne
-  have e1 : read N q θ = 0 := by_contra fun h' => h1 (r _ h')
-  have e2 : read N q (shift N q (fun _ => 1) + θ) = 0 := by_contra fun h' => h2 (r _ h')
-  rw [read_shift hq, e1, add_zero] at e2
-  exact one_ne_zero (congrFun e2 ⟨0, hd⟩)
+  have := tells θ 0 (fun _ => 1) (by rw [z, zero_add]; exact al _ h1) (al _ h2)
+  exact zero_ne_one (congrFun this ⟨0, hd⟩)
 
-/-- **THEOREM** (never exactly aligned). -/
-theorem never_aligned (hq : Injective q) (hpq : ∀ X Y, p X ≠ q Y) (hN : 2 ≤ N) (hd : 0 < d) (h : MemLp ψ 2 haar)
-    (hf : h.toLp ∈ forward) {s : Fin d → ModePhase} (al : Aligned N p q s ψ) : ψ =ᵐ[haar] 0 := by
-  have : Fact (1 < N) := ⟨hN⟩
-  refine zero_of_turn h hf (shift N q fun _ => 1) fun θ => ?_
-  by_contra hne
-  obtain ⟨h1, h2⟩ := mul_ne_zero_iff.1 hne
-  have e1 := al _ h1 ⟨0, hd⟩
-  have e2 := al _ h2 ⟨0, hd⟩
-  have hq1 : shift N q (fun _ => 1) (q ⟨0, hd⟩) = turn 1 := hq.extend_apply _ _ _
-  rw [Pi.add_apply, Pi.add_apply, shift_other hpq, zero_add, hq1, add_sub_assoc, add_sub_assoc, step_turn, e1, add_zero] at e2
-  exact one_ne_zero e2
+/-- Holders at their first step are told apart, so `never` holds for ready holders too. -/
+theorem ready_tells (hq : Injective q) : Tells N q {θ | read N q θ = 0} := fun θ a b ha hb => by
+  rw [Set.mem_ofPred_eq, read_shift hq] at ha hb
+  exact add_right_cancel (ha.trans hb.symm)
 
 /-! ## As near as we like -/
 
 /-- A state with every level raised by the factor `m`. -/
 def raised (m : ℕ) (ψ : State → ℂ) : State → ℂ := fun θ => level m θ * ψ θ
 
-/-- Raising does not change where a state is zero. -/
-theorem ready_raised (m : ℕ) (r : Ready N q ψ) : Ready N q (raised m ψ) := fun θ h => by rw [raised, r θ h, mul_zero]
-
-/-- Nor its weights. -/
+/-- Raising does not change the weights. -/
 theorem normSq_raised (m : ℕ) (ψ : State → ℂ) (θ : State) : Complex.normSq (raised m ψ θ) = Complex.normSq (ψ θ) := by
   have h := level_norm m θ
   rw [Complex.mul_conj] at h
@@ -316,12 +304,6 @@ def rising : StarSubalgebra ℂ C(State, ℂ) where
   algebraMap_mem' c := ⟨rises_const c, by rw [← algebraMap_star_comm]; exact rises_const _⟩
   star_mem' h := ⟨h.2, by rw [star_star]; exact h.1⟩
 
-theorem level_prime (p : Nat.Primes) (θ : State) : level p θ = AddCircle.toCircle (θ p) := by
-  have h : primesOf p ⊆ {p} := fun x hx => by
-    rw [mem_primesOf, p.2.primeFactors, Finset.mem_singleton] at hx
-    exact Finset.mem_singleton.2 (Subtype.ext hx)
-  rw [level_eq h, Finset.prod_singleton, p.2.factorization_self, Nat.cast_one, fourier_one]
-
 theorem rising_dense : rising.topologicalClosure = ⊤ := by
   refine ContinuousMap.starSubalgebra_topologicalClosure_eq_top_of_separatesPoints _ fun x y hxy => ?_
   obtain ⟨p, hp⟩ := Function.ne_iff.1 hxy
@@ -334,7 +316,7 @@ theorem rising_dense : rising.topologicalClosure = ⊤ := by
     rw [this]
     exact level_mem one_ne_zero
   · change level p x = level p y at h
-    rw [level_prime, level_prime] at h
+    rw [level_prime, level_prime, fourier_one, fourier_one] at h
     exact AddCircle.injective_toCircle Real.two_pi_pos.ne' (Subtype.ext h)
 
 theorem memLp_raised (m : ℕ) {ψ : State → ℂ} (h : MemLp ψ 2 haar) : MemLp (raised m ψ) 2 haar := by
@@ -375,103 +357,198 @@ theorem forward_near {ψ : State → ℂ} (h : MemLp ψ 2 haar) {ε : ℝ} (hε 
     _ < ε / 2 + ε / 2 := add_lt_add (by rwa [dist_comm]) (by rwa [dist_comm])
     _ = ε := add_halves ε
 
-/-- **THEOREM** (if a little is out of alignment, a little interference is left). `W` is where the state is aligned. -/
-theorem nearly_aligned (hp : Injective p) (hpq : ∀ X Y, p X ≠ q Y) (h : MemLp ψ 2 haar)
-    (h1 : ∫ θ, Complex.normSq (ψ θ) ∂haar = 1) (s : Fin d → ModePhase) {ε : ℝ} (hε : 0 < ε)
-    (out : ∫ θ in {θ | ∀ X, step N (θ (q X) - θ (p X) - s X) = 0}ᶜ, Complex.normSq (ψ θ) ∂haar ≤ ε)
-    {a b : Fin d → ZMod N} (hab : a ≠ b) : ‖view N p h a b‖ ≤ 2 * √ε := by
-  set W : Set State := {θ | ∀ X, step N (θ (q X) - θ (p X) - s X) = 0} with hW
-  have mW : MeasurableSet W := by
-    rw [hW, Set.ofPred_forall]
-    refine MeasurableSet.iInter fun X => ?_
-    have hm : Measurable fun θ : State => θ (q X) - θ (p X) - s X :=
-      (continuous_apply (q X) |>.sub (continuous_apply (p X)) |>.sub continuous_const).measurable
-    exact (measurable_step.comp hm) (measurableSet_singleton 0)
-  have hi : Integrable (fun θ => Complex.normSq (ψ θ)) haar := by
-    by_contra hne
-    rw [integral_undef hne] at h1
-    exact zero_ne_one h1
-  set n : State → ℝ := fun θ => Complex.normSq (ψ θ)
-  set o : State → ℝ := Wᶜ.indicator n
-  have ho : Integrable o haar := hi.indicator mW.compl
-  have n0 : ∀ θ, 0 ≤ n θ := fun θ => Complex.normSq_nonneg _
-  have o0 : ∀ θ, 0 ≤ o θ := fun θ => Set.indicator_nonneg (fun θ _ => n0 θ) θ
-  have t0 : 0 < √ε := Real.sqrt_pos.2 hε
-  have move : ∀ (f : State → ℝ) (c : Fin d → ZMod N), ∫ θ, f (shift N p c + θ) ∂haar = ∫ θ, f θ ∂haar := fun f c =>
-    integral_add_left_eq_self f _
-  have im : ∀ {f : State → ℝ}, Integrable f haar → ∀ c : Fin d → ZMod N, Integrable (fun θ => f (shift N p c + θ)) haar :=
-    fun hf c => hf.comp_add_left _
-  -- two different readings are not both aligned
-  have apart : ∀ θ, shift N p a + θ ∉ W ∨ shift N p b + θ ∉ W := fun θ => by
-    by_contra! hc
-    have e : ∀ c, shift N p c + θ ∈ W → ∀ X, step N (θ (q X) - θ (p X) - s X) = c X := fun c hc X => by
-      have h0 := hc X
-      have hq0 : shift N p c (q X) = 0 := extend_apply' _ _ _ fun ⟨Y, h⟩ => hpq Y X h
-      have hp0 : shift N p c (p X) = turn (c X) := hp.extend_apply _ _ _
-      rw [Pi.add_apply, Pi.add_apply, hq0, hp0] at h0
-      have h2 := step_turn (c X) (0 + θ (q X) - (turn (c X) + θ (p X)) - s X)
-      rw [h0, add_zero] at h2
-      rw [← h2]
-      congr 1
-      abel
-    exact hab (funext fun X => (e a hc.1 X).symm.trans (e b hc.2 X))
-  have amgm : ∀ x y : ℝ, x * y ≤ x ^ 2 / √ε / 2 + √ε * y ^ 2 / 2 := fun x y => by
-    have h2 := sq_nonneg (x - √ε * y)
-    have : x * y * √ε ≤ (x ^ 2 / √ε / 2 + √ε * y ^ 2 / 2) * √ε := by
-      field_simp
-      nlinarith
-    exact le_of_mul_le_mul_right this t0
-  set g : State → ℝ := fun θ => o (shift N p a + θ) / √ε / 2 + √ε * n (shift N p b + θ) / 2 +
-    (o (shift N p b + θ) / √ε / 2 + √ε * n (shift N p a + θ) / 2)
-  have g0 : ∀ θ, 0 ≤ g θ := fun θ => by
-    have := o0 (shift N p a + θ); have := o0 (shift N p b + θ)
-    have := n0 (shift N p a + θ); have := n0 (shift N p b + θ)
-    positivity
-  have ig : Integrable g haar := ((((im ho a).div_const _).div_const _).add (((im hi b).const_mul _).div_const _)).add
-    ((((im ho b).div_const _).div_const _).add (((im hi a).const_mul _).div_const _))
-  have le : ∀ θ, ‖ψ (shift N p a + θ) * conj (ψ (shift N p b + θ))‖ ≤ g θ := fun θ => by
-    have sq : ∀ θ, ‖ψ θ‖ ^ 2 = n θ := fun θ => (Complex.normSq_eq_norm_sq _).symm
-    rw [norm_mul, RCLike.norm_conj]
-    rcases apart θ with h' | h'
-    · have e : o (shift N p a + θ) = n (shift N p a + θ) := Set.indicator_of_mem h' _
-      have := amgm ‖ψ (shift N p a + θ)‖ ‖ψ (shift N p b + θ)‖
-      rw [sq, sq] at this
-      have h3 : 0 ≤ o (shift N p b + θ) / √ε / 2 + √ε * n (shift N p a + θ) / 2 := by
-        have := o0 (shift N p b + θ); have := n0 (shift N p a + θ)
-        positivity
-      change _ ≤ _ + _
-      rw [e]
-      linarith
-    · have e : o (shift N p b + θ) = n (shift N p b + θ) := Set.indicator_of_mem h' _
-      have := amgm ‖ψ (shift N p b + θ)‖ ‖ψ (shift N p a + θ)‖
-      rw [sq, sq] at this
-      have h3 : 0 ≤ o (shift N p a + θ) / √ε / 2 + √ε * n (shift N p b + θ) / 2 := by
-        have := o0 (shift N p a + θ); have := n0 (shift N p b + θ)
-        positivity
-      change _ ≤ _ + _
-      rw [e, mul_comm ‖ψ (shift N p a + θ)‖]
-      linarith
-  have Ig : ∫ θ, g θ ∂haar ≤ 2 * √ε := by
-    have e : ∫ θ, g θ ∂haar = (∫ θ, o θ ∂haar) / √ε + √ε := by
-      have i1 : Integrable (fun θ => o (shift N p a + θ) / √ε / 2) haar := ((im ho a).div_const _).div_const _
-      have i2 : Integrable (fun θ => √ε * n (shift N p b + θ) / 2) haar := ((im hi b).const_mul _).div_const _
-      have i3 : Integrable (fun θ => o (shift N p b + θ) / √ε / 2) haar := ((im ho b).div_const _).div_const _
-      have i4 : Integrable (fun θ => √ε * n (shift N p a + θ) / 2) haar := ((im hi a).const_mul _).div_const _
-      change ∫ θ, (o (shift N p a + θ) / √ε / 2 + √ε * n (shift N p b + θ) / 2 +
-        (o (shift N p b + θ) / √ε / 2 + √ε * n (shift N p a + θ) / 2)) ∂haar = _
-      rw [integral_add (f := fun θ => _ + _) (g := fun θ => _ + _) (i1.add i2) (i3.add i4), integral_add i1 i2, integral_add i3 i4]
-      simp only [integral_div, integral_const_mul, move o, move n]
-      rw [show ∫ θ, n θ ∂haar = 1 from h1]
-      ring
-    have ho' : ∫ θ, o θ ∂haar ≤ ε := by rwa [integral_indicator mW.compl]
-    have : (∫ θ, o θ ∂haar) / √ε ≤ √ε := by
-      rw [div_le_iff₀ t0, Real.mul_self_sqrt hε.le]
-      exact ho'
+/-! ## Nearly a record -/
+
+/-- **THEOREM** (the entropy of a record that is not perfect). With at most the weight `ε` outside a telling set, the view holds at most
+`d log N`, and falls short of it by what the Born weights `P` do, and `4 ε M ^ 3` more at most. Here `M = N ^ d`. -/
+theorem view_entropy (hp : Injective p) {W : Set State} (mW : MeasurableSet W) (tells : Tells N p W) (h : MemLp ψ 2 haar)
+    (h1 : ∫ θ, Complex.normSq (ψ θ) ∂haar = 1) {ε : ℝ} (hε : 0 ≤ ε) (out : miss W ψ ≤ ε) :
+    d * Real.log N - (((N : ℝ) ^ d * ∑ c, (weights N p ψ h1).prob c ^ 2 - 1) + 4 * ε * ((N : ℝ) ^ d) ^ 3) ≤
+        Cut.entropy (Cut.seen_posSemidef (wave N p h)).isHermitian ∧
+      Cut.entropy (Cut.seen_posSemidef (wave N p h)).isHermitian ≤ d * Real.log N := by
+  have hM := card_pos (N := N) (d := d)
+  set M : ℝ := (N : ℝ) ^ d with hMdef
+  have cM : (Fintype.card (Fin d → ZMod N) : ℝ) = M := by simp [hMdef]
+  have hρ := Cut.seen_posSemidef (wave N p h)
+  have tr : ∑ c, (Cut.seen (wave N p h) c c).re = 1 := by
+    rw [← (weights N p ψ h1).sum_eq_one]
+    exact Finset.sum_congr rfl fun c _ => by rw [show Cut.seen (wave N p h) c c = _ from view_diag hp h h1 c, Complex.ofReal_re]
+  have hq : ∀ _ : Fin d → ZMod N, 0 < 1 / M := fun _ => by positivity
+  have lo := Cut.shortfall_nonneg (h := hρ.isHermitian) hρ tr hq (by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, cM, mul_one_div_cancel hM.ne'])
+  have hi := Cut.shortfall_le (h := hρ.isHermitian) hρ tr hq
+  have e : Cut.shortfall hρ.isHermitian (fun _ => 1 / M) = d * Real.log N - Cut.entropy hρ.isHermitian := by
+    rw [Cut.shortfall, ← Finset.sum_mul, tr, one_mul, one_div, Real.log_inv, neg_neg, hMdef, Real.log_pow]
+  rw [e] at lo hi
+  have each : ∀ a, ((Cut.seen (wave N p h) * Cut.seen (wave N p h)) a a).re ≤ (weights N p ψ h1).prob a ^ 2 + 4 * ε * M := fun a => by
+    have sq : ((Cut.seen (wave N p h) * Cut.seen (wave N p h)) a a).re = ∑ b, ‖view N p h a b‖ ^ 2 := by
+      rw [Matrix.mul_apply, Complex.re_sum]
+      refine Finset.sum_congr rfl fun b _ => ?_
+      rw [← hρ.isHermitian.apply b a, Complex.star_def, Complex.mul_conj, Complex.ofReal_re, Complex.normSq_eq_norm_sq]
+      rfl
+    have le : ∀ b, ‖view N p h a b‖ ^ 2 ≤ (if a = b then (weights N p ψ h1).prob b ^ 2 else 0) + 4 * ε := fun b => by
+      by_cases hab : a = b
+      · subst hab
+        rw [ite_eq_left rfl, view_diag hp h h1, Complex.norm_real, Real.norm_of_nonneg ((weights N p ψ h1).nonneg a)]
+        linarith
+      · have := view_near hp mW tells h h1 out a b
+        rw [diagonal_apply_ne _ hab, sub_zero] at this
+        rw [ite_eq_right hab, zero_add]
+        calc _ ≤ (2 * √ε) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) this 2
+          _ = 4 * ε := by rw [mul_pow, Real.sq_sqrt hε]; norm_num
+    rw [sq]
+    refine (Finset.sum_le_sum fun b _ => le b).trans_eq ?_
+    rw [Finset.sum_add_distrib, Finset.sum_ite_eq, ite_eq_left (Finset.mem_univ a), Finset.sum_const, Finset.card_univ, nsmul_eq_mul, cM]
+    ring
+  have total : ∑ a, ((Cut.seen (wave N p h) * Cut.seen (wave N p h)) a a).re / (1 / M) ≤
+      M * ∑ c, (weights N p ψ h1).prob c ^ 2 + 4 * ε * M ^ 3 := by
+    refine (Finset.sum_le_sum fun a _ => div_le_div_of_nonneg_right (each a) (hq 0).le).trans_eq ?_
+    rw [← Finset.sum_div, Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, cM]
+    field_simp
+  constructor <;> linarith
+
+theorem integral_normSq_Lp (F : Lp ℂ 2 (haar : Measure State)) : ∫ θ, Complex.normSq (F θ) ∂haar = ‖F‖ ^ 2 := by
+  rw [← inner_self_eq_norm_sq (𝕜 := ℂ), L2.inner_def, ← integral_re (L2.integrable_inner F F)]
+  refine integral_congr_ae (.of_forall fun θ => ?_)
+  change _ = RCLike.re (inner ℂ (F θ) (F θ))
+  rw [inner_self_eq_norm_sq]
+  beta_reduce
+  rw [Complex.normSq_eq_norm_sq]
+
+theorem normSq_le_split (x y : ℂ) {t : ℝ} (ht : 0 < t) :
+    Complex.normSq x ≤ (1 + t) * Complex.normSq y + (1 + 1 / t) * Complex.normSq (x - y) := by
+  rw [Complex.normSq_eq_norm_sq, Complex.normSq_eq_norm_sq, Complex.normSq_eq_norm_sq]
+  have tri : ‖x‖ ≤ ‖y‖ + ‖x - y‖ := by
+    calc ‖x‖ = ‖y + (x - y)‖ := by rw [add_sub_cancel]
+      _ ≤ _ := norm_add_le _ _
+  have s1 : ‖x‖ ^ 2 ≤ (‖y‖ + ‖x - y‖) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) tri 2
+  have s2 : (1 + t) * ‖y‖ ^ 2 + (1 + 1 / t) * ‖x - y‖ ^ 2 - (‖y‖ + ‖x - y‖) ^ 2 = (t * ‖y‖ - ‖x - y‖) ^ 2 / t := by
+    field_simp
+    ring
+  have s3 : 0 ≤ (t * ‖y‖ - ‖x - y‖) ^ 2 / t := by positivity
+  linarith
+
+/-- **THEOREM** (a forward-only state as near a full record as we like). For every `δ > 0` there is a normalised state of the forward
+whole whose view has every entry within `δ` of the record, and entropy within `δ` of `d log N`. -/
+theorem forward_record (hp : Injective p) (hq : Injective q) (hpq : ∀ X Y, p X ≠ q Y) {δ : ℝ} (hδ : 0 < δ) :
+    ∃ (ψ : State → ℂ) (h : MemLp ψ 2 haar) (h1 : ∫ θ, Complex.normSq (ψ θ) ∂haar = 1), h.toLp ∈ forward ∧
+      (∀ a b, ‖view N p h a b - diagonal (fun c => (((weights N p ψ h1).prob c : ℝ) : ℂ)) a b‖ ≤ δ) ∧
+      d * Real.log N - δ ≤ Cut.entropy (Cut.seen_posSemidef (wave N p h)).isHermitian ∧
+      Cut.entropy (Cut.seen_posSemidef (wave N p h)).isHermitian ≤ d * Real.log N := by
+  set M : ℝ := (N : ℝ) ^ d with hMdef
+  have hM : 0 < M := card_pos
+  set K : ℝ := 2 + 2 * M + 4 * M ^ 3 with hK
+  have hK0 : 0 < K := by positivity
+  set η : ℝ := min 1 (δ / K) with hηdef
+  have hη : 0 < η := lt_min one_pos (div_pos hδ hK0)
+  have hη1 : η ≤ 1 := min_le_left _ _
+  have hηK : η * K ≤ δ := (le_div_iff₀ hK0).1 (min_le_right _ _)
+  -- the record made from ready holders, raised into the forward whole
+  have hs : MemLp (after p q (blank N q)) 2 haar := memLp_after hpq memLp_blank
+  obtain ⟨m, -, P, hP, hd⟩ := forward_near hs (half_pos hη)
+  set φ : State → ℂ := raised m (after p q (blank N q)) with hφ
+  have hφm : MemLp φ 2 haar := memLp_raised m hs
+  set Φ : Lp ℂ 2 haar := hφm.toLp with hΦ
+  have nφ : ∀ θ, Complex.normSq (φ θ) = Complex.normSq (after p q (blank N q) θ) := normSq_raised m _
+  have hΦ1 : ‖Φ‖ = 1 := by
+    have e := integral_normSq_Lp Φ
+    have su : ∫ θ, Complex.normSq (after p q (blank N q) θ) ∂haar = 1 := after_unit hpq (blank_unit (N := N) hq)
+    rw [integral_congr_ae (hφm.coeFn_toLp.mono fun θ hθ => by rw [hθ]), funext nφ, su] at e
+    exact ((pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 e.symm)
+  -- normalise
+  have hPΦ : |‖P‖ - 1| ≤ ‖P - Φ‖ := by rw [← hΦ1]; exact abs_norm_sub_norm_le P Φ
+  have hP0 : 0 < ‖P‖ := by
+    have := (abs_le.1 hPΦ).1
     linarith
-  rw [view_apply]
-  calc _ ≤ ∫ θ in read N p ⁻¹' {0}, g θ ∂haar := norm_integral_le_of_norm_le ig.integrableOn (.of_forall le)
-    _ ≤ ∫ θ, g θ ∂haar := setIntegral_le_integral ig (.of_forall g0)
-    _ ≤ _ := Ig
+  set P' : Lp ℂ 2 haar := ((‖P‖⁻¹ : ℝ) : ℂ) • P with hP'
+  have nP' : ‖P'‖ = 1 := by
+    rw [hP', norm_smul, Complex.norm_real, Real.norm_of_nonneg (inv_nonneg.2 hP0.le), inv_mul_cancel₀ hP0.ne']
+  have dP' : ‖P' - P‖ ≤ ‖P - Φ‖ := by
+    have e : P' - P = ((‖P‖⁻¹ - 1 : ℝ) : ℂ) • P := by
+      rw [hP', Complex.ofReal_sub, sub_smul, Complex.ofReal_one, one_smul]
+    rw [e, norm_smul, Complex.norm_real, Real.norm_eq_abs, ← abs_of_pos hP0, ← abs_mul, abs_of_pos hP0,
+      sub_mul, inv_mul_cancel₀ hP0.ne', one_mul, abs_sub_comm]
+    exact hPΦ
+  have hr : ‖P' - Φ‖ ≤ η := by
+    calc ‖P' - Φ‖ = ‖(P' - P) + (P - Φ)‖ := by rw [sub_add_sub_cancel]
+      _ ≤ ‖P' - P‖ + ‖P - Φ‖ := norm_add_le _ _
+      _ ≤ η := by linarith
+  -- the state
+  set ψ : State → ℂ := ⇑P' with hψ
+  have h : MemLp ψ 2 haar := Lp.memLp P'
+  have h1 : ∫ θ, Complex.normSq (ψ θ) ∂haar = 1 := by rw [integral_normSq_Lp, nP', one_pow]
+  have hfw : h.toLp ∈ forward := by
+    rw [Lp.toLp_coeFn]
+    exact forward.smul_mem _ hP
+  -- the difference from the raised start
+  have hdiff : MemLp (fun θ => ψ θ - φ θ) 2 haar := h.sub hφm
+  have idiff : ∫ θ, Complex.normSq (ψ θ - φ θ) ∂haar ≤ η ^ 2 := by
+    have e : ∫ θ, Complex.normSq (ψ θ - φ θ) ∂haar = ‖P' - Φ‖ ^ 2 := by
+      rw [← integral_normSq_Lp]
+      refine integral_congr_ae ?_
+      filter_upwards [Lp.coeFn_sub P' Φ, hφm.coeFn_toLp] with θ h2 h3
+      rw [h2, Pi.sub_apply, h3]
+    rw [e]
+    exact pow_le_pow_left₀ (norm_nonneg _) hr 2
+  have intd := integrable_normSq hdiff
+  have nn : ∀ θ, 0 ≤ Complex.normSq (ψ θ - φ θ) := fun θ => Complex.normSq_nonneg _
+  -- little out of alignment
+  have al := after_aligned (N := N) (p := p) hq blank_ready
+  have out : miss (window N p q 0) ψ ≤ η ^ 2 := by
+    have e : miss (window N p q 0) ψ = ∫ θ in (window N p q 0)ᶜ, Complex.normSq (ψ θ - φ θ) ∂haar := by
+      refine setIntegral_congr_fun (measurableSet_window p q 0).compl fun θ hθ => ?_
+      have : φ θ = 0 := by
+        by_contra hne
+        have hs0 : after p q (blank N q) θ ≠ 0 := fun h0 => hne (by rw [hφ, raised, h0, mul_zero])
+        exact hθ (al θ hs0)
+      simp only [this, sub_zero]
+    rw [e]
+    exact (setIntegral_le_integral intd (.of_forall nn)).trans idiff
+  have hε : 0 < η ^ 2 := by positivity
+  -- the weights are near uniform
+  have w0 : ∀ c, ∫ θ in read N p ⁻¹' {c}, Complex.normSq (after p q (blank N q) θ) ∂haar = 1 / M := fun c => by
+    have := congrArg (fun P : ProbDist (Fin d → ZMod N) => P.prob c)
+      ((weights_after hpq (blank_unit (N := N) hq)).trans (blank_weights hp hq hpq))
+    simpa [weights, share hp] using this
+  have wle : ∀ c, (weights N p ψ h1).prob c ≤ (1 + η) / M + η + η ^ 2 := fun c => by
+    change ∫ θ in read N p ⁻¹' {c}, Complex.normSq (ψ θ) ∂haar ≤ _
+    have i1 : IntegrableOn (fun θ => (1 + η) * Complex.normSq (φ θ)) (read N p ⁻¹' {c}) haar :=
+      ((integrable_normSq hφm).const_mul _).integrableOn
+    have i2 : IntegrableOn (fun θ => (1 + 1 / η) * Complex.normSq (ψ θ - φ θ)) (read N p ⁻¹' {c}) haar :=
+      (intd.const_mul _).integrableOn
+    calc _ ≤ ∫ θ in read N p ⁻¹' {c}, ((1 + η) * Complex.normSq (φ θ) + (1 + 1 / η) * Complex.normSq (ψ θ - φ θ)) ∂haar :=
+          setIntegral_mono (integrable_normSq h).integrableOn (i1.add i2) fun θ => normSq_le_split _ _ hη
+      _ = (1 + η) * (1 / M) + (1 + 1 / η) * ∫ θ in read N p ⁻¹' {c}, Complex.normSq (ψ θ - φ θ) ∂haar := by
+          rw [integral_add i1 i2, integral_const_mul, integral_const_mul, funext nφ, w0]
+      _ ≤ (1 + η) * (1 / M) + (1 + 1 / η) * η ^ 2 := by
+          gcongr
+          exact (setIntegral_le_integral intd (.of_forall nn)).trans idiff
+      _ = (1 + η) / M + η + η ^ 2 := by field_simp; ring
+  have sq : ∑ c, (weights N p ψ h1).prob c ^ 2 ≤ (1 + η) / M + η + η ^ 2 := by
+    calc _ ≤ ∑ c, (weights N p ψ h1).prob c * ((1 + η) / M + η + η ^ 2) :=
+          Finset.sum_le_sum fun c _ => by rw [sq]; exact mul_le_mul_of_nonneg_left (wle c) ((weights N p ψ h1).nonneg c)
+      _ = _ := by rw [← Finset.sum_mul, (weights N p ψ h1).sum_eq_one, one_mul]
+  obtain ⟨lo, hi⟩ := view_entropy hp (measurableSet_window p q 0) (window_tells hp hpq 0) h h1 hε.le out
+  refine ⟨ψ, h, h1, hfw, fun a b => ?_, ?_, hi⟩
+  · have := view_near hp (measurableSet_window p q 0) (window_tells hp hpq 0) h h1 out a b
+    rw [Real.sqrt_sq hη.le] at this
+    have h2 : 2 * η ≤ η * K := by
+      rw [hK]
+      nlinarith [pow_pos hM 3]
+    linarith
+  · -- the entropy is near `d log N`
+    set X : ℝ := η + M * η + M * η ^ 2 + 4 * η ^ 2 * M ^ 3 with hX
+    have hX0 : 0 ≤ X := by positivity
+    have hXδ : X ≤ δ := by
+      have : X ≤ η * K := by
+        have h2 : η ^ 2 ≤ η := by nlinarith
+        rw [hK, hX]
+        nlinarith [mul_le_mul_of_nonneg_left h2 hM.le, mul_le_mul_of_nonneg_left h2 (show 0 ≤ 4 * M ^ 3 by positivity)]
+      linarith
+    have : M * ∑ c, (weights N p ψ h1).prob c ^ 2 - 1 + 4 * η ^ 2 * M ^ 3 ≤ X := by
+      have h2 := mul_le_mul_of_nonneg_left sq hM.le
+      have h3 : M * ((1 + η) / M + η + η ^ 2) = 1 + η + M * η + M * η ^ 2 := by field_simp
+      linarith
+    linarith
 
 end
 
@@ -479,7 +556,7 @@ end DimensionalUnification.ForwardOnly
 
 #print axioms DimensionalUnification.ForwardOnly.parts_are_primes
 #print axioms DimensionalUnification.ForwardOnly.no_zero_product
-#print axioms DimensionalUnification.ForwardOnly.never_ready
-#print axioms DimensionalUnification.ForwardOnly.never_aligned
+#print axioms DimensionalUnification.ForwardOnly.never
 #print axioms DimensionalUnification.ForwardOnly.forward_near
-#print axioms DimensionalUnification.ForwardOnly.nearly_aligned
+#print axioms DimensionalUnification.ForwardOnly.view_entropy
+#print axioms DimensionalUnification.ForwardOnly.forward_record

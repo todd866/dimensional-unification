@@ -35,11 +35,7 @@ import DimensionalUnification.Hangs.MostHeld
 import DimensionalUnification.Hangs.Levels
 import DimensionalUnification.Hangs.OwnTemperature
 import DimensionalUnification.Hangs.LeastWaste
-import DimensionalUnification.Hangs.MakingARecord
-import DimensionalUnification.Hangs.WhatWrites
-import DimensionalUnification.Hangs.RecordIsAlignment
+import DimensionalUnification.Hangs.Record
 import DimensionalUnification.Hangs.ForwardOnly
-import DimensionalUnification.Hangs.ApproxRecord
-import DimensionalUnification.Hangs.RecordLasts
 import DimensionalUnification.Hangs.HorizonReach
 import DimensionalUnification.Hangs.OneRule

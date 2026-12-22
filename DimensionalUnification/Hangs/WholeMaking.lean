@@ -1,5 +1,5 @@
 import DimensionalUnification.Hangs.Making
-import DimensionalUnification.Hangs.MakingARecord
+import DimensionalUnification.Hangs.WholeCut
 
 /-!
 # A record is made when one prime mode comes into step with another
@@ -8,7 +8,7 @@ import DimensionalUnification.Hangs.MakingARecord
 phases (`WholeRecord`). Both readings are of modes of that one state. Nothing else is there.
 
 * `align`: mode `q` turns by as many steps as mode `p` reads. This is a making of a record in the sense of `Making`.
-* `align_eq_write`: this is `MakingARecord.write`, for one mode. So all that is proved there holds here, and all of `Making` holds there.
+  `Record.sameStep_tells`: two modes at the same step hold a record.
 
 Here `p` is read and `q` turns. In `Mutual` neither leads: each of the two shows the other.
 
@@ -154,17 +154,6 @@ def align (N : ℕ) [NeZero N] {p q : Nat.Primes} (h : p ≠ q) : Making Amp (ZM
     · rw [indicator_of_mem hθ]
     · rw [indicator_of_notMem hθ, h2, indicator_of_notMem (mt (on_self q c θ).mp hθ)]
 
-theorem by_eq_shift (q : Nat.Primes) (c : ZMod N) : by_ q c = WholeCut.shift N (fun _ : Fin 1 => q) fun _ => c := by
-  have hq : Function.Injective fun _ : Fin 1 => q := Function.injective_of_subsingleton _
-  funext r
-  by_cases h : r = q
-  · subst h
-    have e := hq.extend_apply (fun _ => turn c) (0 : State) (0 : Fin 1)
-    rw [WholeCut.shift, by_, Pi.single_eq_same]
-    exact e.symm
-  · rw [WholeCut.shift, by_, Pi.single_eq_of_ne h, Function.extend_apply' _ _ _ fun ⟨_, e⟩ => h e.symm]
-    rfl
-
 /-- The new amplitude is the old one, with mode `q` turned back by what mode `p` reads. -/
 theorem align_apply {p q : Nat.Primes} (h : p ≠ q) (ψ : Amp) :
     (align N h).make ψ =ᵐ[haar] fun θ => ψ (-by_ q (step N (θ p)) + θ) := by
@@ -179,16 +168,9 @@ theorem align_apply {p q : Nat.Primes} (h : p ≠ q) (ψ : Amp) :
   · exact fun c _ hc => indicator_of_notMem (fun hm => hc ((on_other h c c θ).mp hm).symm) _
   · simp
 
-/-- **THEOREM** (one change, two descriptions). To align one mode with another is to write that mode on it. -/
-theorem align_eq_write {p q : Nat.Primes} (h : p ≠ q) (ψ : Amp) :
-    (align N h).make ψ =ᵐ[haar] MakingARecord.after N (fun _ : Fin 1 => p) (fun _ => q) ψ := by
-  filter_upwards [align_apply (N := N) h ψ] with θ e
-  rw [e, by_eq_shift]
-  rfl
-
 end
 
 end DimensionalUnification.WholeMaking
 
 #print axioms DimensionalUnification.WholeMaking.align
-#print axioms DimensionalUnification.WholeMaking.align_eq_write
+#print axioms DimensionalUnification.WholeMaking.align_apply

@@ -1,11 +1,11 @@
-import DimensionalUnification.Hangs.RecordIsAlignment
+import DimensionalUnification.Hangs.Record
 import DimensionalUnification.Hangs.Threshold
 import DimensionalUnification.Hangs.WholeMaking
 
 /-!
 # When there is a record: where two modes line up
 
-A record is an alignment (`RecordIsAlignment`), and the whole's history keeps alignments and makes none. So "when is a record made?"
+A record is an alignment (`Record`), and the whole's history keeps alignments and makes none. So "when is a record made?"
 need not ask for an act, or for a clock. It can ask **where in the one state** there is a record. This file answers that for two modes.
 
 The energy that two modes carry together depends on one thing, how far one leads the other: it is `1 + cos (θ q - θ p)` (`pair_energy`).
@@ -31,16 +31,16 @@ In this file no energy passes from anything to anything.
 
 **Not shown.** Why we meet the part of the state where the two line up, and not the rest. That is the question of why one alternative is
 met, in another form. A state that is in `Pays` does not stay there along the history, since one mode gains on the other. Its record does
-stay (`RecordIsAlignment.history_keeps`). Here the two that line up are the two that hold each other's record, while `Threshold` keeps the
+stay (`Record.history_keeps`). Here the two that line up are the two that hold each other's record, while `Threshold` keeps the
 record, the supply and the bath apart. If energy is never negative, no state is exactly in such a part, only as near as we like
-(`ForwardOnly.never_aligned`, `ForwardOnly.nearly_aligned`).
+(`ForwardOnly.never`, `Record.view_near`).
 -/
 
 namespace DimensionalUnification.When
 
 open MeasureTheory Matrix Function
 open DimensionalUnification.Whole DimensionalUnification.S0 DimensionalUnification.WholeRecord DimensionalUnification.WholeCut
-open DimensionalUnification.MakingARecord DimensionalUnification.RecordIsAlignment DimensionalUnification.Alignment
+open DimensionalUnification.Record DimensionalUnification.Alignment
 open DimensionalUnification.WholeMaking (by_)
 open scoped ComplexConjugate ComplexOrder
 
@@ -168,8 +168,13 @@ abbrev one (p : Nat.Primes) : Fin 1 → Nat.Primes := fun _ => p
 
 variable {p q : Nat.Primes} {ψ : State → ℂ}
 
-theorem aligned_of_pays (hs : ∀ θ, ψ θ ≠ 0 → θ ∈ Pays p q) : Aligned 2 (one p) (one q) (fun _ => quarter) ψ :=
-  fun θ hθ _ => step_of_pays (hs θ hθ)
+/-- **Any fixed lead gives a record.** Wherever one mode leads the other by a fixed amount, to within a step, there is one. So the energy
+does not make it. -/
+theorem any_lead {N : ℕ} [NeZero N] (hpq : p ≠ q) (s : ModePhase) (h : MemLp ψ 2 haar)
+    (h1 : ∫ θ, Complex.normSq (ψ θ) ∂haar = 1) (hs : ∀ θ, ψ θ ≠ 0 → step N (θ q - θ p - s) = 0) :
+    view N (one p) h = diagonal fun c => (((weights N (one p) ψ h1).prob c : ℝ) : ℂ) :=
+  record (injective_of_subsingleton _) (measurableSet_window (one p) (one q) fun _ => s)
+    (window_tells (injective_of_subsingleton _) (fun _ _ => hpq) _) h h1 fun θ hθ _ => hs θ hθ
 
 /-- **THEOREM** (each holds the record of the other). Let the whole be in a state that is only where the two modes pay for a bit. Then
 the view of either mode is a record: it has the Born weights and no interference. -/
@@ -177,15 +182,8 @@ theorem each_holds_the_other (hpq : p ≠ q) (h : MemLp ψ 2 haar) (h1 : ∫ θ,
     (hs : ∀ θ, ψ θ ≠ 0 → θ ∈ Pays p q) :
     (view 2 (one p) h = diagonal fun c => (((weights 2 (one p) ψ h1).prob c : ℝ) : ℂ)) ∧
       view 2 (one q) h = diagonal fun c => (((weights 2 (one q) ψ h1).prob c : ℝ) : ℂ) :=
-  ⟨aligned_view (injective_of_subsingleton _) (fun _ _ => hpq) h h1 (aligned_of_pays hs),
-    aligned_view (injective_of_subsingleton _) (fun _ _ => hpq.symm) h h1 (aligned_of_pays fun θ hθ => pays_symm p q ▸ hs θ hθ)⟩
-
-/-- **Any fixed lead gives a record.** Wherever one mode leads the other by a fixed amount, to within a step, there is one. So the energy
-does not make it. -/
-theorem any_lead {N : ℕ} [NeZero N] (hpq : p ≠ q) (s : ModePhase) (h : MemLp ψ 2 haar)
-    (h1 : ∫ θ, Complex.normSq (ψ θ) ∂haar = 1) (hs : ∀ θ, ψ θ ≠ 0 → step N (θ q - θ p - s) = 0) :
-    view N (one p) h = diagonal fun c => (((weights N (one p) ψ h1).prob c : ℝ) : ℂ) :=
-  aligned_view (q := one q) (s := fun _ => s) (injective_of_subsingleton _) (fun _ _ => hpq) h h1 fun θ hθ _ => hs θ hθ
+  ⟨any_lead hpq quarter h h1 fun θ hθ => step_of_pays (hs θ hθ),
+    any_lead hpq.symm quarter h h1 fun θ hθ => step_of_pays (pays_symm p q ▸ hs θ hθ)⟩
 
 /-! ## The undisturbed whole -/
 
