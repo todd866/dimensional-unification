@@ -2,7 +2,7 @@
 
 **What a physics unification must look like — and why rival architectures are thermodynamically incompatible with observed reality.**
 
-A minimal, **3,335-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **65 core + 18 domain = 83 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
+A minimal, **3,633-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **72 core + 18 domain = 90 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
 
 > **Start here:**
 > **[Read the 8-Page Plain-English Field Guide (PDF)](docs/Dimensional_Unification_Field_Guide.pdf)** — illustrated 10-minute guide with engineering & biology analogies, zero jargon wall, and an honest proved-vs-open summary.
@@ -35,7 +35,7 @@ Only **Regime 6** — an entangled `3+1` hysteretic anchor coupled to a variable
 
 ---
 
-## Architecture of the 3,335-Line Spine
+## Architecture of the 3,633-Line Spine
 
 ![Dimensional Unification 8-chapter Lean 4 proof chain](docs/figures/proof_chain.png)
 
@@ -58,9 +58,13 @@ S5_CrossDomainCascade         296 lines  WavepulseStage controlled-U gates, 4-do
                                          incompatible low-D records need high-D translator,
                                          finite higher-D local-bubble bridge on the 3+1 crust,
                                          dependent LocalAnchorNetwork → differential proper time
-S6_EmergentSpacetime          505 lines  Route A (Ehrenfest d < 4 + escape d ≥ 3 ⇒ d = 3),
+S6_EmergentSpacetime          512 lines  Route A (Ehrenfest d < 4 + escape d ≥ 3 ⇒ d = 3;
+                                         a comparison within assumed space),
                                          Route B (9/4 efficiency + cubic record ⇒ d = 3, 3/4),
                                          Jacobson (1995) Clausius ⇔ Einstein (G = 1/(4ħη))
+S6b_IsotropyFromSync          283 lines  Route B's w = 9/4 derived: own count = extent (no clock),
+                                         SeparationsShared ⇒ V = T^d, W = T^(d+1), w = md/(d+1);
+                                         m = 3 slots ⇒ w = 9/4 ⇒ d = 3; witness at every n = s⁴
 S7_DimensionalClassification  127 lines  6-regime classification & compactification dilemma
 S8_EnsemblePredictions        188 lines  Ensemble bridge heat scaling, tick-fraction heat
                                          density & EoS proxy, explicit 2-bit projection witness
@@ -71,9 +75,9 @@ S10_QuantumHorizonBridge      281 lines  Exact quantum pinching, 4×4 Stinesprin
                                          Bekenstein–Hawking–Jacobson area/bit (4 ln 2 ħ G_N b)
 S11_FoldRelaxationAndPreds    132 lines  Dark-bulk gravitational excess (R_GL > 1), fold–crumple–
                                          relaxation arch & mid-epoch living window
-Capstone.lean + root          164 lines  Capstone + master bundle + 65 #print axioms checks
+Capstone.lean + root          172 lines  Capstone + master bundle + 72 #print axioms checks
 ─────────────────────────────────────────────────────────────────────────────────────────────
-Total                       3,335 lines  Mathlib v4.36.0 only (~2.7s incremental build)
+Total                       3,633 lines  Mathlib v4.36.0 only (~2.7s incremental build)
 ```
 
 ---

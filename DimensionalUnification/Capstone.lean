@@ -1,4 +1,5 @@
 import DimensionalUnification.S11_FoldRelaxationAndPredictions
+import DimensionalUnification.S6b_IsotropyFromSync
 
 /-!
 # Dimensional Unification: Capstone and Foundation Audit
@@ -140,6 +141,13 @@ end DimensionalUnification
 #print axioms DimensionalUnification.S6.nine_fourths_matching_dim_eq_three
 #print axioms DimensionalUnification.S6.symm_eq_smul_minkowski_of_null_vanish
 #print axioms DimensionalUnification.S6.clausius_iff_einstein_standard
+#print axioms DimensionalUnification.S6b.count_eq_extent
+#print axioms DimensionalUnification.S6b.all_written
+#print axioms DimensionalUnification.S6b.isotropy_cover
+#print axioms DimensionalUnification.S6b.exponent
+#print axioms DimensionalUnification.S6b.routeB_of_sync
+#print axioms DimensionalUnification.S6b.nine_fourths_of_sync
+#print axioms DimensionalUnification.S6b.witness
 #print axioms DimensionalUnification.S7.compactified_dim_dilemma
 #print axioms DimensionalUnification.S7.dimensional_unification_classification
 #print axioms DimensionalUnification.dimensional_unification_capstone
