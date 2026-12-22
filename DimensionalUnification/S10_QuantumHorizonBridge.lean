@@ -245,23 +245,25 @@ theorem differential_local_horizon_area_shift
       (4 * Real.log 2) * (ħ * G_N) * (b : ℝ) ≤ δA_tick) ∧
     N.localHeatFloor bath b cfg true 1 = 0 ∧
     0 < (4 * Real.log 2) * (ħ * G_N) * (b : ℝ) := by
-  have hnet := local_network_differential_proper_time (bath := bath) hb
-  have hzero_heat :
-      let A : Bool → Type := fun _ => Bool
-      let W : Bool → Type := fun p => if p then Fin 5 else Fin 3
-      let N : LocalAnchorNetwork Bool A W W :=
-        { machine := fun p => by
-            cases p
-            · exact programmableDelayMachine 0
-            · exact programmableDelayMachine 2 }
-      let cfg : LocalAnchorNetwork.Config A W :=
-        fun p => by
-          cases p
-          · exact (false, (0 : Fin 3))
-          · exact (false, (0 : Fin 5))
-      N.localHeatFloor bath b cfg true 1 = 0 := by
+  let A : Bool → Type := fun _ => Bool
+  let W : Bool → Type := fun p => if p then Fin 5 else Fin 3
+  let N : LocalAnchorNetwork Bool A W W :=
+    { machine := fun p => by
+        cases p
+        · exact programmableDelayMachine 0
+        · exact programmableDelayMachine 2 }
+  let cfg : LocalAnchorNetwork.Config A W :=
+    fun p => by
+      cases p
+      · exact (false, (0 : Fin 3))
+      · exact (false, (0 : Fin 5))
+  have ht0 : N.localTickCount cfg false 1 = 1 :=
+    (programmable_metatime_decoupling 0).2.2.1
+  have ht1 : N.localTickCount cfg true 1 = 0 :=
+    ((programmable_metatime_decoupling 2).1 1 (by omega)).2
+  have hzero_heat : N.localHeatFloor bath b cfg true 1 = 0 := by
     unfold LocalAnchorNetwork.localHeatFloor
-    rw [hnet.2.1]
+    rw [ht1]
     simp
   have htick_pos := (bekenstein_jacobson_area_per_bit (bath := bath)
     (δQ := (b : ℝ) * (bath.kT * Real.log 2))
@@ -270,7 +272,7 @@ theorem differential_local_horizon_area_shift
   refine ⟨fun hge => ?_, hzero_heat, htick_pos⟩
   have hland : (b : ℝ) * (bath.kT * Real.log 2) ≤ δQ_tick := by
     unfold LocalAnchorNetwork.localHeatFloor at hge
-    rw [hnet.1] at hge
+    rw [ht0] at hge
     simpa only [Nat.cast_one, one_mul] using hge
   exact (bekenstein_jacobson_area_per_bit hħ hη hb hland hclausius).1
 
