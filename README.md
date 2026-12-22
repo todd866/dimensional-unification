@@ -7,7 +7,7 @@
 > Ian Todd, 22 December 2026
 
 The core is **556 lines** of **Lean 4** that use nothing but Mathlib, with no `sorry` and no custom axioms. It is **one theorem with
-named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **7,087 lines**. It is distilled
+named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **7,282 lines**. It is distilled
 from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths). It is not a finished unification: the assumptions that are
 left are listed below, and some of them carry a lot.
 
@@ -18,8 +18,8 @@ left are listed below, and some of them carry a lot.
 |---|---|---|
 | [`Thesis`](DimensionalUnification/Thesis.lean) | 79 | One record translates into another exactly when their join is no bigger |
 | [`Core/`](DimensionalUnification/Core) | 556 | Record, heat, Einstein's equation, in one theorem |
-| [`Hangs/`](DimensionalUnification/Hangs) | 6,452 | What derives an assumption of the core, or follows from it |
-| [`Chapters/`](Chapters) | 3,115 | Earlier results that the core does not use. Not part of the spine |
+| [`Hangs/`](DimensionalUnification/Hangs) | 6,647 | What derives an assumption of the core, or follows from it |
+| [`Chapters/`](Chapters) | 2,953 | Earlier results that the core does not use. Not part of the spine |
 | [`domains/`](domains/README.md) | 842 | Science modules, built on the chapters |
 
 ---
@@ -135,7 +135,7 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   which also lists what is not covered.
 - `ClockRates`: the elevator, the rotating disk and the photon box. Each place keeps its own count, and the whole need not have one.
 - `ChainWitness`: the inputs hold together with matter present (dust at one point), so the theorem is not empty.
-- `SecondLaw`: heat is `kT` times the entropy removed plus `kT` times what is left behind in the bath, exactly. So the second law is
+- `ThermalState`, `SecondLaw`: heat is `kT` times the entropy removed plus `kT` times what is left behind in the bath, exactly. So the second law is
   a theorem about reversible steps. What a drive can read costs nothing to reset. What it cannot read costs `kT` times its entropy.
 - `QuasiStatic`: no finite bath clears a record perfectly or for free, and both shortfalls can be made as small as we like.
 - `FirstLaw`: why a crossing wastes nothing. To first order, a record in its thermal state takes in energy only as `kT` times the

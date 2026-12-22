@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "spine": {
-    "files": 26,
-    "lines": 7087,
+    "files": 27,
+    "lines": 7282,
     "axiom_checks": 112,
     "chapters": [
       {
@@ -90,6 +90,10 @@
         "lines": 433
       },
       {
+        "file": "DimensionalUnification/Hangs/ThermalState.lean",
+        "lines": 195
+      },
+      {
         "file": "DimensionalUnification/Hangs/ThoughtExperiments.lean",
         "lines": 381
       },
@@ -113,7 +117,7 @@
   },
   "chapters": {
     "files": 13,
-    "lines": 3115,
+    "lines": 2953,
     "axiom_checks": 77
   },
   "domains_lean": {
@@ -192,7 +196,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 11044,
+    "lean_lines": 11077,
     "axiom_checks": 221
   }
 }

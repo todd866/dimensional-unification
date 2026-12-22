@@ -1,4 +1,4 @@
-import DimensionalUnification.Core.Heat
+import DimensionalUnification.Hangs.ThermalState
 
 /-!
 # The second law, derived from a reversible exchange

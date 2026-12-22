@@ -1,4 +1,4 @@
-import DimensionalUnification.Core.Heat
+import DimensionalUnification.Hangs.ThermalState
 
 /-!
 # Chapter 0: The Homogeneous Substrate and Infinite-Whole Necessity
@@ -17,9 +17,9 @@ can carry a lossless intrinsic forward arrow of time.**
 - `intrinsic_arrow_forces_infinite_whole`: an `InjectiveWhole` carrying
   `HasIntrinsicForwardArrow` **must** have an infinite state space (`Infinite Omega`).
 - `finite_bijection_periodic`: every state of a finite reversible system recurs periodically.
-- `ProbDist`, `shannonEntropy`, `relEntropy`, `gibbs_ineq_nonneg`, `uniform_max_entropy`,
-  `homogeneous_zero_info`: the unfolded uniform state maximizes Shannon entropy and carries zero
-  entropy deficit (zero structural information).
+- `uniform_max_entropy`, `homogeneous_zero_info`: the unfolded uniform state maximizes Shannon
+  entropy and carries zero entropy deficit (zero structural information). Distributions and their
+  entropy are in `Core/Heat`, and relative entropy is in `Hangs/ThermalState`.
 
 All proofs rely solely on Lean's standard foundations (`propext`, `Classical.choice`, `Quot.sound`).
 -/
@@ -124,38 +124,6 @@ theorem finite_bijection_periodic {Omega : Type*} [Finite Omega]
 
 /-! ## Section 2: Finite Distributions, Entropy, and the Homogeneous State -/
 
-namespace ProbDist
-
-variable {Ω : Type*} [Fintype Ω]
-
-@[ext] theorem ext {p q : ProbDist Ω} (h : ∀ x, p.prob x = q.prob x) : p = q := by
-  cases p; cases q
-  congr
-  funext x
-  exact h x
-
-/-- The homogeneous (uniform) distribution over a nonempty finite type. -/
-noncomputable def uniform [Nonempty Ω] : ProbDist Ω where
-  prob _ := 1 / (Fintype.card Ω : ℝ)
-  nonneg _ := by positivity
-  sum_eq_one := by
-    have hc : (Fintype.card Ω : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
-    simp [hc]
-
-/-- Pushforward of a distribution along a bijection `U : Ω ≃ Ω`. -/
-def mapEquiv (U : Ω ≃ Ω) (p : ProbDist Ω) : ProbDist Ω where
-  prob y := p.prob (U.symm y)
-  nonneg y := p.nonneg (U.symm y)
-  sum_eq_one := by
-    rw [Equiv.sum_comp U.symm]
-    exact p.sum_eq_one
-
-end ProbDist
-
-/-- Relative entropy (KL divergence) in nats: `D(p ‖ q) = ∑ x, p(x) log(p(x) / q(x))`. -/
-noncomputable def relEntropy {Ω : Type*} [Fintype Ω] (p q : ProbDist Ω) : ℝ :=
-  ∑ x, p.prob x * Real.log (p.prob x / q.prob x)
-
 /-- Shannon entropy of the uniform distribution is `log |Ω|`. -/
 theorem shannonEntropy_uniform {Ω : Type*} [Fintype Ω] [Nonempty Ω] :
     shannonEntropy (ProbDist.uniform (Ω := Ω)) = Real.log (Fintype.card Ω : ℝ) := by
@@ -171,87 +139,6 @@ noncomputable def infoDeficit {Ω : Type*} [Fintype Ω] [Nonempty Ω] (p : ProbD
 theorem homogeneous_zero_info {Ω : Type*} [Fintype Ω] [Nonempty Ω] :
     infoDeficit (ProbDist.uniform (Ω := Ω)) = 0 := by
   simp [infoDeficit]
-
-/-- **Gibbs' inequality (`0 ≤ D(p ‖ q)`):** for any `p` and strictly positive reference `q`. -/
-theorem gibbs_ineq_nonneg {Ω : Type*} [Fintype Ω] (p q : ProbDist Ω)
-    (hq : ∀ x, 0 < q.prob x) :
-    0 ≤ relEntropy p q := by
-  unfold relEntropy
-  have hbound : ∀ x : Ω, p.prob x - q.prob x ≤ p.prob x * Real.log (p.prob x / q.prob x) := by
-    intro x
-    by_cases hp : p.prob x = 0
-    · simp [hp]; linarith [hq x]
-    · have hp_pos : 0 < p.prob x := lt_of_le_of_ne (p.nonneg x) (Ne.symm hp)
-      have hratio_pos : 0 < q.prob x / p.prob x := div_pos (hq x) hp_pos
-      have hlog : Real.log (q.prob x / p.prob x) ≤ q.prob x / p.prob x - 1 :=
-        Real.log_le_sub_one_of_pos hratio_pos
-      have hmul := mul_le_mul_of_nonneg_left hlog hp_pos.le
-      have hneg : -Real.log (p.prob x / q.prob x) = Real.log (q.prob x / p.prob x) := by
-        rw [← Real.log_inv, inv_div]
-      have hcancel : p.prob x * (q.prob x / p.prob x - 1) = q.prob x - p.prob x := by
-        field_simp [hp_pos.ne']
-      rw [hcancel, ← hneg] at hmul
-      linarith
-  have hsum := Finset.sum_le_sum (s := Finset.univ) fun x _ => hbound x
-  rw [Finset.sum_sub_distrib, p.sum_eq_one, q.sum_eq_one, sub_self] at hsum
-  exact hsum
-
-/-- Strict zero-characterization of KL divergence: for strictly positive `q`, `D(p ‖ q) = 0` iff
-`p = q`. -/
-theorem relEntropy_eq_zero_iff {Ω : Type*} [Fintype Ω] (p q : ProbDist Ω)
-    (hq : ∀ x, 0 < q.prob x) :
-    relEntropy p q = 0 ↔ p = q := by
-  constructor
-  · intro hzero
-    let g : Ω → ℝ := fun x => p.prob x * Real.log (p.prob x / q.prob x) - (p.prob x - q.prob x)
-    have hg_nonneg : ∀ x, 0 ≤ g x := by
-      intro x
-      by_cases hp : p.prob x = 0
-      · simp [g, hp]; exact (hq x).le
-      · have hp_pos : 0 < p.prob x := lt_of_le_of_ne (p.nonneg x) (Ne.symm hp)
-        have hlog := Real.log_le_sub_one_of_pos (div_pos (hq x) hp_pos)
-        have hmul := mul_le_mul_of_nonneg_left hlog hp_pos.le
-        have hneg : -Real.log (p.prob x / q.prob x) = Real.log (q.prob x / p.prob x) := by
-          rw [← Real.log_inv, inv_div]
-        have hcancel : p.prob x * (q.prob x / p.prob x - 1) = q.prob x - p.prob x := by
-          field_simp [hp_pos.ne']
-        rw [hcancel, ← hneg] at hmul
-        dsimp only [g]; linarith
-    have hg_sum : ∑ x, g x = 0 := by
-      simp only [g, Finset.sum_sub_distrib, p.sum_eq_one, q.sum_eq_one, sub_self, sub_zero]
-      exact hzero
-    have hall : ∀ x, g x = 0 := fun x =>
-      (Finset.sum_eq_zero_iff_of_nonneg fun y _ => hg_nonneg y).mp hg_sum x (Finset.mem_univ x)
-    apply ProbDist.ext
-    intro x
-    have hx := hall x
-    by_cases hp : p.prob x = 0
-    · dsimp only [g] at hx
-      simp [hp] at hx
-      linarith [hq x]
-    · have hp_pos : 0 < p.prob x := lt_of_le_of_ne (p.nonneg x) (Ne.symm hp)
-      dsimp only [g] at hx
-      have hlog_eq : Real.log (q.prob x / p.prob x) = q.prob x / p.prob x - 1 := by
-        have hneg : -Real.log (p.prob x / q.prob x) = Real.log (q.prob x / p.prob x) := by
-          rw [← Real.log_inv, inv_div]
-        have hmul_eq : p.prob x * Real.log (q.prob x / p.prob x) =
-            p.prob x * (q.prob x / p.prob x - 1) := by
-          have hcancel : p.prob x * (q.prob x / p.prob x - 1) = q.prob x - p.prob x := by
-            field_simp [hp_pos.ne']
-          rw [hcancel, ← hneg]
-          linarith
-        exact mul_left_cancel₀ hp_pos.ne' hmul_eq
-      have hratio_one : q.prob x / p.prob x = 1 := by
-        by_contra hne
-        have hlt := Real.log_lt_sub_one_of_pos (div_pos (hq x) hp_pos) hne
-        linarith
-      exact ((div_eq_one_iff_eq hp_pos.ne').mp hratio_one).symm
-  · rintro rfl
-    unfold relEntropy
-    refine Finset.sum_eq_zero fun x _ => ?_
-    by_cases hp : p.prob x = 0
-    · simp [hp]
-    · simp [div_self hp]
 
 /-- Entropy deficit equals relative entropy against the homogeneous uniform state. -/
 theorem infoDeficit_eq_relEntropy_uniform {Ω : Type*} [Fintype Ω] [Nonempty Ω] (p : ProbDist Ω) :
