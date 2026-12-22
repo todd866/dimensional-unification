@@ -1,66 +1,84 @@
 # Dimensional Unification
 
-**Folds, Prime Thermodynamics, and Why Physics Is a Reversible Program**
+**What a physics unification must look like — and why rival architectures are thermodynamically incompatible with observed reality.**
 
-A minimal, self-contained **Lean 4** formalization (depending only on Mathlib `v4.36.0`) of an
-unclocked, dimension-changing unification architecture distilled from
-[`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
+A minimal, **2,500-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **47 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
 
-> **Core thesis.** Physics is the study of **low-dimensional records** — and those records are
-> incompatible across domains. Mathematics is high- and variably-dimensional because reality is:
-> translating faithfully between incompatible low-dimensional records requires lifting through
-> **higher-dimensional reversible systems** (the same dimensional geometry behind ~10k-dimensional
-> matrix representations in modern LLMs). With Landauer thermodynamics, that forces
-> **thermodynamically incentivized dimensional expansion and minimal collapse** across
-> QM → measurement/thermo → emergent `3+1` relativity.
->
-> **Geometric picture — the stratified dimensional sphere.** Imagine an **∞-D reversible core**
-> at the center, surrounded by finite higher-dimensional interior layers, a **3+1 crust** where
-> macroscopic records live, and a thin **2D/1D event-horizon skin** on the outside. Different
-> patches of the 3D crust obey different low-dimensional rules, so no universal low-D translation
-> layer exists. Instead, a finite higher-D **"SA bubble"** (situational-awareness bubble) lifts
-> off the 3D crust into the interior to translate losslessly — high enough to avoid Landauer
-> erasure, **finite** enough not to pay unbounded active upkeep (`b < k = m < ∞`).
+> **Start here:**
+> **[Read the 8-Page Plain-English Field Guide (PDF)](docs/Dimensional_Unification_Field_Guide.pdf)** — illustrated 10-minute guide with aviation & physiology analogies, zero jargon wall, and an honest proved-vs-open debrief.
+> · [Full Technical Paper (`PAPER.md`)](PAPER.md) · [Pruned Discoveries Ledger (`DISCOVERIES.md`)](DISCOVERIES.md) · [Capstone & Axiom Audit (`Capstone.lean`)](DimensionalUnification/Capstone.lean)
 
 ---
 
-## Architecture of the Spine
+## Core Thesis
+
+This repository does **not** claim a finished equation of everything. It proves **what any viable physics unification must look like** — and why fixed-dimensional, memoryless, finite, or purely unitary attempts are thermodynamically incompatible with what we know about how the world works:
+
+1. **Physics studies low-dimensional records** — and those records are incompatible between domains (quantum phases, thermodynamic ensembles, classical spacetime geometry).
+2. **If everything is an oscillator** (`S2`: incommensurate prime-frequency flows), low-dimensional projections lose distinctions and cannot translate directly into one another (`incompatible_low_dim_needs_higher_dim_translator`).
+3. **Translation requires lifting into higher dimensions** — the exact same geometry behind ~10k-dimensional matrix representations in modern LLMs.
+4. **Landauer thermodynamics sets a Goldilocks optimum** (`goldilocks_translator_dimension`, `crust_translation_via_finite_sa_bubble`): compressing an `m`-bit transition into a `b`-bit crust burns mandatory erasure heat `(m − k) k_B T ln 2`, while inflating an active mediator to `∞` incurs unbounded upkeep. A **finite higher-dimensional "SA bubble"** (`b < k = m < ∞`) dipping slightly inward off the `3+1` crust is the **unique thermodynamic minimum**.
+
+![Stratified dimensional sphere with a small local SA bubble on the 3+1 crust beside the Goldilocks translator cost curve](docs/figures/stratified_sphere_goldilocks.png)
+
+> **Geometric picture — the stratified dimensional sphere.** The entire universe has an **∞-D reversible core**, surrounded by finite higher-dimensional interior layers, a **3+1 cosmic crust** where low-dimensional records and time ticks live, and a thin **2D/1D event-horizon skin** (`δQ = T_U η δA`). Local **SA bubbles** (pilot term: *situational-awareness bubbles*) are **tiny relative to the cosmic core**: they rise off a small patch of the `3+1` crust just far enough inward to bridge incompatible local records without paying Landauer erasure or hitting `∞`.
+
+---
+
+## Why Rival Unification Pictures Fail
+
+Rather than guessing a single equation, `S7_DimensionalClassification.lean` proves a **six-regime no-go classification** showing why five simpler unification pictures hit explicit mathematical or thermodynamic walls:
+
+![Six-regime dimensional classification scorecard](docs/figures/six_regime_scorecard.png)
+
+Only **Regime 6** — an entangled `3+1` hysteretic anchor coupled to a variable/infinite-dimensional reversible substrate, translating across domains via finite higher-D reversible bridges — clears all four requirements: unbounded hysteresis depth, lossless arrow of time, stable `3+1` records (`d = 3` from two independent routes + Jacobson `Clausius ⇔ Einstein`), and thermodynamic thrift.
+
+---
+
+## Architecture of the 2,500-Line Spine
+
+![Dimensional Unification 8-chapter Lean 4 proof chain](docs/figures/proof_chain.png)
 
 ```text
-S0_HomogeneousSubstrate     Homogeneous ∞-D substrate, entropy deficit = 0,
-                            necessity of Infinite Ω for any lossless arrow
-        │
-S1_FirstFold                1st fold: 1 DoF (2 sectors), I = β·L − D ≤ β·L,
-                            no fold ⇒ no info, metatime (order without a clock)
-        │
-S2_SecondFoldPrimes         Dimensional ladder (2^k states, k ln 2 nats),
-                            irrational log 3 / log 2, primeFlow folds once globally,
-                            Bost–Connes hot (β ≤ 1) / cold (β > 1) transition
-        │
-S3_DimensionalThermo        Landauer m k_B T ln 2 floor, reversible ΔH = 0,
-                            strict savings (m − b) k_B T ln 2 > 0 for expand–collapse,
-                            compression heat floor & Goldilocks finite bridge k = m,
-                            anchor-reset upkeep rate ≥ b k_B T ln 2 / tick
-        │
-S4_ReversiblePrograms       Myhill–Nerode 2^n state bound, fixed-dim failure,
-                            closed holds (0 ticks) vs open cycles (2 ticks + heat),
-                            EntangledAnchorMachine, bidirectional non-autonomy,
-                            tick-triggered tape dilation → InjectiveWhole + arrow
-        │
-S5_CrossDomainCascade       WavepulseStage controlled-U gates,
-                            4-domain reversible cascade (pipeline3Equiv),
-                            incompatible low-D records need high-D translator,
-                            finite higher-D SA-bubble bridge on the 3D crust,
-                            dependent LocalAnchorNetwork → differential proper time
-        │
-S6_EmergentSpacetime        Route A (Ehrenfest d < 4 + escape d ≥ 3 ⇒ d = 3),
-                            Route B (9/4 efficiency + cubic record ⇒ d = 3, 3/4),
-                            Jacobson (1995) null-cone Clausius ⇔ Einstein (G = 1/(4ħη))
-        │
-S7_DimensionalClassification  6-regime classification & compactification dilemma
-        │
-Capstone.lean               Single bundled theorem + full #print axioms audit
+S0_HomogeneousSubstrate       308 lines  Homogeneous ∞-D substrate, entropy deficit = 0,
+                                         necessity of Infinite Ω for any lossless arrow
+S1_FirstFold                  193 lines  1st fold: 1 DoF (2 sectors), I = β·L − D ≤ β·L,
+                                         no fold ⇒ no info, metatime (order without a clock)
+S2_SecondFoldPrimes           166 lines  Dimensional ladder (2^k states, k ln 2 nats),
+                                         irrational log 3 / log 2, primeFlow folds once,
+                                         Bost–Connes hot (β ≤ 1) / cold (β > 1) transition
+S3_DimensionalThermo          217 lines  Landauer m k_B T ln 2 floor, reversible ΔH = 0,
+                                         compression heat floor & Goldilocks optimum k = m,
+                                         anchor-reset upkeep rate ≥ b k_B T ln 2 / tick
+S4_ReversiblePrograms         600 lines  Myhill–Nerode 2^n state bound, fixed-dim failure,
+                                         closed holds (0 ticks) vs open cycles (2 ticks + heat),
+                                         EntangledAnchorMachine, bidirectional non-autonomy,
+                                         tick-triggered tape dilation → InjectiveWhole + arrow
+S5_CrossDomainCascade         296 lines  WavepulseStage controlled-U gates, 4-domain cascade,
+                                         incompatible low-D records need high-D translator,
+                                         finite higher-D SA-bubble bridge on the 3+1 crust,
+                                         dependent LocalAnchorNetwork → differential proper time
+S6_EmergentSpacetime          505 lines  Route A (Ehrenfest d < 4 + escape d ≥ 3 ⇒ d = 3),
+                                         Route B (9/4 efficiency + cubic record ⇒ d = 3, 3/4),
+                                         Jacobson (1995) Clausius ⇔ Einstein (G = 1/(4ħη))
+S7_DimensionalClassification  127 lines  6-regime classification & compactification dilemma
+Capstone.lean + root           88 lines  Single bundled theorem + 47 #print axioms checks
+─────────────────────────────────────────────────────────────────────────────────────────────
+Total                       2,500 lines  Mathlib v4.36.0 only (~2.6s incremental build)
 ```
+
+---
+
+## Beyond Physics: Intelligence & Game Theory *(Interpretive Horizon)*
+
+> *Note: Everything below is explicitly **interpretive / research horizon** — not claimed as a Lean theorem in `S0`–`S7`.*
+
+If an oscillatory universe enforces finite higher-dimensional bridges between incompatible low-dimensional records, then **intelligence** fits naturally into the exact same geometry:
+
+- **Intelligence as a local, variable-dimensional SA bubble.** An intelligent system sits interior to — and entangled with — its low-dimensional ticks of time on the `3+1` crust. It expands into higher-dimensional reversible space to translate incompatible sensory, physical, and internal records, while collapsing minimal ticks onto its low-D anchor.
+- **Game theory as coupled bubbles probing each other.** When two SA bubbles compete or negotiate, each crust-level action forces a response that reveals information about the hidden oscillatory structure inside the other bubble. Across repeated action–response exchanges, two high-dimensional interiors can engage in a **partially timeless geometric contest** — the formal bridge explored downstream in [`todd866/42`](https://github.com/todd866/42).
+
+---
 
 ## Build & Verify
 
@@ -68,26 +86,18 @@ Capstone.lean               Single bundled theorem + full #print axioms audit
 lake build DimensionalUnification
 ```
 
-Zero `sorry`, zero `admit`, zero custom axioms, zero `native_decide`. Every headline theorem in
-[`DimensionalUnification/Capstone.lean`](DimensionalUnification/Capstone.lean) is checked with
-`#print axioms` and depends solely on `[propext, Classical.choice, Quot.sound]`.
+Zero `sorry`, zero `admit`, zero custom axioms, zero `native_decide`. Every headline theorem in [`DimensionalUnification/Capstone.lean`](DimensionalUnification/Capstone.lean) is checked with `#print axioms` and depends solely on `[propext, Classical.choice, Quot.sound]`.
 
 ## Documents
 
-- **[PAPER.md](PAPER.md)** — Full exposition, theorem-to-Lean map, and explicit warrant boundaries.
-- **[docs/field_guide.html](docs/field_guide.html)** — Printable plain-English Field Guide with diagrams and aviation/medicine analogies.
-- **[DISCOVERIES.md](DISCOVERIES.md)** — Scrap ledger of pruned discoveries and satellite results
-  retained in `todd866/nine-fourths`.
+- **[docs/Dimensional_Unification_Field_Guide.pdf](docs/Dimensional_Unification_Field_Guide.pdf)** — 8-page illustrated plain-English Field Guide (HTML source: [docs/field_guide.html](docs/field_guide.html)).
+- **[PAPER.md](PAPER.md)** — Full exposition, theorem-to-Lean map, explicit warrant boundaries, and interpretive horizon.
+- **[DISCOVERIES.md](DISCOVERIES.md)** — Scrap ledger of pruned discoveries and satellite results retained in `todd866/nine-fourths`.
 - **[LICENSE](LICENSE)** — Apache-2.0.
 
 ## Companion Repositories
 
-- [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths) — Full measurement-theory
-  and link-metric repository (including `WholeField.lean`, `RecordDimension`, `OmegaNetworks`, and
-  `Program`).
-- [`todd866/coherence-time-biosystems`](https://github.com/todd866/coherence-time-biosystems) —
-  Biological oscillator assemblies and registration rate bounds.
-- [`todd866/42`](https://github.com/todd866/42) — Low-dimensional game theory and social structure
-  layers above the physics spine.
-- [`todd866/deep-thought`](https://github.com/todd866/deep-thought) — High-dimensional topology of
-  local laws and global obstructions.
+- [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths) — Full research repo (`WholeField.lean`, `RecordDimension`, `OmegaNetworks`, `Program`, and the *BioSystems* paper).
+- [`todd866/coherence-time-biosystems`](https://github.com/todd866/coherence-time-biosystems) — Biological oscillator assemblies and registration rate bounds.
+- [`todd866/42`](https://github.com/todd866/42) — Low-dimensional game theory, ethics, and social structure above the physics spine.
+- [`todd866/deep-thought`](https://github.com/todd866/deep-thought) — High-dimensional topology of local laws and global obstructions.

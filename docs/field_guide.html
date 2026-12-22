@@ -725,34 +725,42 @@
     <circle cx="165" cy="96" r="61" fill="#dfece5" stroke="#2e6b54" stroke-width="2"/>
     <!-- Finite higher-D interior -->
     <circle cx="165" cy="96" r="46" fill="#dce7f2" stroke="#2c5d8f" stroke-width="1.3"/>
-    <!-- ∞-D reversible core -->
-    <circle cx="165" cy="96" r="24" fill="url(#coreGrad)"/>
-    <text x="165" y="94" fill="#fcfaf5" font-size="8.2" font-weight="bold" text-anchor="middle" font-family="Helvetica">∞-D</text>
-    <text x="165" y="104" fill="#b8cde0" font-size="6.4" text-anchor="middle" font-family="Helvetica">rev. core</text>
+    <!-- ∞-D reversible core (entire universe) -->
+    <circle cx="165" cy="96" r="23" fill="url(#coreGrad)"/>
+    <text x="165" y="93" fill="#fcfaf5" font-size="8" font-weight="bold" text-anchor="middle" font-family="Helvetica">∞-D core</text>
+    <text x="165" y="103" fill="#b8cde0" font-size="5.6" text-anchor="middle" font-family="Helvetica">entire universe</text>
 
     <!-- Interior ring label -->
-    <text x="165" y="131" fill="#234567" font-size="6.1" font-weight="bold" text-anchor="middle" font-family="Helvetica">finite interior</text>
+    <text x="165" y="131" fill="#234567" font-size="6" font-weight="bold" text-anchor="middle" font-family="Helvetica">finite interior</text>
 
-    <!-- SA Bubble arching from QM patch into finite interior to Thermo/GR patch -->
-    <path d="M 111 71 Q 165 44 219 71" fill="#f9e6be" fill-opacity="0.72" stroke="#b88128" stroke-width="2"/>
-    <path d="M 114 70 Q 165 49 216 70" fill="none" stroke="#b88128" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#gArr)"/>
-    <rect x="139" y="51" width="52" height="12" rx="3" fill="#9e6b21"/>
-    <text x="165" y="59.5" fill="#ffffff" font-size="6.3" font-weight="bold" text-anchor="middle" font-family="Helvetica">SA Bubble (k=m)</text>
+    <!-- Small localized SA bubble dipping slightly inward from a tight patch of the 3+1 crust -->
+    <path d="M 118 57 Q 149 69 144 39 A 61 61 0 0 0 118 57 Z" fill="#f9e6be" fill-opacity="0.9" stroke="#b88128" stroke-width="1.8"/>
+    <path d="M 121 55 Q 144 63 142 42" fill="none" stroke="#b88128" stroke-width="1" stroke-dasharray="2.5 2"/>
+    <!-- Two closely-spaced incompatible low-D crust record dots -->
+    <circle cx="118" cy="57" r="3.4" fill="#9c3535" stroke="#ffffff" stroke-width="0.9"/>
+    <circle cx="144" cy="39" r="3.4" fill="#1d3a57" stroke="#ffffff" stroke-width="0.9"/>
+    <!-- Leader line to local SA bubble callout -->
+    <line x1="126" y1="49" x2="94" y2="41" stroke="#9e6b21" stroke-width="1"/>
+    <text x="53" y="38" fill="#8a5610" font-size="6.4" font-weight="bold" text-anchor="middle" font-family="Helvetica">Local SA bubble</text>
+    <text x="53" y="46" fill="#6b7280" font-size="5.6" text-anchor="middle" font-family="Helvetica">k = m (small radius)</text>
+    <text x="53" y="54" fill="#6b7280" font-size="5.4" text-anchor="middle" font-family="Helvetica">bridges local crust records</text>
 
-    <!-- Incompatible crust patches -->
-    <circle cx="110" cy="72" r="5" fill="#9c3535" stroke="#ffffff" stroke-width="1.2"/>
-    <text x="72" y="70" fill="#8f2828" font-size="6.8" font-weight="bold" text-anchor="middle" font-family="Helvetica">QM patch</text>
-    <text x="72" y="78" fill="#6b7280" font-size="6" text-anchor="middle" font-family="Helvetica">(low-D record)</text>
+    <!-- Subtle second small bubble on lower-right rim -->
+    <path d="M 220 122 Q 200 121 204 143 A 61 61 0 0 0 220 122 Z" fill="#f9e6be" fill-opacity="0.65" stroke="#b88128" stroke-width="1.2" stroke-dasharray="2.5 1.5"/>
+    <line x1="214" y1="133" x2="236" y2="140" stroke="#b88128" stroke-width="0.8"/>
+    <text x="272" y="140" fill="#8a5610" font-size="5.6" font-weight="bold" text-anchor="middle" font-family="Helvetica">another local bubble</text>
+    <text x="272" y="147" fill="#6b7280" font-size="5.2" text-anchor="middle" font-family="Helvetica">(nested, variable dim.)</text>
 
-    <circle cx="220" cy="72" r="5" fill="#1d3a57" stroke="#ffffff" stroke-width="1.2"/>
-    <text x="263" y="70" fill="#1d3a57" font-size="6.8" font-weight="bold" text-anchor="middle" font-family="Helvetica">Thermo / GR</text>
-    <text x="263" y="78" fill="#6b7280" font-size="6" text-anchor="middle" font-family="Helvetica">(low-D record)</text>
+    <!-- Clean layer callouts -->
+    <line x1="112" y1="128" x2="90" y2="136" stroke="#2e6b54" stroke-width="0.9"/>
+    <text x="53" y="138" fill="#1f5c43" font-size="6.3" font-weight="bold" text-anchor="middle" font-family="Helvetica">3+1 cosmic crust</text>
+    <text x="53" y="146" fill="#6b7280" font-size="5.4" text-anchor="middle" font-family="Helvetica">low-D records &amp; ticks</text>
 
-    <!-- Rim labels -->
-    <text x="72" y="142" fill="#1f5c43" font-size="6.6" font-weight="bold" text-anchor="middle" font-family="Helvetica">3+1 crust shell</text>
-    <text x="256" y="148" fill="#8a5610" font-size="6.4" font-weight="bold" text-anchor="middle" font-family="Helvetica">2D / 1D horizon</text>
-    <text x="256" y="156" fill="#6b7280" font-size="5.8" text-anchor="middle" font-family="Helvetica">δQ = T_U η δA</text>
-    <text x="165" y="172" fill="#4b5563" font-size="6.1" text-anchor="middle" font-family="Helvetica">No direct crust-to-crust map — bridge dips inward without hitting ∞</text>
+    <line x1="224" y1="62" x2="244" y2="54" stroke="#9e6b21" stroke-width="0.9"/>
+    <text x="278" y="52" fill="#8a5610" font-size="6.2" font-weight="bold" text-anchor="middle" font-family="Helvetica">2D / 1D horizon</text>
+    <text x="278" y="60" fill="#6b7280" font-size="5.5" text-anchor="middle" font-family="Helvetica">δQ = T_U η δA</text>
+
+    <text x="165" y="172" fill="#4b5563" font-size="5.9" text-anchor="middle" font-family="Helvetica">Local bubbles stay tiny relative to the cosmic core — never spanning ∞</text>
 
     <!-- RIGHT PANEL: Goldilocks V-Curve -->
     <rect x="336" y="4" width="340" height="174" rx="4" fill="#f7f4ec" stroke="#e2dcd0"/>

@@ -6,13 +6,19 @@
 
 ## Abstract
 
+This work proves **what a physically viable unification architecture must look like** — and why
+competing unification attempts are **thermodynamically incompatible** with observed reality.
+
 Physics studies **low-dimensional records**, and those records are incompatible between domains
-(quantum amplitudes, thermodynamic ensembles, classical spacetime geometry). Mathematics is high-
-and variably-dimensional because reality is: translating faithfully between incompatible
+(quantum amplitudes, thermodynamic ensembles, classical spacetime geometry). If the underlying
+substrate consists of incommensurate oscillators (`S2`), low-dimensional projections lose
+distinctions and cannot translate directly into one another. Mathematics is high- and
+variably-dimensional because reality is: translating faithfully between incompatible
 low-dimensional records requires lifting through **higher-dimensional reversible systems** — the
 same geometric principle behind high-dimensional (~10k-dim) matrix representations in modern large
-language models. Paired with Landauer thermodynamics, this principle bridges
-**QM → measurement/thermo → emergent `3+1` relativity**.
+language models. Paired with Landauer thermodynamics, this forces a **finite** higher-dimensional
+bridge (`b < k = m < ∞`) above the `3+1` crust that beats both dissipative crust collapse and
+unbounded `∞`-D mediator upkeep.
 
 We formalize a minimal, self-contained physics unification spine in Lean 4 resting on this
 architectural claim: **physics cannot be unified as a single fixed-dimensional, memoryless
@@ -223,6 +229,30 @@ Honest separation between what is proved here and what remains open:
 4. **External `9/4` lower bound:** `S6` takes `w = 9/4` as an input parameter in the arithmetic
    matching theorem `d = w/(m−w) ↔ d = 3`. The 309-file `OmegaNetworks` matrix-multiplication
    machinery lives in `todd866/nine-fourths`.
+
+---
+
+## 9.5. Interpretive Horizon: Intelligence as a Local SA Bubble and Game-Theoretic Contests
+
+*Explicitly outside the machine-checked theorems in `S0`–`S7`; recorded here as the broader
+conceptual lens motivating the companion repositories:*
+
+1. **Oscillators, incompatible records, and finite bridges:** Because an underlying substrate of
+   incommensurate oscillators (`S2`) projects onto incompatible low-dimensional records across
+   domains, thermodynamic thrift selects **small, finite, higher-dimensional reversible bridges**
+   ("SA bubbles") bubbling slightly inward off the `3+1` crust rather than spanning the full
+   cosmic `∞`-D core (`S3`, `S5`).
+2. **Intelligence as an entangled local bubble:** An intelligent agent can be viewed as a small,
+   variable-dimensional SA bubble sitting interior to — and entangled with — its low-dimensional
+   temporal ticks on the `3+1` crust. The low-D anchor registers discrete decisions and pays
+   Landauer heat; the coupled higher-D interior expands reversibly to translate incompatible
+   sensory, physical, and internal records between ticks.
+3. **Adversarial contests and game theory:** When two such bubbles compete or negotiate, each
+   crust-level move forces a response that reveals constraints on the hidden oscillatory dynamics
+   inside the opponent's bubble. Repeated exchanges turn two high-dimensional interiors into a
+   partially timeless geometric contest — the strategic and ethical domain explored downstream in
+   [`todd866/42`](https://github.com/todd866/42) and biologically in
+   [`todd866/coherence-time-biosystems`](https://github.com/todd866/coherence-time-biosystems).
 
 ---
 
