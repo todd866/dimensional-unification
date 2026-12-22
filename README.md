@@ -7,7 +7,7 @@
 > Ian Todd, 22 December 2026
 
 The core is **556 lines** of **Lean 4** that use nothing but Mathlib, with no `sorry` and no custom axioms. It is **one theorem with
-named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **8,736 lines**. It is distilled
+named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **9,407 lines**. It is distilled
 from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths). It is not a finished unification: the assumptions that are
 left are listed below, and some of them carry a lot.
 
@@ -18,7 +18,7 @@ left are listed below, and some of them carry a lot.
 |---|---|---|
 | [`Thesis`](DimensionalUnification/Thesis.lean) | 79 | One record translates into another exactly when their join is no bigger |
 | [`Core/`](DimensionalUnification/Core) | 556 | Record, heat, Einstein's equation, in one theorem |
-| [`Hangs/`](DimensionalUnification/Hangs) | 8,101 | What derives an assumption of the core, or follows from it |
+| [`Hangs/`](DimensionalUnification/Hangs) | 8,165 | What derives an assumption of the core, or follows from it |
 | [`Chapters/`](Chapters) | 2,953 | Earlier results that the core does not use. Not part of the spine |
 | [`domains/`](domains/README.md) | 842 | Science modules, built on the chapters |
 
@@ -95,7 +95,7 @@ every horizon (`primes_hold`). Any record with two or more directions reads such
 | Matter is a scalar field that obeys a wave equation, with any smooth potential | `ScalarField` in `Matter` | assumed; any conserved energy will do (`Together.einstein_iff`) |
 | A vacuum's correlations near a horizon are a function of the interval alone, analytic except at time-like separation, and grow without bound towards the light cone. The bath is at a temperature at which they are thermal along the boost, in the sense of the KMS condition | `IsVacuum`, `IsThermal` in `Unruh` | assumed; nothing is asked about the field, its mass or the dimension |
 | The record reads one smooth field, over one chart, in units where a tick of its count has interval `−1` | `ReadBy` in `Together` | assumed. This asks exactly for a smooth metric with one direction of time and as many of space as the record has directions (`readBy_iff`). What the record gives is that number |
-| Every phase that a registration's own count passes through is written | `S6b.SeparationsShared` | assumed. If the phases are counts of the beats between prime modes, it fails when they are all read at one `t` (`BeatTicks.triangle_not_shared`). It holds if each index is read at its own `t`, and every combination reached is written (`own_labels_shared`) |
+| Every phase that a registration's own count passes through is written | `S6b.SeparationsShared` | the whole supplies the combinations: one reversible history of all the prime modes, read through distinct primes, visits every combination of windows after every label, at one label for the whole record (`Whole.visits_after`, Kronecker density from the independence of the `log p`), so the visited set shares its separations (`BeatTicks.whole_supplies`). One registration's own beats cannot: read at one `t`, they are locked (`BeatTicks.triangle_not_shared`). Open: that a visit is a registration, alignment with enough energy (premise 20, `BeatTicks.VisitRegisters`) |
 | Registrations synchronise: a registration's own count separates each direction, without winding | hypothesis `hsync` (`S6b.Separates`, `S6b.NoWinding`) | assumed |
 | A registration writes one record; each index of the job is passed between two of the parties, and no two indices between the same two; the record reads each index at some resolution, in full exactly when the index is passed to it; it reads each holder, and merges | `PrimePairs.PrimeRegistration` | assumed |
 | Each holder is one prime mode, a different one for each, and the holders share one exact phase at some `t ≠ 0` | `PrimeRegistration.mode`, `.aligned` | assumed; no three primes ever can (`no_triple_aligns`), so with the row above there are **two** holders and **three** indices. The single `t` matters: if each pair of holders may meet at its own `t`, three holders fit (`own_labels_three`) |
