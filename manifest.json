@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "spine": {
-    "files": 24,
-    "lines": 5135,
-    "axiom_checks": 111,
+    "files": 25,
+    "lines": 5255,
+    "axiom_checks": 117,
     "chapters": [
       {
         "file": "DimensionalUnification/Capstone.lean",
@@ -24,6 +24,10 @@
       {
         "file": "DimensionalUnification/Hangs/ChainWitness.lean",
         "lines": 143
+      },
+      {
+        "file": "DimensionalUnification/Hangs/ClockRates.lean",
+        "lines": 120
       },
       {
         "file": "DimensionalUnification/Hangs/EfficientRecord.lean",
@@ -179,7 +183,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 5976,
-    "axiom_checks": 143
+    "lean_lines": 6096,
+    "axiom_checks": 149
   }
 }
