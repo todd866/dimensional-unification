@@ -1,6 +1,6 @@
 # Mutation testing of the core
 
-Run on `0454f90` with `python3 scripts/mutate.py --jobs 6` (targets: `DimensionalUnification.Core.Chain`). Survivors are unused within the core only; modules in `Hangs/` may still use them.
+Run on `0454f90` with `python3 scripts/mutate.py --jobs 6` (built up to `Core/Chain.lean`, which imports the rest of the core). Survivors are unused within the core only; modules in `Hangs/` may still use them.
 
 424 of 424 mutants run. Killed 380, survived 18, ill-formed 26, timeout 0, unknown 0.
 Of the 398 that elaborate and finish, 380 (95%) break a proof.
