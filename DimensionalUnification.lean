@@ -10,3 +10,4 @@ import DimensionalUnification.Hangs.EfficientRecord
 import DimensionalUnification.Hangs.PrimePairs
 import DimensionalUnification.Hangs.PrimeMixtures
 import DimensionalUnification.Hangs.AreaFromSync
+import DimensionalUnification.Hangs.WholeCells

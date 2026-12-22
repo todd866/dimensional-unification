@@ -6,7 +6,7 @@
 >
 > Ian Todd, 22 December 2026
 
-The spine is **2,822 lines** of **Lean 4** that use nothing but Mathlib, with no `sorry` and no custom axioms. It is distilled from
+The spine is **2,983 lines** of **Lean 4** that use nothing but Mathlib, with no `sorry` and no custom axioms. It is distilled from
 [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths). It is **one theorem with named assumptions**, and what hangs off
 it. It is not a finished unification: the assumptions are listed below, and some of them carry a lot.
 
@@ -17,7 +17,7 @@ it. It is not a finished unification: the assumptions are listed below, and some
 |---|---|---|
 | [`Thesis`](DimensionalUnification/Thesis.lean) | 79 | One record translates into another exactly when their join is no bigger |
 | [`Core/`](DimensionalUnification/Core) | 572 | Record, heat, Einstein's equation, in one theorem |
-| [`Hangs/`](DimensionalUnification/Hangs) | 2,159 | What derives an assumption of the core, or follows from it |
+| [`Hangs/`](DimensionalUnification/Hangs) | 2,319 | What derives an assumption of the core, or follows from it |
 | [`Chapters/`](Chapters) | 2,985 | Earlier results that the core does not use. Not part of the spine |
 | [`domains/`](domains/README.md) | 841 | Science modules, built on the chapters |
 
@@ -51,7 +51,7 @@ It is conditional. These inputs are assumed, and removing one is the most valuab
 
 | Input | Where | Status |
 |---|---|---|
-| Horizon area counts what crossings register | `Registers.area_counts` | assumed, as a change. Its static form, one registration to each unit of area, is derived for a flat synchronised record (`AreaFromSync`) |
+| Horizon area counts what crossings register | `Registers.area_counts` | assumed, as a change. It need only hold up to a vanishing share of the area (`WholeCells`). Its static form, one registration to each unit of area, is derived for a flat synchronised record (`AreaFromSync`) |
 | The heat through a horizon is the heat of clearing the record | `Registers.heat_eq` | assumed |
 | Flux, Unruh temperature, focusing, Bianchi identity, conserved energy | `SpacetimeHorizonField` | assumed (standard geometry and field theory) |
 | Spacetime dimension `≥ 3` | hypothesis `hd` | assumed in the core; follows from the record in `RecordCone` |
@@ -79,7 +79,11 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   has `V = n^(9/4)`, and no light-like crossing wastes heat exactly when Einstein's equation holds for the record's own interval.
 - `AreaFromSync`: a patch of the record holds as many registrations as its area **exactly when the record is synchronised**, given three
   or more directions (`area_counts_iff`). So "area counts registrations", "synchronised" and "Minkowski's interval" are one condition
-  on a flat record. That a crossing adds area for exactly what it registers is still assumed.
+  on a flat record. That a crossing adds area for what it registers is still assumed.
+- `WholeCells`: the core asks more than it needs. If registrations come in whole cells, area cannot count them exactly unless nothing
+  crosses (`exact_cells_force_vacuum`). Let area count them up to a vanishing share for large crossings, and Einstein's equation
+  still holds **exactly**, if and only if the heat wasted is a vanishing share too (`einstein_iff_waste_vanishes`). Every solution in
+  which area does not shrink has such crossings, each a whole number of bits (`exists_nearly`).
 - `ThreeSlots`: why the job has three indices. Two holders and one record make three parties, and each index is shared by two of
   them. At `9/4` the record reads the index it does not share at `n^(1/4)`: it keeps a quarter of that index's digits. So a
   direction of the record is not an index of the job. Their numbers agree, and nothing more is claimed.
