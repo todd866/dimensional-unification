@@ -25,6 +25,32 @@ This repository does **not** claim a finished equation of everything. It proves 
 
 ---
 
+## The Core, and What Hangs Off It
+
+The core is one theorem, in [`Chain.lean`](DimensionalUnification/Chain.lean), in which each step uses the step before it:
+
+1. **Quantum → record.** A reversible copy leaves a diagonal record with the Born weights (`record_is_diagonal`).
+2. **Record → heat.** Clearing that record costs at least `kT` times its entropy. Anything paid beyond that is *waste*.
+3. **Heat → geometry.** If horizon area counts what crossings register, then **no crossing wastes heat exactly when Einstein's
+   equation holds** (`einstein_iff_nothing_wasted`).
+
+It is conditional. These inputs are assumed, and removing one is the most valuable thing that can be added:
+
+| Input | Where | Status |
+|---|---|---|
+| Horizon area counts what crossings register | `Registers.area_counts` | assumed |
+| The heat through a horizon is the heat of clearing the record | `Registers.heat_eq` | assumed |
+| Flux, Unruh temperature, focusing, Bianchi identity, conserved energy | `SpacetimeHorizonField` | assumed (standard geometry and field theory) |
+| Spacetime dimension `≥ 3` | hypothesis `hd` | assumed in this theorem |
+
+**Rule.** The core never imports what hangs off it. A result may hang if it derives one of the inputs above or follows from the
+theorem. First two, in [`Hangs/`](DimensionalUnification/Hangs):
+
+- `NullEnergy`: horizon area never shrinks, light is focused, and the energy that crosses is never negative, all from entropy being nonnegative.
+- `ChainWitness`: the inputs hold together with matter present (dust at one point), so the theorem is not empty.
+
+---
+
 ## Why Rival Unification Pictures Fail
 
 Rather than guessing a single equation, `S7_DimensionalClassification.lean` proves a **six-regime no-go classification** showing why five simpler unification pictures hit explicit mathematical or thermodynamic walls:
