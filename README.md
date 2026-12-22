@@ -2,7 +2,7 @@
 
 **What a physics unification must look like — and why rival architectures are thermodynamically incompatible with observed reality.**
 
-A minimal, **3,633-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **72 core + 18 domain = 90 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
+A minimal, **4,011-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **79 core + 18 domain = 97 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
 
 > **Start here:**
 > **[Read the 8-Page Plain-English Field Guide (PDF)](docs/Dimensional_Unification_Field_Guide.pdf)** — illustrated 10-minute guide with engineering & biology analogies, zero jargon wall, and an honest proved-vs-open summary.
@@ -42,9 +42,13 @@ It is conditional. These inputs are assumed, and removing one is the most valuab
 | The heat through a horizon is the heat of clearing the record | `Registers.heat_eq` | assumed |
 | Flux, Unruh temperature, focusing, Bianchi identity, conserved energy | `SpacetimeHorizonField` | assumed (standard geometry and field theory) |
 | Spacetime dimension `≥ 3` | hypothesis `hd` | assumed in this theorem |
-| Every phase a registration's own count passes through is written | `S6b.SeparationsShared` | assumed (gives `w = 9/4`, space dimension 3 in `S6b.nine_fourths_of_sync`) |
-| Registrations synchronise: own count separates each direction without winding | hypothesis `hsync` (`S6b.Separates`, `S6b.NoWinding`) | assumed |
-| One direction per index slot of a history (`d = m`) | the types of `S6b.routeB_of_sync` | built in, not derived |
+| Every phase that a registration's own count passes through is written | `S6b.SeparationsShared` | assumed |
+| Registrations synchronise: a registration's own count separates each direction, without winding | hypothesis `hsync` (`S6b.Separates`, `S6b.NoWinding`) | assumed |
+| One direction per index of the job, so three | built into the types of `S6b.nine_fourths_of_sync` | assumed; the `9/4` is then derived |
+| The record's three directions and its count are the `3+1` of the horizon's spacetime | not stated in Lean | **missing join**: the two agree in dimension only |
+
+The last four belong to [`S6b`](DimensionalUnification/S6b_IsotropyFromSync.lean), which gives `9/4` from three directions without
+a clock, a metric or a position. `S6b.witness` shows that its assumptions hold together at every scale `n = s⁴`.
 
 **Rule.** The core never imports what hangs off it. A result may hang if it derives one of the inputs above or follows from the
 theorem. First two, in [`Hangs/`](DimensionalUnification/Hangs):
@@ -60,11 +64,11 @@ Rather than guessing a single equation, `S7_DimensionalClassification.lean` prov
 
 ![Six-regime dimensional classification scorecard](docs/figures/six_regime_scorecard.png)
 
-Only **Regime 6** — an entangled `3+1` hysteretic anchor coupled to a variable/infinite-dimensional reversible substrate, translating across domains via finite higher-D reversible bridges — clears all four requirements: unbounded hysteresis depth, lossless arrow of time, stable `3+1` records (`d = 3` from two independent routes + Jacobson `Clausius ⇔ Einstein`), and thermodynamic thrift.
+Only **Regime 6** — an entangled `3+1` hysteretic anchor coupled to a variable/infinite-dimensional reversible substrate, translating across domains via finite higher-D reversible bridges — clears all four requirements: unbounded hysteresis depth, lossless arrow of time, stable `3+1` records (`d = 3` consistent with the record count and with orbital stability + Jacobson `Clausius ⇔ Einstein`), and thermodynamic thrift.
 
 ---
 
-## Architecture of the 3,633-Line Spine
+## Architecture of the 4,011-Line Spine
 
 ![Dimensional Unification 8-chapter Lean 4 proof chain](docs/figures/proof_chain.png)
 
@@ -104,9 +108,10 @@ S10_QuantumHorizonBridge      281 lines  Exact quantum pinching, 4×4 Stinesprin
                                          Bekenstein–Hawking–Jacobson area/bit (4 ln 2 ħ G_N b)
 S11_FoldRelaxationAndPreds    132 lines  Dark-bulk gravitational excess (R_GL > 1), fold–crumple–
                                          relaxation arch & mid-epoch living window
-Capstone.lean + root          172 lines  Capstone + master bundle + 72 #print axioms checks
+Capstone.lean + root          175 lines  Capstone + master bundle + 72 #print axioms checks
 ─────────────────────────────────────────────────────────────────────────────────────────────
-Total                       3,633 lines  Mathlib v4.36.0 only (~2.7s incremental build)
+Chain + Hangs                 375 lines  Record ⇒ heat ⇒ Einstein in one theorem; two results off it
+Total                       4,011 lines  Mathlib v4.36.0 only (~2.7s incremental build)
 ```
 
 ---
