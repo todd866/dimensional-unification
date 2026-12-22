@@ -25,7 +25,7 @@ with the count first. An interval on displacements is a symmetric matrix `g`. Tw
 
 **What this leaves assumed.** That there is an interval and that it is quadratic (a smooth limit of the record); `light`; that
 the horizon's frame at each point is the record's count and directions; and the inputs of `S6b` and of the core. The number
-three is an input of `S6b`.
+three is an input of `S6b`; `ThreeSlots` gets it from a registration between two holders.
 -/
 
 namespace DimensionalUnification.RecordCone
@@ -183,7 +183,7 @@ end RecordInterval
 /-! ## 3. The join -/
 
 open DimensionalUnification.S6b Finset in
-/-- **The record and the horizon joined.** A record of `n³` histories with one direction for each index, synchronised and
+/-- **The record and the horizon joined.** A record of `n³` histories with three directions, synchronised and
 with shared separations, and an interval that sees no more than the record does, in units where a tick of count has interval
 `-1`. Then `V = n^(9/4)`, and no light-like crossing wastes heat exactly when Einstein's equation holds for that interval. -/
 theorem einstein_of_record {n : ℕ} [NeZero n] (hn : 1 < n) {L : Fin 3 → ℕ} [∀ X, NeZero (L X)]

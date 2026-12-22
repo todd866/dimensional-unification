@@ -246,9 +246,20 @@ Honest separation between what is proved here and what remains open:
    this minimal spine.
 4. **`w = 9/4` (`S6b`):** derived from synchronisation, not input. What remains a hypothesis:
    `SeparationsShared`; synchronisation (`Separates ∧ NoWinding` for every written
-   registration); one direction per index slot (`d = m`), with `m = 3` from the job's three
-   indices. Independence of the directions from distinct primes (`MutualTicks.not_locked`) and
+   registration); as many directions as index slots (`d = m`, a count: a direction is not a slot),
+   with `m = 3` from a registration between two holders (`Hangs/ThreeSlots`). Independence of the directions from distinct primes (`MutualTicks.not_locked`) and
    the matrix-multiplication `ω` machinery (`OmegaNetworks`) stay in `todd866/nine-fourths`.
+
+---
+
+## 9.4. The Thought Experiments Before 1950
+
+The classic puzzles separate the same way as the thesis does: a statement true of the system is read as a statement about a
+record, or the reverse. `Hangs/ThoughtExperiments` proves this for the train, the twins, the hole, Loschmidt, Zermelo, Maxwell's
+demon, Szilard, two slits, the EPR pair and Schrödinger's cat, from the core's own definitions. In that language the core theorem
+reads: Einstein's equation holds exactly when a demon at every horizon breaks even (`einstein_iff_demon_breaks_even`).
+[`docs/THOUGHT_EXPERIMENTS.md`](docs/THOUGHT_EXPERIMENTS.md) has the full table, including the experiments not covered. None of it
+says which of the possible readings is written.
 
 ---
 
