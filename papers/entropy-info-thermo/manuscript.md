@@ -60,7 +60,7 @@ For any process obeying the second law `k_B T (H(initial) − H(final)) ≤ Q`:
 
 ## 4. Discussion and Limitations
 
-The Goldilocks minimum relies on strict second-law accounting across the combined system + controller bath and a positive linear active upkeep cost `α > 0`. In non-equilibrium or demon-biased baths, apparent single-bit reset heat can dip below `k_B T ln 2` unless controller work is included. Extending the formal proofs from finite classical Shannon entropy to continuous-variable quantum CPTP channels and finite-time dissipation kernels (speed-limit corrections `∝ τ⁻¹`) is a natural next step.
+The Goldilocks minimum relies on strict second-law accounting across the combined system + controller bath and a positive linear active upkeep cost `α > 0`. In non-equilibrium or demon-biased baths, apparent single-bit reset heat can dip below `k_B T ln 2` unless controller work is included. Extending the formal proofs from finite classical Shannon entropy to continuous-variable quantum CPTP channels and finite-time dissipation kernels (speed-limit corrections `∝ τ⁻¹`) is a natural next step; exact 4×4 Stinespring CNOT dephasing and temperature-independent horizon area bounds per registered bit are already verified in `S10_QuantumHorizonBridge.lean`.
 
 ---
 

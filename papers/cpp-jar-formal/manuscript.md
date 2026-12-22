@@ -70,7 +70,7 @@ All 51 headline theorems in `Capstone.lean` are verified automatically by `#prin
 ## 4. Lessons Learned and Future Formalization
 
 - **Separating formal proof from physical warrant** drastically simplifies peer review: reviewers can verify the Lean proof graph independently of whether nature instantiates `SpacetimeHorizonField`.
-- **Natural next mechanization targets:** (i) linking `LocalAnchorNetwork` dynamically to link-metric horizon capacities (`WholeField`), (ii) replacing the finite-state `CrossSpaceProcess` with quantum CPTP maps and von Neumann entropy, and (iii) formalizing the analytic continuation of `ζ(s)` beyond the real-axis `β = 1` threshold.
+- **Natural next mechanization targets:** (i) linking `LocalAnchorNetwork` dynamically to link-metric horizon capacities (`WholeField`), (ii) replacing the finite-state `CrossSpaceProcess` with quantum CPTP maps and von Neumann entropy (building on `S10_QuantumHorizonBridge.lean`'s exact 4×4 Stinespring CNOT dephasing and `bekenstein_jacobson_area_per_bit`), and (iii) formalizing the analytic continuation of `ζ(s)` beyond the real-axis `β = 1` threshold.
 
 ---
 
