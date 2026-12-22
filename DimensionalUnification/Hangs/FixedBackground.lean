@@ -18,8 +18,8 @@ there is no gravity.
 
 With the premise in, `WholeReadings` gets gravity: area and what is registered are two readings of one whole, so one constant ties
 them, and Einstein's equation holds exactly when nothing is wasted. There "read from the whole" is made exact as "adds over
-independent doings, and never falls when the whole's energy grows". That the area of a horizon is a reading of this kind is not
-derived here from the prime modes.
+independent doings, and never falls when the whole's energy grows". `MostHeld` finds a limit of this kind in the prime modes. That the
+area of a horizon is that limit is the premise, made exact.
 -/
 
 namespace DimensionalUnification.FixedBackground
