@@ -85,10 +85,13 @@ theorem waste_nonneg : 0 ≤ X.waste :=
 
 end FiniteCrossing
 
+/-- The heat `Q` and the entropy `A` are **approached** at the bath `b`: to any accuracy, some finite reversible exchange clears a
+quantum record of entropy `A`, releases `Q` and wastes nothing. -/
+def Approached (b : ThermalBath) (Q A : ℝ) : Prop :=
+  ∀ ε > 0, ∃ X : FiniteCrossing b, |X.recorded - A| < ε ∧ |X.heat - Q| < ε ∧ X.left < ε ∧ X.waste < ε
+
 /-- The crossing at `p` along `k` is reversible in the limit. -/
-def Reversible (p k : Vec d) : Prop :=
-  ∀ ε > 0, ∃ X : FiniteCrossing (S.bath K p),
-    |X.recorded - S.areaEntropy K p k| < ε ∧ |X.heat - S.heatAcross K p k| < ε ∧ X.left < ε ∧ X.waste < ε
+def Reversible (p k : Vec d) : Prop := Approached (S.bath K p) (S.heatAcross K p k) (S.areaEntropy K p k)
 
 /-- **The waste is the defect in Einstein's equation.** Whatever the metric, an exchange that starts from a record of entropy
 `η δA`, clears `η δA` of it and releases `δQ` wastes `T_U η c (8πG T - R)(k, k)`. -/

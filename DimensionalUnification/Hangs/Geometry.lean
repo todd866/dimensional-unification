@@ -95,6 +95,17 @@ structure Metric (d : ℕ) where
   invSymm : ∀ i j, inv i j = inv j i
   inverse : g * inv = 1
 
+/-- A metric has one inverse. -/
+theorem Metric.ext_g {m m' : Metric d} (h : m.g = m'.g) : m = m' := by
+  have hi : m.inv = m'.inv := by
+    have h2 : m.g * m'.inv = 1 := h ▸ m'.inverse
+    calc m.inv = m.inv * (m.g * m'.inv) := by rw [h2, mul_one]
+      _ = m'.inv := by rw [← mul_assoc, mul_eq_one_comm.mp m.inverse, one_mul]
+  cases m; cases m'
+  simp only at h hi
+  subst h hi
+  rfl
+
 /-- Construct the smooth inverse inside the ring of smooth functions. Pointwise
 nondegeneracy makes the determinant a unit with smooth reciprocal. -/
 def Metric.ofComponents (g : Vec d → Matrix (Fin d) (Fin d) ℝ)

@@ -1,4 +1,4 @@
-import DimensionalUnification.Hangs.Matter
+import DimensionalUnification.Hangs.Together
 
 /-!
 # An expanding universe whose horizons are all crossed reversibly
@@ -14,6 +14,7 @@ matter is a scalar field `φ = a x⁰` with the potential `½(d-2) a² e^{-2φ/a
 * `einstein`: Einstein's equation holds, with `Λ = 0`.
 * `every_crossing_reversible`: so every null crossing at every point is a limit of finite reversible exchanges.
 * `heat_pos`: and the heat that crosses is positive every time, so none of this is `0 = 0`.
+* `premises`: in four dimensions a synchronised record reads it, and every premise of `Together.Premises.einstein` holds at once.
 
 The metric and its curvature are taken from `todd866/nine-fourths` (`Unification/Geometry/ConformalFRW.lean`). The scalar field
 is new.
@@ -378,6 +379,116 @@ theorem heat_pos (hd : 3 ≤ d) (p k : Vec d) (hk : IsNull k) :
   rw [hval]
   exact mul_ne_zero (mul_ne_zero (Real.exp_pos _).ne' hk0) (strength_pos K hd).ne'
 
+/-! ## 5. A record reads it -/
+
+section Record
+
+variable {m : ℕ} {T : ℝ} {L : Fin m → ℝ}
+
+/-- Every synchronised record reads this universe, along the coordinate axes shrunk by `e^{-x⁰}`. -/
+def readBy (sync : ∀ X, T = L X) : Together.ReadBy T L fun p => Real.exp (2 * p 0) • minkowskiMatrix (m + 1) where
+  smooth a b := ((metric (m + 1)).g a b).property
+  E p := Real.exp (-p 0) • 1
+  interval p := by
+    obtain rfl : L = fun _ => T := funext fun X => (sync X).symm
+    have h := RecordCone.RecordInterval.minkowski (m := m) T
+    rw [← (frame p).orthonormal] at h
+    exact h
+  tick p := by
+    have h : (minkowskiMatrix (m + 1)) 0 0 = -1 := by simp [minkowskiMatrix]
+    rw [← (frame p).orthonormal] at h
+    exact h
+
+theorem readBy_metric (sync : 0 < T ∧ ∀ X, T = L X) : (readBy sync.2).metric sync = metric (m + 1) :=
+  Metric.ext_g (Matrix.ext fun _ _ => Subtype.ext (funext fun _ => rfl))
+
+end Record
+
+open MeasureTheory in
+/-- `η` times area is registered on each patch. -/
+def registered {η : ℝ} (hη : 0 < η) (n : ℕ) : Registrations n where
+  count := ENNReal.ofReal η • volume
+  finite := IsFiniteMeasureOnCompacts.smul _ ENNReal.ofReal_ne_top
+  even := inferInstance
+  something h := by
+    have h1 := congrArg (fun μ : Measure (EuclideanSpace ℝ (Fin n)) => μ (Metric.ball 0 1)) h
+    simp only [smul_apply, smul_eq_mul, FunLike.coe_zero, Pi.zero_apply, mul_eq_zero] at h1
+    exact h1.elim (fun h2 => (ENNReal.ofReal_pos.mpr hη).ne' h2) (Metric.measure_ball_pos volume 0 one_pos).ne'
+
+/-- **The premises of `Together.Premises.einstein` hold together.** The record is that of `S6b.witness`: `(s⁴)³` histories, each
+index read modulo `s³`. It reads this universe. The scalar field obeys its wave equation, each bath has its horizon's temperature,
+and what is registered is `η` times area. -/
+def premises {s : ℕ} [NeZero s] (hs : 2 ≤ s) (K : Scales 4) : Together.Premises :=
+  have h := S6b.witness hs
+  let record : (Fin 3 → ZMod (s ^ 4)) → S6b.Phase (fun _ : Fin 3 => s ^ 3) :=
+    fun x (X : Fin 3) => ZMod.castHom (pow_dvd_pow s (by norm_num : 3 ≤ 4)) _ (x X)
+  have root : ∀ _ : Fin 3, IsPrimitiveRoot (Complex.exp (2 * Real.pi * Complex.I / (s ^ 3 : ℕ))) (s ^ 3) :=
+    fun _ => Complex.isPrimitiveRoot_exp _ (NeZero.ne _)
+  have written : record 0 ∈ Finset.univ.image record := Finset.mem_image_of_mem _ (Finset.mem_univ _)
+  have count := Together.synchronised (L := fun _ : Fin 3 => s ^ 3) root (fun a ha _ => h.1 a ha) written
+  { n := s ^ 4
+    many := Nat.one_lt_pow (by norm_num) (by omega)
+    L := fun _ => s ^ 3
+    record := record
+    ζ := fun _ => Complex.exp (2 * Real.pi * Complex.I / (s ^ 3 : ℕ))
+    root := root
+    sync := fun a ha _ => h.1 a ha
+    r := record 0
+    written := written
+    shared := by
+      have hc : (Finset.univ.filter (record · = record 0)).card = s ^ 3 := by exact_mod_cast count.2 0
+      rw [hc]
+      exact h.2.1
+    g := fun p => Real.exp (2 * p 0) • minkowskiMatrix 4
+    reads := readBy (m := 3) count.2
+    φ := field (strength K)
+    U := potential 4 (strength K)
+    smooth := smooth_potential 4 (strength K)
+    obeys := by
+      rw [readBy_metric (m := 3) count]
+      exact wave_field (strength_pos K (by norm_num)).ne'
+    ħ := K.ħ
+    ħ_pos := K.ħ_pos
+    c := K.c
+    c_pos := K.c_pos
+    κ := K.κ
+    κ_pos := K.κ_pos
+    bath := (expanding 4 (strength_pos K (by norm_num)).ne').spacetime.bath K
+    thermal := fun p => (Unruh.bath_unique _ K p one_pos _).mpr rfl
+    registered := registered K.η_pos 2 }
+
+/-- With these premises both sides of `Together.Premises.einstein` are true, and heat crosses every horizon. -/
+theorem premises_hold {s : ℕ} [NeZero s] (hs : 2 ≤ s) (K : Scales 4) (p k : Vec 4) (hk : IsNull k) :
+    Spacetime.Approached ((premises hs K).bath p) ((premises hs K).heat p k) (K.η * (premises hs K).area p k) ∧
+      0 < (premises hs K).heat p k := by
+  have hd : 3 ≤ 4 := by norm_num
+  have hm : (premises hs K).matter.metric = metric 4 :=
+    Metric.ext_g (Matrix.ext fun _ _ => Subtype.ext (funext fun _ => rfl))
+  constructor
+  · obtain ⟨-, η, -, hcount, hiff⟩ := (premises hs K).einstein
+    obtain rfl : η = K.η := by
+      have hb := hcount (Metric.ball 0 1)
+      have hpos : 0 < (MeasureTheory.volume (Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1)).toReal :=
+        ENNReal.toReal_pos (Metric.measure_ball_pos _ 0 one_pos).ne' MeasureTheory.measure_ball_lt_top.ne
+      have hl : ((premises hs K).registered.count (Metric.ball 0 1)).toReal =
+          K.η * (MeasureTheory.volume (Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1)).toReal := by
+        change ((ENNReal.ofReal K.η • MeasureTheory.volume) (Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1)).toReal = _
+        simp [ENNReal.toReal_mul, ENNReal.toReal_ofReal K.η_pos.le]
+      exact mul_right_cancel₀ hpos.ne' (hb.symm.trans hl)
+    refine hiff.mpr ⟨0, fun a b => ?_⟩ p k hk
+    have hT : (premises hs K).matter.spacetime.T = scalarStress (premises hs K).matter.metric (field (strength K))
+      (after (potential 4 (strength K)) (smooth_potential 4 (strength K)) (field (strength K))) := rfl
+    rw [hT, hm]
+    exact einstein (strength_pos K hd).ne' (strength_sq K hd) a b
+  · have h := heat_pos K hd p k hk
+    have e1 := (expanding 4 (strength_pos K hd).ne').energy_eq p hk
+    have e2 := (premises hs K).matter.energy_eq p hk
+    change 0 < K.κ p * K.c * (k ⬝ᵥ ((premises hs K).matter.spacetime.That p *ᵥ k))
+    change 0 < K.κ p * K.c * (k ⬝ᵥ ((expanding 4 (strength_pos K hd).ne').spacetime.That p *ᵥ k)) at h
+    rw [e1] at h
+    rw [e2]
+    exact h
+
 end
 
 end DimensionalUnification.Geometry.Expanding
@@ -385,3 +496,4 @@ end DimensionalUnification.Geometry.Expanding
 #print axioms DimensionalUnification.Geometry.Expanding.einstein
 #print axioms DimensionalUnification.Geometry.Expanding.every_crossing_reversible
 #print axioms DimensionalUnification.Geometry.Expanding.heat_pos
+#print axioms DimensionalUnification.Geometry.Expanding.premises_hold
