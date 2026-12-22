@@ -31,6 +31,7 @@ import DimensionalUnification.Hangs.Levels
 import DimensionalUnification.Hangs.OwnTemperature
 import DimensionalUnification.Hangs.MakingARecord
 import DimensionalUnification.Hangs.WhatWrites
+import DimensionalUnification.Hangs.RecordIsAlignment
 import DimensionalUnification.Hangs.RecordLasts
 import DimensionalUnification.Hangs.HorizonReach
 import DimensionalUnification.Hangs.OneRule

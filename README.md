@@ -7,7 +7,7 @@
 > Ian Todd, 22 December 2026
 
 The core is **556 lines** of **Lean 4** that use nothing but Mathlib, with no `sorry` and no custom axioms. It is **one theorem with
-named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **13,001 lines**. It is distilled
+named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **13,156 lines**. It is distilled
 from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths). It is not a finished unification: the assumptions that are
 left are listed below, and some of them carry a lot.
 
@@ -19,7 +19,7 @@ left are listed below, and some of them carry a lot.
 | [`Whole`](DimensionalUnification/Whole.lean) | 607 | The high-dimensional whole: one reversible history of all the prime modes |
 | [`Thesis`](DimensionalUnification/Thesis.lean) | 81 | One record translates into another exactly when their join is no bigger |
 | [`Core/`](DimensionalUnification/Core) | 556 | Record, heat, Einstein's equation, in one theorem |
-| [`Hangs/`](DimensionalUnification/Hangs) | 11,757 | What derives an assumption of the core, or follows from it |
+| [`Hangs/`](DimensionalUnification/Hangs) | 11,912 | What derives an assumption of the core, or follows from it |
 | [`Chapters/`](Chapters) | 2,953 | Earlier results that the core does not use. Not part of the spine |
 | [`domains/`](domains/README.md) | 842 | Science modules, built on the chapters |
 
@@ -38,7 +38,8 @@ system:
 
 That is so at any moment. When a record is made, some modes of the whole take on what others stand at. That is one reversible change of the
 one state, and it is all that the view of a record needs to appear ([`MakingARecord`](DimensionalUnification/Hangs/MakingARecord.lean)).
-What makes the whole change in this way is open: the history below turns each mode by itself.
+A record is an alignment of phases, which the history below keeps but does not make
+([`RecordIsAlignment`](DimensionalUnification/Hangs/RecordIsAlignment.lean)). What picks the modes that count as separate parts is open.
 
 In [`Whole.lean`](DimensionalUnification/Whole.lean) the whole is one reversible history of infinitely many
 oscillators, one for each prime. It never repeats, and it has no clock, position or metric. A record sees a few of its modes, each
@@ -203,9 +204,14 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
 - `WhatWrites`: what in the whole could make `MakingARecord`'s change. Not its free history: that is translation, and `write` is no
   translation (`write_not_translation`, `write_not_flow`); a fixed turn of each mode never brings a ready holder into agreement
   (`translate_not_agree`). The composite modes carry every `log n` (`compositePhase_flow`), and turning a holder by the phase of the read
-  mode makes it the mode `p q` (`cwrite_holder`), reversibly and keeping the measure (`measurePreserving_cwrite`). But that is only a
-  relabelling and makes no record (`cwrite_not_agree`). Named: the snap, turning the holder by the read mode's step and not its phase,
-  which is no automorphism of the whole (`write_not_additive`). Not shown: when it acts.
+  mode makes it the mode `p q` (`cwrite_holder`), reversibly and keeping the measure (`measurePreserving_cwrite`). That is only a
+  relabelling, and the two steps need not come out equal (`cwrite_not_agree`). For that `write` has a snap, turning the holder by the
+  read mode's step and not its phase, which is no automorphism of the whole (`write_not_additive`).
+- `RecordIsAlignment`: the snap is not needed, because a record is an alignment. Let each holder's phase be within one step of the phase of
+  the mode it holds, up to a fixed turn. Then the view of those modes has no interference left and is the record, exactly
+  (`aligned_view`). The smooth turn of `WhatWrites` makes this from ready holders (`smooth_record`). The whole's own history keeps every
+  alignment (`history_keeps`). And as the smooth turn is a relabelling, one state holds no record when the holder is counted as the mode
+  `q`, and a full one when it is counted as `p q`. Not shown: what picks which modes count as separate parts.
 - `RecordLasts`: why a record lasts. Undoing it takes every holder. While one is left alone, whatever reversible change is made to all the
   other modes, no view without that holder shows interference between the readings, and their weights stay those of the record
   (`lasts`). The infinite whole has holders outside any finite reach (`room_for_more`). Energy
