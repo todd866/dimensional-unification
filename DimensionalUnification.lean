@@ -9,3 +9,4 @@ import DimensionalUnification.Hangs.ThoughtExperiments
 import DimensionalUnification.Hangs.ClockRates
 import DimensionalUnification.Hangs.EfficientRecord
 import DimensionalUnification.Hangs.PrimePairs
+import DimensionalUnification.Hangs.PrimeMixtures
