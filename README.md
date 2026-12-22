@@ -200,6 +200,10 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   repeating (`flow_injective`), with the `log p` independent over ℚ (`log_independent`) and every finite reading dense after every label
   (`dense_reading`, Kronecker by Weyl's proof). So any finite record, read through distinct primes at any resolution, is visited in every
   combination (`visits_after`).
+- `WholeCut`: the wave that a horizon cuts (`Cut`) and the state of all the prime modes (`Whole`) are one object. A view and a record
+  are two readings of it, and the record is the view without its interference (`view_diag`). Undisturbed, the view has no entropy,
+  while a record of the same steps holds `d log N` (`view_holds_nothing`). So that entropy belongs to the writing. Which state is a
+  horizon's vacuum is not shown.
 - `WholeJoin`, `WholeRecord`: the thesis, proved for the whole, and the core's crossings read off it. See the top of this page.
 - `BeatTicks`: where a record's combinations come from. Not from one registration's own beats: read at one label, the three beats of two
   holders and the record are locked, so some combinations are never reached (`triangle_not_shared`). From the whole: its history visits
