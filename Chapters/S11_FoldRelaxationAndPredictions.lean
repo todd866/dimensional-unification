@@ -1,4 +1,4 @@
-import DimensionalUnification.S10_QuantumHorizonBridge
+import Chapters.S10_QuantumHorizonBridge
 
 /-!
 # Chapter 11: Dark-Bulk Gravitational Excess and the Fold–Crumple–Relaxation Window

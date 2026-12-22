@@ -5,7 +5,7 @@ Pure Python 3 stdlib (zero external dependencies).
 
 Checks:
   1. Forbidden Lean tokens (`sorry`, `admit`, `native_decide`, line-leading `axiom`)
-     anywhere in `DimensionalUnification/**/*.lean` or `domains/lean/**/*.lean`.
+     anywhere in `DimensionalUnification/**/*.lean`, `Chapters/*.lean` or `domains/lean/**/*.lean`.
   2. Private leak patterns (`/Users/`, `cloud-cpu`, private key headers) across
      public source and documentation files.
   3. Cross-reference lint: verifies backticked/explicit Lean references of the form
@@ -28,6 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SPINE_DIR = ROOT / "DimensionalUnification"
+CHAPTERS_DIR = ROOT / "Chapters"
 DOMAINS_LEAN_DIR = ROOT / "domains" / "lean"
 RUST_SRC_DIR = ROOT / "domains" / "rust" / "src"
 MANIFEST_PATH = ROOT / "manifest.json"
@@ -121,7 +122,7 @@ def collect_declarations(lean_files: list[Path]) -> tuple[set[str], set[str]]:
     return qualified, bare
 
 
-def build_manifest(spine_files: list[Path], domain_files: list[Path], rust_files: list[Path]) -> dict:
+def build_manifest(spine_files: list[Path], chapter_files: list[Path], domain_files: list[Path], rust_files: list[Path]) -> dict:
     chapters = []
     spine_lines = 0
     for f in spine_files:
@@ -151,6 +152,11 @@ def build_manifest(spine_files: list[Path], domain_files: list[Path], rust_files
         len(PRINT_AXIOMS_RE.findall(f.read_text(encoding="utf-8"))) for f in spine_files
     )
 
+    chapter_lines = sum(len(f.read_text(encoding="utf-8").splitlines()) for f in chapter_files)
+    chapter_axioms = sum(
+        len(PRINT_AXIOMS_RE.findall(f.read_text(encoding="utf-8"))) for f in chapter_files
+    )
+
     rust_modules = sorted(
         f.stem for f in rust_files if f.name not in {"lib.rs", "main.rs"}
     )
@@ -162,6 +168,11 @@ def build_manifest(spine_files: list[Path], domain_files: list[Path], rust_files
             "lines": spine_lines,
             "axiom_checks": spine_axioms,
             "chapters": chapters,
+        },
+        "chapters": {
+            "files": len(chapter_files),
+            "lines": chapter_lines,
+            "axiom_checks": chapter_axioms,
         },
         "domains_lean": {
             "bridge_count": len(domains),
@@ -175,8 +186,8 @@ def build_manifest(spine_files: list[Path], domain_files: list[Path], rust_files
             "evaluators": rust_modules,
         },
         "totals": {
-            "lean_lines": spine_lines + domain_lines,
-            "axiom_checks": spine_axioms + domain_axioms,
+            "lean_lines": spine_lines + chapter_lines + domain_lines,
+            "axiom_checks": spine_axioms + chapter_axioms + domain_axioms,
         },
     }
 
@@ -224,9 +235,10 @@ def main(argv: list[str]) -> int:
     check_manifest = "--check-manifest" in argv
 
     spine_files = sorted(SPINE_DIR.rglob("*.lean"))
+    chapter_files = sorted(CHAPTERS_DIR.rglob("*.lean"))
     domain_files = sorted(DOMAINS_LEAN_DIR.rglob("*.lean"))
     rust_files = sorted(RUST_SRC_DIR.glob("*.rs"))
-    all_lean = spine_files + domain_files
+    all_lean = spine_files + chapter_files + domain_files
 
     errors: list[str] = []
 
@@ -255,7 +267,7 @@ def main(argv: list[str]) -> int:
     errors.extend(check_xrefs(qualified))
 
     # 4. Manifest generation / freshness check
-    manifest = build_manifest(spine_files, domain_files, rust_files)
+    manifest = build_manifest(spine_files, chapter_files, domain_files, rust_files)
     rendered = json.dumps(manifest, indent=2) + "\n"
 
     if write_manifest:
@@ -276,6 +288,8 @@ def main(argv: list[str]) -> int:
     print(
         f"AUDIT OK: spine={manifest['spine']['files']} files/{manifest['spine']['lines']} lines/"
         f"{manifest['spine']['axiom_checks']} axioms | "
+        f"chapters={manifest['chapters']['files']} files/{manifest['chapters']['lines']} lines/"
+        f"{manifest['chapters']['axiom_checks']} axioms | "
         f"domains={manifest['domains_lean']['bridge_count']} bridges/{manifest['domains_lean']['lines']} lines/"
         f"{manifest['domains_lean']['axiom_checks']} axioms | "
         f"rust={manifest['domains_rust']['evaluator_count']} evaluators | "

@@ -1,14 +1,10 @@
 {
   "schema_version": 1,
   "spine": {
-    "files": 27,
-    "lines": 5649,
-    "axiom_checks": 133,
+    "files": 14,
+    "lines": 2664,
+    "axiom_checks": 61,
     "chapters": [
-      {
-        "file": "DimensionalUnification/Capstone.lean",
-        "lines": 171
-      },
       {
         "file": "DimensionalUnification/Core/Chain.lean",
         "lines": 168
@@ -32,6 +28,10 @@
       {
         "file": "DimensionalUnification/Hangs/EfficientRecord.lean",
         "lines": 155
+      },
+      {
+        "file": "DimensionalUnification/Hangs/IsotropyFromSync.lean",
+        "lines": 283
       },
       {
         "file": "DimensionalUnification/Hangs/NullEnergy.lean",
@@ -58,62 +58,15 @@
         "lines": 250
       },
       {
-        "file": "DimensionalUnification/S0_HomogeneousSubstrate.lean",
-        "lines": 286
-      },
-      {
-        "file": "DimensionalUnification/S10_QuantumHorizonBridge.lean",
-        "lines": 281
-      },
-      {
-        "file": "DimensionalUnification/S11_FoldRelaxationAndPredictions.lean",
-        "lines": 132
-      },
-      {
-        "file": "DimensionalUnification/S1_FirstFold.lean",
-        "lines": 193
-      },
-      {
-        "file": "DimensionalUnification/S2_SecondFoldPrimes.lean",
-        "lines": 166
-      },
-      {
-        "file": "DimensionalUnification/S3_DimensionalThermo.lean",
-        "lines": 204
-      },
-      {
-        "file": "DimensionalUnification/S4_ReversiblePrograms.lean",
-        "lines": 600
-      },
-      {
-        "file": "DimensionalUnification/S5_CrossDomainCascade.lean",
-        "lines": 296
-      },
-      {
-        "file": "DimensionalUnification/S6_EmergentSpacetime.lean",
-        "lines": 183
-      },
-      {
-        "file": "DimensionalUnification/S6b_IsotropyFromSync.lean",
-        "lines": 283
-      },
-      {
-        "file": "DimensionalUnification/S7_DimensionalClassification.lean",
-        "lines": 127
-      },
-      {
-        "file": "DimensionalUnification/S8_EnsemblePredictions.lean",
-        "lines": 188
-      },
-      {
-        "file": "DimensionalUnification/S9_LivingIngress.lean",
-        "lines": 158
-      },
-      {
         "file": "DimensionalUnification/Thesis.lean",
         "lines": 79
       }
     ]
+  },
+  "chapters": {
+    "files": 13,
+    "lines": 2985,
+    "axiom_checks": 72
   },
   "domains_lean": {
     "bridge_count": 10,

@@ -195,7 +195,7 @@ Route B assumes one direction for each of the job's three indices.
 - **Route B (`9/4` reversible efficiency + cubic record packing):** for `w = 9/4` and `m = 3`,
   `d = w / (m − w)` holds iff `d = 3`, with record time exponent `3/(d+1) = 3/4`
   (`nine_fourths_matching_dim_eq_three`). **`w` is now derived from synchronisation given
-  `SeparationsShared`** (`S6b_IsotropyFromSync`): along each direction a registration is told
+  `SeparationsShared`** (`IsotropyFromSync`): along each direction a registration is told
   apart only by phase, and its own count `T` separates the other phases iff `L ∣ T` and passes
   through distinct phases iff `T ≤ L`, so `T = L` (`count_eq_extent`): one shared step with no
   clock. With the named hypothesis `SeparationsShared` (what a registration separates by its own

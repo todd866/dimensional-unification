@@ -12,3 +12,6 @@ name = "DimensionalUnification"
 [[lean_lib]]
 name = "Domains"
 srcDir = "domains/lean"
+
+[[lean_lib]]
+name = "Chapters"

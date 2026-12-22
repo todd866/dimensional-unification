@@ -1,4 +1,4 @@
-import DimensionalUnification.S10_QuantumHorizonBridge
+import Chapters.S10_QuantumHorizonBridge
 
 /-!
 # Domain Bridge: Metric-Graph Coupling and Differential Horizon Area

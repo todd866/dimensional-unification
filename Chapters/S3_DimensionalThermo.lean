@@ -1,4 +1,4 @@
-import DimensionalUnification.S2_SecondFoldPrimes
+import Chapters.S2_SecondFoldPrimes
 
 /-!
 # Chapter 3: Dimensionality Thermodynamics

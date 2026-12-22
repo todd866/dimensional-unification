@@ -1,4 +1,4 @@
-import DimensionalUnification.S4_ReversiblePrograms
+import Chapters.S4_ReversiblePrograms
 
 /-!
 # Chapter 5: Cross-Domain Expand–Collapse Cascades and Local Anchor Networks

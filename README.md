@@ -6,26 +6,20 @@
 >
 > Ian Todd, 22 December 2026
 
-A minimal, **5,661-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **133 core + 32 domain = 165 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
+The spine is **2,675 lines** of **Lean 4** that use nothing but Mathlib, with no `sorry` and no custom axioms. It is distilled from
+[`todd866/nine-fourths`](https://github.com/todd866/nine-fourths). It is **one theorem with named assumptions**, and what hangs off
+it. It is not a finished unification: the assumptions are listed below, and some of them carry a lot.
 
-> **Start here:**
-> **[Read the 8-Page Plain-English Field Guide (PDF)](docs/Dimensional_Unification_Field_Guide.pdf)** — illustrated 10-minute guide with engineering & biology analogies, zero jargon wall, and an honest proved-vs-open summary.
-> · [Full Technical Paper (`PAPER.md`)](PAPER.md) · [Pruned Discoveries Ledger (`DISCOVERIES.md`)](DISCOVERIES.md) · [Capstone & Axiom Audit (`Capstone.lean`)](DimensionalUnification/Capstone.lean)
+> **Start here:** [the thought experiments before 1950](docs/THOUGHT_EXPERIMENTS.md) · [the paper](PAPER.md) ·
+> [plain-English field guide (PDF)](docs/Dimensional_Unification_Field_Guide.pdf), written for the chapters
 
----
-
-## Core Thesis
-
-This repository does **not** claim a finished equation of everything. It proves **what any viable physics unification must look like** — and why fixed-dimensional, memoryless, finite, or purely unitary attempts are thermodynamically incompatible with what we know about how the world works:
-
-1. **Physics studies low-dimensional records** — and those records are incompatible between domains (quantum phases, thermodynamic ensembles, classical spacetime geometry).
-2. **If everything is an oscillator** (`S2`: incommensurate prime-frequency flows), low-dimensional projections lose distinctions and cannot translate directly into one another (`incompatible_low_dim_needs_higher_dim_translator`).
-3. **Translation requires lifting into higher dimensions** — the exact same geometry behind ~10k-dimensional matrix representations in modern LLMs.
-4. **Landauer thermodynamics sets a Goldilocks optimum** (`goldilocks_translator_dimension`, `crust_translation_via_finite_sa_bubble`): compressing an `m`-bit transition into a `b`-bit crust burns mandatory erasure heat `(m − k) k_B T ln 2`, while inflating an active mediator to `∞` incurs unbounded upkeep. A **finite higher-dimensional local bubble** (`b < k = m < ∞`) dipping slightly inward off the `3+1` crust is the **unique thermodynamic minimum**.
-
-![Stratified dimensional sphere with a small local bubble on the 3+1 crust beside the Goldilocks translator cost curve](docs/figures/stratified_sphere_goldilocks.png)
-
-> **Geometric picture — the stratified dimensional sphere.** The entire universe has an **∞-D reversible core**, surrounded by finite higher-dimensional interior layers, a **3+1 cosmic crust** where low-dimensional records and time ticks live, and a thin **2D/1D event-horizon skin** (`δQ = T_U η δA`). Local **higher-dimensional bubbles** are **tiny relative to the cosmic core**: they rise off a small patch of the `3+1` crust just far enough inward to bridge incompatible local records without paying Landauer erasure or hitting `∞`.
+| Part | Lines | What it is |
+|---|---|---|
+| [`Thesis`](DimensionalUnification/Thesis.lean) | 79 | One record translates into another exactly when their join is no bigger |
+| [`Core/`](DimensionalUnification/Core) | 572 | Record, heat, Einstein's equation, in one theorem |
+| [`Hangs/`](DimensionalUnification/Hangs) | 2,013 | What derives an assumption of the core, or follows from it |
+| [`Chapters/`](Chapters) | 2,985 | Earlier results that the core does not use. Not part of the spine |
+| [`domains/`](domains/README.md) | 841 | Science modules, built on the chapters |
 
 ---
 
@@ -72,12 +66,13 @@ It is conditional. These inputs are assumed, and removing one is the most valuab
 | The interval does not tell a phase from its reverse | `RecordInterval.blind` | assumed of the interval; proved of the record (`registers_reverse`) |
 | The horizon's frame at each point is the record's count and directions | the shared `Fin 4` of `einstein_of_record` | assumed |
 
-The rows named `S6b` belong to [`S6b_IsotropyFromSync`](DimensionalUnification/S6b_IsotropyFromSync.lean), which gives `9/4` from three directions without
+The rows named `S6b` belong to [`IsotropyFromSync`](DimensionalUnification/Hangs/IsotropyFromSync.lean), which gives `9/4` from three directions without
 a clock, a metric or a position. `S6b.witness` shows that its assumptions hold together at every scale `n = s⁴`.
 
 **Rule.** The core never imports what hangs off it. A result may hang if it derives one of the inputs above or follows from the
 theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
 
+- `IsotropyFromSync`: a synchronised record writes every phase combination, so a job with three indices has `n^(9/4)` registrations.
 - `RecordCone`: the horizon's light cone comes from the record. An interval that sees no more than the record does has one time
   direction and one space direction for each phase direction, and in ticks it is Minkowski's **exactly when the record is
   synchronised** (`minkowski_iff`). `einstein_of_record` then joins the two halves: a synchronised record with three directions
@@ -104,80 +99,31 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
 
 ---
 
-## Why Rival Unification Pictures Fail
+## Chapters: Not Yet Connected
 
-Rather than guessing a single equation, `S7_DimensionalClassification.lean` proves a **six-regime no-go classification** showing why five simpler unification pictures hit explicit mathematical or thermodynamic walls:
+These results are proved, and the core theorem uses none of them. Each stays here until it derives an assumption of the core or
+follows from it. Then it moves to `Hangs/`.
 
-![Six-regime dimensional classification scorecard](docs/figures/six_regime_scorecard.png)
+| Chapter | What it proves | Possible connection |
+|---|---|---|
+| `S0` Homogeneous substrate | A finite lossless system has no arrow; an infinite one can | Used on the thought-experiments page (Zermelo) |
+| `S1` First fold | A fold makes information, at most `β` times the locked energy | The entropy that a crossing registers |
+| `S2` Primes | Prime oscillators align once; the Bost–Connes change at `β = 1` | `PrimePairs`, where two primes meet and three do not |
+| `S3` Dimensional thermodynamics | Erasure costs `kT ln 2` a bit; the cheapest translator is as big as the job | The heat step of the core |
+| `S4` Reversible programs | Hysteresis needs memory, `2^n` states for `n` latches | None yet |
+| `S5` Cross-domain cascade | Records that do not translate need a bigger translator | Its translator theorem is superseded by `Thesis`, which gives the exact size |
+| `S6` Emergent spacetime | Stable orbits need `d < 4` | A check inside assumed space, not a derivation |
+| `S7` Classification | Five simpler pictures each fail one of four stated requirements | Comparison only |
+| `S8`, `S9`, `S11` | Ensembles, living systems, relaxation of a fold | None yet |
+| `S10` Quantum horizon bridge | A `CNOT` leaves a dephased record; area per bit | Overlaps `Core/Chain` |
 
-Only **Regime 6** — an entangled `3+1` hysteretic anchor coupled to a variable/infinite-dimensional reversible substrate, translating across domains via finite higher-D reversible bridges — clears all four requirements: unbounded hysteresis depth, lossless arrow of time, stable `3+1` records (`d = 3` consistent with the record count and with orbital stability + Jacobson `Clausius ⇔ Einstein`), and thermodynamic thrift.
-
----
-
-## Architecture of the 5,661-Line Spine
-
-![Dimensional Unification 8-chapter Lean 4 proof chain](docs/figures/proof_chain.png)
-
-```text
-Thesis                         79 lines  One record translates into another iff the join is no bigger
-Core/ (Heat, Horizon, Chain)  572 lines  Record ⇒ heat ⇒ Einstein in one theorem; Mathlib only
-─────────────────────────────────────────────────────────────────────────────────────────────
-Hangs/                        1730 lines  The record's light cone; three indices; null energy; thought experiments; a witness
-S0_HomogeneousSubstrate       286 lines  Homogeneous ∞-D substrate, entropy deficit = 0,
-                                         necessity of Infinite Ω for any lossless arrow
-S1_FirstFold                  193 lines  1st fold: 1 DoF (2 sectors), I = β·L − D ≤ β·L,
-                                         no fold ⇒ no info, metatime (order without a clock)
-S2_SecondFoldPrimes           166 lines  Dimensional ladder (2^k states, k ln 2 nats),
-                                         irrational log 3 / log 2, primeFlow folds once,
-                                         Bost–Connes hot (β ≤ 1) / cold (β > 1) transition
-S3_DimensionalThermo          204 lines  Landauer m k_B T ln 2 floor, reversible ΔH = 0,
-                                         compression heat floor & Goldilocks optimum k = m,
-                                         anchor-reset upkeep rate ≥ b k_B T ln 2 / tick
-S4_ReversiblePrograms         600 lines  Myhill–Nerode 2^n state bound, fixed-dim failure,
-                                         closed holds (0 ticks) vs open cycles (2 ticks + heat),
-                                         EntangledAnchorMachine, bidirectional non-autonomy,
-                                         tick-triggered tape dilation → InjectiveWhole + arrow
-S5_CrossDomainCascade         296 lines  WavepulseStage controlled-U gates, 4-domain cascade,
-                                         incompatible low-D records need high-D translator,
-                                         finite higher-D local-bubble bridge on the 3+1 crust,
-                                         dependent LocalAnchorNetwork → differential proper time
-S6_EmergentSpacetime          183 lines  Route A (Ehrenfest d < 4 + escape d ≥ 3 ⇒ d = 3;
-                                         a comparison within assumed space),
-                                         Route B (9/4 efficiency + cubic record ⇒ d = 3, 3/4)
-S6b_IsotropyFromSync          283 lines  Route B's w = 9/4 derived: own count = extent (no clock),
-                                         SeparationsShared ⇒ V = T^d, W = T^(d+1), w = md/(d+1);
-                                         m = 3 slots ⇒ w = 9/4 ⇒ d = 3; witness at every n = s⁴
-S7_DimensionalClassification  127 lines  6-regime classification & compactification dilemma
-S8_EnsemblePredictions        188 lines  Ensemble bridge heat scaling, tick-fraction heat
-                                         density & EoS proxy, explicit 2-bit projection witness
-S9_LivingIngress              158 lines  Thermodynamic ingress of living systems: equilibrium
-                                         collapse, linear effort → 2^Δk gain (leverage > 1),
-                                         metabolic budget ceiling & evolutionary ladder
-S10_QuantumHorizonBridge      281 lines  Exact quantum pinching, 4×4 Stinespring CNOT dephasing,
-                                         Bekenstein–Hawking–Jacobson area/bit (4 ln 2 ħ G_N b)
-S11_FoldRelaxationAndPreds    132 lines  Dark-bulk gravitational excess (R_GL > 1), fold–crumple–
-                                         relaxation arch & mid-epoch living window
-Capstone.lean + root          176 lines  Capstone + master bundle + 72 #print axioms checks
-─────────────────────────────────────────────────────────────────────────────────────────────
-Total                       5,661 lines  Mathlib v4.36.0 only (~2.7s incremental build)
-```
-
----
-
-## Beyond Physics: Intelligence & Game Theory *(Interpretive Horizon)*
-
-> *Note: Everything below is explicitly **interpretive / research horizon** — not claimed as a Lean theorem in `S0`–`S7`.*
-
-If an oscillatory universe enforces finite higher-dimensional bridges between incompatible low-dimensional records, then **intelligence** fits naturally into the exact same geometry:
-
-- **Intelligence as a local, variable-dimensional bubble.** An intelligent system sits interior to — and entangled with — its low-dimensional ticks of time on the `3+1` crust. It expands into higher-dimensional reversible space to translate incompatible sensory, physical, and internal records, while collapsing minimal ticks onto its low-D anchor.
-- **Game theory as coupled bubbles probing each other.** When two local bubbles compete or negotiate, each crust-level action forces a response that reveals information about the hidden oscillatory structure inside the other bubble. Across repeated action–response exchanges, two high-dimensional interiors can engage in a **partially timeless geometric contest** — the formal bridge explored downstream in [`todd866/42`](https://github.com/todd866/42).
+`Chapters/Capstone.lean` bundles their headline results. It is not the core theorem.
 
 ---
 
 ## Granular Science Modules (`domains/`: Lean 4 + Rust)
 
-Domain-specific formalizations and pure-`std` numerical evaluators live in [`domains/`](domains/README.md), cleanly separated from the `2,910`-line core spine (`defaultTargets = ["DimensionalUnification"]`):
+Domain-specific formalizations and pure-`std` numerical evaluators live in [`domains/`](domains/README.md), separate from the spine:
 
 | Science | Lean 4 Bridge | Rust Evaluator | What It Checks |
 |---|---|---|---|
@@ -196,13 +142,16 @@ cargo test --manifest-path domains/rust/Cargo.toml
 cargo run --quiet --manifest-path domains/rust/Cargo.toml
 ```
 
-## Build & Verify
+## Build and Verify
 
 ```bash
-lake build DimensionalUnification
+lake build DimensionalUnification   # the spine
+lake build Chapters Domains         # everything else
+python3 scripts/audit.py            # counts, forbidden tokens, broken references
 ```
 
-Zero `sorry`, zero `admit`, zero custom axioms, zero `native_decide`. Every headline theorem in [`DimensionalUnification/Capstone.lean`](DimensionalUnification/Capstone.lean) is checked with `#print axioms` and depends solely on `[propext, Classical.choice, Quot.sound]`.
+`#print axioms` is run on every headline theorem and shows only `[propext, Classical.choice, Quot.sound]`. Current counts are in
+[`manifest.json`](manifest.json).
 
 ## Publication Tracks & Testable Anomalies
 

@@ -1,4 +1,4 @@
-import DimensionalUnification.S6b_IsotropyFromSync
+import DimensionalUnification.Hangs.IsotropyFromSync
 
 /-!
 # Three index slots, from a registration between two holders
