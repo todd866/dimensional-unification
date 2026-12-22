@@ -13,6 +13,7 @@ import DimensionalUnification.Hangs.PrimeMixtures
 import DimensionalUnification.Hangs.SharedEvent
 import DimensionalUnification.Hangs.BeatTicks
 import DimensionalUnification.Hangs.Cut
+import DimensionalUnification.Hangs.Reached
 import DimensionalUnification.Hangs.Dimension
 import DimensionalUnification.Hangs.Undivided
 import DimensionalUnification.Hangs.Alignment
