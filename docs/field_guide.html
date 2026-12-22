@@ -408,7 +408,7 @@
   <div class="cover-meta">
     <div><strong>Repository:</strong> github.com/todd866/dimensional-unification</div>
     <div><strong>Engine:</strong> Lean 4 v4.36.0 · Mathlib only</div>
-    <div><strong>Status:</strong> 43/43 headline proofs audited</div>
+    <div><strong>Status:</strong> 44/44 headline proofs audited</div>
   </div>
 </div>
 
@@ -422,7 +422,7 @@
 
 <div class="callout">
   <div class="callout-title">One-Sentence Thesis</div>
-  An infinite-dimensional, featureless substrate develops structure through <strong>geometric folds</strong> (creating bits, primes, and a hot/cold phase transition). Moving information between domains without burning prohibitive amounts of heat forces it to <strong>expand reversibly in high dimensions</strong> and <strong>collapse minimally onto a 3+1 anchor</strong> — just like a tiny cockpit switch steering a massive fly-by-wire computer.
+  Physics studies <strong>incompatible low-dimensional records</strong> across domains, while reality (and math) is high- and variably-dimensional. Translating faithfully between domains requires a <strong>higher-dimensional reversible bridge</strong> — the same reason ChatGPT uses ~10k-dimensional matrix math — and Landauer heat forces it to expand reversibly and collapse minimally onto a <strong>3+1 anchor</strong>.
 </div>
 
 <div class="brief-grid">
@@ -431,7 +431,7 @@
     <div class="lbl">Clean chapters (<code>S0</code>–<code>S7</code>) plus <code>Capstone.lean</code> — no bloat, Mathlib only.</div>
   </div>
   <div class="stat-card">
-    <div class="num">43 / 43</div>
+    <div class="num">44 / 44</div>
     <div class="lbl">Headline theorems verified on Hetzner with <strong>zero</strong> <code>sorry</code> and zero custom axioms.</div>
   </div>
   <div class="stat-card">
@@ -668,7 +668,7 @@
     <span class="title">Chapter 5 — Expand–Collapse Pipelines &amp; Local Clocks</span>
     <span class="pill">S5_CrossDomainCascade.lean</span>
   </div>
-  <p>How does a signal cross from one physics domain to another (e.g., QM → Measurement → Thermo → Geometry) without getting flattened into mush? Through a <strong>collapse-and-expand stage</strong> (<code>WavepulseStage</code>): compress into a small anchor symbol, then use it to steer a <strong>controlled reversible gate</strong> in the next domain. Chain three stages together (<code>pipeline3Equiv</code>) and the entire 4-domain pipeline is a lossless bijection that still transmits distinctions faithfully from <code>W₁</code> to <code>W₄</code>.</p>
+  <p>How does a signal cross between incompatible low-D domains (QM → Measurement → Thermo → Geometry)? We prove <strong>no direct low-D map can translate them</strong> (<code>incompatible_low_dim_needs_higher_dim_translator</code>): both views merge states. Instead, you lift into a higher-D reversible space (<code>ΔH = 0</code>) via a <strong>collapse-and-expand stage</strong> (<code>WavepulseStage</code>), steering controlled reversible gates across all four domains (<code>pipeline3Equiv</code>).</p>
   <p>Now place one independent <code>EntangledAnchorMachine</code> at every spatial site (<code>LocalAnchorNetwork</code>). That breaks the old bottleneck where every point in the universe ticked in lockstep: in our concrete 2-site proof, at the exact same metatime step <code>t = 1</code>, site <code>false</code> registers <strong>1 tick</strong> (and pays heat) while site <code>true</code> registers <strong>0 ticks</strong> (still cruising silently) — genuine <strong>differential proper time</strong> and spatially varying heat!</p>
   <div class="two-col">
     <div class="analogy-box">
@@ -680,7 +680,7 @@
       The <strong>neuromuscular junction</strong>: a huge upstream cortical plan collapses to a packet of ACh across the synaptic cleft, which then expands into a whole-muscle reversible contraction wave. Different organs run on different metabolic clocks.
     </div>
   </div>
-  <div class="lean-line"><strong>Proved in Lean:</strong> <code>WavepulseStage.stageEquiv</code> · <code>pipeline3Equiv</code> · <code>pipeline3_translates_signal</code> · <code>LocalAnchorNetwork.dilatedWhole_hasIntrinsicForwardArrow</code> · <code>local_network_differential_proper_time</code></div>
+  <div class="lean-line"><strong>Proved in Lean:</strong> <code>WavepulseStage.stageEquiv</code> · <code>pipeline3Equiv</code> · <code>pipeline3_translates_signal</code> · <code>incompatible_low_dim_needs_higher_dim_translator</code> · <code>LocalAnchorNetwork.dilatedWhole_hasIntrinsicForwardArrow</code> · <code>local_network_differential_proper_time</code></div>
 </div>
 
 <div class="chapter">

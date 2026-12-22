@@ -70,6 +70,7 @@ end DimensionalUnification
 #print axioms DimensionalUnification.S4.tickDilatedWhole_hasIntrinsicForwardArrow
 #print axioms DimensionalUnification.S4.tickDilated_tape_length_eq_tickCount
 #print axioms DimensionalUnification.S5.pipeline3_translates_signal
+#print axioms DimensionalUnification.S5.incompatible_low_dim_needs_higher_dim_translator
 #print axioms DimensionalUnification.S5.LocalAnchorNetwork.dilatedStep_injective
 #print axioms DimensionalUnification.S5.LocalAnchorNetwork.dilatedWhole_hasIntrinsicForwardArrow
 #print axioms DimensionalUnification.S5.local_network_differential_proper_time

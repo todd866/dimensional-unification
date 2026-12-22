@@ -80,6 +80,53 @@ theorem pipeline3_translates_signal {W₁ A₁₂ W₂ A₂₃ W₃ A₃₄ W₄
       (pipeline3Equiv S₁₂ S₂₃ S₃₄ (w₁', w₂, w₃, w₄)).2.2.2 :=
   h₃₄ _ _ (h₂₃ _ _ h₁₂)
 
+/-- **Incompatible low-dimensional records require a higher-dimensional reversible translator:**
+if two low-dimensional record spaces `R₁, R₂` are strictly smaller than the `2^n`-state joint
+reality (`|R₁| < 2^n`, `|R₂| < 2^n`) and incompatible (`∃ x₁ x₂, π₁ x₁ = π₁ x₂ ∧ π₂ x₁ ≠ π₂ x₂`),
+then:
+1. No direct low-dimensional function `τ : R₁ → R₂` translates `π₁` into `π₂`;
+2. Both `π₁` and `π₂` necessarily merge distinct underlying states;
+3. Any higher-dimensional space `W` with `2^n ≤ |W|` supports a lossless embedding `embed` and
+   exact decoder `decode : W → R₂` (`decode (embed x) = π₂ x`), and every `WavepulseStage`
+   bijection over `(Fin n → Bool) × W` preserves Shannon entropy (`ΔH = 0`). -/
+theorem incompatible_low_dim_needs_higher_dim_translator
+    {n : ℕ} {R₁ R₂ W : Type*} [Fintype R₁] [Fintype R₂] [Fintype W]
+    (π₁ : (Fin n → Bool) → R₁) (π₂ : (Fin n → Bool) → R₂)
+    (hcap₁ : Fintype.card R₁ < 2 ^ n)
+    (hcap₂ : Fintype.card R₂ < 2 ^ n)
+    (hincompat : ∃ x₁ x₂ : Fin n → Bool, π₁ x₁ = π₁ x₂ ∧ π₂ x₁ ≠ π₂ x₂)
+    (hhigh : 2 ^ n ≤ Fintype.card W) :
+    (¬ ∃ τ : R₁ → R₂, ∀ x, τ (π₁ x) = π₂ x) ∧
+    (∃ a b : Fin n → Bool, a ≠ b ∧ π₁ a = π₁ b) ∧
+    (∃ c d : Fin n → Bool, c ≠ d ∧ π₂ c = π₂ d) ∧
+    (∃ (embed : (Fin n → Bool) ↪ W) (decode : W → R₂),
+      ∀ x, decode (embed x) = π₂ x) ∧
+    (∀ (S : WavepulseStage (Fin n → Bool) (Fin n → Bool) W)
+       (ρ : ProbDist ((Fin n → Bool) × W)),
+       shannonEntropy (ρ.mapEquiv S.stageEquiv) = shannonEntropy ρ) := by
+  refine ⟨?_, fixed_dim_direct_map_merges hcap₁ π₁,
+    fixed_dim_direct_map_merges hcap₂ π₂, ?_,
+    fun S ρ => reversible_bijection_zero_entropy_change S.stageEquiv ρ⟩
+  · rintro ⟨τ, hτ⟩
+    obtain ⟨x₁, x₂, h1, h2⟩ := hincompat
+    exact h2 (by rw [← hτ x₁, ← hτ x₂, h1])
+  · let eX := Fintype.equivFin (Fin n → Bool)
+    let eW := Fintype.equivFin W
+    have hle : Fintype.card (Fin n → Bool) ≤ Fintype.card W := by simpa using hhigh
+    let castEmb : Fin (Fintype.card (Fin n → Bool)) ↪ Fin (Fintype.card W) :=
+      ⟨Fin.castLE hle, fun _ _ h => Fin.ext (by simpa using congrArg Fin.val h)⟩
+    let embed : (Fin n → Bool) ↪ W :=
+      eX.toEmbedding.trans (castEmb.trans eW.symm.toEmbedding)
+    classical
+    let defaultR₂ : R₂ := π₂ (fun _ => false)
+    let decode : W → R₂ := fun w =>
+      if h : ∃ x : Fin n → Bool, embed x = w then π₂ (Classical.choose h) else defaultR₂
+    refine ⟨embed, decode, fun x => ?_⟩
+    have hx : ∃ y : Fin n → Bool, embed y = embed x := ⟨x, rfl⟩
+    simp only [decode, dif_pos hx]
+    have hEq : Classical.choose hx = x := embed.injective (Classical.choose_spec hx)
+    rw [hEq]
+
 /-! ## Section 2: Spatially Localized Entangled-Anchor Networks -/
 
 structure LocalAnchorNetwork (Site : Type*) (A W Drive : Site → Type*) where

@@ -6,13 +6,18 @@ A minimal, self-contained **Lean 4** formalization (depending only on Mathlib `v
 unclocked, dimension-changing unification architecture distilled from
 [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
 
-> **Core thesis.** Unification fails when forced into a single fixed-dimensional, memoryless
-> equation. An arbitrarily high-dimensional homogeneous substrate produces structure through
-> successive geometric folds — creating binary distinctions, exponential capacity, prime
-> oscillators, and a Bost–Connes hot/cold transition — and translates distinctions across physical
-> domains via **thermodynamically incentivized dimensional expansion and minimal collapse**,
-> realized as an entangled `3+1` hysteretic anchor coupled to an infinite-dimensional reversible
-> substrate.
+> **Core thesis.** Physics is the study of **low-dimensional records** — and those records are
+> incompatible across domains. Mathematics is high- and variably-dimensional because reality is:
+> translating faithfully between incompatible low-dimensional records requires lifting through
+> **higher-dimensional reversible systems** (the same dimensional geometry behind ~10k-dimensional
+> matrix representations in modern LLMs). With Landauer thermodynamics, that forces
+> **thermodynamically incentivized dimensional expansion and minimal collapse** across
+> QM → measurement/thermo → emergent `3+1` relativity.
+>
+> Starting from an arbitrarily high-dimensional homogeneous substrate, successive geometric folds
+> create binary distinctions, exponential capacity, prime oscillators, and a Bost–Connes hot/cold
+> transition — realized as an entangled `3+1` hysteretic anchor coupled to an infinite-dimensional
+> reversible substrate.
 
 ---
 
@@ -40,6 +45,7 @@ S4_ReversiblePrograms       Myhill–Nerode 2^n state bound, fixed-dim failure,
         │
 S5_CrossDomainCascade       WavepulseStage controlled-U gates,
                             4-domain reversible cascade (pipeline3Equiv),
+                            incompatible low-D records need high-D translator,
                             dependent LocalAnchorNetwork → differential proper time
         │
 S6_EmergentSpacetime        Route A (Ehrenfest d < 4 + escape d ≥ 3 ⇒ d = 3),

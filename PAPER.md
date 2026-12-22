@@ -6,7 +6,15 @@
 
 ## Abstract
 
-We formalize a minimal, self-contained physics unification spine in Lean 4 resting on a single
+Physics studies **low-dimensional records**, and those records are incompatible between domains
+(quantum amplitudes, thermodynamic ensembles, classical spacetime geometry). Mathematics is high-
+and variably-dimensional because reality is: translating faithfully between incompatible
+low-dimensional records requires lifting through **higher-dimensional reversible systems** — the
+same geometric principle behind high-dimensional (~10k-dim) matrix representations in modern large
+language models. Paired with Landauer thermodynamics, this principle bridges
+**QM → measurement/thermo → emergent `3+1` relativity**.
+
+We formalize a minimal, self-contained physics unification spine in Lean 4 resting on this
 architectural claim: **physics cannot be unified as a single fixed-dimensional, memoryless
 equation.** Instead, structure emerges from an unclocked, homogeneous, infinite-dimensional
 substrate through successive geometric folds: the first fold creates a single binary degree of
@@ -130,6 +138,12 @@ equation:
 - `pipeline3Equiv` chains three stages into a four-domain reversible bijection
   `(W₁ × W₂ × W₃ × W₄) ≃ (W₁ × W₂ × W₃ × W₄)` (e.g., QM → Measurement → Thermo → Geometry), and
   `pipeline3_translates_signal` propagates distinctions faithfully from `W₁` to `W₄`.
+- `incompatible_low_dim_needs_higher_dim_translator`: if two low-dimensional record spaces
+  `R₁, R₂` each have strictly fewer than `2^n` states and are incompatible
+  (`∃ x₁ x₂, π₁ x₁ = π₁ x₂ ∧ π₂ x₁ ≠ π₂ x₂`), then no direct map `R₁ → R₂` translates `π₁` into
+  `π₂` and both projections merge distinct states — whereas any higher-dimensional space `W` with
+  `2^n ≤ |W|` supports a lossless embedding, exact decoding into `R₂`, and zero-erasure (`ΔH = 0`)
+  transport under every `WavepulseStage` bijection.
 - `LocalAnchorNetwork` assigns a site-dependent `EntangledAnchorMachine (A p) (W p) (Drive p)` to
   every site `p : Site`. Its product tick dilation (`dilatedWhole`) is globally injective with
   `HasIntrinsicForwardArrow`, and `local_network_differential_proper_time` exhibits two sites
