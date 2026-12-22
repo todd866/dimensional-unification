@@ -2,7 +2,7 @@
 
 **What a physics unification must look like — and why rival architectures are thermodynamically incompatible with observed reality.**
 
-A minimal, **2,748-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **51 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
+A minimal, **2,910-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **55 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
 
 > **Start here:**
 > **[Read the 8-Page Plain-English Field Guide (PDF)](docs/Dimensional_Unification_Field_Guide.pdf)** — illustrated 10-minute guide with engineering & biology analogies, zero jargon wall, and an honest proved-vs-open summary.
@@ -35,7 +35,7 @@ Only **Regime 6** — an entangled `3+1` hysteretic anchor coupled to a variable
 
 ---
 
-## Architecture of the 2,748-Line Spine
+## Architecture of the 2,910-Line Spine
 
 ![Dimensional Unification 8-chapter Lean 4 proof chain](docs/figures/proof_chain.png)
 
@@ -64,9 +64,12 @@ S6_EmergentSpacetime          505 lines  Route A (Ehrenfest d < 4 + escape d ≥
 S7_DimensionalClassification  127 lines  6-regime classification & compactification dilemma
 S8_EnsemblePredictions        188 lines  Ensemble bridge heat scaling, tick-fraction heat
                                          density & EoS proxy, explicit 2-bit projection witness
-Capstone.lean + root          148 lines  Capstone + master bundle + 51 #print axioms checks
+S9_LivingIngress              158 lines  Thermodynamic ingress of living systems: equilibrium
+                                         collapse, linear effort → 2^Δk gain (leverage > 1),
+                                         metabolic budget ceiling & evolutionary ladder
+Capstone.lean + root          152 lines  Capstone + master bundle + 55 #print axioms checks
 ─────────────────────────────────────────────────────────────────────────────────────────────
-Total                       2,748 lines  Mathlib v4.36.0 only (~2.7s incremental build)
+Total                       2,910 lines  Mathlib v4.36.0 only (~2.7s incremental build)
 ```
 
 ---
@@ -92,6 +95,7 @@ Zero `sorry`, zero `admit`, zero custom axioms, zero `native_decide`. Every head
 
 ## Publication Tracks & Testable Anomalies
 
+- **[BioSystems Flagship Track (`papers/biosystems/`)](papers/biosystems/manuscript.md)** — **#1 recommended venue** (sequel to BIOSYS-D-26-02095): living systems as bounded thermodynamic ingress into high-dimensional reversibility (`S9_LivingIngress.lean`), with Elsevier highlights & [cover letter](papers/biosystems/cover_letter.md).
 - **[Anomalies, Testable Predictions & Warrant Audit (`docs/ANOMALIES_AND_PREDICTIONS.md`)](docs/ANOMALIES_AND_PREDICTIONS.md)** — Honest separation of lab-testable predictions (Goldilocks V-curve, silent holds vs. spontaneous collapse heating), ensemble cosmology (`w₀–wₐ` hints vs. `ΛCDM`), and speculative structural lenses (neutrinos, dark matter).
 - **[Foundations of Physics Track (`papers/foundations-of-physics/`)](papers/foundations-of-physics/manuscript.md)** — Double-anonymous conceptual/foundational manuscript + [cover letter](papers/foundations-of-physics/cover_letter.md).
 - **[CPP / JAR Formal Verification Track (`papers/cpp-jar-formal/`)](papers/cpp-jar-formal/manuscript.md)** — Lean 4 extraction, proof-engineering patterns, and [artifact evaluation guide](papers/cpp-jar-formal/artifact_guide.md).
