@@ -4,8 +4,8 @@ The thesis separates a **record**, which is low-dimensional, from the **system**
 famous puzzles of physics before 1950 come from taking a statement that is true of one and applying it to the other. This page sorts
 them. For each one it says what the system is, what the record is, and which of the two the puzzling statement belongs to.
 
-The theorems are in [`ThoughtExperiments.lean`](../DimensionalUnification/Hangs/ThoughtExperiments.lean) unless another file is
-named. They use the core's own definitions (`copy`, `Crossing`, `Registers`) and the interval of
+The theorems are in [`ThoughtExperiments.lean`](../DimensionalUnification/Hangs/ThoughtExperiments.lean) and
+[`ClockRates.lean`](../DimensionalUnification/Hangs/ClockRates.lean) unless another file is named. They use the core's own definitions (`copy`, `Crossing`, `Registers`) and the interval of
 [`RecordCone`](../DimensionalUnification/Hangs/RecordCone.lean). Most of the mathematics is old. The claim of
 this page is that one distinction, applied the same way each time, sorts them.
 
@@ -43,9 +43,9 @@ nothing done on one side, reading included, changes the record on the other (`re
 | Light clock | the interval | a count | A full turn is light-like, so the count fixes the scale of the phases. | `RecordCone.interval_eq` (light-like turn assumed) |
 | Twins, 1911 | the two meetings | the count each twin carries | A count belongs to the path that made it. The bent path has fewer, and equality means it was not bent. | `twins` |
 | Hole, 1913–15 | points | coincidences | See above. | `same_coincidences_iff_relabel` |
-| Elevator, 1907 | the field | what a freely falling observer reads nearby | Used, not derived: the core gives every point a horizon with the flat light cone. | assumed in `SpacetimeHorizonField` |
-| Rotating disk, 1912–16 | the disk | rods laid along its rim | Not done. | open |
-| Newton's bucket, 1687; Mach, 1883 | all the matter | the shape of the water | Not done. | open |
+| Elevator, 1907 | the two held clocks together | the count of each | They agree on every "now", and the higher one still counts more, by the factor `1 + g h`. That gravity looks like this nearby is assumed. | `elevator_now`, `elevator_rate` |
+| Rotating disk, 1912–16 | the disk | the clock and the ruler at each place on it | Rim clocks count less and rim rulers measure a longer rim. "Now", passed round the rim, does not close. The disk has a clock at each place and none for the whole. | `disk_clock`, `disk_ruler`, `disk_now_does_not_close` |
+| Newton's bucket, 1687; Mach, 1883 | the water, and for Mach all other matter too | the shape of the water | In part. The disk's own records show that it turns, with nothing outside consulted, which is Newton's side. Whether distant matter sets what counts as not turning is not addressed. | `disk_now_does_not_close` |
 
 ### Heat
 
@@ -70,7 +70,7 @@ equation holds exactly when a demon at every horizon breaks even** (`einstein_if
 | Two slits, 1927 | amplitudes over both paths | which path, if anything holds it | Two paths interfere by exactly as much as the record fails to tell them apart. With no record, amplitudes add. With a full one, weights add. | `onScreen_eq`, `unrecorded_adds_amplitudes`, `recorded_adds_weights` |
 | Bohr and Einstein's recoiling slit, 1927 | particle and slit together | the slit's recoil | The same theorem. The slit is the record, whether or not anyone looks at it. | `onScreen_eq` |
 | Heisenberg's microscope, 1927 | electron and photon together | the scattered photon | The same theorem for the loss of fringes. The size of the kick is not derived. | `onScreen_eq` |
-| Photon box, 1930 | box, clock and scale | the scale's reading | Not done. Bohr's answer needs clocks to run differently at different heights. | open |
+| Photon box, 1930 | box, clock and scale together | the scale's reading | Einstein left the scale out of the system. Put it in, and its height is uncertain, so its clock's rate is too, and `ħ ≤ ΔE ΔT` returns. This is Bohr's reply. The change of rate is `elevator_rate`. | `photon_box` |
 | Von Neumann's chain, 1932 | the whole chain | any one link | Every reader has the same weights and no two disagree, so where the cut is placed does not matter. | `reader_weight`, `readers_agree` |
 | Einstein, Podolsky, Rosen, 1935 | the pair | each side's reading | See above. | `pair_every_basis`, `pair_side`, `record_unmoved` |
 | Schrödinger's cat, 1935 | atom, counter and cat | the cat | The superposition is the whole's. The cat is one more reader, and its own record has weights and no superposition. | `reader_weight`, `Chain.record_is_diagonal` |
@@ -85,6 +85,8 @@ equation holds exactly when a demon at every horizon breaks even** (`einstein_if
   ([`TsirelsonBridge`](https://github.com/todd866/nine-fourths/blob/main/lean/mathlib/Unification/TsirelsonBridge.lean):
   `classical_chsh_average_le`, `bell_chsh_eq`). This is Bell's result of 1964, and it is the one place on this page where the earlier
   experiments are not enough.
+- **It does not derive the uncertainty of the scale.** `photon_box` assumes `ħ ≤ Δq Δp` for the scale and gets the relation for energy
+  and time from it.
 - **It adds no input and removes none** from the table in the [README](../README.md).
 
 ## Sources
