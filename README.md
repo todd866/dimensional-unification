@@ -167,11 +167,10 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   is finite. The proofs do not use how many. `WholeCut` below takes the wave from the prime modes. It replaces "area counts what is registered" by a limit that need not
   be reached. As an input this is weaker in form and as strong in effect (`holds_iff`). It is Jacobson's maximal vacuum entanglement
   (2015), put for a limit. `AreaFromSync` above, and `OneRule` and `WholeCells` below, are about the core's version, with a record.
-- `FixedBackground`: why the last input cannot be proved from the rest. Take a geometry that is only a stage and put more matter on it.
-  Every view is still thermal, takes in the energy that crosses, and stays under `η × area`, but Einstein's equation fails
-  (`limit_without_gravity`). On one geometry the vacuum can leave the least room for one amount of matter only (`one_matter`). So what
-  is missing is about the geometry: it has to be read from the whole, as the matter is. That such a geometry must leave the least room
-  is not shown.
+- `FixedBackground`: what the premise "spacetime is read from the whole" does. Without it the geometry is a stage. Every view can still
+  be thermal, take in the energy that crosses, and stay under `η × area`, but there is no gravity (`limit_without_gravity`). On one
+  geometry the vacuum can leave the least room for one amount of matter only (`one_matter`). With the premise, `WholeReadings` below
+  gets gravity. That a horizon's area is a reading in the exact sense used there is not yet derived from the prime modes.
 - `OneRule`: why area, and not something else. Suppose that what a crossing registers is read from the curvature by one linear rule, the
   same for every observer and at every point. There is only one such rule, up to a factor, and it reads the change of area
   (`Rule.eq_focusing`). Then Einstein's equation holds exactly when nothing is wasted (`Reads.einstein_iff_nothing_wasted`). About area

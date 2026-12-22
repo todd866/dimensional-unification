@@ -2,26 +2,24 @@ import DimensionalUnification.Hangs.Cut
 import DimensionalUnification.Hangs.Expanding
 
 /-!
-# A limit on the view is not gravity: the geometry must be read from the whole
+# Gravity needs a geometry that is read from the whole, not a stage
 
-`Cut` ends with one input, that the vacuum leaves the least room under `η × area`. Can it be proved from the rest: one wave, a view
-in its thermal state, and a limit on what the view can hold? No. This file gives a world with all of that and no gravity.
+"Three-dimensional space and clocked time are the shadow of a higher-dimensional whole." (Ian Todd, 19 December 2026.) This file shows
+what that premise does. Drop it, and let the geometry be a stage that the whole plays on. Everything else in `Cut` can still hold, and
+there is no gravity.
 
 * `fits`: any energy and any change of the limit go together. A view in its thermal state takes in the energy, and its entropy stays
   under the limit at every size of the change.
-* `Spacetime.scale`: the same geometry with `r` times the matter. The matter is still conserved, and the light rays, and so the
-  areas, are the same.
-* `one_matter`: on one geometry the vacuum can leave the least room for one amount of matter only.
-* `limit_without_gravity`: so there is a world in which every view is thermal at the Unruh temperature, takes in the energy that
-  crosses, and stays under `η × area`, and in which Einstein's equation fails for every `Λ`. Its geometry is a stage: put more
-  matter in, and nothing moves.
+* `Spacetime.scale`: the same stage with `r` times the matter. The matter is still conserved, and the light rays, and so the areas,
+  are the same.
+* `one_matter`: on one geometry the vacuum can leave the least room for one amount of matter only. So the geometry must know the matter.
+* `limit_without_gravity`: on a stage every view can be thermal at the Unruh temperature, take in the energy that crosses, and stay
+  under `η × area`, while Einstein's equation fails for every `Λ`.
 
-**What this says.** The missing input is about what the geometry is. It cannot be a stage that the whole plays on, because on a stage
-all the rest holds and gravity does not. It has to be read from the whole, as the matter is: "Three-dimensional space and clocked time
-are the shadow of a higher-dimensional whole" (Ian Todd, 19 December 2026). `WholeReadings` starts from that, and gets one constant
-between area and what is registered.
-
-**What it does not say.** That a geometry read from the whole must leave the least room. It says only that this cannot be left out.
+With the premise in, `WholeReadings` gets gravity: area and what is registered are two readings of one whole, so one constant ties
+them, and Einstein's equation holds exactly when nothing is wasted. There "read from the whole" is made exact as "adds over
+independent doings, and never falls when the whole's energy grows". That the area of a horizon is a reading of this kind is not
+derived here from the prime modes.
 -/
 
 namespace DimensionalUnification.FixedBackground
