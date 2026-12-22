@@ -7,7 +7,7 @@
 > Ian Todd, 22 December 2026
 
 The core is **556 lines** of **Lean 4** that use nothing but Mathlib, with no `sorry` and no custom axioms. It is **one theorem with
-named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **15,307 lines**. It is distilled
+named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **15,471 lines**. It is distilled
 from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths). It is not a finished unification: the assumptions that are
 left are listed below, and some of them carry a lot.
 
@@ -19,7 +19,7 @@ left are listed below, and some of them carry a lot.
 | [`Whole`](DimensionalUnification/Whole.lean) | 607 | The high-dimensional whole: one reversible history of all the prime modes |
 | [`Thesis`](DimensionalUnification/Thesis.lean) | 81 | One record translates into another exactly when their join is no bigger |
 | [`Core/`](DimensionalUnification/Core) | 556 | Record, heat, Einstein's equation, in one theorem |
-| [`Hangs/`](DimensionalUnification/Hangs) | 14,063 | What derives an assumption of the core, or follows from it |
+| [`Hangs/`](DimensionalUnification/Hangs) | 14,227 | What derives an assumption of the core, or follows from it |
 | [`Chapters/`](Chapters) | 2,953 | Earlier results that the core does not use. Not part of the spine |
 | [`domains/`](domains/README.md) | 842 | Science modules, built on the chapters |
 
@@ -93,6 +93,14 @@ that states which come ever closer together close in on a state.
   (`history_is_a_line`, `dimH_closure_history`).
 
 These are dimensions of the whole's states, not directions in space.
+
+**Where the third dimension of space is pinned, time stops ticking** ([`Pinned`](DimensionalUnification/Hangs/Pinned.lean)). Take a round
+mass with nothing around it, as Schwarzschild found it. Go a small length outward, and the sphere grows by that length times the rate at
+which a clock held there ticks (`opens_at_the_rate`). With no mass, space opens fully and every clock ticks alike (`no_mass`). At the
+horizon both stop, and the area is still there (`pinned`). The clock there no longer tells one label of the whole's history from another.
+Outside, one reading of it leaves a line. At the horizon it leaves the whole, which no finite number of dimensions bounds (`opens_out`),
+and near the horizon it leaves nearly that (`nearly_the_whole`). Schwarzschild's solution is taken here, and so is the join between the
+label of the history and a clock far away. Why mass pins that dimension is not shown.
 
 The core below can start from the whole and lose nothing. In [`WholeRecord.lean`](DimensionalUnification/Hangs/WholeRecord.lean) a
 state of the whole is an amplitude over all the modes at once, and every crossing of the core is a reading of one
@@ -326,6 +334,7 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   twins, the hole, Loschmidt, Zermelo, Maxwell's demon, Szilard, two slits, the EPR pair and Schrödinger's cat. The core theorem
   becomes: Einstein's equation holds exactly when a demon at every horizon breaks even. **[Read the page](docs/THOUGHT_EXPERIMENTS.md)**,
   which also lists what is not covered.
+- `Pinned`: where the third dimension is pinned, time stops ticking.
 - `ClockRates`: the elevator, the rotating disk and the photon box. Each place keeps its own count, and the whole need not have one.
 - `ChainWitness`: the inputs hold together with matter present (dust at one point), so the theorem is not empty.
 - `ThermalState`, `SecondLaw`: heat is `kT` times the entropy removed plus `kT` times what is left behind in the bath, exactly. So the
