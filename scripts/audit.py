@@ -5,7 +5,7 @@ Pure Python 3 stdlib (zero external dependencies).
 
 Checks:
   1. Forbidden Lean tokens (`sorry`, `admit`, `native_decide`, line-leading `axiom`)
-     anywhere in `DimensionalUnification/**/*.lean` or `domains/lean/**/*.lean`.
+     anywhere in `DimensionalUnification/**/*.lean`, `Chapters/*.lean` or `domains/lean/**/*.lean`.
   2. Private leak patterns (`/Users/`, `cloud-cpu`, private key headers) across
      public source and documentation files.
   3. Cross-reference lint: verifies backticked/explicit Lean references of the form
@@ -13,12 +13,12 @@ Checks:
      in `README.md`, `PAPER.md`, `ROADMAP.md`, `docs/*.md`, `domains/*.md`,
      `papers/**/*.md`, and `papers/**/*.tex` actually exist in `.lean` sources.
   4. Exact counts of files, lines, and `#print axioms` checks across spine and domains.
-     README.md quotes them in one block, which `--write-manifest` writes. Quote them nowhere
-     else: a count typed by hand goes stale at the next merge.
+     README.md gives line counts in its table of parts, and `--write-manifest` fills them in.
+     Quote them nowhere else: a count typed by hand goes stale at the next merge.
 
 Usage:
   python3 scripts/audit.py                   # run all checks
-  python3 scripts/audit.py --write-manifest  # write manifest.json and README.md's counts after checks
+  python3 scripts/audit.py --write-manifest  # write manifest.json and README.md's line counts after checks
   python3 scripts/audit.py --check-manifest  # fail if either is stale
 """
 from __future__ import annotations
@@ -30,11 +30,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SPINE_DIR = ROOT / "DimensionalUnification"
+CHAPTERS_DIR = ROOT / "Chapters"
 DOMAINS_LEAN_DIR = ROOT / "domains" / "lean"
 RUST_SRC_DIR = ROOT / "domains" / "rust" / "src"
 MANIFEST_PATH = ROOT / "manifest.json"
 README_PATH = ROOT / "README.md"
-COUNTS_RE = re.compile(r"(<!-- counts[^>]*-->\n).*?(\n<!-- /counts -->)", re.DOTALL)
+CORE_LINES_RE = re.compile(r"(The core is \*\*)[\d,]+( lines\*\*)")
+SPINE_LINES_RE = re.compile(r"(brings the spine to \*\*)[\d,]+( lines\*\*)")
+PART_LINES_RE = re.compile(r"(^\| \[`[^|]+\]\(([^)]+)\) \| )[\d,]+( \|)", re.MULTILINE)
 
 FORBIDDEN_LEAN = [
     ("sorry", re.compile(r"\bsorry\b")),
@@ -125,7 +128,7 @@ def collect_declarations(lean_files: list[Path]) -> tuple[set[str], set[str]]:
     return qualified, bare
 
 
-def build_manifest(spine_files: list[Path], domain_files: list[Path], rust_files: list[Path]) -> dict:
+def build_manifest(spine_files: list[Path], chapter_files: list[Path], domain_files: list[Path], rust_files: list[Path]) -> dict:
     chapters = []
     spine_lines = 0
     for f in spine_files:
@@ -155,6 +158,11 @@ def build_manifest(spine_files: list[Path], domain_files: list[Path], rust_files
         len(PRINT_AXIOMS_RE.findall(f.read_text(encoding="utf-8"))) for f in spine_files
     )
 
+    chapter_lines = sum(len(f.read_text(encoding="utf-8").splitlines()) for f in chapter_files)
+    chapter_axioms = sum(
+        len(PRINT_AXIOMS_RE.findall(f.read_text(encoding="utf-8"))) for f in chapter_files
+    )
+
     rust_modules = sorted(
         f.stem for f in rust_files if f.name not in {"lib.rs", "main.rs"}
     )
@@ -166,6 +174,11 @@ def build_manifest(spine_files: list[Path], domain_files: list[Path], rust_files
             "lines": spine_lines,
             "axiom_checks": spine_axioms,
             "chapters": chapters,
+        },
+        "chapters": {
+            "files": len(chapter_files),
+            "lines": chapter_lines,
+            "axiom_checks": chapter_axioms,
         },
         "domains_lean": {
             "bridge_count": len(domains),
@@ -179,23 +192,26 @@ def build_manifest(spine_files: list[Path], domain_files: list[Path], rust_files
             "evaluators": rust_modules,
         },
         "totals": {
-            "lean_lines": spine_lines + domain_lines,
-            "axiom_checks": spine_axioms + domain_axioms,
+            "lean_lines": spine_lines + chapter_lines + domain_lines,
+            "axiom_checks": spine_axioms + chapter_axioms + domain_axioms,
         },
     }
 
 
 def readme_with_counts(manifest: dict) -> str | None:
-    """README.md with its counts block filled in from the manifest, or None if it has no such block."""
-    core = sum(c["lines"] for c in manifest["spine"]["chapters"] if "/Core/" in c["file"])
-    block = (
-        f"The core is **{core:,} lines**. With everything that hangs off it, the library is "
-        f"**{manifest['spine']['lines']:,} lines** with {manifest['spine']['axiom_checks']} `#print axioms` checks. "
-        f"The optional [`domains/`](domains/README.md) add {manifest['domains_lean']['lines']:,} lines and "
-        f"{manifest['domains_lean']['axiom_checks']} checks."
-    )
-    text, n = COUNTS_RE.subn(lambda m: m.group(1) + block + m.group(2), README_PATH.read_text(encoding="utf-8"))
-    return text if n == 1 else None
+    """README.md with the line counts in its first paragraph and table of parts filled in, or None if they are missing."""
+
+    def part(m: re.Match) -> str:
+        path = DOMAINS_LEAN_DIR if m.group(2).startswith("domains/") else ROOT / m.group(2)
+        files = [path] if path.is_file() else path.rglob("*.lean")
+        lines = sum(len(f.read_text(encoding="utf-8").splitlines()) for f in files)
+        return f"{m.group(1)}{lines:,}{m.group(3)}"
+
+    core_lines = sum(c["lines"] for c in manifest["spine"]["chapters"] if "/Core/" in c["file"])
+    text, core = CORE_LINES_RE.subn(rf"\g<1>{core_lines:,}\g<2>", README_PATH.read_text(encoding="utf-8"))
+    text, spine = SPINE_LINES_RE.subn(rf"\g<1>{manifest['spine']['lines']:,}\g<2>", text)
+    text, parts = PART_LINES_RE.subn(part, text)
+    return text if core == spine == 1 and parts else None
 
 
 def check_xrefs(qualified: set[str]) -> list[str]:
@@ -241,9 +257,10 @@ def main(argv: list[str]) -> int:
     check_manifest = "--check-manifest" in argv
 
     spine_files = sorted(SPINE_DIR.rglob("*.lean"))
+    chapter_files = sorted(CHAPTERS_DIR.rglob("*.lean"))
     domain_files = sorted(DOMAINS_LEAN_DIR.rglob("*.lean"))
     rust_files = sorted(RUST_SRC_DIR.glob("*.rs"))
-    all_lean = spine_files + domain_files
+    all_lean = spine_files + chapter_files + domain_files
 
     errors: list[str] = []
 
@@ -272,20 +289,20 @@ def main(argv: list[str]) -> int:
     errors.extend(check_xrefs(qualified))
 
     # 4. Manifest generation / freshness check
-    manifest = build_manifest(spine_files, domain_files, rust_files)
+    manifest = build_manifest(spine_files, chapter_files, domain_files, rust_files)
     rendered = json.dumps(manifest, indent=2) + "\n"
     readme = readme_with_counts(manifest)
     if readme is None:
-        errors.append("README.md: expected one `<!-- counts ... -->` block")
+        errors.append("README.md: expected the lines of the core and of the spine, and a table of parts with their lines")
 
     if write_manifest:
         MANIFEST_PATH.write_text(rendered, encoding="utf-8")
         if readme is not None:
             README_PATH.write_text(readme, encoding="utf-8")
-        print(f"wrote {MANIFEST_PATH.relative_to(ROOT).as_posix()} and the counts in README.md")
+        print(f"wrote {MANIFEST_PATH.relative_to(ROOT).as_posix()} and the line counts in README.md")
     elif check_manifest:
         if readme is not None and README_PATH.read_text(encoding="utf-8") != readme:
-            errors.append("README.md counts are stale (run: python3 scripts/audit.py --write-manifest)")
+            errors.append("README.md line counts are stale (run: python3 scripts/audit.py --write-manifest)")
         if not MANIFEST_PATH.exists():
             errors.append("manifest.json missing (run: python3 scripts/audit.py --write-manifest)")
         elif MANIFEST_PATH.read_text(encoding="utf-8") != rendered:
@@ -300,6 +317,8 @@ def main(argv: list[str]) -> int:
     print(
         f"AUDIT OK: spine={manifest['spine']['files']} files/{manifest['spine']['lines']} lines/"
         f"{manifest['spine']['axiom_checks']} axioms | "
+        f"chapters={manifest['chapters']['files']} files/{manifest['chapters']['lines']} lines/"
+        f"{manifest['chapters']['axiom_checks']} axioms | "
         f"domains={manifest['domains_lean']['bridge_count']} bridges/{manifest['domains_lean']['lines']} lines/"
         f"{manifest['domains_lean']['axiom_checks']} axioms | "
         f"rust={manifest['domains_rust']['evaluator_count']} evaluators | "

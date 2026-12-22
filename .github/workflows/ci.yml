@@ -38,11 +38,11 @@ jobs:
           mathlib-cache: true
           test: false
           build: false
-      - name: Build DimensionalUnification and Domains and verify axioms
+      - name: Build the spine, the chapters and the domains, and verify axioms
         run: |
           set -euo pipefail
           lake build DimensionalUnification 2>&1 | tee /tmp/spine.log
-          lake build Domains 2>&1 | tee /tmp/domains.log
+          lake build Chapters Domains 2>&1 | tee /tmp/domains.log
           python3 - <<'PY'
           import pathlib, re, sys
           allowed = {"propext", "Classical.choice", "Quot.sound"}

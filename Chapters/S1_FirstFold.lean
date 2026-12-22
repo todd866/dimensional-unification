@@ -1,4 +1,4 @@
-import DimensionalUnification.S0_HomogeneousSubstrate
+import Chapters.S0_HomogeneousSubstrate
 
 /-!
 # Chapter 1: The First Geometric Fold (1 DoF, Locked Energy = Information, Metatime)

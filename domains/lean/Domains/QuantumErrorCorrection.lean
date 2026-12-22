@@ -1,4 +1,4 @@
-import DimensionalUnification.S10_QuantumHorizonBridge
+import Chapters.S10_QuantumHorizonBridge
 
 /-!
 # Domain Bridge: Quantum Error Correction (`[[n, k]]` Stabilizer Codes)

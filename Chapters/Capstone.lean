@@ -1,5 +1,5 @@
-import DimensionalUnification.S11_FoldRelaxationAndPredictions
-import DimensionalUnification.S6b_IsotropyFromSync
+import Chapters.S11_FoldRelaxationAndPredictions
+import DimensionalUnification.Hangs.IsotropyFromSync
 
 /-!
 # Dimensional Unification: Capstone and Foundation Audit

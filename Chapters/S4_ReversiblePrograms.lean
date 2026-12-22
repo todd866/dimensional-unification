@@ -1,4 +1,4 @@
-import DimensionalUnification.S3_DimensionalThermo
+import Chapters.S3_DimensionalThermo
 
 /-!
 # Chapter 4: Hysteresis Programs and Entangled Anchor–Substrate Machines

@@ -1,4 +1,4 @@
-import DimensionalUnification.S9_LivingIngress
+import Chapters.S9_LivingIngress
 
 /-!
 # Chapter 10: Quantum Pinching, Stinespring Decoherence, and the Bekenstein–Jacobson Area Quantum

@@ -1,5 +1,5 @@
-import DimensionalUnification.S5_CrossDomainCascade
-import DimensionalUnification.S6_EmergentSpacetime
+import Chapters.S5_CrossDomainCascade
+import Chapters.S6_EmergentSpacetime
 
 /-!
 # Chapter 7: The Six-Regime Dimensional Classification Theorem

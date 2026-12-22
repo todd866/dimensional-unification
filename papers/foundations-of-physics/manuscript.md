@@ -44,7 +44,7 @@ Rather than proposing an unverified dynamical "theory of everything," our contri
 | `S8_EnsemblePredictions.lean` | 188 | `ensemble_bridge_heat_scaling`, `ensemble_tick_fraction_heat_density`, `oscillator_projection_incompatibility` |
 | `Capstone.lean` + root | 148 | `dimensional_unification_capstone`, `dimensional_unification_master`, 51 `#print axioms` checks |
 
-All builds are reproducible with `lake build DimensionalUnification`. The codebase contains zero `sorry`, zero `admit`, zero user-declared axioms, and zero `native_decide`.
+All builds are reproducible with `lake build Chapters`. The codebase contains zero `sorry`, zero `admit`, zero user-declared axioms, and zero `native_decide`.
 
 ---
 

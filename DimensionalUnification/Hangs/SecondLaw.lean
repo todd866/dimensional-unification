@@ -1,4 +1,4 @@
-import DimensionalUnification.S3_DimensionalThermo
+import DimensionalUnification.Core.Heat
 
 /-!
 # The second law, derived from a reversible exchange

@@ -1,4 +1,4 @@
-import DimensionalUnification.S7_DimensionalClassification
+import Chapters.S7_DimensionalClassification
 
 /-!
 # Chapter 8: Ensemble Scaling, Tick-Fraction Heat Density, and Concrete Incompatibility
