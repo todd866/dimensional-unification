@@ -42,6 +42,9 @@ It is conditional. These inputs are assumed, and removing one is the most valuab
 | The heat through a horizon is the heat of clearing the record | `Registers.heat_eq` | assumed |
 | Flux, Unruh temperature, focusing, Bianchi identity, conserved energy | `SpacetimeHorizonField` | assumed (standard geometry and field theory) |
 | Spacetime dimension `≥ 3` | hypothesis `hd` | assumed in this theorem |
+| Every phase a registration's own count passes through is written | `S6b.SeparationsShared` | assumed (gives `w = 9/4`, space dimension 3 in `S6b.nine_fourths_of_sync`) |
+| Registrations synchronise: own count separates each direction without winding | hypothesis `hsync` (`S6b.Separates`, `S6b.NoWinding`) | assumed |
+| One direction per index slot of a history (`d = m`) | the types of `S6b.routeB_of_sync` | built in, not derived |
 
 **Rule.** The core never imports what hangs off it. A result may hang if it derives one of the inputs above or follows from the
 theorem. First two, in [`Hangs/`](DimensionalUnification/Hangs):
