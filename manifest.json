@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "spine": {
-    "files": 50,
-    "lines": 13001,
-    "axiom_checks": 258,
+    "files": 51,
+    "lines": 13156,
+    "axiom_checks": 263,
     "chapters": [
       {
         "file": "DimensionalUnification/Core/Chain.lean",
@@ -134,6 +134,10 @@
         "lines": 233
       },
       {
+        "file": "DimensionalUnification/Hangs/RecordIsAlignment.lean",
+        "lines": 154
+      },
+      {
         "file": "DimensionalUnification/Hangs/RecordLasts.lean",
         "lines": 149
       },
@@ -175,7 +179,7 @@
       },
       {
         "file": "DimensionalUnification/Hangs/WhatWrites.lean",
-        "lines": 314
+        "lines": 315
       },
       {
         "file": "DimensionalUnification/Hangs/WholeCells.lean",
@@ -288,7 +292,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 16796,
-    "axiom_checks": 367
+    "lean_lines": 16951,
+    "axiom_checks": 372
   }
 }
