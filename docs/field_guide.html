@@ -360,13 +360,13 @@
 <!-- ==================== PAGE 1: COVER ==================== -->
 <div class="cover">
   <div>
-    <span class="cover-tag">Pilot’s &amp; Medic’s Field Guide · December 2026</span>
+    <span class="cover-tag">Plain-English Field Guide · December 2026</span>
     <h1>Dimensional<br>Unification</h1>
-    <p class="subtitle">What we actually built in Lean 4, why physics behaves more like a reversible flight computer than a single equation, and what’s genuinely proved vs. still open.</p>
+    <p class="subtitle">What we actually built in Lean 4, why physics behaves more like a reversible program than a single equation, and what’s genuinely proved vs. still open.</p>
     <div class="cover-rule"></div>
     <div class="cover-note">
       <strong>No hand-waving, no PhD jargon wall.</strong> Every idea in this guide is explained with
-      cockpit systems and human physiology first — then linked to the exact machine-checked Lean 4
+      everyday engineering and biology examples first — then linked to the exact machine-checked Lean 4
       theorem that backs it up. Written to be read in 10 minutes over coffee.
     </div>
   </div>
@@ -412,11 +412,11 @@
   </div>
 </div>
 
-<!-- ==================== PAGE 2: PREFLIGHT BRIEF ==================== -->
-<div class="eyebrow">Section 1 · Preflight Briefing</div>
+<!-- ==================== PAGE 2: OVERVIEW ==================== -->
+<div class="eyebrow">Section 1 · Quick Overview</div>
 <h2>The 60-Second Takeaway</h2>
 
-<p>For a hundred years, physicists have tried to cram quantum mechanics, thermodynamics, and Einstein’s gravity into <strong>one static equation</strong> — like trying to print an entire F/A-18 mission computer, radar, and airframe aerodynamics on one single laminated checklist card. <strong>Our main result says that’s the wrong mental model.</strong></p>
+<p>For a hundred years, physicists have tried to cram quantum mechanics, thermodynamics, and Einstein’s gravity into <strong>one static equation</strong> — like trying to write an entire operating system, network stack, and circuit schematic as a single line of algebra. <strong>Our main result says that’s the wrong mental model.</strong></p>
 
 <p>Instead, we built a stripped-down, machine-checked Lean 4 proof (distilled from the giant 906,000-line <code>nine-fourths</code> repo down to ~2,600 crisp lines) showing how physics works as a <strong>program that changes dimensions on the fly</strong>:</p>
 
@@ -441,9 +441,9 @@
 </div>
 
 <h3>How to Read Lean’s Guarantee (Without Learning Lean)</h3>
-<p>Think of Lean 4 like the strictest flight-test engineer alive. Every single theorem in this repo was checked line-by-line by a computer on our Hetzner server. If a proof has even one missing step, one fudged sign, or one sneaky assumption, Lean refuses to compile. When we say <em>“standard axioms only”</em>, it means the proof relies on nothing weird — just basic logic and ordinary math (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).</p>
+<p>Think of Lean 4 like the strictest mathematical referee alive. Every single theorem in this repo was checked line-by-line by a computer on our Hetzner server. If a proof has even one missing step, one fudged sign, or one sneaky assumption, Lean refuses to compile. When we say <em>“standard axioms only”</em>, it means the proof relies on nothing weird — just basic logic and ordinary math (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).</p>
 
-<p><strong>Crucial honesty rule:</strong> Lean only checks that <em>if</em> you give it the premises on the left, the conclusion on the right definitely follows. It does <em>not</em> magically prove Mother Nature chose our starting premises. That’s why the Flight-Test Debrief at the end separates <strong>what is mathematically locked in</strong> from <strong>what is still an open input</strong>.</p>
+<p><strong>Crucial honesty rule:</strong> Lean only checks that <em>if</em> you give it the premises on the left, the conclusion on the right definitely follows. It does <em>not</em> magically prove Mother Nature chose our starting premises. That’s why the Honest Summary at the end separates <strong>what is mathematically locked in</strong> from <strong>what is still an open input</strong>.</p>
 
 <!-- FULL STACK DIAGRAM -->
 <div class="figure">
@@ -492,7 +492,7 @@
     <text x="88" y="139" fill="#b7e2d1" font-size="8" font-weight="bold" text-anchor="middle" font-family="Helvetica">CHAPTER 4 · S4</text>
     <text x="88" y="154" fill="#fcfaf5" font-size="10.2" font-weight="bold" text-anchor="middle" font-family="Georgia, serif">Hysteresis Programs</text>
     <text x="88" y="167" fill="#d3ece2" font-size="7.8" text-anchor="middle" font-family="Helvetica">2ⁿ state floor · switch U₀↔U₁</text>
-    <text x="88" y="178" fill="#d3ece2" font-size="7.8" text-anchor="middle" font-family="Helvetica">Tick-only flight recorder tape</text>
+    <text x="88" y="178" fill="#d3ece2" font-size="7.8" text-anchor="middle" font-family="Helvetica">Tick-only history tape</text>
 
     <line x1="162" y1="155" x2="185" y2="155" stroke="#4f657a" stroke-width="1.8" marker-end="url(#arr)"/>
 
@@ -527,17 +527,17 @@
 
 <div class="chapter">
   <div class="chapter-head">
-    <span class="title">Chapter 0 — Still Air &amp; Why You Need an Infinite Runway</span>
+    <span class="title">Chapter 0 — Flat Equilibrium &amp; Why You Need an Infinite Space</span>
     <span class="pill">S0_HomogeneousSubstrate.lean</span>
   </div>
   <p>Start with an utterly flat, uniform substrate — no clocks, no landmarks, no borders. Every state looks equally likely, so it carries <strong>zero information</strong> (just maximal sameness). Now ask: <em>could a finite, perfectly reversible universe ever have a real arrow of time without throwing data away?</em> <strong>No — mathematically impossible.</strong></p>
   <div class="two-col">
     <div class="analogy-box">
-      <div class="mini">Aviation Analogy</div>
-      A closed holding pattern with a finite number of fixes always loops back onto itself. If every step is 1-to-1 (no losing data) and the airspace is finite, you can never invent a brand-new fix with “no past” — every position already had a predecessor.
+      <div class="mini">Everyday Analogy</div>
+      A finite board game with strictly reversible moves always loops back to prior configurations. If every step is 1-to-1 (no losing data) and the number of states is finite, there can never be a brand-new state with “no past” — every position already had a predecessor.
     </div>
     <div class="analogy-box">
-      <div class="mini">Medical Analogy</div>
+      <div class="mini">Biology Analogy</div>
       Uniform equilibrium is a dead cell with zero electrochemical gradient — Na⁺ and K⁺ equal everywhere, resting membrane potential = 0 mV, zero signal possible. You only get signaling once something breaks the symmetry.
     </div>
   </div>
@@ -546,18 +546,18 @@
 
 <div class="chapter">
   <div class="chapter-head">
-    <span class="title">Chapter 1 — The First Fold (Your Artificial Horizon)</span>
+    <span class="title">Chapter 1 — The First Fold (Splitting Symmetry)</span>
     <span class="pill">S1_FirstFold.lean</span>
   </div>
   <p>Make a single geometric fold in that flat substrate — just <em>this side</em> vs. <em>that side</em>. Suddenly you have <strong>1 bit</strong> (2 distinguishable states instead of 1). Creating a fold locks energy into a configuration: the amount of information you gain is bounded by the energy locked times inverse temperature <code>β</code>. Zero fold (<code>β = 0</code>) or flat energy = zero information.</p>
   <p>Once a fold lets you append each new distinction onto a growing past tape from an endless future stream, you get <strong>metatime</strong>: an objective “before and after” order <em>with no stopwatch required</em>.</p>
   <div class="two-col">
     <div class="analogy-box">
-      <div class="mini">Aviation Analogy</div>
-      In whiteout cloud, there’s no sky and no ground. Drawing the horizon line on the attitude indicator splits the world into pitch-up vs. pitch-down — one fold creates your first usable bit of information.
+      <div class="mini">Everyday Analogy</div>
+      A blank sheet of paper carries zero distinction. Making a single crease splits it into two sides — up vs. down — creating your first usable bit of information from a single geometric fold.
     </div>
     <div class="analogy-box">
-      <div class="mini">Medical Analogy</div>
+      <div class="mini">Biology Analogy</div>
       A lipid bilayer separating ICF from ECF creates the first physiological fold. Information stored across the membrane costs locked potential energy — lose the gradient (<code>β = 0</code>) and the signal vanishes.
     </div>
   </div>
@@ -567,7 +567,7 @@
 <!-- ==================== PAGE 3: CH 2 & 3 ==================== -->
 <div class="chapter">
   <div class="chapter-head">
-    <span class="title">Chapter 2 — The Second Fold, Prime Propellers &amp; Hot/Cold Soup</span>
+    <span class="title">Chapter 2 — The Second Fold, Prime Oscillators &amp; Hot/Cold Soup</span>
     <span class="pill">S2_SecondFoldPrimes.lean</span>
   </div>
   <p>Every independent fold you add doubles your states (<code>k</code> folds ⇒ <code>2^k</code> states, <code>k</code> bits of storage). The second fold splits collective wobble into separate <strong>prime-frequency oscillators</strong> running at rates <code>log 2, log 3, log 5, …</code>. Because <code>log 3 / log 2</code> is irrational (proved straight from <code>3 ∤ 2</code>!), all the prime oscillators line up at <em>exactly one instant</em> (<code>t = 0</code>) and never repeat the exact same global state again.</p>
@@ -578,11 +578,11 @@
   </ul>
   <div class="two-col">
     <div class="analogy-box">
-      <div class="mini">Aviation Analogy</div>
-      Think of engines with slightly different, irrational RPM ratios — the prop tips sync up perfectly once at engine start and never line up the exact same way again, even though each propeller spins smoothly forever.
+      <div class="mini">Everyday Analogy</div>
+      Two oscillators spinning at an irrational frequency ratio (<code>log 3 / log 2</code>) line up perfectly once at <code>t = 0</code> and never hit the exact same combined phase again, even though each spins smoothly forever.
     </div>
     <div class="analogy-box">
-      <div class="mini">Medical Analogy</div>
+      <div class="mini">Biology Analogy</div>
       A feverish, hyper-kinetic protein (hot side) stays unfolded in a soup of conformations; cool it below its transition point (cold side) and distinct stable secondary domains lock into place.
     </div>
   </div>
@@ -598,11 +598,11 @@
   <p><strong>The killer twist:</strong> a <em>reversible</em> step (a 1-to-1 reshuffling) changes entropy by <strong>zero</strong> (<code>ΔH = 0</code>). So if a high-dimensional wavepulse wants to cross into another domain carrying <code>m</code> bits, collapsing all <code>m</code> bits directly is massively wasteful. Collapsing only a tiny <code>b</code>-bit anchor while letting the remaining <code>m − b</code> bits glide reversibly saves <strong><code>(m − b) · k_B T ln 2</code></strong> every single time!</p>
   <div class="two-col">
     <div class="analogy-box">
-      <div class="mini">Aviation Analogy</div>
-      Speedbrakes burn energy (heat); gliding clean preserves it. You only pop the speedbrakes to hit a waypoint switch — you don’t dump all your kinetic energy into heat at every mile of cruise.
+      <div class="mini">Everyday Analogy</div>
+      Frictionless coasting preserves energy; braking dumps it as heat. You only tap the brakes when you need to lock in a discrete stop — you don’t burn all your kinetic energy into heat on every step in between.
     </div>
     <div class="analogy-box">
-      <div class="mini">Medical Analogy</div>
+      <div class="mini">Biology Analogy</div>
       <strong>Na⁺/K⁺-ATPase!</strong> Passive ion diffusion through an open channel costs zero ATP, but <em>resetting</em> the neuron back to resting potential burns ATP every firing cycle. That’s our <em>anchor-reset upkeep rate</em> (≥ <code>b kT ln 2</code> per tick).
     </div>
   </div>
@@ -648,15 +648,15 @@
   <ul>
     <li><strong>Two-way entanglement:</strong> the substrate signal nudges the anchor — and flipping the anchor <em>switches which reversible law</em> (<code>U₀ → U₁</code>) runs on the substrate! Neither side can be predicted on its own.</li>
     <li><strong>Silent cruising between ticks:</strong> inside the deadband, the anchor records <code>0</code> ticks while the substrate runs arbitrary reversible subroutines (<code>programmable_metatime_decoupling</code>).</li>
-    <li><strong>Black-box flight recorder:</strong> appending <code>(silentDuration, oldAnchor)</code> to an unread history tape <em>only when the anchor ticks</em> makes the whole system 100% lossless (<code>InjectiveWhole</code>) with an intrinsic forward arrow (<code>HasIntrinsicForwardArrow</code>) — tape length equals tick count exactly!</li>
+    <li><strong>Append-only history tape:</strong> appending <code>(silentDuration, oldAnchor)</code> to an unread history tape <em>only when the anchor ticks</em> makes the whole system 100% lossless (<code>InjectiveWhole</code>) with an intrinsic forward arrow (<code>HasIntrinsicForwardArrow</code>) — tape length equals tick count exactly!</li>
   </ul>
   <div class="two-col">
     <div class="analogy-box">
-      <div class="mini">Aviation Analogy</div>
-      A guarded cockpit mode switch (e.g., <em>NAV</em> vs. <em>TRK</em>) remembers its latch state and flips the entire upstream fly-by-wire control law. Meanwhile the FDR logs <strong>events</strong> on the tape — silent cruise burns zero ticks.
+      <div class="mini">Everyday Analogy</div>
+      A thermostat or toggle switch with a deadband remembers which threshold it crossed last and flips which upstream rule runs. The event log only writes an entry on actual switches — silent idle time adds zero ticks.
     </div>
     <div class="analogy-box">
-      <div class="mini">Medical Analogy</div>
+      <div class="mini">Biology Analogy</div>
       <strong>Voltage-gated Na⁺ channels</strong> have hysteresis (open/closed/inactivated). You can’t tell what a channel will do from membrane voltage alone — you need its recent history!
     </div>
   </div>
@@ -672,11 +672,11 @@
   <p>Now place one independent <code>EntangledAnchorMachine</code> at every spatial site (<code>LocalAnchorNetwork</code>). That breaks the old bottleneck where every point in the universe ticked in lockstep: in our concrete 2-site proof, at the exact same metatime step <code>t = 1</code>, site <code>false</code> registers <strong>1 tick</strong> (and pays heat) while site <code>true</code> registers <strong>0 ticks</strong> (still cruising silently) — genuine <strong>differential proper time</strong> and spatially varying heat!</p>
   <div class="two-col">
     <div class="analogy-box">
-      <div class="mini">Aviation Analogy</div>
-      An avionics data bus: the radar tracks millions of echoes, collapses a target cue to a small packet, sends it over a low-bandwidth wire, and the cockpit display expands it back into a full tactical picture. Two aircraft on different routes log different flight hours.
+      <div class="mini">Everyday Analogy</div>
+      A data bridge compresses a rich local state into a small packet across a narrow channel, then expands it back into full detail on the other side. Two independent clocks running different routines accumulate different event counts.
     </div>
     <div class="analogy-box">
-      <div class="mini">Medical Analogy</div>
+      <div class="mini">Biology Analogy</div>
       The <strong>neuromuscular junction</strong>: a huge upstream cortical plan collapses to a packet of ACh across the synaptic cleft, which then expands into a whole-muscle reversible contraction wave. Different organs run on different metabolic clocks.
     </div>
   </div>
@@ -695,8 +695,8 @@
   </ul>
   <p>Then, in <code>D ≥ 3</code> (so <code>3+1</code> works), we prove Ted Jacobson’s classic 1995 equivalence: demanding the simple heat law <strong><code>δQ = T_U · η · δA</code></strong> (Clausius) on every local Rindler horizon is mathematically <strong>if-and-only-if</strong> Einstein’s field equation <strong><code>G + Λ g = 8π G_N T</code></strong> with Newton’s constant <code>G_N = 1/(4ħη)</code>.</p>
   <div class="analogy-box" style="margin-top:4pt;">
-    <div class="mini">Pilot + Medic Sanity Check</div>
-    Why isn’t the world 2D or 5D? In 4+ space dimensions, planets can’t hold stable circular orbits (they spiral straight in or escape) and hydrogen atoms collapse. In 3D, orbits are valleys — just like a stable aircraft trimmed in positive static stability, or a homeostatic feedback loop that returns to setpoint instead of blowing up.
+    <div class="mini">Physical Sanity Check</div>
+    Why isn’t the world 2D or 5D? In 4+ space dimensions, planets can’t hold stable circular orbits (they spiral straight in or escape) and hydrogen atoms collapse. In 3D, orbits are valleys — like a marble resting at the bottom of a bowl, or a homeostatic feedback loop that returns to setpoint instead of running away.
   </div>
   <div class="lean-line"><strong>Proved in Lean:</strong> <code>ehrenfest_stability_iff_lt_four</code> · <code>dim_three_of_escape_and_stability</code> · <code>nine_fourths_matching_dim_eq_three</code> · <code>symm_eq_smul_minkowski_of_null_vanish</code> · <code>clausius_iff_einstein_standard</code></div>
 </div>
@@ -741,7 +741,7 @@
     <circle cx="144" cy="39" r="3.4" fill="#1d3a57" stroke="#ffffff" stroke-width="0.9"/>
     <!-- Leader line to local SA bubble callout -->
     <line x1="126" y1="49" x2="94" y2="41" stroke="#9e6b21" stroke-width="1"/>
-    <text x="53" y="38" fill="#8a5610" font-size="6.4" font-weight="bold" text-anchor="middle" font-family="Helvetica">Local SA bubble</text>
+    <text x="53" y="38" fill="#8a5610" font-size="6.4" font-weight="bold" text-anchor="middle" font-family="Helvetica">Local bubble</text>
     <text x="53" y="46" fill="#6b7280" font-size="5.6" text-anchor="middle" font-family="Helvetica">k = m (small radius)</text>
     <text x="53" y="54" fill="#6b7280" font-size="5.4" text-anchor="middle" font-family="Helvetica">bridges local crust records</text>
 
@@ -805,7 +805,7 @@
     <text x="357" y="88" fill="#374151" font-size="6.4" font-weight="bold" text-anchor="middle" font-family="Helvetica" transform="rotate(-90 357 88)">Heat floor</text>
     <text x="506" y="172" fill="#4b5563" font-size="6.1" text-anchor="middle" font-family="Helvetica">Finite higher-D (b &lt; m &lt; ∞) beats both crust collapse and ∞-D inflation</text>
   </svg>
-  <div class="fig-cap"><strong>Figure 3.</strong> Stratified sphere &amp; Goldilocks cost curve (<code>S3</code>, <code>S5</code>): translating between incompatible 3D crust domains lifts through a finite higher-D <strong>SA bubble</strong> (<code>k = m</code>) — avoiding both Landauer erasure on the crust and unbounded upkeep at <code>∞</code>.</div>
+  <div class="fig-cap"><strong>Figure 3.</strong> Stratified sphere &amp; Goldilocks cost curve (<code>S3</code>, <code>S5</code>): translating between incompatible 3D crust domains lifts through a finite higher-D <strong>local bubble</strong> (<code>k = m</code>) — avoiding both Landauer erasure on the crust and unbounded upkeep at <code>∞</code>.</div>
 </div>
 
 <!-- ==================== CHAPTER 7 RIVAL TABLE ==================== -->
@@ -928,12 +928,12 @@
   <div class="fig-cap"><strong>Figure 4.</strong> Scorecard of the six candidate unification regimes in <code>S7_DimensionalClassification.lean</code>.</div>
 </div>
 
-<!-- ==================== DEBRIEF & GLOSSARY ==================== -->
+<!-- ==================== SUMMARY & GLOSSARY ==================== -->
 <div class="pb"></div>
-<div class="eyebrow">Section 5 · Flight-Test Debrief</div>
+<div class="eyebrow">Section 5 · Honest Summary</div>
 <h2>What Is Actually Proved vs. What Is Still Open</h2>
 
-<p>Any serious test report separates <em>proven envelope</em> from <em>untested corners</em>. Here’s the straight answer on whether we have a finished “Theory of Everything” yet: <strong>no — we have the machine-checked architectural skeleton, and the remaining gaps are crystal clear.</strong></p>
+<p>Any honest write-up separates <em>what is mathematically proved</em> from <em>what remains open</em>. Here’s the straight answer on whether we have a finished “Theory of Everything” yet: <strong>no — we have the machine-checked architectural skeleton, and the remaining gaps are crystal clear.</strong></p>
 
 <div class="two-col">
   <div class="callout green">
@@ -944,7 +944,7 @@
       <li>Second fold ⇒ exponential <code>2^k</code> ladder, prime-torus non-repetition, and Bost–Connes hot/cold split at <code>β = 1</code>.</li>
       <li>Reversible glide costs <code>ΔH = 0</code>; minimal <code>b</code>-bit anchor beats full <code>m</code>-bit collapse by <code>(m−b) kT ln 2</code>.</li>
       <li><code>n</code>-latch hysteresis forces <code>≥ 2^n</code> states (no fixed equation suffices).</li>
-      <li>Two-way anchor⇄substrate entanglement, silent subroutines, tick-only flight recorder tape, and 4-domain reversible translation.</li>
+      <li>Two-way anchor⇄substrate entanglement, silent subroutines, tick-only history tape, and 4-domain reversible translation.</li>
       <li>Two independent sites tick differently at the same metatime step (local proper time &amp; heat).</li>
       <li>Two independent routes lock <code>d = 3</code>, and <code>Clausius ⇔ Einstein</code> holds with <code>G_N = 1/(4ħη)</code>.</li>
       <li>5 rival dimensional regimes hit formal obstructions.</li>

@@ -166,7 +166,7 @@ equation:
   combines `incompatible_low_dim_needs_higher_dim_translator`, `dimensional_compression_heat_floor`,
   and `goldilocks_translator_dimension`: no direct crust-to-crust map exists, every crust-width
   bridge (`k ≤ b`) merges states and burns `(m − k) k_B T ln 2 > 0`, a **finite** higher-D
-  "SA bubble" (`W := Fin m → Bool`, `b < m < ∞`) translates losslessly at `ΔH = 0` while uniquely
+  higher-dimensional local bubble (`W := Fin m → Bool`, `b < m < ∞`) translates losslessly at `ΔH = 0` while uniquely
   minimizing `totalBridgeFloor`, and inflating an active mediator toward `∞` incurs unbounded
   upkeep.
 - `LocalAnchorNetwork` assigns a site-dependent `EntangledAnchorMachine (A p) (W p) (Drive p)` to
@@ -232,7 +232,7 @@ Honest separation between what is proved here and what remains open:
 
 ---
 
-## 9.5. Interpretive Horizon: Intelligence as a Local SA Bubble and Game-Theoretic Contests
+## 9.5. Interpretive Horizon: Intelligence as a Local Bubble and Game-Theoretic Contests
 
 *Explicitly outside the machine-checked theorems in `S0`–`S7`; recorded here as the broader
 conceptual lens motivating the companion repositories:*
@@ -240,10 +240,10 @@ conceptual lens motivating the companion repositories:*
 1. **Oscillators, incompatible records, and finite bridges:** Because an underlying substrate of
    incommensurate oscillators (`S2`) projects onto incompatible low-dimensional records across
    domains, thermodynamic thrift selects **small, finite, higher-dimensional reversible bridges**
-   ("SA bubbles") bubbling slightly inward off the `3+1` crust rather than spanning the full
+   (local bubbles) dipping slightly inward off the `3+1` crust rather than spanning the full
    cosmic `∞`-D core (`S3`, `S5`).
 2. **Intelligence as an entangled local bubble:** An intelligent agent can be viewed as a small,
-   variable-dimensional SA bubble sitting interior to — and entangled with — its low-dimensional
+   variable-dimensional local bubble sitting interior to — and entangled with — its low-dimensional
    temporal ticks on the `3+1` crust. The low-D anchor registers discrete decisions and pays
    Landauer heat; the coupled higher-D interior expands reversibly to translate incompatible
    sensory, physical, and internal records between ticks.

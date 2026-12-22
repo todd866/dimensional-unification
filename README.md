@@ -5,7 +5,7 @@
 A minimal, **2,500-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **47 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
 
 > **Start here:**
-> **[Read the 8-Page Plain-English Field Guide (PDF)](docs/Dimensional_Unification_Field_Guide.pdf)** — illustrated 10-minute guide with aviation & physiology analogies, zero jargon wall, and an honest proved-vs-open debrief.
+> **[Read the 8-Page Plain-English Field Guide (PDF)](docs/Dimensional_Unification_Field_Guide.pdf)** — illustrated 10-minute guide with engineering & biology analogies, zero jargon wall, and an honest proved-vs-open summary.
 > · [Full Technical Paper (`PAPER.md`)](PAPER.md) · [Pruned Discoveries Ledger (`DISCOVERIES.md`)](DISCOVERIES.md) · [Capstone & Axiom Audit (`Capstone.lean`)](DimensionalUnification/Capstone.lean)
 
 ---
@@ -17,11 +17,11 @@ This repository does **not** claim a finished equation of everything. It proves 
 1. **Physics studies low-dimensional records** — and those records are incompatible between domains (quantum phases, thermodynamic ensembles, classical spacetime geometry).
 2. **If everything is an oscillator** (`S2`: incommensurate prime-frequency flows), low-dimensional projections lose distinctions and cannot translate directly into one another (`incompatible_low_dim_needs_higher_dim_translator`).
 3. **Translation requires lifting into higher dimensions** — the exact same geometry behind ~10k-dimensional matrix representations in modern LLMs.
-4. **Landauer thermodynamics sets a Goldilocks optimum** (`goldilocks_translator_dimension`, `crust_translation_via_finite_sa_bubble`): compressing an `m`-bit transition into a `b`-bit crust burns mandatory erasure heat `(m − k) k_B T ln 2`, while inflating an active mediator to `∞` incurs unbounded upkeep. A **finite higher-dimensional "SA bubble"** (`b < k = m < ∞`) dipping slightly inward off the `3+1` crust is the **unique thermodynamic minimum**.
+4. **Landauer thermodynamics sets a Goldilocks optimum** (`goldilocks_translator_dimension`, `crust_translation_via_finite_sa_bubble`): compressing an `m`-bit transition into a `b`-bit crust burns mandatory erasure heat `(m − k) k_B T ln 2`, while inflating an active mediator to `∞` incurs unbounded upkeep. A **finite higher-dimensional local bubble** (`b < k = m < ∞`) dipping slightly inward off the `3+1` crust is the **unique thermodynamic minimum**.
 
-![Stratified dimensional sphere with a small local SA bubble on the 3+1 crust beside the Goldilocks translator cost curve](docs/figures/stratified_sphere_goldilocks.png)
+![Stratified dimensional sphere with a small local bubble on the 3+1 crust beside the Goldilocks translator cost curve](docs/figures/stratified_sphere_goldilocks.png)
 
-> **Geometric picture — the stratified dimensional sphere.** The entire universe has an **∞-D reversible core**, surrounded by finite higher-dimensional interior layers, a **3+1 cosmic crust** where low-dimensional records and time ticks live, and a thin **2D/1D event-horizon skin** (`δQ = T_U η δA`). Local **SA bubbles** (pilot term: *situational-awareness bubbles*) are **tiny relative to the cosmic core**: they rise off a small patch of the `3+1` crust just far enough inward to bridge incompatible local records without paying Landauer erasure or hitting `∞`.
+> **Geometric picture — the stratified dimensional sphere.** The entire universe has an **∞-D reversible core**, surrounded by finite higher-dimensional interior layers, a **3+1 cosmic crust** where low-dimensional records and time ticks live, and a thin **2D/1D event-horizon skin** (`δQ = T_U η δA`). Local **higher-dimensional bubbles** are **tiny relative to the cosmic core**: they rise off a small patch of the `3+1` crust just far enough inward to bridge incompatible local records without paying Landauer erasure or hitting `∞`.
 
 ---
 
@@ -75,8 +75,8 @@ Total                       2,500 lines  Mathlib v4.36.0 only (~2.6s incremental
 
 If an oscillatory universe enforces finite higher-dimensional bridges between incompatible low-dimensional records, then **intelligence** fits naturally into the exact same geometry:
 
-- **Intelligence as a local, variable-dimensional SA bubble.** An intelligent system sits interior to — and entangled with — its low-dimensional ticks of time on the `3+1` crust. It expands into higher-dimensional reversible space to translate incompatible sensory, physical, and internal records, while collapsing minimal ticks onto its low-D anchor.
-- **Game theory as coupled bubbles probing each other.** When two SA bubbles compete or negotiate, each crust-level action forces a response that reveals information about the hidden oscillatory structure inside the other bubble. Across repeated action–response exchanges, two high-dimensional interiors can engage in a **partially timeless geometric contest** — the formal bridge explored downstream in [`todd866/42`](https://github.com/todd866/42).
+- **Intelligence as a local, variable-dimensional bubble.** An intelligent system sits interior to — and entangled with — its low-dimensional ticks of time on the `3+1` crust. It expands into higher-dimensional reversible space to translate incompatible sensory, physical, and internal records, while collapsing minimal ticks onto its low-D anchor.
+- **Game theory as coupled bubbles probing each other.** When two local bubbles compete or negotiate, each crust-level action forces a response that reveals information about the hidden oscillatory structure inside the other bubble. Across repeated action–response exchanges, two high-dimensional interiors can engage in a **partially timeless geometric contest** — the formal bridge explored downstream in [`todd866/42`](https://github.com/todd866/42).
 
 ---
 
