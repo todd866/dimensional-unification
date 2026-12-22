@@ -7,7 +7,7 @@
 > Ian Todd, 22 December 2026
 
 The core is **556 lines** of **Lean 4** that use nothing but Mathlib, with no `sorry` and no custom axioms. It is **one theorem with
-named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **9,407 lines**. It is distilled
+named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **9,683 lines**. It is distilled
 from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths). It is not a finished unification: the assumptions that are
 left are listed below, and some of them carry a lot.
 
@@ -16,25 +16,35 @@ left are listed below, and some of them carry a lot.
 
 | Part | Lines | What it is |
 |---|---|---|
-| [`Thesis`](DimensionalUnification/Thesis.lean) | 79 | One record translates into another exactly when their join is no bigger |
+| [`Whole`](DimensionalUnification/Whole.lean) | 607 | The high-dimensional whole: one reversible history of all the prime modes |
+| [`Thesis`](DimensionalUnification/Thesis.lean) | 81 | One record translates into another exactly when their join is no bigger |
 | [`Core/`](DimensionalUnification/Core) | 556 | Record, heat, Einstein's equation, in one theorem |
-| [`Hangs/`](DimensionalUnification/Hangs) | 8,165 | What derives an assumption of the core, or follows from it |
+| [`Hangs/`](DimensionalUnification/Hangs) | 8,439 | What derives an assumption of the core, or follows from it |
 | [`Chapters/`](Chapters) | 2,953 | Earlier results that the core does not use. Not part of the spine |
 | [`domains/`](domains/README.md) | 842 | Science modules, built on the chapters |
 
 ---
 
-## The Thesis as a Theorem
+## The Whole, and the Thesis as a Theorem About It
 
-In [`Thesis.lean`](DimensionalUnification/Thesis.lean), one system produces two records, and their *join* is the set of pairs of
-readings that occur together, the smallest system that produces both.
+The whole comes first. In [`Whole.lean`](DimensionalUnification/Whole.lean) it is one reversible history of infinitely many
+oscillators, one for each prime. It never repeats, and it has no clock, position or metric. A record sees a few of its modes, each
+to some resolution of `N` steps to a turn. [`WholeJoin.lean`](DimensionalUnification/Hangs/WholeJoin.lean) proves the thesis for
+it:
 
-- **One record translates into another exactly when the join is no bigger than the record** (`translates_iff_join_card`). When it
-  does not translate, what joins the two is bigger than the record, and no map between the records replaces it.
-- **Dimensions add for independent records.** Two three-dimensional records with `N³` readings each need a system with at least
-  `N⁶` states (`two_records_need_six`).
+- **Records do not translate.** Two records that see different modes meet every pair of readings, however late in the history
+  (`every_pair`). So no rule gives one from the other (`never_translates`).
+- **The join is bigger than the records.** Whatever produces two three-dimensional records of different modes has at least `N⁶`
+  states (`two_records_need_six`).
+- **Nothing finite stands in for the whole.** For every finite system there is a finite record of the whole that it cannot
+  reproduce (`no_finite_stand_in`).
 
-This is counting. That the records of physics are of this kind is the claim, and is not proved here.
+[`Thesis.lean`](DimensionalUnification/Thesis.lean) has the exact statement for any system with finitely many states. The *join* of
+two records is the set of pairs of readings that occur together, and one record translates into another exactly when the join is no
+bigger than the record (`translates_iff_join_card`).
+
+That the records of physics see different modes of such a whole is the claim, and is not proved here. The core below does not yet
+start from the whole.
 
 ---
 
@@ -131,6 +141,11 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   (`Rule.eq_focusing`). Then Einstein's equation holds exactly when nothing is wasted (`Reads.einstein_iff_nothing_wasted`). About area
   it needs only one crossing that registers something and adds area, which makes gravity attract. The strength of gravity is left
   free. That a crossing registers what it reads from the curvature is still assumed.
+- `WholeReadings`: area and registration, joined in the whole. They are not tied to each other. Each is read off one whole of any
+  size: it adds over independent doings, and never falls when the whole's energy grows. A whole has only one such reading, up to a
+  factor (`one_reading`), so area counts what is registered, with one constant at every horizon (`OneWhole.area_counts`). For the
+  prime modes that one reading is `log n` (`prime_whole`). This is as strong as `area_counts`, not weaker (`of_registers`). Why area is
+  a reading of the whole is still assumed.
 - `WholeCells`: the core asks more than it needs. If registrations come in whole cells, area cannot count them exactly unless nothing
   crosses (`exact_cells_force_vacuum`). Let area count them up to a vanishing share for large crossings, and Einstein's equation
   still holds **exactly**, if and only if the heat wasted is a vanishing share too (`einstein_iff_waste_vanishes`). Every solution in
@@ -154,6 +169,7 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   repeating (`flow_injective`), with the `log p` independent over ℚ (`log_independent`) and every finite reading dense after every label
   (`dense_reading`, Kronecker by Weyl's proof). So any finite record, read through distinct primes at any resolution, is visited in every
   combination (`visits_after`).
+- `WholeJoin`: the thesis, proved for the whole. See the top of this page.
 - `BeatTicks`: where a record's combinations come from. Not from one registration's own beats: read at one label, the three beats of two
   holders and the record are locked, so some combinations are never reached (`triangle_not_shared`). From the whole: its history visits
   every combination at one label, so the visited set shares its separations (`whole_supplies`). Open: that a visit is a registration,
