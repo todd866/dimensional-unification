@@ -6,7 +6,7 @@
 >
 > Ian Todd, 22 December 2026
 
-A minimal, **4,401-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **88 core + 18 domain = 106 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
+A minimal, **4,481-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **90 core + 18 domain = 108 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
 
 > **Start here:**
 > **[Read the 8-Page Plain-English Field Guide (PDF)](docs/Dimensional_Unification_Field_Guide.pdf)** — illustrated 10-minute guide with engineering & biology analogies, zero jargon wall, and an honest proved-vs-open summary.
@@ -26,6 +26,20 @@ This repository does **not** claim a finished equation of everything. It proves 
 ![Stratified dimensional sphere with a small local bubble on the 3+1 crust beside the Goldilocks translator cost curve](docs/figures/stratified_sphere_goldilocks.png)
 
 > **Geometric picture — the stratified dimensional sphere.** The entire universe has an **∞-D reversible core**, surrounded by finite higher-dimensional interior layers, a **3+1 cosmic crust** where low-dimensional records and time ticks live, and a thin **2D/1D event-horizon skin** (`δQ = T_U η δA`). Local **higher-dimensional bubbles** are **tiny relative to the cosmic core**: they rise off a small patch of the `3+1` crust just far enough inward to bridge incompatible local records without paying Landauer erasure or hitting `∞`.
+
+---
+
+## The Thesis as a Theorem
+
+In [`Thesis.lean`](DimensionalUnification/Thesis.lean), one system produces two records, and their *join* is the set of pairs of
+readings that occur together, the smallest system that produces both.
+
+- **One record translates into another exactly when the join is no bigger than the record** (`translates_iff_join_card`). When it
+  does not translate, what joins the two is bigger than the record, and no map between the records replaces it.
+- **Dimensions add for independent records.** Two three-dimensional records with `N³` readings each need a system with at least
+  `N⁶` states (`two_records_need_six`).
+
+This is counting. That the records of physics are of this kind is the claim, and is not proved here.
 
 ---
 
@@ -83,11 +97,12 @@ Only **Regime 6** — an entangled `3+1` hysteretic anchor coupled to a variable
 
 ---
 
-## Architecture of the 4,401-Line Spine
+## Architecture of the 4,481-Line Spine
 
 ![Dimensional Unification 8-chapter Lean 4 proof chain](docs/figures/proof_chain.png)
 
 ```text
+Thesis                         79 lines  One record translates into another iff the join is no bigger
 Core/ (Heat, Horizon, Chain)  572 lines  Record ⇒ heat ⇒ Einstein in one theorem; Mathlib only
 ─────────────────────────────────────────────────────────────────────────────────────────────
 Hangs/                        555 lines  The record's light cone; three indices; null energy; the inputs hold together
@@ -127,7 +142,7 @@ S11_FoldRelaxationAndPreds    132 lines  Dark-bulk gravitational excess (R_GL > 
                                          relaxation arch & mid-epoch living window
 Capstone.lean + root          176 lines  Capstone + master bundle + 72 #print axioms checks
 ─────────────────────────────────────────────────────────────────────────────────────────────
-Total                       4,401 lines  Mathlib v4.36.0 only (~2.7s incremental build)
+Total                       4,481 lines  Mathlib v4.36.0 only (~2.7s incremental build)
 ```
 
 ---
