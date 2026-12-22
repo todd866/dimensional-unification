@@ -2,8 +2,8 @@
   "schema_version": 1,
   "spine": {
     "files": 19,
-    "lines": 3964,
-    "axiom_checks": 84,
+    "lines": 4005,
+    "axiom_checks": 86,
     "chapters": [
       {
         "file": "DimensionalUnification/Core/Chain.lean",
@@ -23,7 +23,7 @@
       },
       {
         "file": "DimensionalUnification/Hangs/BeatTicks.lean",
-        "lines": 154
+        "lines": 195
       },
       {
         "file": "DimensionalUnification/Hangs/ChainWitness.lean",
@@ -164,7 +164,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 7790,
-    "axiom_checks": 188
+    "lean_lines": 7831,
+    "axiom_checks": 190
   }
 }
