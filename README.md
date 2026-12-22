@@ -1,6 +1,10 @@
 # Dimensional Unification
 
-**What a physics unification must look like — and why rival architectures are thermodynamically incompatible with observed reality.**
+> "[T]he measurable world is full of three-dimensional records, but all of them are produced by higher dimensional systems, and so
+> no physics unification can take place in low-dimensional space because the joins between things are high-dimensional. That's all
+> the thesis is."
+>
+> Ian Todd, 22 December 2026
 
 A minimal, **4,401-line** machine-checked **Lean 4** formalization (Mathlib `v4.36.0` only, **88 core + 18 domain = 106 audited `#print axioms` checks**, zero `sorry`, zero custom axioms) distilled from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths).
 

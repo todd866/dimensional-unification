@@ -6,6 +6,12 @@
 
 ## Abstract
 
+> "[T]he measurable world is full of three-dimensional records, but all of them are produced by higher dimensional systems, and so
+> no physics unification can take place in low-dimensional space because the joins between things are high-dimensional. That's all
+> the thesis is."
+>
+> Ian Todd, 22 December 2026
+
 This work proves **what a physically viable unification architecture must look like** — and why
 competing unification attempts are **thermodynamically incompatible** with observed reality.
 
