@@ -22,7 +22,9 @@ shows that this does not matter: the record is made all the same, exactly. No ju
 record when `p q` is. Whether there is a record depends on which modes are counted as separate parts, and the whole has no such
 division of its own (premise 17: "no central clock, so no separate parts").
 
-**Not shown.** What picks the parts. The history does not: it keeps every alignment and makes none.
+**What picks the parts.** Not the history: it keeps every alignment and makes none. If energy is never negative, the primes are the parts
+(`ForwardOnly.parts_are_primes`), and `p q` is not one. An exact alignment is then a limit that the whole comes near and does not reach
+(`ForwardOnly.never_aligned`).
 -/
 
 namespace DimensionalUnification.RecordIsAlignment
