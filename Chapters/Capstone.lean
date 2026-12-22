@@ -32,7 +32,7 @@ theorem dimensional_unification_capstone :
     ((∃ M : EntangledAnchorMachine Bool Bool Bool,
         (¬ ∃ F : Bool → Bool, ∀ a w : Bool, (M.jointStep (a, w)).1 = F a) ∧
         (¬ ∃ G : Bool → Bool, ∀ a w : Bool, (M.jointStep (a, w)).2 = G w))) ∧
-    -- Ch 6: The record's count at `9/4` gives d = 3
+    -- Ch 6: `d = w/(3 - w)` gives `d = 3` at `w = 9/4`
     (∀ d : ℕ, ((d : ℝ) = ((9 : ℝ) / 4) / (3 - (9 : ℝ) / 4)) ↔ d = 3) :=
   ⟨fun _ _ W => finite_injective_whole_no_arrow W,
    first_fold_creates_metatime.2,
@@ -42,7 +42,7 @@ theorem dimensional_unification_capstone :
 
 /-- Master bundle covering Chapters 0–8: infinite whole necessity, first-fold metatime,
 prime flow and Bost–Connes transition, Goldilocks finite higher-dimensional translator,
-bidirectional anchor–substrate entanglement, differential proper time, `d = 3` from the record's count,
+bidirectional anchor–substrate entanglement, differential proper time, `d = 3` at the exponent `9/4`,
 and explicit incompatible-projection bridge witness. -/
 theorem dimensional_unification_master
     {bath : ThermalBath} {b m : ℕ} {α : ℝ}
@@ -79,7 +79,7 @@ theorem dimensional_unification_master
      N.localTickCount cfg true 1 = 0 ∧
      N.localHeatFloor bath b cfg true 1 < N.localHeatFloor bath b cfg false 1 ∧
      N.dilatedWhole.HasIntrinsicForwardArrow) ∧
-    -- Ch 6: The record's count at `9/4` gives d = 3
+    -- Ch 6: `d = w/(3 - w)` gives `d = 3` at `w = 9/4`
     (∀ d : ℕ, ((d : ℝ) = ((9 : ℝ) / 4) / (3 - (9 : ℝ) / 4)) ↔ d = 3) ∧
     -- Ch 8: Explicit 2-bit incompatible-projection witness has no direct 1-bit translator
     (¬ ∃ τ : Bool → Bool, ∀ x : Fin 2 → Bool, τ (x 0) = xor (x 0) (x 1)) := by

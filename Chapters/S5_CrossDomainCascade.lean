@@ -80,8 +80,8 @@ theorem pipeline3_translates_signal {W₁ A₁₂ W₂ A₂₃ W₃ A₃₄ W₄
       (pipeline3Equiv S₁₂ S₂₃ S₃₄ (w₁', w₂, w₃, w₄)).2.2.2 :=
   h₃₄ _ _ (h₂₃ _ _ h₁₂)
 
-/-- **Incompatible low-dimensional records do not translate, and a space as large as the joint one translates reversibly.** How
-large a space is needed is `Thesis.translates_iff_join_card`: the join of the two records.
+/-- **Incompatible low-dimensional records do not translate, and a space as large as the joint one translates reversibly.** A space
+that produces both records is at least as large as their join (`Thesis.join_le`).
 
 If two low-dimensional record spaces `R₁, R₂` are strictly smaller than the `2^n`-state joint
 reality (`|R₁| < 2^n`, `|R₂| < 2^n`) and incompatible (`∃ x₁ x₂, π₁ x₁ = π₁ x₂ ∧ π₂ x₁ ≠ π₂ x₂`),

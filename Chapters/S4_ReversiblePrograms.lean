@@ -251,8 +251,8 @@ theorem closed_hold_zero_ticks_preserves_state {θ_lo θ_hi : ℝ} {xs : List �
          by change ((latchProg θ_lo θ_hi b₀).runFrom b₀ xs).2 = List.replicate xs.length b₀; rw [hrun],
          regTicks_eq_zero_of_allHold hhold⟩
 
-/-- **A switch pays for the uncertainty that it overwrites**: `k_B T` times the entropy that the latch has for the drive before the
-switch. For a drive that can read the latch this entropy, and the floor, are zero. -/
+/-- **A switch pays for the uncertainty that it overwrites**: at least `k_B T` times the entropy of the latch before the switch. If
+the drive can read the latch, only the entropy that its reading leaves counts (`SecondLaw.overwrite_heat_floor`). -/
 theorem switch_heat_ge_overwritten {bath : ThermalBath} (b : Bool) (proc : ThermodynamicProcess (Fin 1 → Bool) bath)
     (hfinal : proc.final = ProbDist.pointMass (fun _ => b)) : bath.kT * shannonEntropy proc.initial ≤ proc.heat := by
   have h := proc.second_law

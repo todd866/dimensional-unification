@@ -5,16 +5,16 @@ import DimensionalUnification.Hangs.Einstein
 
 The core takes `T_U = ħκ/2π` as given. Here it follows from two statements about the vacuum near the horizon:
 
-* its correlations depend on two events only through the interval between them, and grow without bound as the two come close to
-  being light-like apart (`IsVacuum`), and
+* its correlations depend on two events only through the interval between them. They are an analytic function of it except at
+  time-like separation, and they grow without bound as the two come close to being light-like apart (`IsVacuum`), and
 * "thermal along a flow" means the KMS condition (`IsThermal`): the correlations continue to imaginary times, and moving one
   event by the imaginary time `ħ/kT` exchanges the two.
 
 `orbit` is the path of the boost that keeps its distance `ρ` from the horizon, with the boost's strength `κ`.
 
 * `interval_orbit`: the interval between two of its points is `2ρ²(1 - cosh κ(s - t))`, which has the imaginary period `2π/κ`.
-* `thermal_of_interval`: so **any** correlations that are a function of the interval are thermal along the boost at `ħκ/2π`,
-  whatever the function and whatever the distance.
+* `thermal_of_interval`: so correlations that are **any** such analytic function of the interval are thermal along the boost at
+  `ħκ/2π`, whatever the function and whatever the distance.
 * `temperature_unique`: the correlations of a vacuum are thermal along the boost at `ħκ/2π` and at no other temperature. Nothing
   is asked about the field, its mass or the dimension.
 * `bath_unique`: the bath used in `Hangs/Einstein.lean` is the only one at which the vacuum is thermal.

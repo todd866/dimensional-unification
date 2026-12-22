@@ -402,7 +402,7 @@ def readBy (sync : ∀ X, T = L X) : Together.ReadBy T L fun p => Real.exp (2 * 
     rw [← (frame p).orthonormal] at h
     exact h
 
-theorem readBy_metric (sync : 0 < T ∧ ∀ X, T = L X) : (readBy sync.2).metric sync = metric (m + 1) :=
+theorem readBy_metric (sync : ∀ X, T = L X) (pos : 0 < T ∧ ∀ X, 0 < L X) : (readBy sync).metric pos = metric (m + 1) :=
   Metric.ext_g (Matrix.ext fun _ _ => Subtype.ext (funext fun _ => rfl))
 
 end Record
@@ -426,12 +426,12 @@ is `η` times area. -/
 def premises : Together.Premises m where
   toSyncRecord := R
   g p := Real.exp (2 * p 0) • minkowskiMatrix (m + 1)
-  reads := readBy R.synchronised.2
+  reads := readBy R.synchronised
   φ := field (strength K)
   U := potential (m + 1) (strength K)
   smooth := smooth_potential (m + 1) (strength K)
   obeys := by
-    rw [readBy_metric R.synchronised]
+    rw [readBy_metric R.synchronised R.positive]
     exact wave_field (strength_pos K (by omega)).ne'
   ħ := K.ħ
   ħ_pos := K.ħ_pos
@@ -444,7 +444,7 @@ def premises : Together.Premises m where
   registered := registered K.η_pos (m - 1)
 
 /-- With these premises both sides of `Together.Premises.einstein` are true, and heat crosses every horizon. A thermal record
-absorbs it, so finite exchanges that waste nothing approach it (`Together.Premises.reversible`). -/
+absorbs it, so finite exchanges approach it with as little waste as we like (`Together.Premises.reversible`). -/
 theorem premises_hold (p k : Vec (m + 1)) (hk : IsNull k) :
     FirstLaw.Absorbed ((premises R hm K).bath p) ((premises R hm K).heat p k) (K.η * (premises R hm K).area p k) ∧
       0 < (premises R hm K).heat p k := by
@@ -472,8 +472,11 @@ theorem premises_hold (p k : Vec (m + 1)) (hk : IsNull k) :
     have e2 := (premises R hm K).matter.energy_eq p hk
     change 0 < K.κ p * (k ⬝ᵥ ((premises R hm K).spacetime.That p *ᵥ k))
     change 0 < K.κ p * K.c * (k ⬝ᵥ ((expanding (m + 1) (strength_pos K hd).ne').spacetime.That p *ᵥ k)) at h
+    -- the record is synchronised, so its directions are the frame as they stand
+    have hE : ((premises R hm K).matter.frame p).E = ((expanding (m + 1) (strength_pos K hd).ne').frame p).E :=
+      (premises R hm K).reads.axes_of_sync R.positive.1.ne' R.synchronised p
     rw [e1] at h
-    rw [e2]
+    rw [e2, hE]
     exact mul_pos (K.κ_pos p) (pos_of_mul_pos_right h (mul_pos (K.κ_pos p) K.c_pos).le)
 
 /-- **Two prime modes, and the universe that their record reads.** The holders are the modes `2` and `3`, and the record is that of

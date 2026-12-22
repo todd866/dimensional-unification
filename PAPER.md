@@ -141,9 +141,11 @@ equation:
   `C`, depth `n = C` breaks every `≤ C`-state realization (`C < 2^C`).
 - `closed_hold_zero_ticks_preserves_state` vs. `open_hysteresis_cycle_ticks_and_heat`: deadband
   holds preserve state with `0` ticks; open high/hold/low/hold cycles emit `2` ticks and visit both
-  states. A switch pays at least `k_B T` times the entropy that the latch has for the drive before
-  it (`switch_heat_ge_overwritten`). So the cycle pays `≥ 2 k_B T ln 2` when neither switch can
-  predict the bit that it overwrites. A drive that can read the latch has no floor.
+  states. A switch pays at least `k_B T` times the entropy of the latch before it
+  (`switch_heat_ge_overwritten`). So the cycle pays `≥ 2 k_B T ln 2` when neither switch can
+  predict the bit that it overwrites. If the drive can read the latch, only the entropy that its
+  reading leaves counts (`SecondLaw.overwrite_heat_floor`). A drive that holds a copy of the bit has
+  no floor (`SecondLaw.reset_with_source_is_free`).
 - `EntangledAnchorMachine`: anchor state `a : A` selects/reprograms the upstream reversible
   bijection `subStep a : W ≃ W`, while `obs w'` feeds back into `anchorStep a (obs w')`.
   - `programmable_metatime_decoupling`: for every `k : ℕ`, runs `k` silent reversible steps
@@ -169,9 +171,9 @@ equation:
   (`∃ x₁ x₂, π₁ x₁ = π₁ x₂ ∧ π₂ x₁ ≠ π₂ x₂`), then no direct map `R₁ → R₂` translates `π₁` into
   `π₂` and both projections merge distinct states — whereas any higher-dimensional space `W` with
   `2^n ≤ |W|` supports a lossless embedding, exact decoding into `R₂`, and zero-erasure (`ΔH = 0`)
-  transport under every `WavepulseStage` bijection. How large the translator has to be is
-  `Thesis.translates_iff_join_card`: one record translates into another exactly when their join is
-  no bigger than the record.
+  transport under every `WavepulseStage` bijection. The translator has to be at least as large as the
+  join of the two records (`Thesis.join_le`), and one record translates into the other directly exactly
+  when that join is no bigger than the record (`Thesis.translates_iff_join_card`).
 - `crust_translation_via_finite_sa_bubble`: geometrically, the ontology forms a **stratified
   dimensional sphere** — an `∞`-D reversible core, finite higher-D interior layers, a `3+1` crust
   where incompatible low-D domain records live, and a `2D/1D` outer horizon skin. This theorem
@@ -219,13 +221,13 @@ Einstein's field equation `R − ½(tr_G R) G + Λ G = 8π G_N T` holds with `G_
 
 ### 7.1. From prime modes to Einstein's equation (`Hangs/Together`)
 
-That theorem is about a symmetric matrix at each point. It takes the second law, the focusing of
-light, the Bianchi identity, the conservation of energy and the Unruh temperature as given. In
-`Hangs/` each of these is a theorem:
+The core's theorem, `einstein_iff_nothing_wasted`, rests on that equivalence. It is about a symmetric
+matrix at each point, and it takes the second law, the focusing of light, the Bianchi identity, the
+conservation of energy and the Unruh temperature as given. In `Hangs/` each of these is a theorem:
 
 - **The second law (`SecondLaw`, `QuasiStatic`).** Let any bijection act on a finite record and a
-  finite bath that starts in its Gibbs state. The heat is then exactly `k_B T` times the entropy that
-  the record loses, plus `k_B T` times what is left in the bath: its distance from equilibrium and
+  finite bath, which starts in its Gibbs state and uncorrelated with the record. The heat is then
+  exactly `k_B T` times the entropy that the record loses, plus `k_B T` times what is left in the bath: its distance from equilibrium and
   its correlation with the record (`heat_balance`). Both are nonnegative. No finite bath clears a
   record for the first term alone (`second_law_strict`), and finite baths come as close to it as we
   like (`floor_is_the_limit`).
@@ -238,15 +240,18 @@ light, the Bianchi identity, the conservation of energy and the Unruh temperatur
   and its Ricci tensor focuses light.
 - **Matter (`Matter`).** A scalar field that obeys its wave equation has a conserved stress tensor,
   and the energy it sends across a horizon is never negative.
-- **Temperature (`Unruh`).** A vacuum's correlations depend on the interval alone, and grow without
-  bound towards the light cone. They are thermal along a boost of strength `κ` at `ħκ/2π` and at no
-  other temperature, whatever the field, its mass or the dimension (`temperature_unique`).
-- **Area (`AreaCount`).** A count of what is registered that adds over parts and has no special place
-  is `η` times area. As a patch of horizon shrinks, the energy through it and the area it gains fall
+- **Temperature (`Unruh`).** Let a vacuum's correlations be a function of the interval alone, analytic
+  except at time-like separation, that grows without bound towards the light cone. They are thermal
+  along a boost of strength `κ` at `ħκ/2π` and at no other temperature, whatever the field, its mass
+  or the dimension (`temperature_unique`).
+- **Area (`AreaCount`).** A count of what is registered that adds over parts, is finite on bounded parts
+  and not zero, and has no special place is `η` times area. As a patch of horizon shrinks, the energy through it and the area it gains fall
   in the same proportion.
-- **The metric (`RecordCone`, `Together`).** A field that a synchronised record reads as its interval
-  is a metric: symmetric, invertible, with one direction of time and one of space for each direction
-  of the record.
+- **The shape of the metric (`RecordCone`, `Together`).** A record reads a field as its interval when the
+  interval is quadratic, does not tell a phase from its reverse, and makes a full turn of the record
+  light-like. The field is then a metric, with one direction of time and one of space for each direction
+  of the record. This asks exactly for a smooth metric of that shape (`readBy_iff`). So that there is a
+  metric is assumed, and what the record gives is the number of its directions.
 - **Three directions (`PrimePairs`, `ThreeSlots`).** Two prime modes come back into exact phase, and
   three never do, because factorisation into primes is unique (`no_triple_aligns`). So a registration
   whose holders are prime modes in one exact phase has two holders. The record is the third party,
@@ -254,17 +259,18 @@ light, the Bianchi identity, the conservation of energy and the Unruh temperatur
   (`nine_fourths_of_primes`). The record is given one direction for each index.
 
 `Together.Premises.einstein_of_primes` is the result. A registration between prime modes in one exact
-phase has two holders and three indices. Its record, synchronised, holds `n^(9/4)` registrations, and
-the field it reads is a metric with signature `− + + +`. Then, at every null crossing, a record in its
+phase has two holders and three indices. Let its record be synchronised and write every phase that its
+counts pass through. It holds `n^(9/4)` registrations, and the field it reads is a metric with
+signature `− + + +`. Then, at every null crossing, a record in its
 thermal state takes in the energy `δQ` that crosses while its entropy rises by `η δA`, to leading order
 in the size of the patch, **exactly when** that metric obeys Einstein's equation, with one `Λ` and
 `G_N = 1/(4ħη)`. No premise names three, four or `9/4`. The number put in is two: an index passes
 between two parties. Without the prime modes the equivalence holds for a record with any number
 `m ≥ 2` of directions, in `m + 1` dimensions, and the record holds `n^(m²/(m+1))` registrations
-(`Premises.einstein`).
+(`Premises.einstein`). Synchronisation is used for that number only.
 
-Nothing is asked about waste. The same crossings are limits of finite exchanges, each clearing a record
-of entropy `η δA` with the heat `δQ`, that waste nothing (`Premises.reversible`). Where the equation
+Nothing is asked about waste. The same crossings are limits of finite exchanges, each clearing a record.
+Its entropy tends to `η δA`, the heat to `δQ` and the waste to zero (`Premises.reversible`). Where the equation
 fails, waste measures by how much: on a patch of size `c`, a finite exchange that matches heat and area
 exactly wastes `T_U η c (8πG_N T − R)(k, k)` (`waste_is_the_defect`).
 
@@ -288,7 +294,7 @@ energy that crosses goes into it (`δQ`), and its entropy rises by what is regis
 | **2. Compact extra dimensions** | Kaluza–Klein (`4+1`), strings (`4+6`) | **Do not help** | Read at any finite resolution they fail some bank of latches, as plain `3+1` does (`finite_resolution_fails`). Below `1/R_c` they add no mode (`compact_adds_no_mode`). With four or more directions to orbit in, no circular orbit is stable (`compactified_dim_dilemma`) |
 | **3. A finite lossless whole** | Finite reversible automaton | **Fails** | It returns, so it has no arrow (`finite_injective_whole_no_arrow`, `finite_bijection_periodic`) |
 | **4. A reversible whole** | Unitary whole with no anchor | **No arrow of its own** | `bijective_no_intrinsic_arrow`. It is not ruled out: every lossless whole with an arrow is a part of a reversible one (`arrow_of_a_part`) |
-| **5. Direct `m`-bit collapse** | Fully dissipative interface | **Costs more** | Its floor is higher by `(m − b) k_B T ln 2` than that of a `b`-bit anchor and reversible expansion |
+| **5. Direct `m`-bit collapse** | Fully dissipative interface | **Higher floor** | Its floor is higher by `(m − b) k_B T ln 2` than that of a `b`-bit anchor and reversible expansion |
 | **6. An infinite lossless whole with latches** | **This architecture** | **Does both** | One system has an arrow under every drive (`latchTape_arrow`) and does what every finite bank does (`latchTape_holds_every_bank`) |
 
 What limits regimes 1 and 2 is the number of states and not the number of dimensions: one direction

@@ -13,8 +13,8 @@ the entropy (`SmallChange.clausius`).
 
 * `absorbed_iff`: a record in its thermal state can take in the energy `Q` while its entropy rises by `A`, to first order, exactly
   when `Q = k_B T A`.
-* `absorbed_iff_approached`: for energy that is not negative, this is the same as being a limit of finite exchanges that waste
-  nothing (`Spacetime.Approached`).
+* `absorbed_iff_approached`: for energy that is not negative, this is the same as being a limit of finite exchanges whose waste
+  goes to zero (`Spacetime.Approached`).
 * `Spacetime.einstein_iff_absorbed`: at every horizon let a record in its thermal state take in the energy that crosses, `δQ`,
   while its entropy rises by `η δA`. That is possible at all of them **exactly when** Einstein's equation holds. Nothing is asked
   about waste, and nothing about the sign of the energy.
@@ -167,7 +167,7 @@ theorem absorbed_iff {b : ThermalBath} {Q A : ℝ} : Absorbed b Q A ↔ Q = b.kT
 
 open DimensionalUnification.Geometry.Spacetime in
 /-- **Two readings of one crossing.** Energy that is not negative is absorbed by a thermal record exactly when it is approached by
-finite reversible exchanges that waste nothing. -/
+finite reversible exchanges whose waste goes to zero. -/
 theorem absorbed_iff_approached {b : ThermalBath} {Q A : ℝ} (hQ : 0 ≤ Q) : Absorbed b Q A ↔ Approached b Q A := by
   rw [absorbed_iff, approached_iff]
   exact ⟨fun h => ⟨h, (mul_nonneg_iff_of_pos_left b.hkT).mp (h ▸ hQ)⟩, And.left⟩

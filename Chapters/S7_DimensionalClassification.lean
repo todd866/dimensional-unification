@@ -193,8 +193,8 @@ theorem latchTape_holds_every_bank (θ_lo θ_hi : ℝ) (b₀ : ℕ → Bool) (n 
 /-! ## The classification -/
 
 /-- **Six-Regime Dimensional Classification Theorem.** What is proved about each of the six regimes listed at the head of this
-file. Regimes 1 to 3 cannot do what is asked of them. Regime 4 cannot do it by itself, and regime 6 is a part of it
-(`arrow_of_a_part`). Regime 5 can, at a higher price. Regime 6 is one system that has an arrow and holds every finite bank. -/
+file. Regimes 1 to 3 cannot do what is asked of them. Regime 4 cannot do it by itself, though some reversible whole has regime 6 as a part
+(`arrow_of_a_part`). Regime 5 has the higher heat floor. Regime 6 is one system that has an arrow and holds every finite bank. -/
 theorem dimensional_unification_classification
     {θ_lo θ_hi : ℝ} (hlt : θ_lo < θ_hi) (C_cap s : ℕ)
     (C_kk : CompactifiedModel)

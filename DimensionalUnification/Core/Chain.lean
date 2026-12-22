@@ -4,7 +4,7 @@ import DimensionalUnification.Core.Horizon
 /-!
 # Core 3 of 3, the chain: a quantum record, its heat, and Einstein's equation
 
-One theorem in which each step uses the step before it.
+One theorem in which each step is about what the step before it defines.
 
 1. **Quantum.** A reversible copy (`copy`, an isometry) correlates a system with a record. The record's own state is then
    diagonal, with the Born weights on the diagonal (`record_is_diagonal`). `bornDist` is that diagonal.

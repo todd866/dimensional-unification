@@ -7,7 +7,7 @@
 > Ian Todd, 22 December 2026
 
 The core is **556 lines** of **Lean 4** that use nothing but Mathlib, with no `sorry` and no custom axioms. It is **one theorem with
-named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **7,282 lines**. It is distilled
+named assumptions**. What hangs off it derives most of those assumptions, and brings the spine to **7,353 lines**. It is distilled
 from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths). It is not a finished unification: the assumptions that are
 left are listed below, and some of them carry a lot.
 
@@ -18,7 +18,7 @@ left are listed below, and some of them carry a lot.
 |---|---|---|
 | [`Thesis`](DimensionalUnification/Thesis.lean) | 79 | One record translates into another exactly when their join is no bigger |
 | [`Core/`](DimensionalUnification/Core) | 556 | Record, heat, Einstein's equation, in one theorem |
-| [`Hangs/`](DimensionalUnification/Hangs) | 6,647 | What derives an assumption of the core, or follows from it |
+| [`Hangs/`](DimensionalUnification/Hangs) | 6,718 | What derives an assumption of the core, or follows from it |
 | [`Chapters/`](Chapters) | 2,953 | Earlier results that the core does not use. Not part of the spine |
 | [`domains/`](domains/README.md) | 842 | Science modules, built on the chapters |
 
@@ -40,7 +40,7 @@ This is counting. That the records of physics are of this kind is the claim, and
 
 ## The Core, and What Hangs Off It
 
-The core is one theorem, in which each step uses the step before it. It is three files
+The core is one theorem, in which each step is about what the step before it defines. It is three files
 ([`Core/`](DimensionalUnification/Core): `Heat`, `Horizon`, `Chain`) and imports nothing but Mathlib:
 
 1. **Quantum → record.** A reversible copy leaves a diagonal record with the Born weights (`record_is_diagonal`).
@@ -55,17 +55,19 @@ theorem, [`Together.Premises.einstein_of_primes`](DimensionalUnification/Hangs/T
 second table below:
 
 > Take a registration whose holders are prime modes in one exact phase. It has two holders and three indices. Let its record have
-> one direction for each index, and be synchronised. Then the record holds `n^(9/4)` registrations, and a field that it reads is a
-> metric, with one direction of time and three of space. What is registered on a horizon is `η` times its area. And at every horizon
-> a record in its thermal state takes in the energy that crosses, while its entropy rises by `η` times the area gained, **exactly
-> when** the metric's own curvature obeys Einstein's equation, with one `Λ` and `G = 1/(4ħη)`.
+> one direction for each index, be synchronised, and write every phase that its counts pass through. Then the record holds `n^(9/4)`
+> registrations, and a field that it reads is a metric, with one direction of time and three of space. What is registered on a
+> horizon is `η` times its area. And at every horizon a record in its thermal state takes in the energy that crosses, while its
+> entropy rises by `η` times the area gained, **exactly when** the metric's own curvature obeys Einstein's equation, with one `Λ`
+> and `G = 1/(4ħη)`.
 
 No premise names three, four or `9/4`. The number put in is two: each index passes between two parties. Without the prime modes, the
 theorem holds for a record with any number `m ≥ 2` of directions, which then holds `n^(m²/(m+1))` registrations (`Premises.einstein`).
+Synchronisation is used for that number only. The part about gravity holds for any record.
 
 Nothing is asked about waste. A crossing is a small change of a record in its thermal state. What such a change wastes is never
 negative, and it is zero when nothing has changed, so to first order it is zero ([`FirstLaw`](DimensionalUnification/Hangs/FirstLaw.lean)).
-In the core's language, each crossing is a limit of finite exchanges that waste nothing (`Premises.reversible`).
+In the core's language, each crossing is a limit of finite exchanges whose waste goes to zero (`Premises.reversible`).
 
 ![The chain from a quantum record to Einstein's equation, with what is proved below it and what is still assumed above it](docs/figures/record_to_einstein.png)
 
@@ -74,24 +76,24 @@ prime modes 2 and 3 reads a curved, expanding universe with matter everywhere, a
 
 | The core assumes | Now derived in | From |
 |---|---|---|
-| The second law, and that a record can be cleared with as little waste as we like | `SecondLaw`, `QuasiStatic` | a reversible step on the record and a finite bath that starts in its thermal state |
+| The second law, and that a record can be cleared with as little waste as we like | `SecondLaw`, `QuasiStatic` | a reversible step on the record and a finite bath, which starts in its thermal state and uncorrelated with the record |
 | That a crossing wastes nothing, which is the core's condition for Einstein's equation | `FirstLaw` | a horizon in its thermal state, of which the crossing is a small change |
 | Light is focused by curvature; the Bianchi identity | `Focusing`, `Curvature` | any smooth metric |
 | Energy is conserved | `Matter` | the wave equation of the matter |
-| The temperature of a horizon | `Unruh` | correlations that depend on the interval alone and have no bound towards the light cone |
+| The temperature of a horizon | `Unruh` | correlations that are an analytic function of the interval alone and have no bound towards the light cone |
 | Heat and area carry the same small factor | `AreaCount`, `Together` | the boost and the expansion both vanish at the crossing |
-| Three dimensions of space and one of time | `PrimePairs`, `RecordCone`, `Together` | a registration between prime modes in one exact phase, and a synchronised record with one direction for each of its indices |
+| Three dimensions of space and one of time | `PrimePairs`, `RecordCone`, `Together` | a registration between prime modes in one exact phase, a record with one direction for each of its indices, and an interval for which a full turn of that record is light-like |
 
 **These inputs are still assumed, and removing one is the most valuable thing that can be added:**
 
 | Input | Where | Status |
 |---|---|---|
-| A record in its thermal state stands at each horizon, and the energy that crosses goes into it | `FirstLaw.Absorbed`; in the core, `Registers.heat_eq` | assumed |
+| A record in its thermal state stands at each horizon, and the energy that crosses goes into it. That is the energy that the boost measures (`energy_through`) | `FirstLaw.Absorbed`; in the core, `Registers.heat_eq` | assumed |
 | The entropy of that record rises by what is registered on the area gained | `FirstLaw.Absorbed`; in the core, `Registers.area_counts` | assumed |
-| What a horizon registers adds over its parts, no place on it is special, and every horizon registers alike | `Registrations` in `AreaCount` | assumed; then it is `η` × area, with one `η` |
+| What a horizon registers adds over its parts, is finite on bounded parts and is not zero. No place on a horizon is special, and every horizon registers alike | `Registrations` in `AreaCount` | assumed; then it is `η` × area, with one `η` |
 | Matter is a scalar field that obeys a wave equation | `ScalarField` in `Matter` | assumed; any conserved energy will do (`Together.einstein_iff`) |
-| A vacuum's correlations near a horizon depend on the interval alone, and grow without bound towards the light cone; "thermal" is the KMS condition | `IsVacuum`, `IsThermal` in `Unruh` | assumed; nothing is asked about the field, its mass or the dimension |
-| The record reads one smooth field, over one chart, in units where a tick of its count has interval `−1` | `ReadBy` in `Together` | assumed; then the field is a metric, and the record's directions are its frame |
+| A vacuum's correlations near a horizon are a function of the interval alone, analytic except at time-like separation, and grow without bound towards the light cone. The bath is at a temperature at which they are thermal along the boost, in the sense of the KMS condition | `IsVacuum`, `IsThermal` in `Unruh` | assumed; nothing is asked about the field, its mass or the dimension |
+| The record reads one smooth field, over one chart, in units where a tick of its count has interval `−1` | `ReadBy` in `Together` | assumed. This asks exactly for a smooth metric with one direction of time and as many of space as the record has directions (`readBy_iff`). What the record gives is that number |
 | Every phase that a registration's own count passes through is written | `S6b.SeparationsShared` | assumed |
 | Registrations synchronise: a registration's own count separates each direction, without winding | hypothesis `hsync` (`S6b.Separates`, `S6b.NoWinding`) | assumed |
 | A registration writes one record; each index of the job is passed between two of the parties, and no two indices between the same two; the record reads in full exactly the indices passed to it, reads each holder, and merges | `PrimePairs.PrimeRegistration` | assumed |
@@ -110,18 +112,19 @@ directions without a clock, a metric or a position. `S6b.witness` shows that its
 **Rule.** The core never imports what hangs off it. A result may hang if it derives one of the inputs above or follows from the
 theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
 
-- `IsotropyFromSync`: a synchronised record writes every phase combination, so a job with three indices has `n^(9/4)` registrations.
-- `RecordCone`: the horizon's light cone comes from the record. An interval that sees no more than the record does has one time
-  direction and one space direction for each phase direction, and in ticks it is Minkowski's **exactly when the record is
-  synchronised** (`minkowski_iff`). `einstein_of_record` then joins the two halves: a synchronised record with three directions
-  has `V = n^(9/4)`, and with the core's inputs no light-like crossing wastes heat exactly when Einstein's equation holds for the
-  record's own interval.
+- `IsotropyFromSync`: a synchronised record that writes every phase its counts pass through writes every combination of phases. So a
+  job with three indices has `n^(9/4)` registrations.
+- `RecordCone`: the horizon's light cone comes from the record. Take an interval that sees no more than the record does, and for which
+  a full turn is light-like. It has one time direction and one space direction for each phase direction (`interval_eq`), and in ticks
+  it is Minkowski's **exactly when the record is synchronised** (`minkowski_iff`). `einstein_of_record` then joins the two halves: a
+  synchronised record with three directions that shares its separations has `V = n^(9/4)`, and with the core's inputs no light-like
+  crossing wastes heat exactly when Einstein's equation holds for the record's own interval.
 - `ThreeSlots`: why the job has three indices. Two holders and one record make three parties, and each index is shared by two of
   them. At `9/4` the record reads the index it does not share at `n^(1/4)`: it keeps a quarter of that index's digits. So a
   direction of the record is not an index of the job. Their numbers agree, and nothing more is claimed.
 - `EfficientRecord`: the same shape from the other end. A record with one time count that keeps the pace `n^(9/4)` can only have three
   indices and three directions, and two holders (`shape`). With `ThreeSlots` this means that "two holders" and "`9/4`" are one
-  assumption, not two: either gives the other.
+  assumption, not two: in a record with one direction for each index, either gives the other.
 - `PrimePairs`: why two holders. Two prime modes come back into exact phase, and three never do, because factorisation into primes is
   unique (`no_triple_aligns`). If a holder is one prime mode, a registration in one exact phase has two holders, and then three
   indices and `9/4` follow (`nine_fourths_of_primes`). That a holder is a single prime mode is assumed.
@@ -135,9 +138,10 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   which also lists what is not covered.
 - `ClockRates`: the elevator, the rotating disk and the photon box. Each place keeps its own count, and the whole need not have one.
 - `ChainWitness`: the inputs hold together with matter present (dust at one point), so the theorem is not empty.
-- `ThermalState`, `SecondLaw`: heat is `kT` times the entropy removed plus `kT` times what is left behind in the bath, exactly. So the second law is
-  a theorem about reversible steps. What a drive can read costs nothing to reset. What it cannot read costs `kT` times its entropy.
-- `QuasiStatic`: no finite bath clears a record perfectly or for free, and both shortfalls can be made as small as we like.
+- `ThermalState`, `SecondLaw`: heat is `kT` times the entropy removed plus `kT` times what is left behind in the bath, exactly. So the
+  second law is a theorem about reversible steps. A bit that the drive holds a copy of costs nothing to reset. What the drive cannot
+  read costs at least `kT` times its entropy.
+- `QuasiStatic`: no finite bath clears a record perfectly, and none does it without waste. Both shortfalls can be made as small as we like.
 - `FirstLaw`: why a crossing wastes nothing. To first order, a record in its thermal state takes in energy only as `kT` times the
   entropy it gains (`clausius`). So Einstein's equation needs no condition on waste, and none on the sign of the energy
   (`einstein_iff_absorbed`).

@@ -2,8 +2,8 @@
   "schema_version": 1,
   "spine": {
     "files": 27,
-    "lines": 7282,
-    "axiom_checks": 112,
+    "lines": 7353,
+    "axiom_checks": 113,
     "chapters": [
       {
         "file": "DimensionalUnification/Core/Chain.lean",
@@ -43,7 +43,7 @@
       },
       {
         "file": "DimensionalUnification/Hangs/Expanding.lean",
-        "lines": 512
+        "lines": 515
       },
       {
         "file": "DimensionalUnification/Hangs/FirstLaw.lean",
@@ -83,7 +83,7 @@
       },
       {
         "file": "DimensionalUnification/Hangs/RecordCone.lean",
-        "lines": 223
+        "lines": 233
       },
       {
         "file": "DimensionalUnification/Hangs/SecondLaw.lean",
@@ -103,7 +103,7 @@
       },
       {
         "file": "DimensionalUnification/Hangs/Together.lean",
-        "lines": 287
+        "lines": 345
       },
       {
         "file": "DimensionalUnification/Hangs/Unruh.lean",
@@ -196,7 +196,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 11077,
-    "axiom_checks": 221
+    "lean_lines": 11148,
+    "axiom_checks": 222
   }
 }

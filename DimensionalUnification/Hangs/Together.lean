@@ -14,8 +14,8 @@ nothing asked about waste. Each is a theorem in another file of this folder. It 
 earlier.
 
 * `einstein_iff`: in any dimension from three up, for any conserved energy.
-* `Premises.einstein`: from a synchronised record with any number `m ≥ 2` of directions. That takes the metric's inverse, its
-  frame and its signature off the list as well, and the energy is conserved because its field obeys a wave equation.
+* `Premises.einstein`: from a synchronised record with any number `m ≥ 2` of directions. The metric is a field that the record
+  reads, so it has one direction of time and `m` of space. The energy is conserved because its field obeys a wave equation.
 * `Premises.einstein_of_primes`: from a registration between prime modes. Then `m = 3`. No premise names three, four or `9/4`.
 
 `Expanding.premises_hold` and `Expanding.primes_hold` show that the premises hold together.
@@ -26,18 +26,23 @@ earlier.
 2. A synchronised record with shared separations, and one direction for each of the registration's `m` indices (`SyncRecord`). It
    is the record of that registration: the two merge the same histories.
 3. A smooth field of matrices that the record reads: at each point, along the record's count and its directions, it is an
-   interval that sees no more than the record does (`ReadBy`).
+   interval that sees no more than the record does, and for which a full turn is light-like (`ReadBy`). `readBy_iff`: this asks
+   exactly for a smooth metric with one direction of time and as many of space as the record has directions. So that there is a
+   metric is assumed, and what the record gives is the number.
 4. A scalar field that obeys its wave equation in the metric this gives (`ReadBy.metric`).
-5. The correlations of a vacuum near a horizon: they depend on the interval alone, and grow without bound towards the light cone
-   (`IsVacuum`). At each point, a temperature at which they are thermal along the horizon's boost (`IsThermal`).
-6. A count of what is registered on a patch of horizon, the same for every horizon. It adds over parts and has no special place
-   (`Registrations`).
+5. The correlations of a vacuum near a horizon: a function of the interval alone, analytic except at time-like separation, that
+   grows without bound towards the light cone (`IsVacuum`). At each point, a bath at a temperature at which they are thermal along
+   the horizon's boost (`IsThermal`).
+6. A count of what is registered on a patch of horizon, the same for every horizon. It adds over parts, is finite on bounded parts
+   and not zero, and has no special place (`Registrations`).
 
 **What it says.** There are two holders and three directions, and the record holds `n^(9/4)` registrations. There is one `η > 0`
 such that the count on a horizon is `η` times area. And at every null crossing a record in its thermal state absorbs the energy
 `δQ` that crosses, with the entropy `η δA` (`FirstLaw.Absorbed`), **exactly when** the metric's own curvature obeys Einstein's
-equation with one `Λ` and `G = 1/(4ħη)`. Here `δQ` is what flows through a small patch of horizon and `δA` is what the patch
-gains, to leading order in its size (`energy_through`, `area_gained`).
+equation with one `Λ` and `G = 1/(4ħη)`. Here `δQ` is the energy of the boost that flows through a small patch of horizon and `δA`
+is what the patch gains, to leading order in its size (`energy_through`, `area_gained`).
+
+Synchronisation and shared separations are used for the number of registrations only. The part about gravity uses neither.
 
 That nothing is wasted is not asked. It follows, to first order, from the thermal state (`FirstLaw.SmallChange.waste_rate`), and
 `Premises.reversible` says the same of finite exchanges.
@@ -101,8 +106,8 @@ theorem einstein_iff (hd : 3 ≤ d) (S : Spacetime d) {ħ : ℝ} (hħ : 0 < ħ) 
 /-! ## Starting from the record -/
 
 /-- **A field that a record reads.** `g p` is a matrix at each point `p`, smooth in `p`. `E p` lays the record's count and its `m`
-directions out at `p`. Along them `g p` is an interval that sees no more than the record does, in units where a tick of the count
-has interval `-1`. -/
+directions out at `p`. Along them `g p` is an interval that sees no more than the record does, for which a full turn is light-like
+(`RecordCone.RecordInterval`), in units where a tick of the count has interval `-1`. `readBy_iff` says how much this asks. -/
 structure ReadBy {m : ℕ} (T : ℝ) (L : Fin m → ℝ) (g : Vec (m + 1) → Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ) where
   smooth : ∀ a b, ContDiff ℝ ∞ fun p => g p a b
   E : Vec (m + 1) → Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ
@@ -112,16 +117,38 @@ structure ReadBy {m : ℕ} (T : ℝ) (L : Fin m → ℝ) (g : Vec (m + 1) → Ma
 namespace ReadBy
 
 variable {m : ℕ} {T : ℝ} {L : Fin m → ℝ} {g : Vec (m + 1) → Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ}
-  (R : ReadBy T L g) (sync : 0 < T ∧ ∀ X, T = L X)
+  (R : ReadBy T L g) (pos : 0 < T ∧ ∀ X, 0 < L X)
 
-include R sync
+/-- The record's count and directions at `p`, with each phase in units of `T / L X`: a full turn is then `T` long in each. -/
+def axes (p : Vec (m + 1)) : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ := R.E p * diagonal (Fin.cons 1 fun X => L X / T)
 
-/-- In the record's own directions the field is Minkowski's matrix. -/
-theorem orthonormal (p : Vec (m + 1)) : (R.E p)ᵀ * g p * R.E p = minkowskiMatrix (m + 1) :=
-  ((R.interval p).minkowski_iff sync.1 (fun X => sync.2 X ▸ sync.1) (R.tick p)).2 sync.2
+/-- In a synchronised record they are the directions as they stand, in ticks. -/
+theorem axes_of_sync (hT : T ≠ 0) (sync : ∀ X, T = L X) (p : Vec (m + 1)) : R.axes p = R.E p := by
+  have h : (Fin.cons 1 fun X => L X / T : Fin (m + 1) → ℝ) = 1 := by
+    funext i
+    refine Fin.cases rfl (fun X => ?_) i
+    rw [Fin.cons_succ, ← sync X, div_self hT, Pi.one_apply]
+  rw [axes, h, diagonal_one', Matrix.mul_one]
 
-theorem det_ne_zero (p : Vec (m + 1)) : (R.E p).det ≠ 0 ∧ (g p).det ≠ 0 := by
-  have h := congrArg det (R.orthonormal sync p)
+include R pos
+
+/-- Along them the field is Minkowski's matrix. -/
+theorem orthonormal (p : Vec (m + 1)) : (R.axes p)ᵀ * g p * R.axes p = minkowskiMatrix (m + 1) := by
+  have h := (R.interval p).interval_eq fun X => (pos.2 X).ne'
+  rw [R.tick p, neg_neg, one_smul] at h
+  have e : ∀ D : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ,
+      Dᵀ * (R.E p)ᵀ * g p * (R.E p * D) = Dᵀ * ((R.E p)ᵀ * g p * R.E p) * D := fun D => by simp only [Matrix.mul_assoc]
+  rw [axes, transpose_mul, e, h, diagonal_transpose, diagonal_mul_diagonal, diagonal_mul_diagonal, RecordCone.minkowskiMatrix_eq]
+  congr 1
+  funext i
+  refine Fin.cases (by simp) (fun X => ?_) i
+  have h1 := (pos.2 X).ne'
+  have h2 := pos.1.ne'
+  simp only [Fin.cons_succ]
+  field_simp
+
+theorem det_ne_zero (p : Vec (m + 1)) : (R.axes p).det ≠ 0 ∧ (g p).det ≠ 0 := by
+  have h := congrArg det (R.orthonormal pos p)
   have hη : (minkowskiMatrix (m + 1)).det ≠ 0 := by
     rw [minkowskiMatrix, det_diagonal]
     exact Finset.prod_ne_zero_iff.mpr fun i _ => by split_ifs <;> norm_num
@@ -130,32 +157,60 @@ theorem det_ne_zero (p : Vec (m + 1)) : (R.E p).det ≠ 0 ∧ (g p).det ≠ 0 :=
   exact ⟨right_ne_zero_of_mul hη, right_ne_zero_of_mul (left_ne_zero_of_mul hη)⟩
 
 theorem symmetric (p : Vec (m + 1)) : (g p).IsSymm := by
-  have hE : IsUnit (R.E p).det := isUnit_iff_ne_zero.mpr (R.det_ne_zero sync p).1
-  have hEt : IsUnit (R.E p)ᵀ.det := by rwa [det_transpose]
-  have h : (R.E p)ᵀ * (g p)ᵀ * R.E p = (R.E p)ᵀ * g p * R.E p := by
-    have := (R.interval p).symm.eq
-    rwa [transpose_mul, transpose_mul, transpose_transpose, ← Matrix.mul_assoc] at this
-  have h1 := congrArg (· * (R.E p)⁻¹) h
+  have hE : IsUnit (R.axes p).det := isUnit_iff_ne_zero.mpr (R.det_ne_zero pos p).1
+  have hEt : IsUnit (R.axes p)ᵀ.det := by rwa [det_transpose]
+  have h : (R.axes p)ᵀ * (g p)ᵀ * R.axes p = (R.axes p)ᵀ * g p * R.axes p := by
+    have := congrArg transpose (R.orthonormal pos p)
+    rwa [transpose_mul, transpose_mul, transpose_transpose, ← Matrix.mul_assoc, (minkowskiMatrix_isSymm _).eq,
+      ← R.orthonormal pos p] at this
+  have h1 := congrArg (· * (R.axes p)⁻¹) h
   simp only [mul_nonsing_inv_cancel_right _ _ hE] at h1
-  have h2 := congrArg (((R.E p)ᵀ)⁻¹ * ·) h1
+  have h2 := congrArg (((R.axes p)ᵀ)⁻¹ * ·) h1
   simp only [nonsing_inv_mul_cancel_left _ _ hEt] at h2
   exact h2
 
-/-- **The metric.** The field is symmetric and has an inverse because the record that reads it is synchronised. -/
-def metric : Metric (m + 1) := Metric.ofComponents g R.smooth (R.symmetric sync) fun p => (R.det_ne_zero sync p).2
+/-- **The metric.** The field is symmetric and has an inverse because the record's interval does, in any record. -/
+def metric : Metric (m + 1) := Metric.ofComponents g R.smooth (R.symmetric pos) fun p => (R.det_ne_zero pos p).2
 
-/-- **The record's directions are its frame.** So it has one direction of time and `m` of space. -/
-def frame (p : Vec (m + 1)) : PointFrame (R.metric sync) p where
-  E := R.E p
-  orthonormal := R.orthonormal sync p
+/-- **The record's directions are its frame.** So it has one direction of time, which is the count, and `m` of space. -/
+def frame (p : Vec (m + 1)) : PointFrame (R.metric pos) p where
+  E := R.axes p
+  orthonormal := R.orthonormal pos p
 
 end ReadBy
+
+/-- **What `ReadBy` asks.** A record reads a field exactly when the field is a smooth metric with one direction of time and as many
+of space as the record has directions. So that there is a metric is assumed. What the record gives is the number of its
+directions, and which they are. -/
+theorem readBy_iff {m : ℕ} {T : ℝ} {L : Fin m → ℝ} (pos : 0 < T ∧ ∀ X, 0 < L X)
+    {g : Vec (m + 1) → Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ} :
+    Nonempty (ReadBy T L g) ↔ (∀ a b, ContDiff ℝ ∞ fun p => g p a b) ∧
+      ∀ p, ∃ E : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ, Eᵀ * g p * E = minkowskiMatrix (m + 1) := by
+  constructor
+  · rintro ⟨R⟩
+    exact ⟨R.smooth, fun p => ⟨R.axes p, R.orthonormal pos p⟩⟩
+  · rintro ⟨smooth, h⟩
+    choose E hE using h
+    set D : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ := diagonal (Fin.cons 1 fun X => T / L X)
+    have key : ∀ p, (E p * D)ᵀ * g p * (E p * D) = diagonal (Fin.cons (-1) fun X => (T / L X) ^ 2) := fun p => by
+      have e : (E p * D)ᵀ * g p * (E p * D) = Dᵀ * ((E p)ᵀ * g p * E p) * D := by simp only [transpose_mul, Matrix.mul_assoc]
+      rw [e, hE, RecordCone.minkowskiMatrix_eq, diagonal_transpose, diagonal_mul_diagonal, diagonal_mul_diagonal]
+      congr 1
+      funext i
+      refine Fin.cases (by simp) (fun X => ?_) i
+      simp only [Fin.cons_succ]
+      ring
+    refine ⟨⟨smooth, fun p => E p * D, fun p => ?_, fun p => ?_⟩⟩
+    · rw [key]
+      exact .of_diagonal fun X => by rw [div_pow, div_mul_cancel₀ _ (pow_ne_zero 2 (pos.2 X).ne')]
+    · rw [key, diagonal_apply_eq, Fin.cons_zero]
 
 open DimensionalUnification.S6b Finset
 
 variable {m : ℕ}
 
-/-- **A synchronised record** of a job with `m` indices, so of `n^m` histories. It has one direction for each index. -/
+/-- **A synchronised record** of a job with `m` indices, so of `n^m` histories. It has one direction for each index, and it writes
+every phase that its counts pass through. -/
 structure SyncRecord (m : ℕ) where
   n : ℕ
   [n_ne : NeZero n]
@@ -179,13 +234,14 @@ attribute [instance] SyncRecord.n_ne SyncRecord.L_ne
 /-- The count of a registration: how many histories leave it. -/
 def SyncRecord.count (R : SyncRecord m) : ℝ := (univ.filter (R.record · = R.r)).card
 
+theorem SyncRecord.positive (R : SyncRecord m) : 0 < R.count ∧ ∀ X, 0 < (R.L X : ℝ) := by
+  obtain ⟨x, -, hx⟩ := Finset.mem_image.1 R.written
+  exact ⟨Nat.cast_pos.mpr (Finset.card_pos.2 ⟨x, by simp [hx]⟩), fun X => Nat.cast_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne _))⟩
+
 /-- In a synchronised record the count is the extent of every direction. -/
-theorem SyncRecord.synchronised (R : SyncRecord m) : 0 < R.count ∧ ∀ X, R.count = R.L X := by
-  have hT : 0 < (univ.filter (R.record · = R.r)).card := by
-    obtain ⟨x, -, hx⟩ := Finset.mem_image.1 R.written
-    exact Finset.card_pos.2 ⟨x, by simp [hx]⟩
-  exact ⟨Nat.cast_pos.mpr hT, fun X => congrArg (Nat.cast : ℕ → ℝ)
-    ((count_eq_extent (R.root X) (Nat.pos_of_ne_zero (NeZero.ne _)) hT).1 (R.sync R.r R.written X))⟩
+theorem SyncRecord.synchronised (R : SyncRecord m) (X : Fin m) : R.count = R.L X :=
+  congrArg (Nat.cast : ℕ → ℝ) ((count_eq_extent (R.root X) (Nat.pos_of_ne_zero (NeZero.ne _)) (Nat.cast_pos.mp R.positive.1)).1
+    (R.sync R.r R.written X))
 
 /-- **Everything that the chain from a record to Einstein's equation starts from.** The record has `m` directions. -/
 structure Premises (m : ℕ) extends SyncRecord m where
@@ -196,7 +252,7 @@ structure Premises (m : ℕ) extends SyncRecord m where
   φ : Scalar (m + 1)
   U : ℝ → ℝ
   smooth : ContDiff ℝ ∞ U
-  obeys : wave (reads.metric toSyncRecord.synchronised) φ = after (deriv U) (smooth_deriv smooth) φ
+  obeys : wave (reads.metric toSyncRecord.positive) φ = after (deriv U) (smooth_deriv smooth) φ
   ħ : ℝ
   ħ_pos : 0 < ħ
   /-- The strength of the boost at each point. -/
@@ -218,8 +274,8 @@ variable (S : Premises m)
 
 /-- The matter, with the metric and the frame that the record gives. -/
 def matter : ScalarField (m + 1) where
-  metric := S.reads.metric S.synchronised
-  frame := S.reads.frame S.synchronised
+  metric := S.reads.metric S.positive
+  frame := S.reads.frame S.positive
   φ := S.φ
   U := S.U
   smooth := S.smooth
@@ -238,10 +294,10 @@ theorem heat_nonneg (p : Vec (m + 1)) {k : Vec (m + 1)} (hk : IsNull k) : 0 ≤ 
 /-- The area gained there for each unit of the patch (`area_gained`), from the focusing of light by the metric's own curvature. -/
 def area (p k : Vec (m + 1)) : ℝ := S.spacetime.deltaA 1 p k
 
-/-- **From a record to Einstein's equation.** Synchronisation does two jobs. It sets the number of registrations, `n^(m²/(m+1))`.
-And it makes the field that the record reads a metric with one direction of time and `m` of space. What is registered on a horizon
-is then `η` times its area. And at every null crossing a record in its thermal state absorbs the energy that crosses, with the
-entropy `η δA`, **exactly when** the metric obeys Einstein's equation. -/
+/-- **From a record to Einstein's equation.** The record is synchronised and shares its separations, so it holds `n^(m²/(m+1))`
+registrations. The field that it reads is a metric with one direction of time and `m` of space, as it would be for any record. What
+is registered on a horizon is `η` times its area. And at every null crossing a record in its thermal state absorbs the energy that
+crosses, with the entropy `η δA`, **exactly when** the metric obeys Einstein's equation. -/
 theorem einstein (hm : 2 ≤ m) :
     Real.logb S.n (univ.image S.record).card = m * m / (m + 1) ∧
       ∃ η : ℝ, 0 < η ∧ (∀ P, (S.registered.count P).toReal = η * (volume P).toReal) ∧
@@ -265,7 +321,8 @@ theorem einstein_of_primes {H : Type*} [Fintype H] [DecidableEq H] (J : PrimeReg
   exact ⟨two, three, hw, (S.einstein (by omega)).2⟩
 
 /-- **The same crossings, as exchanges.** A thermal record absorbs what crosses, with the entropy `A`, exactly when finite reversible
-exchanges that waste nothing approach it for a patch of every size `c`: each clears a quantum record of entropy `c A`. -/
+exchanges approach it for a patch of every size `c`. Each clears a quantum record. Its entropy tends to `c A`, and the waste to
+zero. -/
 theorem reversible (p : Vec (m + 1)) {k : Vec (m + 1)} (hk : IsNull k) (A : ℝ) :
     Absorbed (S.bath p) (S.heat p k) A ↔ ∀ c > 0, Approached (S.bath p) (c * S.heat p k) (c * A) := by
   have hc : ∀ c > 0, (Absorbed (S.bath p) (S.heat p k) A ↔ Approached (S.bath p) (c * S.heat p k) (c * A)) := fun c hc => by
@@ -282,6 +339,7 @@ end DimensionalUnification.Together
 #print axioms DimensionalUnification.Together.energy_through
 #print axioms DimensionalUnification.Together.area_gained
 #print axioms DimensionalUnification.Together.einstein_iff
+#print axioms DimensionalUnification.Together.readBy_iff
 #print axioms DimensionalUnification.Together.Premises.einstein
 #print axioms DimensionalUnification.Together.Premises.einstein_of_primes
 #print axioms DimensionalUnification.Together.Premises.reversible
