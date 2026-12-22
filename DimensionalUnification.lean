@@ -34,6 +34,7 @@ import DimensionalUnification.Hangs.FixedBackground
 import DimensionalUnification.Hangs.PhaseCut
 import DimensionalUnification.Hangs.MostHeld
 import DimensionalUnification.Hangs.Levels
+import DimensionalUnification.Hangs.CommonMode
 import DimensionalUnification.Hangs.OwnTemperature
 import DimensionalUnification.Hangs.LeastWaste
 import DimensionalUnification.Hangs.MakingARecord
