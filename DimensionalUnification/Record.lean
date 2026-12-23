@@ -13,7 +13,8 @@ nothing is outside it.
 * `exists_record`: any weights at all are those of some such state. So quantum mechanics loses none of its states by this.
 
 Amplitudes and Born weights are quantum mechanics, and are taken. Such an exact agreement is a limit: a state whose energy is never
-negative comes as near to it as we like and does not reach it (`ForwardOnly` in `nine-fourths`). What makes the modes agree is not shown.
+negative comes as near to it as we like and does not reach it (`ForwardOnly`, on the `workshop` branch). What makes the modes agree is
+not shown.
 -/
 
 namespace DimensionalUnification
