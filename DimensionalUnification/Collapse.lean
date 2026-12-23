@@ -1,28 +1,33 @@
 import DimensionalUnification.Whole
 
 /-!
-# 4. Where space closes up, gravity is a state of the whole
+# 4. Where space closes up, the waves of gravity are states of the whole
 
 Let gravity close up a small volume. Einstein's equation then leaves its shape to move freely between three walls (Belinsky, Khalatnikov
-and Lifshitz). To follow one region by itself, as they do, is a partial view: the regions are parts of one whole. Hartnoll and Yang (2025) found that the standing waves of this motion are given by one phase
-for each prime, on oscillators of energy `log p`. That is a state of the whole. The same primes, energies and phases are in `Whole.lean`.
+and Lifshitz). Hartnoll and Yang (2025) found that the standing waves of this motion are given by one phase for each prime, on
+oscillators of energy `log p`. Those are the primes, the energies and the phases of `Whole.lean`.
 
-* `bounce_kinetic`: a bounce off a wall leaves the energy of the motion alone.
-* `whole_numbers`: **the bounces make all of `SL(2, ℤ)`.** Three walls are enough to bring in the whole numbers.
-* `prime_wave`: so there is one operation for each prime. It winds a wave `p` times, and adds every way of unwinding it.
+* `whole_numbers`: **the bounces off the three walls make all of `SL(2, ℤ)`.**
+* `prime_wave`: Hecke's operation for the prime `p` winds a wave `p` times, and adds every way of unwinding it.
 * `standing_is_state`: **a standing wave of these operations is a state of the whole**, read forwards and backwards.
-* `standing_gas`: its sum over whole numbers is a gas of oscillators, two for each prime. `oscillator` is one such pair.
-* `history_reaches`: **the history of the whole comes as near as we like to every standing wave**, on as many of its notes as we care to
-  compare. So no finite record of its notes can tell it from a moment of the whole's own history.
+* `standing_gas`: its sum over whole numbers is a gas of free oscillators, two for each prime, of energy `log p`.
+* `history_gas`: the same sum for the history of the whole is two zeta functions. That is the series of the Eisenstein waves, the ones that
+  do not vanish on the walls.
+* `never_history`: **so a wave that the walls allow is never on the history.** Its sum has no pole, and the sum of the history has one.
+* `history_reaches`: yet the history comes as near to it as we like, on as many of its strengths as we care to compare. This is so for every
+  state of the whole.
 
-What is taken: that Einstein's equation comes down to this motion where space closes up, that its waves can be chosen to be standing waves of
-the prime operations as well, and that their phases are real (Ramanujan's conjecture, which Hartnoll and Yang take too). The chords of every
-state obey the rule of the prime operations (`chord_op`), so it is the walls that pick out which states gravity has. How they do is open.
+**What is taken.** That Einstein's equation comes down to this motion where space closes up. That its waves can be chosen to be standing waves
+of Hecke's operations as well: these are put in here, and are not made from the bounces. That their phases are real (Ramanujan's
+conjecture, which Hartnoll and Yang take too). And that the sum of a wave that vanishes on the walls has no pole.
+
+**Not shown.** To follow one small region is a partial view of the whole, and it gives one state for each region. That those are one state is
+not shown.
 -/
 
 namespace DimensionalUnification
 
-open Set Function Complex
+open Set Function Complex Filter Topology
 open scoped UpperHalfPlane MatrixGroups LSeries.notation
 
 noncomputable section
@@ -33,26 +38,12 @@ noncomputable section
 def sides (t : ℝ) (z : ℍ) : Fin 3 → ℝ :=
   (Real.exp t / (√2 * z.im)) • ![z.re, 1 - z.re, z.re ^ 2 - z.re + z.im ^ 2]
 
-/-- The energy of the motion in Einstein's equation, up to a factor. -/
-def kinetic (v : Fin 3 → ℝ) : ℝ := ∑ i, v i ^ 2 - (∑ i, v i) ^ 2
-
 /-- What each of the three walls does to the sides: `β₀ = 0`, `β₀ = β₁` and `β₁ = β₂`. -/
 def bounce : Fin 3 → (Fin 3 → ℝ) → Fin 3 → ℝ :=
   ![fun v => ![-v 0, v 1 + 2 * v 0, v 2 + 2 * v 0], fun v => ![v 1, v 0, v 2], fun v => ![v 0, v 2, v 1]]
 
-theorem kinetic_sides (t : ℝ) (z : ℍ) : kinetic (sides t z) = -Real.exp t ^ 2 := by
-  have := z.im_ne_zero
-  have h : √2 ^ 2 = (2 : ℝ) := Real.sq_sqrt zero_le_two
-  simp only [kinetic, sides, Fin.sum_univ_three, Pi.smul_apply, smul_eq_mul, Matrix.cons_val]
-  field_simp
-  rw [h]
-  ring
-
-/-- **THEOREM.** A bounce leaves the energy of the motion alone, and to bounce twice off one wall is to do nothing. -/
-theorem bounce_kinetic (i : Fin 3) (v : Fin 3 → ℝ) : kinetic (bounce i v) = kinetic v ∧ bounce i (bounce i v) = v := by
-  constructor
-  · fin_cases i <;> simp [kinetic, bounce, Fin.sum_univ_three] <;> ring
-  · fin_cases i <;> ext j <;> fin_cases j <;> simp [bounce]
+theorem bounce_bounce (i : Fin 3) (v : Fin 3 → ℝ) : bounce i (bounce i v) = v := by
+  fin_cases i <;> ext j <;> fin_cases j <;> simp [bounce]
 
 theorem sides_T (t : ℝ) (z : ℍ) : sides t (ModularGroup.T • z) = bounce 1 (bounce 0 (sides t z)) := by
   have h : (ModularGroup.T • z).re = 1 + z.re := by rw [UpperHalfPlane.modular_T_smul]; simp
@@ -83,7 +74,7 @@ theorem bounces_reverse (l : List (Fin 3)) (v) : bounces l.reverse (bounces l v)
   | cons i l ih =>
     rw [List.reverse_cons, bounces_append]
     change bounces l.reverse (bounce i (bounce i (bounces l v))) = v
-    rw [(bounce_kinetic i _).2, ih]
+    rw [bounce_bounce, ih]
 
 /-- **THEOREM** (whole numbers from three walls). Every change of shape in `SL(2, ℤ)` is a run of bounces. -/
 theorem whole_numbers (g : SL(2, ℤ)) : ∃ l, ∀ t z, sides t (g • z) = bounces l (sides t z) := by
@@ -103,7 +94,7 @@ theorem whole_numbers (g : SL(2, ℤ)) : ∃ l, ∀ t z, sides t (g • z) = bou
     obtain ⟨l, hl⟩ := hg
     exact ⟨l.reverse, fun t z => by rw [← bounces_reverse l (sides t (g⁻¹ • z)), ← hl, smul_inv_smul]⟩
 
-/-! ## One operation for each prime -/
+/-! ## Hecke's operation for each prime -/
 
 /-- The wave `n` on a shape `x + i y`, with any profile `K`. -/
 def shapeWave (K : ℝ → ℂ) (n : ℤ) (x y : ℝ) : ℂ := √y * K (n * y) * exp (2 * Real.pi * I * n * x)
@@ -199,8 +190,8 @@ theorem note_prime_neg (θ : State) (p : Nat.Primes) : note θ p * note (-θ) p 
 /-- The note `n` of a state read forwards and backwards at once: the sum over all ways to share `n` between the two. -/
 def chord (θ : State) (n : ℕ) : ℂ := ∑ x ∈ n.divisorsAntidiagonal, note θ x.1 * note (-θ) x.2
 
-/-- **What a standing wave of the prime operations gives:** its strengths `c n`, with `c 1 = 1`. The operation of `p` multiplies it by
-`c p`, which by `prime_wave` is the field `op`. -/
+/-- **What a standing wave of the prime operations gives:** its strengths `c n`, with `c 1 = 1`. The operation of `p` multiplies
+it by `c p`. Compare the strengths of the wave `n` on both sides, with `prime_wave`, and that is `op`. -/
 structure Standing (c : ℕ → ℝ) : Prop where
   one : c 1 = 1
   op : ∀ p : Nat.Primes, ∀ n ≠ 0, c p * c n = c (p * n) + if p.val ∣ n then c (n / p) else 0
@@ -312,18 +303,6 @@ theorem standing_is_state {c : ℕ → ℝ} (h : Standing c) : ∃ θ : State, �
 
 /-! ## The gas -/
 
-/-- One prime's pair of oscillators, turning opposite ways, with `m.1` and `m.2` quanta of energy `log p`. -/
-theorem oscillator (θ : State) (p : Nat.Primes) {s : ℂ} (hs : 1 < s.re) :
-    HasSum (fun m : ℕ × ℕ => (note θ p * (p : ℂ) ^ (-s)) ^ m.1 * (note (-θ) p * (p : ℂ) ^ (-s)) ^ m.2)
-      ((1 - note θ p * (p : ℂ) ^ (-s))⁻¹ * (1 - note (-θ) p * (p : ℂ) ^ (-s))⁻¹) := by
-  have small : ∀ η : State, ‖note η p * (p : ℂ) ^ (-s)‖ < 1 := fun η => by
-    rw [norm_mul, note_norm η p.2.ne_zero, one_mul]
-    exact (norm_prime_cpow_le_one_half p hs).trans_lt (by norm_num)
-  have n1 := summable_norm_geometric_of_norm_lt_one (small θ)
-  have n2 := summable_norm_geometric_of_norm_lt_one (small (-θ))
-  rw [← tsum_geometric_of_norm_lt_one (small θ), ← tsum_geometric_of_norm_lt_one (small (-θ)), tsum_mul_tsum_of_summable_norm n1 n2]
-  exact (summable_mul_of_summable_norm n1 n2).hasSum
-
 theorem note_summable (θ : State) {s : ℂ} (hs : 1 < s.re) : LSeriesSummable (note θ ·) s :=
   LSeriesSummable_of_bounded_of_one_lt_re (m := 1) (fun _ hn => (note_norm θ hn).le) hs
 
@@ -384,8 +363,41 @@ theorem history_gas (t : ℝ) {s : ℂ} (hs : 1 < s.re) :
   push_cast
   rw [neg_mul, sub_neg_eq_add]
 
+/-- **THEOREM** (never on the history). Let the sum of `c` go on without a pole, as it does for a wave that vanishes on the walls. Then `c` is
+not given by any label of the history. -/
+theorem never_history {c : ℕ → ℝ} {F : ℂ → ℂ} (hF : Continuous F) (h : ∀ s, 1 < s.re → F s = LSeries (fun n => (c n : ℂ)) s) (t : ℝ) :
+    ∃ n ≠ 0, (c n : ℂ) ≠ chord (history t) n := by
+  by_contra! e
+  have key : ∀ᶠ ε : ℝ in 𝓝[>] 0, F (1 + t * I + ε) = riemannZeta (1 + ε) * riemannZeta (1 + 2 * t * I + ε) := by
+    filter_upwards [self_mem_nhdsWithin] with ε hε
+    have hs : 1 < (1 + t * I + ε : ℂ).re := by simpa using hε
+    rw [h _ hs, LSeries_congr (fun {n} hn => e n hn), history_gas t hs]
+    congr 2 <;> ring
+  have small : Tendsto (fun ε : ℝ => (ε : ℂ)) (𝓝[>] 0) (𝓝 0) :=
+    (Complex.continuous_ofReal.tendsto' 0 0 ofReal_zero).mono_left nhdsWithin_le_nhds
+  have pole : Tendsto (fun ε : ℝ => (ε : ℂ) * riemannZeta (1 + ε)) (𝓝[>] 0) (𝓝 1) := by
+    have : Tendsto (fun ε : ℝ => (1 + ε : ℂ)) (𝓝[>] 0) (𝓝[≠] 1) := tendsto_nhdsWithin_iff.2
+      ⟨by simpa using small.const_add 1, by filter_upwards [self_mem_nhdsWithin] with ε hε; simpa using (ne_of_gt hε)⟩
+    simpa [Function.comp_def] using riemannZeta_residue_one.comp this
+  have hF' : Tendsto (fun ε : ℝ => (ε : ℂ) * F (1 + t * I + ε)) (𝓝[>] 0) (𝓝 0) := by
+    simpa using small.mul ((hF.tendsto _).comp (small.const_add (1 + t * I)))
+  by_cases ht : t = 0
+  · have a := small.mul hF'
+    have b := pole.mul pole
+    refine zero_ne_one (α := ℂ) (by simpa using tendsto_nhds_unique_of_eventuallyEq a b ?_)
+    filter_upwards [key] with ε hε
+    rw [hε, ht]
+    simp only [ofReal_zero, mul_zero, zero_mul, add_zero]
+    ring
+  · have h1 : (1 + 2 * t * I : ℂ) ≠ 1 := by simp [ht]
+    have c1 : Tendsto (fun ε : ℝ => riemannZeta (1 + 2 * t * I + ε)) (𝓝[>] 0) (𝓝 (riemannZeta (1 + 2 * t * I))) :=
+      (differentiableAt_riemannZeta h1).continuousAt.tendsto.comp (by simpa using small.const_add (1 + 2 * t * I))
+    refine riemannZeta_ne_zero_of_one_le_re (s := 1 + 2 * t * I) (by simp) ?_
+    have := tendsto_nhds_unique_of_eventuallyEq hF' (pole.mul c1) (by filter_upwards [key] with ε hε; rw [hε]; ring)
+    simpa using this.symm
+
 /-- **THEOREM** (the history reaches every standing wave). Compare as many of its strengths as we care to, as closely as we like. There
-is a moment of the whole's own history that gives the same. -/
+is a label of the whole's own history that gives the same. -/
 theorem history_reaches {c : ℕ → ℝ} (h : Standing c) (N : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∃ t, ∀ n ≤ N, n ≠ 0 → ‖(c n : ℂ) - chord (history t) n‖ < ε := by
   obtain ⟨θ, hθ⟩ := standing_is_state h
@@ -406,5 +418,5 @@ end DimensionalUnification
 #print axioms DimensionalUnification.prime_wave
 #print axioms DimensionalUnification.standing_is_state
 #print axioms DimensionalUnification.standing_gas
-#print axioms DimensionalUnification.history_gas
+#print axioms DimensionalUnification.never_history
 #print axioms DimensionalUnification.history_reaches

@@ -31,12 +31,12 @@ the least possible is waste. Then **no crossing wastes heat exactly when Einstei
 how much entropy goes with each unit of area (`einstein_iff_nothing_wasted`). ([`Gravity.lean`](DimensionalUnification/Gravity.lean))
 
 **4. Where space closes up.** Let gravity close up a small volume. Its shape then bounces between three walls, and the bounces make all of
-`SL(2, ℤ)` (`whole_numbers`). So there is one operation for each prime, which winds a wave and adds every way of unwinding it
-(`prime_wave`). Hartnoll and Yang ([2025](https://arxiv.org/abs/2502.02661)) found that the standing waves are free oscillators of energy
-`log p`, with one phase for each prime. **Each of them is a state of the whole** (`standing_is_state`), and the whole's own history comes as
-near as we like to it (`history_reaches`). ([`Collapse.lean`](DimensionalUnification/Collapse.lean))
+`SL(2, ℤ)` (`whole_numbers`). Hartnoll and Yang ([2025](https://arxiv.org/abs/2502.02661)) found that the standing waves of this motion are
+free oscillators of energy `log p`, with one phase for each prime `p`. **So each of them is a state of the whole** (`standing_is_state`).
+None of them is on the whole's own history (`never_history`), and the history comes as near to each as we like (`history_reaches`).
+([`Collapse.lean`](DimensionalUnification/Collapse.lean))
 
-So quantum mechanics is about the whole, heat is what its records cost, and Einstein's equation says that none of that cost is wasted. The whole is one, and how many dimensions it shows varies from place to place. Where space closes up, its waves are states of that same whole.
+So quantum mechanics is about the whole, heat is what its records cost, and Einstein's equation says that none of that cost is wasted. Where space closes up, the waves of gravity are states of that same whole.
 
 ## What is taken
 
@@ -53,7 +53,7 @@ The theorem in part 3 is exact, and this is all that goes into it. Work on this 
 | Energy is conserved | `bianchi` | derived for a field that obeys a wave equation (`Matter`) |
 | Unruh's temperature | `Horizons.crossing` | derived from the correlations of a vacuum (`Unruh`) |
 | Where space closes up, Einstein's equation leaves free motion between three walls | `sides`, `bounce` | Belinsky, Khalatnikov and Lifshitz. Proved only in special cases |
-| Its waves can be chosen as standing waves of every prime operation, with real phases | `Standing` | the first is Hecke's theory. The second is Ramanujan's conjecture |
+| Its waves can be chosen as standing waves of Hecke's operations, with real phases, and their sums have no pole | `Standing`, `never_history` | known, but for the real phases, which are Ramanujan's conjecture |
 | A direction of time and at least two of space, with a light cone | `η`, `hd` | three of space and one of time, from a registration between prime modes (`Together`) |
 
 The names in the last column are files in
@@ -61,7 +61,7 @@ the [`workshop` branch](https://github.com/todd866/dimensional-unification/tree/
 its own list of what it takes. They were proved for a longer form of part 3 that starts from the same inputs. `Expanding`, there, shows that
 the inputs hold together in a curved, expanding universe with matter in it.
 
-**Still to be joined.** Part 4 finds the whole in gravity where space closes up. Part 3 does not yet say which of its modes a horizon reads. The strength of gravity
+**Still to be joined.** Part 4 gives a state for each small region, and does not show that these are one state. Part 3 does not yet say which of its modes a horizon reads. The strength of gravity
 is left free. The other forces are not here.
 
 ## Check it
