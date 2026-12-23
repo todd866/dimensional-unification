@@ -4,15 +4,15 @@ import DimensionalUnification.Record
 # 3. Gravity: Einstein's equation says that no record is wasted
 
 What crosses a horizon is recorded in the whole. There is one state for every crossing, and the rest of the whole says which crossing it
-is. The energy that crosses is heat, and by the second law it is at least the temperature times the entropy of the record. What is paid
-beyond that is **waste** (`Horizons.waste`).
+is. The energy that crosses is heat, and by the second law it is at least the temperature times the entropy of the record. What is
+dissipated beyond that is **waste** (`Horizons.waste`).
 
 * `every_amount`: **one state is enough**, whatever entropy each crossing takes. So `Horizons` asks for nothing impossible of the whole.
 * `einstein_iff_nothing_wasted`: **no crossing wastes heat exactly when Einstein's equation holds**, with one `Λ` and `G = 1 / (4 ħ s)`, where
   `s` is the entropy to each unit of area.
 
-`Horizons` lists all that is taken. Two of its fields join the halves: the energy that crosses pays for the record (`second_law`), and
-area counts what is recorded (`area_counts`). The others are known physics, for a small patch of horizon through each point along each
+`Horizons` lists all that is taken. Two of its fields join the halves: the energy that crosses covers the heat cost of the record (`second_law`),
+and area counts what is recorded (`area_counts`). The others are known physics, for a small patch of horizon through each point along each
 light ray `k`: the energy that crosses is `κ T(k,k)`, the temperature is Unruh's `ħκ/2π`, light is focused so that the area changes by
 `R(k,k)`, energy is conserved, and curvature obeys the Bianchi identity. The observer's acceleration `κ` is on both sides of the second
 law, so it drops out and is not taken. The length of `k` is the size of the patch. The argument is Jacobson's (1995).
@@ -96,8 +96,8 @@ structure Crossing (ψ : State → ℂ) where
   [pos : NeZero N]
   (p q : Fin m → Nat.Primes)
   distinct : p.Injective
-  apart : ∀ X Y, p X ≠ q Y
-  /-- How the rest of the whole stands. This is what says which crossing it is. -/
+  disjoint : ∀ X Y, p X ≠ q Y
+  /-- The phases of the rest of the whole. They say which crossing it is. -/
   rest : State
   unit : ∫ θ, Complex.normSq (given p q ψ rest θ) ∂haar = 1
   holds : Holds N p q (given p q ψ rest)
@@ -108,14 +108,14 @@ variable {ψ : State → ℂ} (X : Crossing ψ)
 
 attribute [instance] Crossing.pos
 
-/-- The state of the whole, given how the rest of it stands at the crossing. -/
+/-- The conditional state of the whole, given the rest of it at the crossing. -/
 abbrev state : State → ℂ := given X.p X.q ψ X.rest
 
-/-- The entropy of the record. -/
+/-- The Shannon entropy of the record. -/
 def recorded : ℝ := -∑ c, born X.N X.p X.state c * Real.log (born X.N X.p X.state c)
 
 /-- What is seen of the whole at a crossing is the record. -/
-theorem view_eq : view X.N X.p X.state = diagonal fun c => (born X.N X.p X.state c : ℂ) := record X.distinct X.apart X.holds
+theorem view_eq : view X.N X.p X.state = diagonal fun c => (born X.N X.p X.state c : ℂ) := record X.distinct X.disjoint X.holds
 
 /-- **THEOREM** (one state is enough). There is one state of the whole with a crossing for every amount of entropy. -/
 theorem every_amount : ∃ ψ : State → ℂ, Measurable ψ ∧ (∀ θ, ‖ψ θ‖ ≤ 1) ∧ ∀ S, 0 ≤ S → ∃ X : Crossing ψ, X.recorded = S := by
@@ -125,7 +125,7 @@ theorem every_amount : ∃ ψ : State → ℂ, Measurable ψ ∧ (∀ θ, ‖ψ 
   have hpq : ∀ X Y, p X ≠ q Y := fun _ _ h => by simpa [p, q] using congrArg Subtype.val h
   obtain ⟨ψ, hm, hb, h⟩ := one_state hp (Function.injective_of_subsingleton q) hpq
   refine ⟨ψ, hm, hb, fun S hS => ?_⟩
-  -- turn a sure reading into an even one, with enough readings
+  -- go from a certain reading to a uniform distribution, over enough readings
   obtain ⟨n, hn⟩ := exists_nat_ge (Real.exp S)
   have : NeZero n := ⟨by rintro rfl; exact (Real.exp_pos S).not_ge (by simpa using hn)⟩
   have hn0 : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (NeZero.ne n)
@@ -160,7 +160,7 @@ structure Horizons (M : Type*) (d : ℕ) where
   ψ : State → ℂ
   /-- What crosses. -/
   crossing : M → ∀ k, IsNull k → Crossing ψ
-  /-- **The energy that crosses pays for the record**: the second law, at Unruh's temperature. -/
+  /-- **The second law**: the energy that crosses is at least Unruh's temperature times the entropy of the record. -/
   second_law : ∀ x k hk, ħ / (2 * Real.pi) * (crossing x k hk).recorded ≤ on (T x) k
   /-- **Area counts what is recorded.** The change of area is `R(k,k)`. -/
   area_counts : ∀ x k hk, s * on (R x) k = (crossing x k hk).recorded
@@ -172,7 +172,7 @@ variable {M : Type*} (H : Horizons M d)
 /-- Newton's constant. -/
 def G : ℝ := 1 / (4 * H.ħ * H.s)
 
-/-- The heat paid beyond the least possible. -/
+/-- The dissipated heat: what crosses beyond the least that the second law allows. -/
 def waste (x : M) (k : Fin d → ℝ) (hk : IsNull k) : ℝ := on (H.T x) k - H.ħ / (2 * Real.pi) * (H.crossing x k hk).recorded
 
 theorem waste_nonneg (x : M) (k : Fin d → ℝ) (hk : IsNull k) : 0 ≤ H.waste x k hk := sub_nonneg.2 (H.second_law x k hk)
