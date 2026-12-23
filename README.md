@@ -52,10 +52,10 @@ The rest is physics and mathematics that others have worked out, used as it stan
 | A direction of time and at least two of space, with a light cone | `η`, `hd` | three of space and one of time, from a registration between prime modes (`Together`) |
 
 The names in the last column are [files in the workshop](https://github.com/todd866/workshop/tree/main/lean/dimensional-unification/DimensionalUnification/Hangs).
-`Expanding`, there, shows that the inputs of part 3 hold together in a curved, expanding universe with matter in it. `Collapse` shows that
-where gravity closes space up, its standing waves are states of the same whole.
+There, `Expanding` has the inputs of part 3 together in an expanding universe with matter. In `Collapse`, space that gravity closes up has
+standing waves that are states of the whole. In `WhichModes`, a horizon that can take every kind of matter reads all but a thin set of modes.
 
-**Not here.** Which modes a horizon reads, how strong gravity is (a measured constant), and the other forces.
+**Not here.** When a mode is read, how strong gravity is (a measured constant), and the other forces.
 
 ## Check it
 
