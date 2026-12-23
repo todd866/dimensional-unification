@@ -11,7 +11,8 @@ nothing is outside it.
 
 * `record`: **then the interference is gone, and the view is the record**: the Born weights and nothing else.
 * `one_state`: **one state has room for every record.** There is one state of the whole in which every weighing of every reading is a record,
-  given how the other modes stand. So nothing outside the whole says which record is meant: the rest of the whole does.
+  given how the other modes stand. So nothing outside the whole says which record is meant: the rest of the whole does. The state is bounded,
+  so its shares add up. It is taken where each of the other modes stands at one exact phase, as one reads a clock at an instant.
 
 Amplitudes and Born weights are quantum mechanics, and are taken. Such an exact agreement is a limit: a state whose energy is never
 negative comes as near to it as we like and does not reach it (`ForwardOnly`, in the workshop repository). What makes the modes agree is
@@ -105,37 +106,75 @@ theorem share (hp : Injective p) (c : Fin d → ZMod N) : haar.real (read N p �
   rw [same, eq_div_iff hN, mul_comm]
   exact_mod_cast all
 
-/-- The state in which `q` holds what `p` reads, with the weights `P`. -/
-def written (N : ℕ) [NeZero N] (p q : Fin d → Nat.Primes) (P : (Fin d → ZMod N) → ℝ) (θ : State) : ℂ :=
-  if read N q θ = read N p θ then (√(P (read N p θ) * (N : ℝ) ^ (d + d)) : ℝ) else 0
+/-- The readings are all there are. -/
+theorem sum_born (hψ : Integrable (fun θ => Complex.normSq (ψ θ)) haar) : ∑ c, born N p ψ c = ∫ θ, Complex.normSq (ψ θ) ∂haar := by
+  rw [← setIntegral_univ, ← preimage_univ (f := read N p), ← iUnion_of_singleton, preimage_iUnion, integral_iUnion_fintype
+    (measurableSet_read p) (fun a b h => (disjoint_singleton.2 h).preimage _) fun _ => hψ.integrableOn]
+  rfl
 
-theorem born_written (hp : Injective p) (hq : Injective q) (hpq : ∀ X Y, p X ≠ q Y) {P : (Fin d → ZMod N) → ℝ} (hP : ∀ c, 0 ≤ P c) :
-    born N p (written N p q P) = P := by
-  funext c
-  have hM : 0 < (N : ℝ) ^ (d + d) := pow_pos (Nat.cast_pos.2 (Nat.pos_of_ne_zero (NeZero.ne N))) _
-  have both : read N p ⁻¹' {c} ∩ read N q ⁻¹' {c} = read N (Fin.append p q) ⁻¹' {Fin.append c c} := by
-    ext θ
-    simp only [mem_inter_iff, mem_preimage, mem_singleton_iff, funext_iff, Fin.forall_fin_add, read, Fin.append_left, Fin.append_right]
-  have e : ∀ θ ∈ read N p ⁻¹' {c}, Complex.normSq (written N p q P θ) =
-      (read N q ⁻¹' {c}).indicator (fun _ => P c * (N : ℝ) ^ (d + d)) θ := fun θ hθ => by
-    have hθ : read N p θ = c := hθ
-    by_cases h : read N q θ = c
-    · rw [indicator_of_mem h, written, ite_eq_left (h.trans hθ.symm), hθ, Complex.normSq_ofReal,
-        Real.mul_self_sqrt (mul_nonneg (hP c) hM.le)]
-    · rw [indicator_of_notMem h, written, ite_eq_right fun e => h (e.trans hθ), map_zero]
-  rw [born, setIntegral_congr_fun (measurableSet_read p c) e, setIntegral_indicator (measurableSet_read q c), setIntegral_const, both,
-    share (Fin.append_injective_iff.2 ⟨hp, hq, hpq⟩), smul_eq_mul]
-  field_simp
+/-- The modes `q` hold what `p` reads, with a weight `W` for each reading. -/
+def written (N : ℕ) [NeZero N] (p q : Fin d → Nat.Primes) (W : (Fin d → ZMod N) → State → ℝ) (θ : State) : ℂ :=
+  if read N q θ = read N p θ then (√(W (read N p θ) θ) : ℝ) else 0
+
+theorem norm_written_le {W : (Fin d → ZMod N) → State → ℝ} (h : ∀ c θ, W c θ ≤ 1) (θ : State) : ‖written N p q W θ‖ ≤ 1 := by
+  unfold written
+  split_ifs
+  · rw [Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg _)]
+    exact Real.sqrt_le_one.2 (h _ θ)
+  · simp
+
+theorem measurable_pick {ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι] [MeasurableSpace E]
+    {n : State → ι} {F : ι → State → E} (hn : Measurable n) (hF : ∀ i, Measurable (F i)) : Measurable fun θ => F (n θ) θ :=
+  (measurable_from_prod_countable_right (f := fun x : ι × State => F x.1 x.2) hF).comp (hn.prodMk measurable_id)
+
+theorem measurable_written {W : (Fin d → ZMod N) → State → ℝ} (h : ∀ c, Measurable (W c)) : Measurable (written N p q W) :=
+  Measurable.ite (measurableSet_eq_fun (measurable_read q) (measurable_read p))
+    (Complex.measurable_ofReal.comp (measurable_pick (measurable_read p) h).sqrt) measurable_const
+
+/-- The state `ψ` with its shares made to add up to one. -/
+def normed (ψ : State → ℂ) (θ : State) : ℂ := ψ θ / √(∫ η, Complex.normSq (ψ η) ∂haar)
+
+theorem born_written (hp : Injective p) (hq : Injective q) (hpq : ∀ X Y, p X ≠ q Y) {P : (Fin d → ZMod N) → ℝ} (hP : ∀ c, 0 ≤ P c)
+    (h1 : ∑ c, P c = 1) : ∫ θ, Complex.normSq (normed (written N p q fun c _ => P c) θ) ∂haar = 1 ∧
+    born N p (normed (written N p q fun c _ => P c)) = P := by
+  have hM : (0 : ℝ) < 1 / (N : ℝ) ^ (d + d) := by have := Nat.pos_of_ne_zero (NeZero.ne N); positivity
+  have hw : ∀ c, born N p (written N p q fun c _ => P c) c = P c * (1 / (N : ℝ) ^ (d + d)) := fun c => by
+    have both : read N p ⁻¹' {c} ∩ read N q ⁻¹' {c} = read N (Fin.append p q) ⁻¹' {Fin.append c c} := by
+      ext θ
+      simp only [mem_inter_iff, mem_preimage, mem_singleton_iff, funext_iff, Fin.forall_fin_add, read, Fin.append_left, Fin.append_right]
+    have e : ∀ θ ∈ read N p ⁻¹' {c}, Complex.normSq (written N p q (fun c _ => P c) θ) =
+        (read N q ⁻¹' {c}).indicator (fun _ => P c) θ := fun θ hθ => by
+      have hθ : read N p θ = c := hθ
+      by_cases h : read N q θ = c
+      · rw [indicator_of_mem h, written, ite_eq_left (h.trans hθ.symm), hθ, Complex.normSq_ofReal, Real.mul_self_sqrt (hP c)]
+      · rw [indicator_of_notMem h, written, ite_eq_right fun e => h (e.trans hθ), map_zero]
+    rw [born, setIntegral_congr_fun (measurableSet_read p c) e, setIntegral_indicator (measurableSet_read q c), setIntegral_const, both,
+      share (Fin.append_injective_iff.2 ⟨hp, hq, hpq⟩), smul_eq_mul, mul_comm]
+  have le1 : ∀ c, P c ≤ 1 := fun c => h1 ▸ Finset.single_le_sum (fun c _ => hP c) (Finset.mem_univ c)
+  have hi : Integrable (fun θ => Complex.normSq (written N p q (fun c _ => P c) θ)) haar :=
+    .of_bound (Complex.continuous_normSq.measurable.comp (measurable_written fun _ => measurable_const)).aestronglyMeasurable 1 <|
+      .of_forall fun θ => by
+        rw [Real.norm_of_nonneg (Complex.normSq_nonneg _), Complex.normSq_eq_norm_sq]
+        exact pow_le_one₀ (norm_nonneg _) (norm_written_le (fun c _ => le1 c) θ)
+  have ht := sum_born (p := p) (N := N) hi
+  simp only [hw, ← Finset.sum_mul, h1, one_mul] at ht
+  rw [funext_iff]
+  simp only [born, normed, Complex.normSq_div, ← ht, Complex.normSq_ofReal, Real.mul_self_sqrt hM.le, integral_div]
+  exact ⟨div_self hM.ne', fun c => (div_eq_iff hM.ne').2 (hw c)⟩
 
 open scoped Classical in
 /-- The state **given how the rest of the whole stands**: the modes `p` and `q` are free, and the others are where `φ` has them. -/
 def given (p q : Fin d → Nat.Primes) (ψ : State → ℂ) (φ : State) : State → ℂ :=
-  fun θ => ψ ((range p ∪ range q).piecewise θ φ)
+  normed fun θ => ψ ((range p ∪ range q).piecewise θ φ)
 
 /-- A phase as a share, from `0` to `1`. -/
 def dial (θ : Phase) : ℝ := (1 + (θ.toCircle : ℂ).re) / 2
 
 theorem measurable_dial : Measurable dial := by unfold dial; fun_prop
+
+theorem dial_le (θ : Phase) : dial θ ≤ 1 := by
+  have := (Complex.re_le_norm (θ.toCircle : ℂ)).trans_eq (Circle.norm_coe _)
+  rw [dial]; linarith
 
 theorem dial_onto {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ 1) : ∃ θ, dial θ = x := by
   refine ⟨(Real.arccos (2 * x - 1) : ℝ), ?_⟩
@@ -143,29 +182,23 @@ theorem dial_onto {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ 1) : ∃ θ, dial θ = x 
     Real.cos_arccos (by linarith) (by linarith)]
   ring
 
-theorem measurable_pick {ι E : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι] [MeasurableSpace E]
-    {n : State → ι} {F : ι → State → E} (hn : Measurable n) (hF : ∀ i, Measurable (F i)) : Measurable fun θ => F (n θ) θ :=
-  (measurable_from_prod_countable_right (f := fun x : ι × State => F x.1 x.2) hF).comp (hn.prodMk measurable_id)
-
 /-- **THEOREM** (one state has room for every record). In one state of the whole, every weighing of every reading of `p` is a record, given
 how the other modes stand. -/
 theorem one_state (hp : Injective p) (hq : Injective q) (hpq : ∀ X Y, p X ≠ q Y) :
-    ∃ ψ : State → ℂ, Measurable ψ ∧ ∀ (N : ℕ) [NeZero N] (P : (Fin d → ZMod N) → ℝ), (∀ c, 0 ≤ P c) → ∑ c, P c = 1 →
-      ∃ φ, Holds N p q (given p q ψ φ) ∧ born N p (given p q ψ φ) = P := by
+    ∃ ψ : State → ℂ, Measurable ψ ∧ (∀ θ, ‖ψ θ‖ ≤ 1) ∧ ∀ (N : ℕ) [NeZero N] (P : (Fin d → ZMod N) → ℝ), (∀ c, 0 ≤ P c) → ∑ c, P c = 1 →
+      ∃ φ, Holds N p q (given p q ψ φ) ∧ ∫ θ, Complex.normSq (given p q ψ φ θ) ∂haar = 1 ∧ born N p (given p q ψ φ) = P := by
   -- one other mode says how fine the reading is, and one for each reading says its weight
   have : Infinite ↥(range p ∪ range q)ᶜ := ((finite_range p).union (finite_range q)).infinite_compl.to_subtype
   obtain ⟨⟨l, hl⟩⟩ : Nonempty (Option (Σ n : ℕ, Fin d → ZMod (n + 1)) ↪ ↥(range p ∪ range q)ᶜ) := by
     have : Countable (Option (Σ n : ℕ, Fin d → ZMod (n + 1))) := inferInstance
     exact ⟨(nonempty_embedding_nat _).some.trans (Infinite.natEmbedding _)⟩
   let n (θ : State) : ℕ := ⌊(dial (θ (l none)))⁻¹⌋₊ - 1
-  let F (k : ℕ) (θ : State) : ℂ := written (k + 1) p q (fun c => dial (θ (l (some ⟨k, c⟩)))) θ
-  refine ⟨fun θ => F (n θ) θ, measurable_pick ?_ fun k => ?_, fun N _ P hP h1 => ?_⟩
+  let F (k : ℕ) (θ : State) : ℂ := written (k + 1) p q (fun c θ => dial (θ (l (some ⟨k, c⟩)))) θ
+  refine ⟨fun θ => F (n θ) θ, measurable_pick ?_ fun k => ?_, fun θ => norm_written_le (fun _ _ => dial_le _) θ,
+    fun N _ P hP h1 => ?_⟩
   · have h : Measurable fun θ : State => (dial (θ (l none)))⁻¹ := (measurable_dial.comp (measurable_pi_apply (l none : Nat.Primes))).inv
     exact (measurable_from_top (f := fun k : ℕ => k - 1)).comp (Nat.measurable_floor.comp h)
-  · have h := measurable_pick (F := fun c θ => dial (θ (l (some ⟨k, c⟩)))) (measurable_read (N := k + 1) p)
-      fun c => measurable_dial.comp (measurable_pi_apply _)
-    exact Measurable.ite (measurableSet_eq_fun (measurable_read q) (measurable_read p))
-      (Complex.measurable_ofReal.comp (h.mul_const _).sqrt) measurable_const
+  · exact measurable_written fun c => measurable_dial.comp (measurable_pi_apply (l (some ⟨k, c⟩) : Nat.Primes))
   · obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (NeZero.ne N)
     have le1 : ∀ c, P c ≤ 1 := fun c => h1 ▸ Finset.single_le_sum (fun c _ => hP c) (Finset.mem_univ c)
     have hm : (1 : ℝ) ≤ (m + 1 : ℕ) := by exact_mod_cast m.succ_pos
@@ -173,18 +206,18 @@ theorem one_state (hp : Injective p) (hq : Injective q) (hpq : ∀ X Y, p X ≠ 
     choose b hb using fun c => dial_onto (hP c) (le1 c)
     let φ : State := extend (fun o => (l o : Nat.Primes)) (fun o => o.elim a fun s => if h : s.1 = m then b (h ▸ s.2) else 0) 0
     have hφ : ∀ o, φ (l o) = _ := (Subtype.val_injective.comp hl).extend_apply _ _
-    have e : given p q (fun θ => F (n θ) θ) φ = written (m + 1) p q P := by
-      funext θ
+    have e : given p q (fun θ => F (n θ) θ) φ = normed (written (m + 1) p q fun c _ => P c) := by
+      refine congrArg normed (funext fun θ => ?_)
       have hr : ∀ o, (l o : Nat.Primes) ∉ range p ∪ range q := fun o => (l o).2
       have hn : ⌊(dial a)⁻¹⌋₊ - 1 = m := by rw [ha, inv_inv, Nat.floor_natCast, Nat.add_sub_cancel]
       have rp : read (m + 1) p ((range p ∪ range q).piecewise θ φ) = read (m + 1) p θ :=
         funext fun X => by rw [read, piecewise_eq_of_mem _ _ _ (mem_union_left _ (mem_range_self X)), read]
       have rq : read (m + 1) q ((range p ∪ range q).piecewise θ φ) = read (m + 1) q θ :=
         funext fun X => by rw [read, piecewise_eq_of_mem _ _ _ (mem_union_right _ (mem_range_self X)), read]
-      simp only [given, F, n, piecewise_eq_of_notMem _ _ _ (hr _), hφ, Option.elim]
+      simp only [F, n, piecewise_eq_of_notMem _ _ _ (hr _), hφ, Option.elim]
       rw [hn]
-      simp only [written, rp, rq, dite_true, hb]
-    exact ⟨φ, e ▸ fun θ h => by_contra fun hne => h (ite_eq_right hne), e ▸ born_written hp hq hpq hP⟩
+      simp only [written, rp, rq, piecewise_eq_of_notMem _ _ _ (hr _), hφ, Option.elim, dite_true, hb]
+    exact ⟨φ, e ▸ fun θ h => by_contra fun hne => h (by simp [normed, written, hne]), e ▸ born_written hp hq hpq hP h1⟩
 
 end
 

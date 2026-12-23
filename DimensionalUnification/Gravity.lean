@@ -3,9 +3,11 @@ import DimensionalUnification.Record
 /-!
 # 3. Gravity: Einstein's equation says that no record is wasted
 
-What crosses a horizon is recorded in the whole. There is one state for every crossing, and the rest of the whole says which crossing it is. The energy that crosses is heat, and by the second law it is at least the temperature times
-the entropy of the record. What is paid beyond that is **waste** (`Horizons.waste`).
+What crosses a horizon is recorded in the whole. There is one state for every crossing, and the rest of the whole says which crossing it
+is. The energy that crosses is heat, and by the second law it is at least the temperature times the entropy of the record. What is paid
+beyond that is **waste** (`Horizons.waste`).
 
+* `every_amount`: **one state is enough**, whatever entropy each crossing takes. So `Horizons` asks for nothing impossible of the whole.
 * `einstein_iff_nothing_wasted`: **no crossing wastes heat exactly when Einstein's equation holds**, with one `Λ` and `G = 1 / (4 ħ s)`, where
   `s` is the entropy to each unit of area.
 
@@ -106,11 +108,37 @@ variable {ψ : State → ℂ} (X : Crossing ψ)
 
 attribute [instance] Crossing.pos
 
+/-- The state of the whole, given how the rest of it stands at the crossing. -/
+abbrev state : State → ℂ := given X.p X.q ψ X.rest
+
 /-- The entropy of the record. -/
-def recorded : ℝ := -∑ c, born X.N X.p (given X.p X.q ψ X.rest) c * Real.log (born X.N X.p (given X.p X.q ψ X.rest) c)
+def recorded : ℝ := -∑ c, born X.N X.p X.state c * Real.log (born X.N X.p X.state c)
 
 /-- What is seen of the whole at a crossing is the record. -/
-theorem view_eq : view X.N X.p (given X.p X.q ψ X.rest) = diagonal fun c => (born X.N X.p (given X.p X.q ψ X.rest) c : ℂ) := record X.distinct X.apart X.holds
+theorem view_eq : view X.N X.p X.state = diagonal fun c => (born X.N X.p X.state c : ℂ) := record X.distinct X.apart X.holds
+
+/-- **THEOREM** (one state is enough). There is one state of the whole with a crossing for every amount of entropy. -/
+theorem every_amount : ∃ ψ : State → ℂ, Measurable ψ ∧ (∀ θ, ‖ψ θ‖ ≤ 1) ∧ ∀ S, 0 ≤ S → ∃ X : Crossing ψ, X.recorded = S := by
+  let p : Fin 1 → Nat.Primes := fun _ => ⟨2, Nat.prime_two⟩
+  let q : Fin 1 → Nat.Primes := fun _ => ⟨3, Nat.prime_three⟩
+  have hp : p.Injective := Function.injective_of_subsingleton _
+  have hpq : ∀ X Y, p X ≠ q Y := fun _ _ h => by simpa [p, q] using congrArg Subtype.val h
+  obtain ⟨ψ, hm, hb, h⟩ := one_state hp (Function.injective_of_subsingleton q) hpq
+  refine ⟨ψ, hm, hb, fun S hS => ?_⟩
+  -- turn a sure reading into an even one, with enough readings
+  obtain ⟨n, hn⟩ := exists_nat_ge (Real.exp S)
+  have : NeZero n := ⟨by rintro rfl; exact (Real.exp_pos S).not_ge (by simpa using hn)⟩
+  have hn0 : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (NeZero.ne n)
+  let P (t : ℝ) (c : Fin 1 → ZMod n) : ℝ := (1 - t) * (if c = 0 then 1 else 0) + t * (n : ℝ)⁻¹
+  obtain ⟨t, ⟨t0, t1⟩, ht⟩ : S ∈ (fun t => ∑ c, Real.negMulLog (P t c)) '' Set.Icc 0 1 := by
+    refine intermediate_value_Icc zero_le_one (by unfold P; fun_prop) ⟨?_, ?_⟩
+    · refine (Finset.sum_eq_zero fun c _ => ?_).trans_le hS
+      by_cases hc : c = 0 <;> simp [P, hc]
+    · have : ∑ c, Real.negMulLog (P 1 c) = Real.log n := by simp [P, Real.negMulLog, hn0]
+      exact ((Real.le_log_iff_exp_le (by positivity)).2 hn).trans_eq this.symm
+  obtain ⟨φ, h1, h2, h3⟩ := h n (P t)
+    (fun c => by have := sub_nonneg.2 t1; unfold P; split_ifs <;> positivity) (by simp [P, Finset.sum_add_distrib, mul_left_comm, hn0])
+  exact ⟨⟨1, n, p, q, hp, hpq, φ, h2, h1⟩, by simp [recorded, state, h3, ← ht, Real.negMulLog]⟩
 
 end Crossing
 
@@ -182,4 +210,5 @@ end
 
 end DimensionalUnification
 
+#print axioms DimensionalUnification.Crossing.every_amount
 #print axioms DimensionalUnification.Horizons.einstein_iff_nothing_wasted
