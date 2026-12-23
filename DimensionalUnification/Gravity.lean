@@ -3,16 +3,17 @@ import DimensionalUnification.Record
 /-!
 # 3. Gravity: Einstein's equation says that no record is wasted
 
-What crosses a horizon is recorded in the whole. To clear a record costs heat: at least the temperature times its entropy, by the second
-law. What is paid beyond that is **waste** (`Crossing.waste`).
+What crosses a horizon is recorded in the whole. The energy that crosses is heat, and by the second law it is at least the temperature times
+the entropy of the record. What is paid beyond that is **waste** (`Horizons.waste`).
 
 * `einstein_iff_nothing_wasted`: **no crossing wastes heat exactly when Einstein's equation holds**, with one `Λ` and `G = 1 / (4 ħ s)`, where
   `s` is the entropy to each unit of area.
 
-`Horizons` lists all that is taken. Two of its fields join the halves: the heat that crosses is the heat of clearing the record
-(`heat_eq`), and area counts what is recorded (`area_counts`). The others are known physics, for a small patch of horizon through each
-point along each light ray `k`: the energy that crosses is `κ c T(k,k)`, light is focused so that the area changes by `c R(k,k)`, the
-temperature is Unruh's `ħκ/2π`, energy is conserved, and curvature obeys the Bianchi identity. The argument is Jacobson's (1995).
+`Horizons` lists all that is taken. Two of its fields join the halves: the energy that crosses pays for the record (`second_law`), and
+area counts what is recorded (`area_counts`). The others are known physics, for a small patch of horizon through each point along each
+light ray `k`: the energy that crosses is `κ T(k,k)`, the temperature is Unruh's `ħκ/2π`, light is focused so that the area changes by
+`R(k,k)`, energy is conserved, and curvature obeys the Bianchi identity. The observer's acceleration `κ` is on both sides of the second
+law, so it drops out and is not taken. The length of `k` is the size of the patch. The argument is Jacobson's (1995).
 -/
 
 namespace DimensionalUnification
@@ -84,10 +85,10 @@ theorem eq_smul_of_null (hd : 3 ≤ d) {A : Matrix (Fin d) (Fin d) ℝ} (hA : A.
       rw [ev hA, (time i hi).1, (time j hj).1, (time i hi).2, (time j hj).2] at e
       linarith
 
-/-! ## Heat -/
+/-! ## What crosses -/
 
-/-- **One crossing**, at temperature `kT`: a record in a state of the whole, and the heat that it takes to clear it. -/
-structure Crossing (kT : ℝ) where
+/-- **One crossing**: a record in a state of the whole. -/
+structure Crossing where
   /-- The state of the whole. -/
   ψ : State → ℂ
   unit : ∫ θ, Complex.normSq (ψ θ) ∂haar = 1
@@ -98,23 +99,15 @@ structure Crossing (kT : ℝ) where
   distinct : p.Injective
   apart : ∀ X Y, p X ≠ q Y
   holds : Holds N p q ψ
-  heat : ℝ
-  /-- The second law. -/
-  second_law : kT * -∑ c, born N p ψ c * Real.log (born N p ψ c) ≤ heat
 
 namespace Crossing
 
-variable {kT : ℝ} (X : Crossing kT)
+variable (X : Crossing)
 
 attribute [instance] Crossing.pos
 
 /-- The entropy of the record. -/
 def recorded : ℝ := -∑ c, born X.N X.p X.ψ c * Real.log (born X.N X.p X.ψ c)
-
-/-- The heat paid beyond the least possible. -/
-def waste : ℝ := X.heat - kT * X.recorded
-
-theorem waste_nonneg : 0 ≤ X.waste := sub_nonneg.2 X.second_law
 
 /-- What is seen of the whole at a crossing is the record. -/
 theorem view_eq : view X.N X.p X.ψ = diagonal fun c => (born X.N X.p X.ψ c : ℂ) := record X.distinct X.apart X.holds
@@ -132,18 +125,15 @@ structure Horizons (M : Type*) (d : ℕ) where
   /-- Energy is conserved, and curvature obeys the Bianchi identity. All that is used: if `α T - R` is a multiple `f` of the metric
   at each point, then `f + ½ tr R` is one constant. -/
   bianchi : ∀ (α : ℝ) (f : M → ℝ), (∀ x, α • T x = R x + f x • η d) → ∃ Λ, ∀ x, f x + 1 / 2 * (η d * R x).trace = Λ
-  /-- Planck's constant, the entropy to each unit of area, and the size of a patch. -/
-  (ħ s c : ℝ)
-  (ħ_pos : 0 < ħ) (s_pos : 0 < s) (c_pos : 0 < c)
-  /-- How fast each horizon accelerates. -/
-  κ : M → ℝ
-  κ_pos : ∀ x, 0 < κ x
-  /-- What crosses, at Unruh's temperature. -/
-  crossing : ∀ x k, IsNull k → Crossing (ħ * κ x / (2 * Real.pi))
-  /-- **The energy that crosses is the heat of clearing the record.** -/
-  heat_eq : ∀ x k hk, κ x * c * on (T x) k = (crossing x k hk).heat
-  /-- **Area counts what is recorded.** The change of area is `c R(k,k)`. -/
-  area_counts : ∀ x k hk, s * (c * on (R x) k) = (crossing x k hk).recorded
+  /-- Planck's constant, and the entropy to each unit of area. -/
+  (ħ s : ℝ)
+  (ħ_pos : 0 < ħ) (s_pos : 0 < s)
+  /-- What crosses. -/
+  crossing : M → ∀ k, IsNull k → Crossing
+  /-- **The energy that crosses pays for the record**: the second law, at Unruh's temperature. -/
+  second_law : ∀ x k hk, ħ / (2 * Real.pi) * (crossing x k hk).recorded ≤ on (T x) k
+  /-- **Area counts what is recorded.** The change of area is `R(k,k)`. -/
+  area_counts : ∀ x k hk, s * on (R x) k = (crossing x k hk).recorded
 
 namespace Horizons
 
@@ -152,23 +142,26 @@ variable {M : Type*} (H : Horizons M d)
 /-- Newton's constant. -/
 def G : ℝ := 1 / (4 * H.ħ * H.s)
 
+/-- The heat paid beyond the least possible. -/
+def waste (x : M) (k : Fin d → ℝ) (hk : IsNull k) : ℝ := on (H.T x) k - H.ħ / (2 * Real.pi) * (H.crossing x k hk).recorded
+
+theorem waste_nonneg (x : M) (k : Fin d → ℝ) (hk : IsNull k) : 0 ≤ H.waste x k hk := sub_nonneg.2 (H.second_law x k hk)
+
 /-- Waste is how far a light ray is from Einstein's equation. -/
 theorem waste_eq (x : M) (k : Fin d → ℝ) (hk : IsNull k) :
-    (H.crossing x k hk).waste = H.ħ * H.κ x * H.s * H.c / (2 * Real.pi) * on ((8 * Real.pi * H.G) • H.T x - H.R x) k := by
+    H.waste x k hk = H.ħ * H.s / (2 * Real.pi) * on ((8 * Real.pi * H.G) • H.T x - H.R x) k := by
   have := H.ħ_pos.ne'
   have := H.s_pos.ne'
-  rw [Crossing.waste, ← H.heat_eq, ← H.area_counts]
+  rw [waste, ← H.area_counts]
   simp only [on, sub_mulVec, dotProduct_sub, smul_mulVec, dotProduct_smul, smul_eq_mul, G]
   field_simp
   ring
 
 /-- **THEOREM** (gravity from records in the whole). No crossing wastes heat exactly when Einstein's equation holds. -/
 theorem einstein_iff_nothing_wasted (hd : 3 ≤ d) :
-    (∀ x k hk, (H.crossing x k hk).waste = 0) ↔
+    (∀ x k hk, H.waste x k hk = 0) ↔
       ∃ Λ : ℝ, ∀ x, H.R x - (1 / 2 * (η d * H.R x).trace) • η d + Λ • η d = (8 * Real.pi * H.G) • H.T x := by
-  have pos : ∀ x, H.ħ * H.κ x * H.s * H.c / (2 * Real.pi) ≠ 0 := fun x => by
-    have := H.ħ_pos; have := H.s_pos; have := H.c_pos; have := H.κ_pos x
-    positivity
+  have pos : H.ħ * H.s / (2 * Real.pi) ≠ 0 := by have := H.ħ_pos; have := H.s_pos; positivity
   simp only [waste_eq, mul_eq_zero, pos, false_or]
   constructor
   · intro h
