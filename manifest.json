@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "spine": {
-    "files": 56,
-    "lines": 15283,
-    "axiom_checks": 283,
+    "files": 58,
+    "lines": 15841,
+    "axiom_checks": 295,
     "chapters": [
       {
         "file": "DimensionalUnification/Core/Chain.lean",
@@ -106,6 +106,10 @@
         "lines": 166
       },
       {
+        "file": "DimensionalUnification/Hangs/Locked.lean",
+        "lines": 240
+      },
+      {
         "file": "DimensionalUnification/Hangs/Making.lean",
         "lines": 459
       },
@@ -144,6 +148,10 @@
       {
         "file": "DimensionalUnification/Hangs/PrimePairs.lean",
         "lines": 198
+      },
+      {
+        "file": "DimensionalUnification/Hangs/Program.lean",
+        "lines": 318
       },
       {
         "file": "DimensionalUnification/Hangs/QuasiStatic.lean",
@@ -312,7 +320,7 @@
     ]
   },
   "totals": {
-    "lean_lines": 19078,
-    "axiom_checks": 392
+    "lean_lines": 19636,
+    "axiom_checks": 404
   }
 }
