@@ -4,7 +4,7 @@ import DimensionalUnification.Whole
 # 4. Where space closes up, gravity is a state of the whole
 
 Let gravity close up a small volume. Einstein's equation then leaves its shape to move freely between three walls (Belinsky, Khalatnikov
-and Lifshitz), and each region goes on alone. Hartnoll and Yang (2025) found that the standing waves of this motion are given by one phase
+and Lifshitz). To follow one region by itself, as they do, is a partial view: the regions are parts of one whole. Hartnoll and Yang (2025) found that the standing waves of this motion are given by one phase
 for each prime, on oscillators of energy `log p`. That is a state of the whole. The same primes, energies and phases are in `Whole.lean`.
 
 * `bounce_kinetic`: a bounce off a wall leaves the energy of the motion alone.

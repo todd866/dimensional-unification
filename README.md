@@ -36,7 +36,7 @@ how much entropy goes with each unit of area (`einstein_iff_nothing_wasted`). ([
 `log p`, with one phase for each prime. **Each of them is a state of the whole** (`standing_is_state`), and the whole's own history comes as
 near as we like to it (`history_reaches`). ([`Collapse.lean`](DimensionalUnification/Collapse.lean))
 
-So quantum mechanics is about the whole, heat is what its records cost, and Einstein's equation says that none of that cost is wasted. Where space closes up, what is left of gravity is the whole.
+So quantum mechanics is about the whole, heat is what its records cost, and Einstein's equation says that none of that cost is wasted. The whole is one, and how many dimensions it shows varies from place to place. Where space closes up, its waves are states of that same whole.
 
 ## What is taken
 
