@@ -6,7 +6,7 @@
 >
 > Ian Todd, 22 December 2026
 
-This is the smallest form of that thesis that a computer has checked: three short files of Lean 4 that use nothing but Mathlib, with no
+This is the smallest form of that thesis that a computer has checked: four short files of Lean 4 that use nothing but Mathlib, with no
 `sorry` and no added axioms. Everything that hangs off it is in
 the [`workshop` branch](https://github.com/todd866/dimensional-unification/tree/workshop).
 
@@ -30,7 +30,13 @@ what others read, the interference between the readings is gone. What is seen is
 the least possible is waste. Then **no crossing wastes heat exactly when Einstein's equation holds**, with one `Λ` and with `G` fixed by
 how much entropy goes with each unit of area (`einstein_iff_nothing_wasted`). ([`Gravity.lean`](DimensionalUnification/Gravity.lean))
 
-So quantum mechanics is about the whole, heat is what its records cost, and Einstein's equation says that none of that cost is wasted.
+**4. Where space closes up.** Let gravity close up a small volume. Its shape then bounces between three walls, and the bounces make all of
+`SL(2, ℤ)` (`whole_numbers`). So there is one operation for each prime, which winds a wave and adds every way of unwinding it
+(`prime_wave`). Hartnoll and Yang ([2025](https://arxiv.org/abs/2502.02661)) found that the standing waves are free oscillators of energy
+`log p`, with one phase for each prime. **Each of them is a state of the whole** (`standing_is_state`), and the whole's own history comes as
+near as we like to it (`history_reaches`). ([`Collapse.lean`](DimensionalUnification/Collapse.lean))
+
+So quantum mechanics is about the whole, heat is what its records cost, and Einstein's equation says that none of that cost is wasted. Where space closes up, what is left of gravity is the whole.
 
 ## What is taken
 
@@ -46,6 +52,8 @@ The theorem in part 3 is exact, and this is all that goes into it. Work on this 
 | Light is focused by curvature; the Bianchi identity | `area_counts`, `bianchi` | derived from any smooth metric (`Focusing`, `Curvature`) |
 | Energy is conserved | `bianchi` | derived for a field that obeys a wave equation (`Matter`) |
 | Unruh's temperature | `Horizons.crossing` | derived from the correlations of a vacuum (`Unruh`) |
+| Where space closes up, Einstein's equation leaves free motion between three walls | `sides`, `bounce` | Belinsky, Khalatnikov and Lifshitz. Proved only in special cases |
+| Its waves can be chosen as standing waves of every prime operation, with real phases | `Standing` | the first is Hecke's theory. The second is Ramanujan's conjecture |
 | A direction of time and at least two of space, with a light cone | `η`, `hd` | three of space and one of time, from a registration between prime modes (`Together`) |
 
 The names in the last column are files in
@@ -53,7 +61,7 @@ the [`workshop` branch](https://github.com/todd866/dimensional-unification/tree/
 its own list of what it takes. They were proved for a longer form of part 3 that starts from the same inputs. `Expanding`, there, shows that
 the inputs hold together in a curved, expanding universe with matter in it.
 
-**Still to be joined.** Parts 1 and 3 are about the same whole, but part 3 does not say which modes a horizon reads. The strength of gravity
+**Still to be joined.** Part 4 finds the whole in gravity where space closes up. Part 3 does not yet say which of its modes a horizon reads. The strength of gravity
 is left free. The other forces are not here.
 
 ## Check it
