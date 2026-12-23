@@ -53,9 +53,9 @@ The rest is physics and mathematics that others have worked out, used as it stan
 
 The names in the last column are [files in the workshop](https://github.com/todd866/workshop/tree/main/lean/dimensional-unification/DimensionalUnification/Hangs).
 `Expanding` has the inputs of part 3 in one universe with matter. In `Collapse`, collapsed space has standing waves that are states of the whole.
-To waste nothing, whatever crosses, a horizon reads all but a thin set of modes (`WhichModes`), each by the time its energy has crossed (`WhenRead`).
+To waste nothing, whatever crosses, a horizon reads all but a thin set of modes (`WhichModes`), each by the time its energy has crossed.
 
-**Not here.** What makes a horizon read a mode, how strong gravity is (a measured constant), and the other forces.
+**Settings and contents.** The strength of gravity is a setting, which is measured. The other forces are other modes of the whole, and are not worked out here.
 
 ## Check it
 
