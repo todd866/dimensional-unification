@@ -3,7 +3,7 @@ import DimensionalUnification.Record
 /-!
 # 3. Gravity: Einstein's equation says that no record is wasted
 
-What crosses a horizon is recorded in the whole. The energy that crosses is heat, and by the second law it is at least the temperature times
+What crosses a horizon is recorded in the whole. There is one state for every crossing, and the rest of the whole says which crossing it is. The energy that crosses is heat, and by the second law it is at least the temperature times
 the entropy of the record. What is paid beyond that is **waste** (`Horizons.waste`).
 
 * `einstein_iff_nothing_wasted`: **no crossing wastes heat exactly when Einstein's equation holds**, with one `Λ` and `G = 1 / (4 ħ s)`, where
@@ -87,30 +87,30 @@ theorem eq_smul_of_null (hd : 3 ≤ d) {A : Matrix (Fin d) (Fin d) ℝ} (hA : A.
 
 /-! ## What crosses -/
 
-/-- **One crossing**: a record in a state of the whole. -/
-structure Crossing where
-  /-- The state of the whole. -/
-  ψ : State → ℂ
-  unit : ∫ θ, Complex.normSq (ψ θ) ∂haar = 1
+/-- **One crossing**: a record in the state `ψ` of the whole. -/
+structure Crossing (ψ : State → ℂ) where
   /-- The modes that are read, and those that hold what is read. -/
   (m N : ℕ)
   [pos : NeZero N]
   (p q : Fin m → Nat.Primes)
   distinct : p.Injective
   apart : ∀ X Y, p X ≠ q Y
-  holds : Holds N p q ψ
+  /-- How the rest of the whole stands. This is what says which crossing it is. -/
+  rest : State
+  unit : ∫ θ, Complex.normSq (given p q ψ rest θ) ∂haar = 1
+  holds : Holds N p q (given p q ψ rest)
 
 namespace Crossing
 
-variable (X : Crossing)
+variable {ψ : State → ℂ} (X : Crossing ψ)
 
 attribute [instance] Crossing.pos
 
 /-- The entropy of the record. -/
-def recorded : ℝ := -∑ c, born X.N X.p X.ψ c * Real.log (born X.N X.p X.ψ c)
+def recorded : ℝ := -∑ c, born X.N X.p (given X.p X.q ψ X.rest) c * Real.log (born X.N X.p (given X.p X.q ψ X.rest) c)
 
 /-- What is seen of the whole at a crossing is the record. -/
-theorem view_eq : view X.N X.p X.ψ = diagonal fun c => (born X.N X.p X.ψ c : ℂ) := record X.distinct X.apart X.holds
+theorem view_eq : view X.N X.p (given X.p X.q ψ X.rest) = diagonal fun c => (born X.N X.p (given X.p X.q ψ X.rest) c : ℂ) := record X.distinct X.apart X.holds
 
 end Crossing
 
@@ -128,8 +128,10 @@ structure Horizons (M : Type*) (d : ℕ) where
   /-- Planck's constant, and the entropy to each unit of area. -/
   (ħ s : ℝ)
   (ħ_pos : 0 < ħ) (s_pos : 0 < s)
+  /-- **The state of the whole**: one, for every crossing. -/
+  ψ : State → ℂ
   /-- What crosses. -/
-  crossing : M → ∀ k, IsNull k → Crossing
+  crossing : M → ∀ k, IsNull k → Crossing ψ
   /-- **The energy that crosses pays for the record**: the second law, at Unruh's temperature. -/
   second_law : ∀ x k hk, ħ / (2 * Real.pi) * (crossing x k hk).recorded ≤ on (T x) k
   /-- **Area counts what is recorded.** The change of area is `R(k,k)`. -/

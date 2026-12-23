@@ -24,9 +24,10 @@ So low-dimensional records cannot be joined to each other directly. They are joi
 
 **2. A record.** Quantum mechanics is about the state of the whole: an amplitude over the phases of all its modes. When some modes hold
 what others read, the interference between the readings is gone. What is seen is the record, with the Born weights and nothing else
-(`record`). Any weights can arise in this way (`exists_record`). ([`Record.lean`](DimensionalUnification/Record.lean))
+(`record`). One state of the whole has room for every such record: the modes that are neither read nor holding say which record it is
+(`one_state`). ([`Record.lean`](DimensionalUnification/Record.lean))
 
-**3. Gravity.** Let what crosses a horizon be recorded in the whole. By the second law the energy that crosses is at least the temperature
+**3. Gravity.** Let what crosses a horizon be recorded in the whole, in one state for every crossing. By the second law the energy that crosses is at least the temperature
 times the entropy of the record, and anything beyond that is waste. Then **no crossing wastes heat exactly when Einstein's equation holds**, with one `Λ` and with `G` fixed by
 how much entropy goes with each unit of area (`einstein_iff_nothing_wasted`). ([`Gravity.lean`](DimensionalUnification/Gravity.lean))
 
