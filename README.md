@@ -6,7 +6,7 @@
 >
 > Ian Todd, 22 December 2026
 
-This is the smallest form of that thesis that a computer has checked: four files of Lean 4 that use nothing but
+This is the smallest form of that thesis that a computer has checked: three files of Lean 4 that use nothing but
 Mathlib. The axioms below are written into the statements. Work in progress is in the [workshop](https://github.com/todd866/workshop).
 
 ## The argument
@@ -22,19 +22,15 @@ metric. A record is not a second thing beside it. A record is the whole, read at
 
 **2. A record.** Quantum mechanics is about the state of the whole: an amplitude over the phases of all its modes. When some modes hold
 what others read, the interference between the readings is gone. What is seen is the record, with the Born weights and nothing else
-(`record`). Any weights can arise in this way (`exists_record`). ([`Record.lean`](DimensionalUnification/Record.lean))
+(`record`). For any modes that read and any that hold, one state of the whole has room for every such record. How the other modes stand
+says which record it is (`one_state`). ([`Record.lean`](DimensionalUnification/Record.lean))
 
-**3. Gravity.** Let what crosses a horizon be recorded in the whole. By the second law the energy that crosses is at least the temperature
-times the entropy of the record, and anything beyond that is waste. Then **no crossing wastes heat exactly when Einstein's equation holds**, with one `Λ` and with `G` fixed by
-how much entropy goes with each unit of area (`einstein_iff_nothing_wasted`). ([`Gravity.lean`](DimensionalUnification/Gravity.lean))
+**3. Gravity.** Let what crosses a horizon be recorded in the whole, in one state for every crossing. By the second law the energy that
+crosses is at least the temperature times the entropy of the record, and anything beyond that is waste. Then **no crossing wastes heat
+exactly when Einstein's equation holds**, with one `Λ` and with `G` fixed by how much entropy goes with each unit of area
+(`einstein_iff_nothing_wasted`). One state is enough, whatever entropy each crossing takes (`every_amount`). ([`Gravity.lean`](DimensionalUnification/Gravity.lean))
 
-**4. Where space closes up.** Let gravity close up a small volume. Its shape then bounces between three walls, and the bounces make all of
-`SL(2, ℤ)` (`whole_numbers`). Hartnoll and Yang ([2025](https://arxiv.org/abs/2502.02661)) found that the standing waves of this motion are
-free oscillators of energy `log p`, with one phase for each prime `p`. **So each of them is a state of the whole** (`standing_is_state`).
-None of them is on the whole's own history (`never_history`), and the history comes as near to each as we like (`history_reaches`).
-([`Collapse.lean`](DimensionalUnification/Collapse.lean))
-
-So quantum mechanics is about the whole, heat is what its records cost, and Einstein's equation says that none of that cost is wasted. Where space closes up, the waves of gravity are states of that same whole.
+So quantum mechanics is about the whole, heat is what its records cost, and Einstein's equation says that none of that cost is wasted.
 
 ## The axioms
 
@@ -46,7 +42,7 @@ Every theory starts somewhere. This one starts with the whole and three axioms a
 | **Energy.** The energy that crosses pays for the record: the second law, at Unruh's temperature | `Horizons.second_law` | the second law is derived for a reversible step on a finite bath (`SecondLaw`), and Unruh's temperature from the correlations of a vacuum (`Unruh`). That the energy crossing is what pays is the axiom |
 | **Area.** Area counts what is recorded | `Horizons.area_counts` | area is the only thing that one linear rule, the same for every observer, can read (`OneRule`). That curvature is what it reads is the axiom |
 
-The rest is physics and mathematics that others have worked out, used as it stands. Two rows are for part 4 only.
+The rest is physics and mathematics that others have worked out, used as it stands.
 
 | Used | Where | What is known about it |
 |---|---|---|
@@ -54,13 +50,12 @@ The rest is physics and mathematics that others have worked out, used as it stan
 | Light is focused by curvature; the Bianchi identity | `area_counts`, `bianchi` | derived from any smooth metric (`Focusing`, `Curvature`) |
 | Energy is conserved | `bianchi` | derived for a field that obeys a wave equation (`Matter`) |
 | A direction of time and at least two of space, with a light cone | `η`, `hd` | three of space and one of time, from a registration between prime modes (`Together`) |
-| *Part 4.* Where space closes up, Einstein's equation leaves free motion between three walls | `sides`, `bounce` | Belinsky, Khalatnikov and Lifshitz. Proved only in special cases |
-| *Part 4.* Its waves can be chosen as standing waves of Hecke's operations, with real phases, and their sums have no pole | `Standing`, `never_history` | known, but for the real phases, which are Ramanujan's conjecture |
 
 The names in the last column are [files in the workshop](https://github.com/todd866/workshop/tree/main/lean/dimensional-unification/DimensionalUnification/Hangs).
-`Expanding`, there, shows that the inputs of part 3 hold together in a curved, expanding universe with matter in it.
+`Expanding`, there, shows that the inputs of part 3 hold together in a curved, expanding universe with matter in it. `Collapse` shows that
+where gravity closes space up, its standing waves are states of the same whole.
 
-**Not here.** That the states of part 4 are one state, which modes a horizon reads, how strong gravity is (a measured constant), and the other forces.
+**Not here.** Which modes a horizon reads, how strong gravity is (a measured constant), and the other forces.
 
 ## Check it
 
