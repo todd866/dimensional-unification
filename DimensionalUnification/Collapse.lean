@@ -306,9 +306,9 @@ theorem standing_is_state {c : ℕ → ℝ} (h : Standing c) : ∃ θ : State, �
     split_ifs at e e' with hd
     · rw [← ih (m / p) ((Nat.div_le_self _ _).trans_lt hlt)
         (Nat.div_pos (Nat.le_of_dvd (Nat.pos_of_ne_zero hm) hd) hp.pos).ne'] at e'
-      push_cast at e
       linear_combination e' - e
-    · linear_combination e' - e
+    · push_cast at e
+      linear_combination e' - e
 
 /-! ## The gas -/
 
