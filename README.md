@@ -20,16 +20,15 @@ metric. A record is not a second thing beside it. A record is the whole, read at
   and as records see more modes there is no limit (`join_needs`).
 - So low-dimensional records cannot be joined to each other directly. They are joined in the whole.
 
-**2. A record.** Quantum mechanics is about the state of the whole: an amplitude over the phases of all its modes. When some modes hold
-what others read, the view of those others decoheres. What is seen is the record, with the Born weights and nothing else (`record`). For
-any modes that read and any that hold, one state of the whole has room for every such record. The phases of the other modes say which
-record it is (`one_state`). ([`Record.lean`](DimensionalUnification/Record.lean))
+**2. A record.** Quantum mechanics is about the state of the whole: an amplitude over the phases of all its modes. When some modes hold what
+others read, the view of those others decoheres. What is seen is the record, with the Born weights and nothing else (`record`). For any modes
+that read and any that hold, one state of the whole has room for every such record. The phases of the other modes say which record it is
+(`one_state`). ([`Record.lean`](DimensionalUnification/Record.lean))
 
-**3. Gravity.** Let what crosses a horizon be recorded in the whole, in one state for every crossing. By the second law the energy that
-crosses is at least the temperature times the entropy of the record, and anything dissipated beyond that is waste. Then **no crossing
-wastes heat exactly when Einstein's equation holds**, with one `Λ` and with `G` fixed by how much entropy goes with each unit of area
-(`einstein_iff_nothing_wasted`). One state is enough, whatever entropy each crossing takes (`every_amount`).
-([`Gravity.lean`](DimensionalUnification/Gravity.lean))
+**3. Gravity.** Let what crosses a horizon be recorded in the whole, in one state for every crossing. By the second law the energy that crosses
+is at least the temperature times the entropy of the record, and anything dissipated beyond that is waste. Then **no crossing wastes heat
+exactly when Einstein's equation holds**, with one `Λ` and with `G` fixed by how much entropy goes with each unit of area
+(`einstein_iff_nothing_wasted`). One state is enough, whatever entropy each crossing takes (`every_amount`). ([`Gravity.lean`](DimensionalUnification/Gravity.lean))
 
 So quantum mechanics is about the whole, heat is what its records cost, and Einstein's equation says that none of that cost is wasted.
 
@@ -40,7 +39,7 @@ Every theory starts somewhere. This one starts with the whole and three axioms a
 | Axiom | Where | What is known about it |
 |---|---|---|
 | **Holding.** At a crossing, some modes of the whole hold exactly what others read | `Crossing.holds` | an ideal limit, like a frictionless surface. A whole whose energy is never negative comes as near to this as we like and never reaches it (`ForwardOnly`) |
-| **Energy.** The energy that crosses is at least Unruh's temperature times the entropy of the record: the second law | `Horizons.second_law` | the second law is derived for a reversible step on a finite bath (`SecondLaw`), and Unruh's temperature from the correlations of a vacuum (`Unruh`). That the energy crossing is this heat is the axiom |
+| **Energy.** The energy that crosses is at least Unruh's temperature times the entropy of the record: the second law | `Horizons.second_law` | the second law is derived for a reversible step on a finite bath (`SecondLaw`), and Unruh's temperature from the correlations of a vacuum (`Unruh`). That the bound falls on the energy crossing is the axiom |
 | **Area.** Area counts what is recorded | `Horizons.area_counts` | area is the only thing that one linear rule, the same for every observer, can read (`OneRule`). That curvature is what it reads is the axiom |
 
 The rest is physics and mathematics that others have worked out, used as it stands.
