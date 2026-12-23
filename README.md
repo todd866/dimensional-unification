@@ -11,7 +11,7 @@ Mathlib. The axioms below are written into the statements. Work in progress is i
 
 ## The argument
 
-**1. The whole.** Take one reversible history of infinitely many oscillators, one for each prime. It has no clock, no position and no
+**1. The whole.** Take one reversible evolution of infinitely many oscillators, one for each prime. It has no clock, no position and no
 metric. A record is not a second thing beside it. A record is the whole, read at a few of its modes.
 ([`Whole.lean`](DimensionalUnification/Whole.lean))
 
@@ -21,14 +21,15 @@ metric. A record is not a second thing beside it. A record is the whole, read at
 - So low-dimensional records cannot be joined to each other directly. They are joined in the whole.
 
 **2. A record.** Quantum mechanics is about the state of the whole: an amplitude over the phases of all its modes. When some modes hold
-what others read, the interference between the readings is gone. What is seen is the record, with the Born weights and nothing else
-(`record`). For any modes that read and any that hold, one state of the whole has room for every such record. How the other modes stand
-says which record it is (`one_state`). ([`Record.lean`](DimensionalUnification/Record.lean))
+what others read, the view of those others decoheres. What is seen is the record, with the Born weights and nothing else (`record`). For
+any modes that read and any that hold, one state of the whole has room for every such record. The phases of the other modes say which
+record it is (`one_state`). ([`Record.lean`](DimensionalUnification/Record.lean))
 
 **3. Gravity.** Let what crosses a horizon be recorded in the whole, in one state for every crossing. By the second law the energy that
-crosses is at least the temperature times the entropy of the record, and anything beyond that is waste. Then **no crossing wastes heat
-exactly when Einstein's equation holds**, with one `Λ` and with `G` fixed by how much entropy goes with each unit of area
-(`einstein_iff_nothing_wasted`). One state is enough, whatever entropy each crossing takes (`every_amount`). ([`Gravity.lean`](DimensionalUnification/Gravity.lean))
+crosses is at least the temperature times the entropy of the record, and anything dissipated beyond that is waste. Then **no crossing
+wastes heat exactly when Einstein's equation holds**, with one `Λ` and with `G` fixed by how much entropy goes with each unit of area
+(`einstein_iff_nothing_wasted`). One state is enough, whatever entropy each crossing takes (`every_amount`).
+([`Gravity.lean`](DimensionalUnification/Gravity.lean))
 
 So quantum mechanics is about the whole, heat is what its records cost, and Einstein's equation says that none of that cost is wasted.
 
@@ -39,7 +40,7 @@ Every theory starts somewhere. This one starts with the whole and three axioms a
 | Axiom | Where | What is known about it |
 |---|---|---|
 | **Holding.** At a crossing, some modes of the whole hold exactly what others read | `Crossing.holds` | an ideal limit, like a frictionless surface. A whole whose energy is never negative comes as near to this as we like and never reaches it (`ForwardOnly`) |
-| **Energy.** The energy that crosses pays for the record: the second law, at Unruh's temperature | `Horizons.second_law` | the second law is derived for a reversible step on a finite bath (`SecondLaw`), and Unruh's temperature from the correlations of a vacuum (`Unruh`). That the energy crossing is what pays is the axiom |
+| **Energy.** The energy that crosses is at least Unruh's temperature times the entropy of the record: the second law | `Horizons.second_law` | the second law is derived for a reversible step on a finite bath (`SecondLaw`), and Unruh's temperature from the correlations of a vacuum (`Unruh`). That the energy crossing is this heat is the axiom |
 | **Area.** Area counts what is recorded | `Horizons.area_counts` | area is the only thing that one linear rule, the same for every observer, can read (`OneRule`). That curvature is what it reads is the axiom |
 
 The rest is physics and mathematics that others have worked out, used as it stands.
@@ -52,8 +53,8 @@ The rest is physics and mathematics that others have worked out, used as it stan
 | A direction of time and at least two of space, with a light cone | `η`, `hd` | three of space and one of time, from a registration between prime modes (`Together`) |
 
 The names in the last column are [files in the workshop](https://github.com/todd866/workshop/tree/main/lean/dimensional-unification/DimensionalUnification/Hangs).
-`Expanding` has the inputs of part 3 in one universe with matter. In `Collapse`, collapsed space has standing waves that are states of the whole.
-To waste nothing, whatever crosses, a horizon reads all but a thin set of modes (`WhichModes`), each by the time its energy has crossed.
+`Expanding` has the inputs of part 3 in one universe with matter. In `Collapse`, the Hecke eigenforms of collapsed space are states of the whole.
+To waste nothing, whatever crosses, a horizon couples to all but a thin set of modes (`WhichModes`), each by the time its energy has crossed.
 
 **Settings and contents.** The strength of gravity is a setting, which is measured. The other forces are other modes of the whole, and are not worked out here.
 
