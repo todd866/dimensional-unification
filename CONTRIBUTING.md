@@ -2,7 +2,7 @@
 
 This repository holds the smallest unification we can state and prove, and nothing else.
 
-- **A change belongs here** if it removes something from the README's table *What is taken*, states the argument more simply, or makes a proof
+- **A change belongs here** if it removes something from the README's tables (*The axioms*), states the argument more simply, or makes a proof
   shorter.
 - **Everything else goes to the [workshop](https://github.com/todd866/workshop)**: consequences,
   derivations of one input, examples, applications, papers and guides.
