@@ -18,8 +18,8 @@ A **record** is not a second system. It is the whole read at a few of its modes,
 
 namespace DimensionalUnification
 
-open MeasureTheory Set Function
-open scoped BoundedContinuousFunction ComplexConjugate
+open MeasureTheory Set Function Filter
+open scoped BoundedContinuousFunction ComplexConjugate Topology
 
 noncomputable section
 
@@ -153,11 +153,10 @@ theorem history_dense : DenseRange history := by
     rw [Measure.map_map (measurable_const_add _) m]
     conv_rhs => rw [← map_add_left_eq_self ν g, Measure.map_map m (measurable_const_add _)]
     rfl
-  have z : haar (H : Set State)ᶜ = 0 := by
-    rw [← e, Measure.map_apply m history.range.isClosed_topologicalClosure.isOpen_compl.measurableSet]
-    rw [show ((↑) : H → State) ⁻¹' (H : Set State)ᶜ = ∅ from eq_empty_of_forall_notMem fun x hx => hx x.2, measure_empty]
-  have := (history.range.isClosed_topologicalClosure.isOpen_compl.measure_eq_zero_iff haar).1 z
-  exact dense_iff_closure_eq.2 (compl_empty_iff.1 this)
+  have closed := history.range.isClosed_topologicalClosure
+  refine dense_iff_closure_eq.2 (closed.measure_eq_one_iff_eq_univ (μ := haar).1 ?_)
+  rw [← e, Measure.map_apply m closed.measurableSet]
+  exact (congrArg ν (Subtype.coe_preimage_self _)).trans measure_univ
 
 /-! ## Reading the whole -/
 
@@ -177,27 +176,19 @@ def read (N : ℕ) [NeZero N] (p : Fin d → Nat.Primes) (θ : State) : Fin d �
 
 /-- Every reading of different modes occurs in the history. -/
 theorem every_reading {p : Fin d → Nat.Primes} (hp : Injective p) (c : Fin d → ZMod N) : ∃ t, read N p (history t) = c := by
-  have hN : (0 : ℝ) < N := Nat.cast_pos.2 (Nat.pos_of_ne_zero (NeZero.ne N))
-  let J (k : ZMod N) : Set ℝ := {x : ℝ | (k.val : ℝ) < x * N / (2 * Real.pi) ∧ x * N / (2 * Real.pi) < k.val + 1}
-  let I (k : ZMod N) : Set Phase := (↑) '' J k
-  have open_I : ∀ k, IsOpen (I k) := fun k => by
-    have : IsOpen (J k) := isOpen_Ioo.preimage (f := fun x : ℝ => x * N / (2 * Real.pi)) (by fun_prop)
-    exact QuotientAddGroup.isOpenMap_coe _ this
-  have step_I : ∀ k, ∀ θ ∈ I k, step N θ = k := by
-    rintro k _ ⟨x, ⟨h1, h2⟩, rfl⟩
-    rw [step_coe, Int.floor_eq_iff (z := (k.val : ℤ)) |>.2 ⟨by exact_mod_cast h1.le, by exact_mod_cast h2⟩]
+  have hN : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (NeZero.ne N)
+  let mid (k : ZMod N) : ℝ := (k.val + 1 / 2) * (2 * Real.pi) / N
+  have near : ∀ k : ZMod N, ∀ᶠ θ in 𝓝 (mid k : Phase), step N θ = k := fun k => by
+    have e : mid k * N / (2 * Real.pi) = k.val + 1 / 2 := by unfold mid; field_simp
+    have c : Continuous fun x : ℝ => x * N / (2 * Real.pi) := by fun_prop
+    rw [QuotientAddGroup.nhds_eq, eventually_map]
+    filter_upwards [c.continuousAt.eventually (Ioo_mem_nhds (a := (k.val : ℝ)) (b := k.val + 1) (by linarith) (by linarith))] with x hx
+    rw [step_coe, Int.floor_eq_iff (z := (k.val : ℤ)) |>.2 ⟨by exact_mod_cast hx.1.le, by exact_mod_cast hx.2⟩]
     simp
-  have mid : ∀ k : ZMod N, (((k.val + 1 / 2) * (2 * Real.pi) / N : ℝ) : Phase) ∈ I k := fun k => by
-    refine ⟨_, ?_, rfl⟩
-    have : (k.val + 1 / 2) * (2 * Real.pi) / N * N / (2 * Real.pi) = (k.val + 1 / 2 : ℝ) := by field_simp
-    change _ < _ ∧ _ < _
-    rw [this]
-    constructor <;> linarith
-  obtain ⟨t, ht⟩ := history_dense.exists_mem_open (s := ⋂ X, (fun θ : State => θ (p X)) ⁻¹' I (c X))
-    (isOpen_iInter_of_finite fun X => (open_I (c X)).preimage (continuous_apply (A := fun _ : Nat.Primes => Phase) (p X)))
-    ⟨extend p (fun X => (((c X).val + 1 / 2) * (2 * Real.pi) / N : ℝ)) 0, mem_iInter.2 fun X => by
-      simpa only [mem_preimage, hp.extend_apply] using mid (c X)⟩
-  exact ⟨t, funext fun X => step_I _ _ (mem_iInter.1 ht X)⟩
+  obtain ⟨_, h, t, rfl⟩ := mem_closure_iff_nhds.1 (history_dense (extend p (fun X => (mid (c X) : Phase)) 0)) _ <|
+    eventually_all.2 fun X => (continuous_apply (A := fun _ : Nat.Primes => Phase) (p X)).continuousAt.eventually <| by
+      simpa only [hp.extend_apply] using near (c X)
+  exact ⟨t, funext h⟩
 
 variable {p : Fin d → Nat.Primes} {q : Fin e → Nat.Primes}
 

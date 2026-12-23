@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 # Lower these when the total falls. Raising one is the author's decision.
-MAX_FILES, MAX_LINES, MAX_README = 3, 680, 67
+MAX_FILES, MAX_LINES, MAX_README = 3, 671, 67
 
 FORBIDDEN = re.compile(r"\b(sorry|admit|native_decide)\b|^\s*(?:private\s+|protected\s+)?axiom\b", re.M)
 PRIVATE = re.compile(r"/Users/|/home/\w|-----BEGIN [A-Z ]*PRIVATE KEY")
