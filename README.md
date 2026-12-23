@@ -6,7 +6,7 @@
 >
 > Ian Todd, 22 December 2026
 
-This is the smallest form of that thesis that a computer has checked: three short files of Lean 4 that use nothing but Mathlib, with no
+This is the smallest form of that thesis that a computer has checked: four short files of Lean 4 that use nothing but Mathlib, with no
 `sorry` and no added axioms. Everything that hangs off it is in
 the [workshop](https://github.com/todd866/workshop), where the work in progress lives.
 
@@ -30,11 +30,17 @@ what others read, the interference between the readings is gone. What is seen is
 times the entropy of the record, and anything beyond that is waste. Then **no crossing wastes heat exactly when Einstein's equation holds**, with one `Λ` and with `G` fixed by
 how much entropy goes with each unit of area (`einstein_iff_nothing_wasted`). ([`Gravity.lean`](DimensionalUnification/Gravity.lean))
 
-So quantum mechanics is about the whole, heat is what its records cost, and Einstein's equation says that none of that cost is wasted.
+**4. Where space closes up.** Let gravity close up a small volume. Its shape then bounces between three walls, and the bounces make all of
+`SL(2, ℤ)` (`whole_numbers`). Hartnoll and Yang ([2025](https://arxiv.org/abs/2502.02661)) found that the standing waves of this motion are
+free oscillators of energy `log p`, with one phase for each prime `p`. **So each of them is a state of the whole** (`standing_is_state`).
+None of them is on the whole's own history (`never_history`), and the history comes as near to each as we like (`history_reaches`).
+([`Collapse.lean`](DimensionalUnification/Collapse.lean))
+
+So quantum mechanics is about the whole, heat is what its records cost, and Einstein's equation says that none of that cost is wasted. Where space closes up, the waves of gravity are states of that same whole.
 
 ## What is taken
 
-The theorem in part 3 is exact, and this is all that goes into it. Work on this repository means removing a row, or making the proof shorter.
+The theorems in parts 3 and 4 are exact, and this is all that goes into them. Work on this repository means removing a row, or making the proof shorter.
 
 | Taken | Where | What is known about it |
 |---|---|---|
@@ -44,6 +50,8 @@ The theorem in part 3 is exact, and this is all that goes into it. Work on this 
 | **Area counts what is recorded** | `Horizons.area_counts` | area is the only thing that one linear rule, the same for every observer, can read (`OneRule`). Why curvature is what it reads is open |
 | Light is focused by curvature; the Bianchi identity | `area_counts`, `bianchi` | derived from any smooth metric (`Focusing`, `Curvature`) |
 | Energy is conserved | `bianchi` | derived for a field that obeys a wave equation (`Matter`) |
+| Where space closes up, Einstein's equation leaves free motion between three walls | `sides`, `bounce` | Belinsky, Khalatnikov and Lifshitz. Proved only in special cases |
+| Its waves can be chosen as standing waves of Hecke's operations, with real phases, and their sums have no pole | `Standing`, `never_history` | known, but for the real phases, which are Ramanujan's conjecture |
 | A direction of time and at least two of space, with a light cone | `η`, `hd` | three of space and one of time, from a registration between prime modes (`Together`) |
 
 The names in the last column are files in
@@ -51,7 +59,7 @@ the [workshop](https://github.com/todd866/workshop/tree/main/lean/dimensional-un
 its own list of what it takes. They were proved for a longer form of part 3 that starts from the same inputs. `Expanding`, there, shows that
 the inputs hold together in a curved, expanding universe with matter in it.
 
-**Still to be joined.** Parts 1 and 3 are about the same whole, but part 3 does not say which modes a horizon reads. The strength of gravity
+**Still to be joined.** Part 4 gives a state for each small region, and does not show that these are one state. Part 3 does not yet say which of its modes a horizon reads. The strength of gravity
 is left free. The other forces are not here.
 
 ## Check it
