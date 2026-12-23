@@ -8,7 +8,7 @@
 
 This is the smallest form of that thesis that a computer has checked: four short files of Lean 4 that use nothing but Mathlib, with no
 `sorry` and no added axioms. Everything that hangs off it is in
-the [`workshop` branch](https://github.com/todd866/dimensional-unification/tree/workshop).
+the [workshop](https://github.com/todd866/workshop), where the work in progress lives.
 
 ## The argument
 
@@ -55,7 +55,7 @@ The theorems in parts 3 and 4 are exact, and this is all that goes into them. Wo
 | A direction of time and at least two of space, with a light cone | `η`, `hd` | three of space and one of time, from a registration between prime modes (`Together`) |
 
 The names in the last column are files in
-the [`workshop` branch](https://github.com/todd866/dimensional-unification/tree/workshop/DimensionalUnification/Hangs), where each has
+the [workshop](https://github.com/todd866/workshop/tree/main/lean/dimensional-unification/DimensionalUnification/Hangs), where each has
 its own list of what it takes. They were proved for a longer form of part 3 that starts from the same inputs. `Expanding`, there, shows that
 the inputs hold together in a curved, expanding universe with matter in it.
 

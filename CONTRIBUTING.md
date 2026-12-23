@@ -4,7 +4,7 @@ This repository holds the smallest unification we can state and prove, and nothi
 
 - **A change belongs here** if it removes something from the README's table *What is taken*, states the argument more simply, or makes a proof
   shorter.
-- **Everything else goes to the [`workshop` branch](https://github.com/todd866/dimensional-unification/tree/workshop)**: consequences,
+- **Everything else goes to the [workshop](https://github.com/todd866/workshop)**: consequences,
   derivations of one input, examples, applications, papers and guides.
 - `scripts/audit.py` limits the number of files and lines. When a change makes the total smaller, lower the limit. Raising it is the
   author's decision.

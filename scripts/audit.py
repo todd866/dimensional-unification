@@ -20,5 +20,5 @@ errors += [f"{p.name}: private text" for p, t in text.items() if PRIVATE.search(
 for what, now, most in [("Lean files", len(lean), MAX_FILES), ("lines of Lean", lines, MAX_LINES), ("README lines", readme, MAX_README)]:
     print(f"{now:4d} {what} (limit {most})")
     if now > most:
-        errors.append(f"too many {what}: put it on the workshop branch, or make something shorter")
+        errors.append(f"too many {what}: put it in the workshop repository, or make something shorter")
 sys.exit("\n".join(errors) if errors else 0)
