@@ -6,8 +6,47 @@
 >
 > Ian Todd, 22 December 2026
 
-This is the smallest form of that thesis that a computer has checked: three files of Lean 4 that use nothing but
-Mathlib. The axioms below are written into the statements. Work in progress is in the [workshop](https://github.com/todd866/workshop).
+This is the way in to the Lean repositories built on that thesis. It also holds the smallest form of it that a computer has checked.
+
+## The idea in plain words
+
+**Everything here is based on an infinite-dimensional ontology.** An ontology is your list of what exists to begin with. The usual list starts
+with space and time and puts things in them. This one starts with a single whole that can vary in endlessly many independent ways. Each
+independent way to vary is a *dimension*. It is not a direction in space.
+
+Think of an orchestra playing one chord. A tuner that listens only for the A tells you one thing about the sound. A tuner that listens only for
+the E tells you another. Neither reading can be worked out from the other, because what joins them is the chord. Everything we measure is like
+that: one whole, read in a few of its ways of varying. A reading that lasts is a *record*.
+
+So space, time and objects come later in the story than they usually do. **[IDEA.md](IDEA.md)** says what that means for time, for a chair, for
+living things and for minds, and which parts are proved, assumed or still open.
+
+**Ask your AI.** Paste this into any assistant that can open links. If yours can't, paste in the text of `IDEA.md` as well.
+
+```text
+Read https://raw.githubusercontent.com/todd866/dimensional-unification/main/IDEA.md
+and https://raw.githubusercontent.com/todd866/dimensional-unification/main/README.md
+Explain what it means that everything is based on an infinite-dimensional ontology.
+I know a lot about [your job or hobby], so use that. Keep apart what is proved,
+what is assumed and what is open. Then tell me which repository I should look at next.
+```
+
+## Where to go next
+
+| If you want to know | Go to |
+|---|---|
+| Where the physics is going | [Workshop](https://github.com/todd866/workshop): everything in progress, loose ends included |
+| How change leaves a memory, and why 9/4 | [Nine Fourths](https://github.com/todd866/nine-fourths): the proofs behind the *BioSystems* paper on pulses, intelligence and time |
+| What a record can never show you | [Deep Thought](https://github.com/todd866/deep-thought), and the paper [Limits of Falsifiability](https://github.com/todd866/limits-of-falsifiability) |
+| How living things keep time | [Coherence Time](https://github.com/todd866/coherence-time-biosystems), [Timing Inaccessibility](https://github.com/todd866/timing-inaccessibility), [Registration Clocks](https://github.com/todd866/registration-clocks) |
+| What a mind is doing | [Intelligence as Coherence](https://github.com/todd866/intelligence-biosystems), [Minds and Machines](https://github.com/todd866/minds-and-machines) |
+| What it says about ethics, law and politics | [42](https://github.com/todd866/42) |
+| Whether published science holds up | [LeanScience](https://github.com/todd866/LeanScience), starting with medicine: "converting vast swathes of science into compact Lean representations, and along the way working out whether it's good science or not" |
+| How far partial records go in practice | [Senate voting patterns](https://github.com/todd866/senate-pair-records) and [ReviewLab](https://github.com/todd866/ReviewLab-public). These stand on their own and don't need the ontology |
+
+# The smallest unification
+
+Three files of Lean 4 that use nothing but Mathlib. The axioms below are written into the statements.
 
 ## The argument
 
@@ -64,4 +103,4 @@ lake exe cache get && lake build   # prints the axioms of each theorem: propext,
 python3 scripts/audit.py           # nothing unproved, and no longer than it should be
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) before adding anything: this repository only gets shorter. Apache-2.0.
+See [CONTRIBUTING.md](CONTRIBUTING.md) before adding anything: the Lean here only gets shorter. Apache-2.0.
