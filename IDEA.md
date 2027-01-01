@@ -93,6 +93,10 @@ take it as what is real, such as Sean Carroll in [*Reality as a Vector in Hilber
 with him that there is one state. He has to find the parts inside it, and this project starts from parts, one for each prime. It works from one rule, that things are only ever joined in the whole, and tries to build physics, living clocks and minds from it, with the mathematics
 checked by computer as it goes. The Workshop compares it with [string theory, many worlds and others](https://github.com/todd866/workshop/blob/main/docs/FRONTIER.md).
 
+One whole can be reversible even when a reading of it leaves you guessing. In a [six-body example](https://github.com/todd866/workshop/blob/64d5d6be8635ff9e9fd3828106bf91d50c55854c/checks/cut-readout/README.md),
+a detector reports the same answer for everything beyond its range. As the experiments approach the limit described there, even the best guess
+from one reading approaches chance accuracy. The guide also asks what a fluid probe can miss and what a falling clock can tell us about possible futures.
+
 ## How it could fail
 
 You can't put an ontology in a test tube. You can test what gets built on it.
